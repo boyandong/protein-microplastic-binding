@@ -3,7 +3,7 @@
 Two things this module implements, both from the corrected formulation.
 
 **Patches, not a whole-protein vector.** A protein is a set of surface patches
-``P = {P_1 ... P_J}``, each with mutually exclusive mechanistic descriptors:
+``P = {P_1 ... P_J}``, each with descriptors that are **orthogonalised for accounting**:
 
 * ``H_j`` non-aromatic hydrophobic surface fraction, with W/F/Y **excluded**;
 * ``A_j`` aromatic surface fraction, paired with the polymer's aromaticity so that
@@ -13,6 +13,13 @@ Two things this module implements, both from the corrected formulation.
   non-polar plastic;
 * ``x_el`` an explicitly named **electrostatic proxy**, because zeta is the
   slip-plane potential and not the surface potential.
+
+**The orthogonalisation is an accounting device, not a physical claim.** W, F and Y are
+removed from ``H`` so that a residue is not counted in two additive terms at once. It does
+**not** mean aromatic residues lack hydrophobic character — they have plenty, and
+tryptophan is among the most hydrophobic residues. The two terms are therefore not
+independent physical free energies and must not be fitted as though they were; see the note
+on ``NON_AROMATIC_HYDROPHOBIC``.
 
 Van der Waals is deliberately **not** scored as a separate term. It overlaps almost
 entirely with contact area, hydrophobic and aromatic terms, and scoring it separately
@@ -36,6 +43,18 @@ from .geometry import AROMATIC, KYTE_DOOLITTLE
 from .systemstate import MaterialState, ProteinState, SystemState, UNIDENTIFIED
 
 #: Residues counted as non-aromatic hydrophobic in ``H_j``.
+#:
+#: IMPORTANT — this is an **accounting** decomposition, not a physical one. W, F and Y are
+#: excluded from ``H`` and counted only in ``A`` so that a residue cannot be priced twice in
+#: the same additive model. That says nothing about the physics: aromatic side chains
+#: certainly do make hydrophobic and dispersion contributions, and tryptophan is one of the
+#: most hydrophobic residues there is.
+#:
+#: The consequence is that ``x_hydrophobic`` and ``x_aromatic`` are **not** two independent
+#: physical free-energy terms and must never be fitted as if they were. Any move to real
+#: free-energy parameters has to abandon this orthogonalisation and handle the overlap
+#: explicitly, for example by grouping aromatic-plus-aliphatic contact into one dispersion
+#: term and treating ring stacking as a separate orientational term.
 NON_AROMATIC_HYDROPHOBIC = set("AVLIMC")
 
 #: Donor and acceptor roles of ionisable and polar side chains, for pairing.
@@ -51,13 +70,18 @@ DEFAULT_TAU = 0.35
 
 @dataclass
 class Patch:
-    """One surface patch with its mutually exclusive mechanistic descriptors."""
+    """One surface patch with its accounting-orthogonalised descriptors.
+
+    ``H`` and ``A`` partition the apolar surface for counting purposes. They are not two
+    independent physical contributions: an aromatic side chain is also hydrophobic, and the
+    split exists only so that no residue is priced twice in one additive model.
+    """
 
     patch_id: int
     residue_positions: list[int] = field(default_factory=list)
     residues: str = ""
     accessible_area_a2: float = 0.0
-    #: mutually exclusive surface composition
+    #: accounting-orthogonalised apolar composition; see NON_AROMATIC_HYDROPHOBIC
     H: float = 0.0                 # non-aromatic hydrophobic fraction
     A: float = 0.0                 # aromatic fraction
     D: float = 0.0                 # exposed donor fraction
@@ -69,7 +93,7 @@ class Patch:
 
     @property
     def composition_sums_to_one(self) -> bool:
-        """H + A + remaining should account for the patch; checked in tests."""
+        """H + A cannot exceed the patch, so no residue is counted in both."""
         return self.H + self.A <= 1.0 + 1e-9
 
     def as_dict(self) -> dict:

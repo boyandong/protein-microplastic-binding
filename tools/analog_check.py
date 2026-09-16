@@ -94,20 +94,22 @@ def main() -> int:
             print(f"  available={assessment.available} n_cases={assessment.n_cases} "
                   f"N_eff={assessment.n_eff:.3f} (records {assessment.n_eff_records:.2f}, "
                   f"series {assessment.n_independent_series}) confidence={assessment.confidence} "
-                  f"withheld={assessment.withheld_cases} incomparable={assessment.incomparable_cases}")
+                  f"withheld={assessment.withheld_cases} incomparable={assessment.incomparable_cases} "
+                  f"supporting={len(assessment.supporting_cases)}")
             print(f"  prediction={assessment.prediction} on scale={assessment.target_scale}")
             print(f"  reason={assessment.reason}")
-            for case in assessment.cases:
-                identity = case.detail.get("identity")
-                identity_text = (f"id={identity['identity']:.3f} cov={identity['coverage']:.3f} "
-                                 f"eff={identity['effective']:.3f}") if identity else "no alignment"
-                tgt = case.target
-                print(f"    [{case.sample_id}] w={case.weight:.4f} "
-                      f"S_p={case.s_protein:.3f} S_s={case.s_surface:.3f} S_e={case.s_environment:.3f} "
-                      f"q={case.quality:.2f}")
-                print(f"        target={tgt.value:.3f} on {tgt.scale} "
-                      f"(raw={tgt.raw} {tgt.raw_unit}, series={tgt.series}@{tgt.series_level})")
-                print(f"        {case.surface_description} | {case.citation[:52]} | {identity_text}")
+            for label, group in (("STRICT", assessment.cases),
+                                 ("TRANSFER", assessment.supporting_cases)):
+                for case in group:
+                    identity = case.detail.get("identity")
+                    identity_text = (f"id={identity['identity']:.3f} cov={identity['coverage']:.3f} "
+                                     f"eff={identity['effective']:.3f}") if identity else "no alignment"
+                    tgt = case.target
+                    print(f"    [{label}] [{case.sample_id}] w={case.weight:.4f} "
+                          f"mat={case.material_similarity:.3f} S_p={case.s_protein:.3f} "
+                          f"S_s={case.s_surface:.3f} S_e={case.s_environment:.3f}")
+                    print(f"        target={tgt.value:.3f} on {tgt.scale}")
+                    print(f"        {case.surface_description} | {case.citation[:52]} | {identity_text}")
     print(f"\nalignments computed: {len(lookup.cache)}")
     return 0
 

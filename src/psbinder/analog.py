@@ -90,11 +90,22 @@ UNALIGNED_PROTEIN_WEIGHT = 0.25
 
 @dataclass
 class AnalogConfig:
+    """Knobs for the two analog layers.
+
+    ``allow_material_transfer`` opens the **supporting-evidence** layer: cases whose
+    material is on a declared continuum with the query's, such as an oxidised form of the
+    same polymer. It never lets a transfer case into the prediction — that is enforced in
+    :meth:`AnalogExpert.assess`, not by this flag — because a related surface is not the
+    same surface and the whole point of the strict layer is that it says so.
+    """
+
     weight_protein: float = 1.0
     weight_surface: float = 1.0
     weight_environment: float = 0.7
     require_same_endpoint: bool = True
     allow_unspecified_group: bool = False
+    allow_material_transfer: bool = True
+    transfer_weight: float = 0.3
     min_kernel: float = 1e-6
 
     def as_dict(self) -> dict:
@@ -104,10 +115,14 @@ class AnalogConfig:
             "weight_environment": self.weight_environment,
             "require_same_endpoint": self.require_same_endpoint,
             "allow_unspecified_group": self.allow_unspecified_group,
+            "allow_material_transfer": self.allow_material_transfer,
+            "transfer_weight": self.transfer_weight,
             "sequence_half_width": SEQUENCE_HALF_WIDTH,
             "ph_half_width": PH_HALF_WIDTH,
             "log_ionic_half_width": LOG_IONIC_HALF_WIDTH,
             "unspecified_group_weight": UNSPECIFIED_GROUP_WEIGHT,
+            "min_transfer_similarity": MIN_TRANSFER_SIMILARITY,
+            "zeta_scale_mv": ZETA_SCALE_MV,
         }
 
 
@@ -123,11 +138,18 @@ class AnalogCase:
     s_environment: float
     endpoint_match: bool
     quality: float
+    layer: str = "strict"           # strict predicts; transfer is supporting evidence only
+    material_similarity: float = 1.0
     citation: str = ""
     surface_description: str = ""
     conditions: dict = field(default_factory=dict)
     target: ComparableTarget | None = None
     detail: dict = field(default_factory=dict)
+
+    @property
+    def supporting_only(self) -> bool:
+        """True when this case must not enter a prediction, only be reported."""
+        return self.layer != "strict"
 
     @property
     def target_scale(self) -> str:
@@ -150,6 +172,9 @@ class AnalogCase:
             "label": self.label,
             "target": self.target.as_dict() if self.target else None,
             "weight": round(self.weight, 6),
+            "layer": self.layer,
+            "supporting_only": self.supporting_only,
+            "material_similarity": round(self.material_similarity, 4),
             "S_protein": round(self.s_protein, 4),
             "S_surface": round(self.s_surface, 4),
             "S_environment": round(self.s_environment, 4),
@@ -167,6 +192,7 @@ class AnalogAssessment:
     n_eff: float
     n_cases: int
     cases: list[AnalogCase] = field(default_factory=list)
+    supporting_cases: list[AnalogCase] = field(default_factory=list)
     available: bool = True
     reason: str = ""
     withheld_cases: int = 0
@@ -176,11 +202,17 @@ class AnalogAssessment:
     config: dict = field(default_factory=dict)
 
     @property
+    def supporting_only(self) -> list[AnalogCase]:
+        """Related-material cases. Reported, never used in the prediction."""
+        return list(self.supporting_cases)
+
+    @property
     def confidence(self) -> str:
         """Confidence is a statement about support, not about the model.
 
         ``n_eff`` is already clustered, so a single isotherm with twenty concentrations
-        yields ``n_eff = 1`` and cannot reach Medium.
+        yields ``n_eff = 1`` and cannot reach Medium. Supporting cases cannot raise it:
+        they are not the same material, so they cannot support a prediction about it.
         """
         if not self.available or self.n_cases == 0:
             return "Low"
@@ -214,9 +246,11 @@ class AnalogAssessment:
             "confidence": self.confidence,
             "withheld_cases": self.withheld_cases,
             "incomparable_cases": self.incomparable_cases,
+            "n_supporting_cases": len(self.supporting_cases),
             "reason": self.reason,
             "config": self.config,
             "cases": [item.as_dict() for item in self.cases],
+            "supporting_cases": [item.as_dict() for item in self.supporting_cases],
         }
 
 
@@ -573,6 +607,105 @@ def _normalise_group(group: str | None) -> str:
     return GROUP_SYNONYMS.get(value, value)
 
 
+#: Declared relationships between surface functional groups, for the **transfer** layer
+#: only. Each pair is a physical statement someone made, not a string heuristic.
+#:
+#: Two groups are transferable when one is a known modification of the other — an oxidised
+#: form of a pristine surface, or a charged form of a neutral one. The similarity is the
+#: strength of that statement. Anything absent from this table is **not** transferable, so
+#: an undeclared pair is refused rather than assigned an invented closeness.
+GROUP_TRANSFERABILITY: dict[frozenset, float] = {
+    frozenset({"none", "hydroxyl"}): 0.55,      # oxidation introduces -OH
+    frozenset({"none", "carboxyl"}): 0.45,      # oxidation to carboxylic acid
+    frozenset({"none", "sulfate"}): 0.35,       # sulfonation changes charge as well as chemistry
+    frozenset({"none", "amine"}): 0.30,         # amination reverses the surface charge
+    frozenset({"hydroxyl", "carboxyl"}): 0.60,  # both oxidation products
+    frozenset({"hydroxyl", "sulfate"}): 0.40,
+    frozenset({"carboxyl", "sulfate"}): 0.55,   # both anionic
+    frozenset({"amine", "hydroxyl"}): 0.35,
+    frozenset({"amine", "carboxyl"}): 0.30,     # opposite charges
+}
+
+#: Weights for the continuous surface axes in the transfer comparison.
+TRANSFER_AXIS_WEIGHTS = {"group": 3.0, "form": 1.0, "zeta": 1.5, "size": 1.0}
+
+#: Scale over which a zeta difference is considered large, in mV.
+ZETA_SCALE_MV = 40.0
+
+#: Below this transfer similarity the case is not worth reporting at all.
+MIN_TRANSFER_SIMILARITY = 0.20
+
+
+def material_similarity(query_surface, case) -> tuple[float, bool, dict]:
+    """Material closeness on a **continuous** scale, for the transfer layer only.
+
+    Returns ``(similarity, transferable, detail)``. A different polymer backbone is never
+    transferable: polyethylene is not a modified polystyrene, and no amount of similarity
+    on the other axes makes it one. Within a shared backbone the comparison uses declared
+    group relationships and the measured axes a source actually reports — zeta potential
+    and particle diameter — which is what distinguishes, for example, the differently
+    charged and differently sized polystyrene particles of one corona study.
+
+    ``transferable`` is False when the two materials are not on a declared continuum, and
+    the similarity is then zero. Only the strict layer may produce a prediction; this
+    function exists so that genuinely related experience is reported as supporting
+    evidence instead of being discarded.
+    """
+    query_polymer = (getattr(query_surface, "polymer", "") or "").upper()
+    case_polymer = (getattr(case, "polymer", "") or "").upper()
+    if query_polymer != case_polymer:
+        return 0.0, False, {"reason": "different polymer backbone is never transferable"}
+
+    query_group = _normalise_group(getattr(query_surface, "functional_group", ""))
+    case_group = _normalise_group(getattr(case, "functional_group", ""))
+    if query_group == case_group:
+        group_score = 1.0
+    elif query_group in UNSPECIFIED_GROUP_TOKENS or case_group in UNSPECIFIED_GROUP_TOKENS:
+        # Unstated is not a declared relationship. It is only usable when the caller has
+        # explicitly chosen to admit unstated groups, and then at a reduced value.
+        group_score = UNSPECIFIED_GROUP_WEIGHT
+    else:
+        declared = GROUP_TRANSFERABILITY.get(frozenset({query_group, case_group}))
+        if declared is None:
+            return 0.0, False, {
+                "reason": f"no declared relationship between '{query_group}' and '{case_group}'",
+                "declared_pairs": sorted(
+                    " / ".join(sorted(pair)) for pair in GROUP_TRANSFERABILITY
+                ),
+            }
+        group_score = declared
+
+    axis_scores = {"group": group_score}
+    detail: dict = {"group": f"{query_group} -> {case_group}"}
+
+    query_form = (getattr(query_surface, "form", "") or "").lower()
+    case_form = (getattr(case, "surface_form", "") or "").lower()
+    if query_form and case_form:
+        axis_scores["form"] = 1.0 if query_form == case_form else 0.5
+
+    query_zeta = getattr(query_surface, "zeta_potential_mv", None)
+    case_zeta = getattr(case, "zeta_potential_mv", None)
+    if query_zeta is not None and case_zeta is not None:
+        delta = abs(float(query_zeta) - float(case_zeta))
+        axis_scores["zeta"] = math.exp(-((delta / ZETA_SCALE_MV) ** 2) / 2.0)
+        detail["zeta"] = f"{query_zeta:g} vs {case_zeta:g} mV"
+
+    query_size = getattr(query_surface, "particle_diameter_nm", None)
+    case_size = getattr(case, "particle_diameter_nm", None)
+    if query_size and case_size and query_size > 0 and case_size > 0:
+        ratio = max(float(query_size), float(case_size)) / min(float(query_size), float(case_size))
+        axis_scores["size"] = 1.0 / ratio
+        detail["size"] = f"{query_size:g} vs {case_size:g} nm"
+
+    total_weight = sum(TRANSFER_AXIS_WEIGHTS[key] for key in axis_scores)
+    if total_weight <= 0:
+        return 0.0, False, {"reason": "no comparable axis was reported on both sides"}
+    similarity = sum(TRANSFER_AXIS_WEIGHTS[key] * value
+                     for key, value in axis_scores.items()) / total_weight
+    detail["axes"] = {key: round(value, 4) for key, value in axis_scores.items()}
+    return similarity, True, detail
+
+
 def environment_similarity(query: dict, case: dict) -> float:
     """Gaussian factors on pH, log10(ionic strength) and concentration, averaged."""
     factors: list[float] = []
@@ -686,6 +819,26 @@ class AnalogExpert:
             endpoint_match = same_endpoint(sample.endpoint, query_endpoint)
             s_environment = environment_similarity(query_conditions, sample.conditions)
             quality = _sample_quality(sample)
+
+            # Two layers. The strict layer requires the surface to match outright and is
+            # the only one allowed to predict. When it does not match but the materials are
+            # on a declared continuum, the case is kept as supporting evidence: an oxidised
+            # form of the same polymer is real experience about that polymer, and throwing
+            # it away because it is not literally the same surface wastes most of the bank.
+            layer = "strict"
+            material_score = 1.0
+            transfer_detail: dict = {}
+            if s_surface <= 0.0:
+                if not self.config.allow_material_transfer:
+                    continue
+                material_score, transferable, transfer_detail = material_similarity(
+                    query_surface, sample
+                )
+                if not transferable or material_score < MIN_TRANSFER_SIMILARITY:
+                    continue
+                layer = "transfer"
+                s_surface = material_score
+
             weight = (
                 self.config.weight_protein * s_protein
                 * self.config.weight_surface * s_surface
@@ -694,6 +847,8 @@ class AnalogExpert:
             )
             if self.config.require_same_endpoint and not endpoint_match:
                 weight = 0.0
+            if layer == "transfer":
+                weight *= self.config.transfer_weight
             if weight <= self.config.min_kernel:
                 continue
             target = comparable_sample_target(sample, self._percentiles)
@@ -706,6 +861,7 @@ class AnalogExpert:
                 sample_id=sample.sample_id, label=sample.label, weight=weight,
                 s_protein=s_protein, s_surface=s_surface, s_environment=s_environment,
                 endpoint_match=endpoint_match, quality=quality,
+                layer=layer, material_similarity=material_score,
                 citation=sample.source,
                 surface_description=f"{sample.polymer}/{sample.functional_group}/{sample.surface_form}",
                 conditions=dict(sample.conditions),
@@ -714,6 +870,7 @@ class AnalogExpert:
                     "identity": identity.as_dict() if identity is not None else None,
                     "protein_comparable": identity is not None,
                     "bank": "sample",
+                    "material_transfer": transfer_detail,
                 },
             ))
 
@@ -749,13 +906,29 @@ class AnalogExpert:
             )
             s_environment = environment_similarity(query_conditions, observation.conditions)
             quality = observation.quality.score() or 0.5
+            layer = "strict"
+            material_score = 1.0
+            transfer_detail = {}
+            if s_surface <= 0.0:
+                if not self.config.allow_material_transfer:
+                    continue
+                material_score, transferable, transfer_detail = material_similarity(
+                    query_surface, observation
+                )
+                if not transferable or material_score < MIN_TRANSFER_SIMILARITY:
+                    continue
+                layer = "transfer"
+                s_surface = material_score
             weight = (s_protein * s_surface * s_environment * quality)
+            if layer == "transfer":
+                weight *= self.config.transfer_weight
             if weight <= self.config.min_kernel:
                 continue
             candidates.append(AnalogCase(
                 sample_id=observation.observation_id, label=target.value, weight=weight,
                 s_protein=s_protein, s_surface=s_surface, s_environment=s_environment,
                 endpoint_match=same_endpoint(target.kind, query_endpoint), quality=quality,
+                layer=layer, material_similarity=material_score,
                 citation=observation.citation,
                 surface_description=f"{observation.polymer}/{observation.functional_group}/"
                                     f"{observation.surface_form}",
@@ -769,13 +942,26 @@ class AnalogExpert:
                     "split": observation.split,
                     "qualitative_label": target.qualitative_label,
                     "bank": "observation",
+                    "material_transfer": transfer_detail,
                 },
             ))
 
+        # Only the strict layer may predict. Transfer cases are real experience about a
+        # related surface, and they are reported, but they are not the same material and
+        # must not move the number.
+        supporting = [case for case in candidates if case.supporting_only]
+        candidates = [case for case in candidates if not case.supporting_only]
+
         if not candidates:
+            supporting_cases = diversify(supporting, top_k)
             incomparable_note = (
                 f"; {skipped_incomparable} case(s) were dropped because their outcome could not be "
                 "placed on a comparable scale" if skipped_incomparable else ""
+            )
+            transfer_note = (
+                f"; {len(supporting_cases)} related-material series were found and are reported as "
+                "supporting evidence, but none shares this surface chemistry closely enough to "
+                "predict from" if supporting_cases else ""
             )
             if skipped_self:
                 reason = (
@@ -788,7 +974,8 @@ class AnalogExpert:
             return AnalogAssessment(
                 prediction=None, n_eff=0.0, n_cases=0, available=True,
                 withheld_cases=skipped_self, incomparable_cases=skipped_incomparable,
-                reason=reason + incomparable_note,
+                reason=reason + incomparable_note + transfer_note,
+                supporting_cases=supporting_cases,
                 config=self.config.as_dict(),
             )
 
@@ -821,18 +1008,44 @@ class AnalogExpert:
         n_series = len({item.cluster for item in chosen})
         prediction = sum(item.weight * (item.target.value if item.target else 0.0)
                          for item in chosen) / total if total else None
+        supporting.sort(key=lambda item: -item.weight)
+        supporting = diversify(supporting, top_k)
         return AnalogAssessment(
             prediction=prediction, n_eff=n_eff_clustered, n_cases=len(chosen),
             n_eff_records=n_eff, n_independent_series=n_series,
-            cases=chosen, available=True, withheld_cases=skipped_self,
+            cases=chosen, supporting_cases=supporting, available=True,
+            withheld_cases=skipped_self,
             incomparable_cases=skipped_incomparable,
             config=self.config.as_dict(),
             reason=(
                 "estimate from the closest reference cases; N_eff counts independent series rather "
                 "than records, because several concentrations from one isotherm are one experiment"
                 + scale_note
+                + (f"; {len(supporting)} related-material series are reported separately and were "
+                   "not pooled into the estimate" if supporting else "")
             ),
         )
+
+
+def diversify(cases: list[AnalogCase], limit: int) -> list[AnalogCase]:
+    """Keep the strongest case from each independent unit, up to ``limit``.
+
+    Forty rows from one isotherm are one piece of evidence. Listing them all reads as
+    "many supporting studies" when it is one, which is the same unit-inflation that
+    ``N_eff`` exists to prevent for the strict layer. The supporting layer reports one case
+    per series for that reason, and says how many rows that case stands for.
+    """
+    best: dict[str, AnalogCase] = {}
+    counts: dict[str, int] = {}
+    for case in cases:
+        key = case.cluster
+        counts[key] = counts.get(key, 0) + 1
+        if key not in best or case.weight > best[key].weight:
+            best[key] = case
+    chosen = sorted(best.values(), key=lambda item: -item.weight)[:limit]
+    for case in chosen:
+        case.detail["rows_in_series"] = counts[case.cluster]
+    return chosen
 
 
 def _sample_quality(sample: DatasetSample) -> float:

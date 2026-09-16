@@ -170,12 +170,89 @@ class MaterialState:
 
 
 @dataclass
+class CausalPath:
+    """One physical pathway from a raw input variable to a derived state.
+
+    The no-double-counting rule is about the **raw input**, not about the number of
+    mechanisms it may drive. Ionic strength is parsed once from whatever the source
+    reported; it may then generate several derived states, each through a named pathway,
+    and each mechanism reading one of those states is not double counting. What would be
+    double counting is two mechanism terms both reading the *raw* ionic strength as if each
+    had discovered it independently.
+
+    V1 models only Debye screening, and that is a statement about what is currently
+    supported by evidence, not a claim that ionic strength cannot act in any other way.
+    Recording the unmodelled pathways explicitly keeps the physics open: adding
+    Hofmeister behaviour or a stability term later is filling in a declared path, not
+    contradicting a rule that said it could never exist.
+    """
+
+    raw: str                    # the input variable, parsed exactly once
+    derives: str                # the derived state it produces
+    mechanism: str              # what that derived state physically does
+    modelled: bool = False
+    reason: str = ""
+
+    def as_dict(self) -> dict:
+        return {
+            "raw": self.raw,
+            "derives": self.derives,
+            "mechanism": self.mechanism,
+            "modelled": self.modelled,
+            "reason": self.reason,
+        }
+
+
+#: Ionic strength pathways. Exactly one raw parse; several legitimate derived states.
+IONIC_PATHS: tuple[dict, ...] = (
+    {"derives": "kappa_per_nm / debye_length_nm", "mechanism": "electrostatic screening",
+     "modelled": True,
+     "reason": "an exact consequence of ionic strength and dielectric constant"},
+    {"derives": "hofmeister_series_position",
+     "mechanism": "ion-specific salting-in / salting-out at the interface",
+     "modelled": False,
+     "reason": "needs the identity and concentration of each ion, which most sources do not "
+               "report; ionic strength alone cannot determine it"},
+    {"derives": "protein_stability_shift",
+     "mechanism": "screening of intramolecular charge-charge interactions, changing folding "
+                  "stability and therefore the population available to adsorb",
+     "modelled": False,
+     "reason": "needs a stability model or measured dTm against salt, which is not available "
+               "for the query proteins"},
+    {"derives": "surface_group_ionisation",
+     "mechanism": "shifts in the apparent pKa of surface functional groups with ionic strength",
+     "modelled": False,
+     "reason": "surface pKa values for the material presets are not established"},
+    {"derives": "hydration_water_structure",
+     "mechanism": "changes in the structured water layer at a hydrophobic surface",
+     "modelled": False,
+     "reason": "no model available; would require interfacial water data"},
+)
+
+#: pH pathways. Also one raw parse, several derived states.
+PH_PATHS: tuple[dict, ...] = (
+    {"derives": "protein residue protonation", "mechanism": "side-chain and terminus charge",
+     "modelled": True,
+     "reason": "Henderson-Hasselbalch on the mature sequence"},
+    {"derives": "surface functional-group protonation",
+     "mechanism": "charge and hydrogen-bond donor/acceptor character of the surface",
+     "modelled": False,
+     "reason": "handled only through the preset functional group; a surface pKa is not "
+               "available for these materials"},
+    {"derives": "protein conformational state",
+     "mechanism": "pH-driven unfolding or molten-globule formation, changing the exposed "
+                  "contact area",
+     "modelled": False,
+     "reason": "requires a stability curve or structure ensemble, neither of which is in hand"},
+)
+
+
+@dataclass
 class EnvironmentState:
     ph: float | None = None
     ionic_strength_m: float | None = None
     ionic_strength_source: str = "unknown"
     ionic_components: list[dict] = field(default_factory=list)
-    #: kappa and the Debye length are the ONLY consumers of ionic strength
     debye_length_nm: float | None = None
     kappa_per_nm: float | None = None
     temperature_c: float | None = None
@@ -184,7 +261,18 @@ class EnvironmentState:
     incubation_time_h: float | None = None
     mixing: str = ""                    # still | shaken | flow | unknown
     available_surface_area_m2: float | None = None
+    #: Every pathway each raw variable opens, whether or not it is currently modelled.
+    causal_paths: list[CausalPath] = field(default_factory=list)
     fields: list[StateField] = field(default_factory=list)
+
+    def modelled_paths(self) -> list[CausalPath]:
+        return [item for item in self.causal_paths if item.modelled]
+
+    def unmodelled_paths(self) -> list[CausalPath]:
+        return [item for item in self.causal_paths if not item.modelled]
+
+    def consumers_of(self, raw: str) -> list[CausalPath]:
+        return [item for item in self.causal_paths if item.raw == raw]
 
     def as_dict(self) -> dict:
         return {
@@ -199,6 +287,7 @@ class EnvironmentState:
             "incubation_time_h": self.incubation_time_h,
             "mixing": self.mixing,
             "available_surface_area_m2": self.available_surface_area_m2,
+            "causal_paths": [item.as_dict() for item in self.causal_paths],
             "fields": [item.as_dict() for item in self.fields],
         }
 
@@ -390,7 +479,13 @@ def build_material_state(surface, environment) -> MaterialState:
 
 
 def build_environment_state(environment, surface) -> EnvironmentState:
-    """Turn conditions into physical variables. Ionic strength is consumed once."""
+    """Turn conditions into physical variables.
+
+    Each raw input is parsed exactly once, and every pathway it opens is recorded as a
+    :class:`CausalPath` whether or not it is modelled. Parsing once is what prevents double
+    counting; recording the unmodelled pathways is what prevents a future mechanism from
+    being blocked by a rule that was only ever meant to describe V1's coverage.
+    """
     ionic = ionic_strength_from_composition(environment)
     state = EnvironmentState(
         ph=environment.ph,
@@ -403,6 +498,11 @@ def build_environment_state(environment, surface) -> EnvironmentState:
         incubation_time_h=environment.incubation_time_h,
         mixing=(environment.labels or {}).get("mixing", "unknown"),
     )
+    state.causal_paths.extend(
+        CausalPath(raw="ionic_strength_m", **item) for item in IONIC_PATHS
+    )
+    state.causal_paths.extend(CausalPath(raw="ph", **item) for item in PH_PATHS)
+
     temperature = environment.temperature_c if environment.temperature_c is not None else 25.0
     if ionic["value"]:
         state.debye_length_nm = debye_length_nm(ionic["value"], temperature, 78.4)
@@ -410,7 +510,9 @@ def build_environment_state(environment, surface) -> EnvironmentState:
         state.fields.append(StateField(
             "debye_length", state.debye_length_nm, "nm", provenance="inferred",
             source=ionic["source"],
-            note="the ONLY consumer of ionic strength; no separate ionic-strength score exists anywhere",
+            note="ionic strength is parsed once from the source and this is its modelled "
+                 "consequence; no separate ionic-strength score exists anywhere. Other "
+                 "declared ionic pathways are listed in causal_paths and are not modelled.",
         ))
     else:
         state.fields.append(StateField(

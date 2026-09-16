@@ -336,6 +336,154 @@ def _agreement(prediction: np.ndarray, targets: np.ndarray) -> float:
     return float((a * b).sum() / denominator)
 
 
+@dataclass
+class NestedResult:
+    """A nested grouped-CV assessment of the whole fusion procedure.
+
+    The point of nesting is that **every decision is made without the data it is judged
+    on**. The outer test unit is removed entirely; inside what remains, the signal gate and
+    the weights are chosen; then the frozen procedure is applied to the outer test unit
+    exactly once. Doing the gating and the weighting on the same folds produces a selection
+    bias that grows with the number of experts, because with enough experts one will
+    correlate with the target by chance and the gate will admit it.
+    """
+
+    evaluated: bool
+    n_outer_folds: int = 0
+    n_folds_fused: int = 0
+    n_folds_refused: int = 0
+    per_fold: list[dict] = field(default_factory=list)
+    rmse: float | None = None
+    constant_rmse: float | None = None
+    skill: float | None = None
+    expert_agreement: dict[str, float] = field(default_factory=dict)
+    beta: dict[str, float] = field(default_factory=dict)
+    reason: str = ""
+
+    def as_dict(self) -> dict:
+        return {
+            "evaluated": self.evaluated,
+            "n_outer_folds": self.n_outer_folds,
+            "n_folds_fused": self.n_folds_fused,
+            "n_folds_refused": self.n_folds_refused,
+            "rmse": None if self.rmse is None else round(self.rmse, 4),
+            "constant_rmse": None if self.constant_rmse is None else round(self.constant_rmse, 4),
+            "skill": None if self.skill is None else round(self.skill, 4),
+            "expert_agreement": {key: round(value, 4) for key, value in self.expert_agreement.items()},
+            "beta": {key: round(value, 4) for key, value in self.beta.items()},
+            "reason": self.reason,
+            "per_fold": self.per_fold,
+        }
+
+
+def nested_grouped_cv(
+    samples: list[DatasetSample],
+    experts: Sequence[ExpertSpec],
+    strategy: str = "auto",
+    targets: dict[str, float] | None = None,
+    min_units: int = MIN_UNITS_FOR_FUSION,
+) -> NestedResult:
+    """Run the whole fusion procedure nested, and score it once per outer fold.
+
+    For each outer unit: hold it out, gate and fit on the rest, predict the held-out unit,
+    repeat. The reported skill is against a constant predictor, because on a narrow target
+    the training mean is a strong baseline and an RMSE alone hides that.
+    """
+    target_scale = FUSION_TARGET_SCALE
+    _validate_scales(experts, target_scale)
+    names = [expert.name for expert in experts]
+
+    ordered = _labelled(samples, targets)
+    if not ordered:
+        return NestedResult(evaluated=False, reason="no sample carries a usable target")
+
+    grouping, method, _, _ = build_groups(samples, strategy=strategy)
+    by_unit: dict[str, list[DatasetSample]] = {}
+    for sample, _ in ordered:
+        by_unit.setdefault(grouping.get(sample.sample_id, sample.sample_id), []).append(sample)
+
+    if len(by_unit) < 3:
+        return NestedResult(
+            evaluated=False,
+            reason=f"nested evaluation needs at least 3 outer units, and {method} grouping gives "
+                   f"{len(by_unit)}",
+        )
+
+    per_fold: list[dict] = []
+    squared_errors: list[float] = []
+    squared_constant_errors: list[float] = []
+    n_fused = n_refused = 0
+    agreement_totals: dict[str, list[float]] = {name: [] for name in names}
+    beta_totals: dict[str, list[float]] = {name: [] for name in names}
+
+    for unit, held_out in by_unit.items():
+        held_out_ids = {sample.sample_id for sample in held_out}
+        training = [sample for sample, _ in ordered if sample.sample_id not in held_out_ids]
+        if not training:
+            continue
+
+        inner = fuse_experts(training, experts, protocol=f"inner (excluding {unit})",
+                             strategy=strategy, min_units=min_units, targets=targets)
+        for name, value in inner.oof_agreement.items():
+            if np.isfinite(value):
+                agreement_totals[name].append(value)
+
+        actual = np.asarray([targets[sample.sample_id] if targets
+                             else float(sample.label) for sample in held_out], dtype=float)
+        # The frozen procedure applied to the outer test unit, whatever it decided.
+        inputs = {name: np.asarray(expert.predict(training, held_out), dtype=float).ravel()
+                  for name, expert in zip(names, experts)}
+
+        if inner.fused:
+            predicted = np.full(actual.shape[0], inner.intercept)
+            for name in names:
+                predicted = predicted + inner.beta.get(name, 0.0) * inputs[name]
+                beta_totals[name].append(inner.beta.get(name, 0.0))
+            n_fused += 1
+            decision = "fused"
+        else:
+            # A refusal in the inner loop is part of the procedure, so it propagates: the
+            # outer fold is predicted by the training mean, which is what "report the
+            # experts separately" means when a single number is required.
+            predicted = np.full(actual.shape[0], float(np.mean([
+                targets[sample.sample_id] if targets else float(sample.label)
+                for sample in training
+            ])))
+            n_refused += 1
+            decision = "refused, fell back to the training mean"
+
+        squared_errors.extend(((actual - predicted) ** 2).tolist())
+        squared_constant_errors.extend(((actual - actual.mean()) ** 2).tolist())
+        per_fold.append({
+            "unit": unit,
+            "n_test": int(actual.shape[0]),
+            "decision": decision,
+            "beta": {key: round(value, 4) for key, value in inner.beta.items()},
+            "inner_reason": inner.reason[:160],
+        })
+
+    if not squared_errors:
+        return NestedResult(evaluated=False, reason="no outer fold produced a prediction")
+
+    rmse = float(np.sqrt(np.mean(squared_errors)))
+    constant_rmse = float(np.sqrt(np.mean(squared_constant_errors)))
+    skill = 1.0 - rmse / constant_rmse if constant_rmse > 0 else float("nan")
+
+    return NestedResult(
+        evaluated=True, n_outer_folds=len(per_fold), n_folds_fused=n_fused,
+        n_folds_refused=n_refused, per_fold=per_fold, rmse=rmse,
+        constant_rmse=constant_rmse, skill=skill,
+        expert_agreement={name: float(np.mean(values)) if values else float("nan")
+                          for name, values in agreement_totals.items()},
+        beta={name: float(np.mean(values)) if values else 0.0
+              for name, values in beta_totals.items()},
+        reason=(
+            f"nested grouped CV over {len(per_fold)} outer units; the gate and the weights were "
+            "chosen inside each fold, so the outer unit was never used to make either decision"
+        ),
+    )
+
+
 def fuse_experts(
     samples: list[DatasetSample],
     experts: Sequence[ExpertSpec],
@@ -347,8 +495,12 @@ def fuse_experts(
     """Fit a non-negative out-of-fold fusion, or decline and report the experts singly.
 
     The target must be on :data:`FUSION_TARGET_SCALE`. Pass it either as each sample's
-    ``label`` or through ``targets``; for BAD the value is the within-series percentile
-    produced by :func:`psbinder.analog.build_series_percentiles`.
+    ``label`` or through ``targets``.
+
+    .. warning::
+       This fits the gate and the weights on the same out-of-fold matrix, so its numbers
+       describe the fitting data. Use :func:`nested_grouped_cv` for anything reported as a
+       result; this function is the inner loop of that one.
     """
     target_scale = FUSION_TARGET_SCALE
     _validate_scales(experts, target_scale)
