@@ -147,30 +147,40 @@ def within_study_pairwise(samples: list[DatasetSample], predictions: np.ndarray)
 
 def attach_sequences(samples: list[DatasetSample], resolved: dict[str, dict]) -> tuple[list, dict]:
     stats = {"records_total": len(samples), "records_with_pdb": 0, "records_with_sequence": 0,
-             "records_dropped_no_pdb": 0, "records_dropped_unresolved": 0}
+             "records_with_structure_branch": 0, "records_dropped_no_pdb": 0,
+             "records_dropped_no_identity": 0}
     usable = []
     for sample in samples:
-        pdb = sample.measurement.get("pdb_id") or ""
-        if not pdb:
+        pdb = (sample.measurement.get("pdb_id") or "").upper()
+        reported = sample.measurement.get("protein_name_reported") or ""
+        if not pdb and not reported:
             stats["records_dropped_no_pdb"] += 1
             continue
-        stats["records_with_pdb"] += 1
-        item = resolved.get(pdb) or {}
-        sequence = item.get("construct_sequence") or ""
-        if not sequence and item.get("canonical_sequence"):
-            sequence = item["canonical_sequence"]
-        if not sequence or item.get("error") or item.get("unresolved"):
-            stats["records_dropped_unresolved"] += 1
+        if pdb:
+            stats["records_with_pdb"] += 1
+        # resolve_many registers every result under both the reference-structure id
+        # and the reported protein name, so either lookup works.
+        item = resolved.get(pdb) or resolved.get(reported) or {}
+        # The sequence branch consumes the CANONICAL sequence, per
+        # bad_sequences.SEQUENCE_POLICY. A fragmentary reference structure does not
+        # reduce confidence in the identity, so it never drops a record here.
+        sequence = item.get("canonical_sequence") or item.get("actual_construct") or ""
+        if not sequence:
+            stats["records_dropped_no_identity"] += 1
             continue
         sample.sequence = sequence
-        sample.group_keys["family"] = item.get("uniprot_accession") or pdb
+        structure = item.get("reference_structure") or {}
+        sample.group_keys["family"] = item.get("uniprot_accession") or pdb or reported
         sample.measurement["uniprot_accession"] = item.get("uniprot_accession", "")
-        sample.measurement["construct_vs_canonical"] = (
-            "differs" if item.get("construct_sequence") and item.get("canonical_sequence")
-            and item["construct_sequence"] != item["canonical_sequence"] else "same"
-        )
-        sample.measurement["coverage_of_canonical"] = item.get("coverage_of_canonical")
+        sample.measurement["identity_method"] = item.get("identity_method", "")
+        sample.measurement["adsorbate_identity"] = item.get("adsorbate_identity", "")
+        sample.measurement["sequence_source"] = "canonical_sequence"
+        sample.measurement["actual_construct_recorded"] = bool(item.get("actual_construct"))
+        sample.measurement["reference_structure_coverage"] = structure.get("coverage_of_canonical")
+        sample.measurement["structure_branch_available"] = bool(item.get("structure_branch_available"))
         stats["records_with_sequence"] += 1
+        if item.get("structure_branch_available"):
+            stats["records_with_structure_branch"] += 1
         usable.append(sample)
     return usable, stats
 
@@ -185,9 +195,10 @@ def main() -> int:
     samples, load_report = load_bad2()
     print(f"records loaded: {len(samples)}")
 
-    pdbs = sorted({s.measurement.get("pdb_id") for s in samples if s.measurement.get("pdb_id")})
-    print(f"distinct PDB entries: {len(pdbs)}")
-    resolved = resolve_many(ROOT / "cache/http", pdbs)
+    entries = sorted({(s.measurement.get("pdb_id") or "",
+                       s.measurement.get("protein_name_reported") or "") for s in samples})
+    print(f"distinct (reference structure, reported protein name) pairs: {len(entries)}")
+    resolved = resolve_many(ROOT / "cache/http", [(pdb, name) for pdb, name in entries])
     resolution = summarise(resolved)
     print(json.dumps(resolution, indent=2, ensure_ascii=False))
 

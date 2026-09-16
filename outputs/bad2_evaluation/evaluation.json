@@ -1,33 +1,36 @@
 {
   "dataset": "bad2",
   "records_total": 860,
-  "records_used": 806,
+  "records_used": 860,
   "sequence_resolution": {
-    "entries_requested": 18,
-    "entries_resolved": 13,
-    "entries_with_uniprot_mapping": 13,
-    "entries_where_construct_differs_from_canonical": 12,
-    "entries_with_multiple_chains": 5,
-    "sequence_policy": "construct_sequence",
-    "note": "the model sequence is the experimental construct when one is deposited, because that is what an adsorption measurement would have used; the canonical sequence and the SIFTS span are kept so the difference is always visible"
+    "records_requested": 37,
+    "identities_resolved": 37,
+    "canonical_from_reference_structure": 37,
+    "canonical_from_reported_name": 0,
+    "structure_branch_available": 27,
+    "fragmentary_reference_structures": 35,
+    "sequence_policy": "canonical_sequence",
+    "note": "identity and structure evidence are now separate. The sequence branch consumes the canonical sequence and is not gated by structure coverage; only the structure branch is. A PDB chain is never treated as the adsorbate itself."
   },
   "sequence_stats": {
     "records_total": 860,
     "records_with_pdb": 860,
-    "records_with_sequence": 806,
+    "records_with_sequence": 860,
+    "records_with_structure_branch": 806,
     "records_dropped_no_pdb": 0,
-    "records_dropped_unresolved": 54
+    "records_dropped_no_identity": 0
   },
   "label_distribution": {
     "min": 0.0,
-    "median": 2.175,
+    "median": 2.2,
     "max": 80.0,
-    "zeros": 2,
-    "n": 806,
+    "zeros": 3,
+    "n": 860,
     "log1p_used": true
   },
   "condition_columns": {
     "varying": [
+      "polymer_NYLON",
       "polymer_PC",
       "polymer_PDMS",
       "polymer_PE",
@@ -59,21 +62,21 @@
   "split": {
     "method": "study",
     "counts": {
-      "train": 577,
-      "validation": 113,
-      "test": 116
+      "train": 593,
+      "validation": 149,
+      "test": 118
     },
     "notes": [
       "the unit that is never split is the group; grouping method 'study'",
-      "unit count 65, largest unit 84",
+      "unit count 67, largest unit 84",
       "study-level grouping means split boundaries fall between studies; the same protein or sequence measured in two studies will legitimately appear on both sides, and that is condition generalisation rather than sequence generalisation"
     ],
     "leakage": [
-      "RELATED GROUPS SPLIT: family:P00709 spans splits ['test', 'train'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:P00709 spans splits ['train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
       "RELATED GROUPS SPLIT: family:P01863 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
-      "RELATED GROUPS SPLIT: family:O93568 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:O93568 spans splits ['test', 'train'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
       "RELATED GROUPS SPLIT: family:P02768 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
-      "RELATED GROUPS SPLIT: family:P00698 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related"
+      "RELATED GROUPS SPLIT: family:P00698 spans splits ['train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related"
     ]
   },
   "targets": {
@@ -83,67 +86,67 @@
   "repeats": 5,
   "arms": {
     "protein_only_composition": {
-      "spearman_mean": 0.07291545934569318,
-      "spearman_std": 0.4399872596820334,
-      "within_study_mean": 0.6630814012280404,
-      "within_study_std": 0.06021907805594832,
+      "spearman_mean": 0.04663575850160932,
+      "spearman_std": 0.18694399838530637,
+      "within_study_mean": 0.6516984880825335,
+      "within_study_std": 0.10256837295019858,
       "n_features": 21
     },
     "surface_environment_only": {
-      "spearman_mean": 0.06981983261869283,
-      "spearman_std": 0.20918764198432424,
-      "within_study_mean": 0.5710981039255225,
-      "within_study_std": 0.09119467185941744,
-      "n_features": 62
+      "spearman_mean": -0.07384491357347103,
+      "spearman_std": 0.30329752273475585,
+      "within_study_mean": 0.5595441050022795,
+      "within_study_std": 0.10277459886514025,
+      "n_features": 64
     },
     "protein_composition_plus_surface_env": {
-      "spearman_mean": 0.25565535652587557,
-      "spearman_std": 0.29609585941457206,
-      "within_study_mean": 0.6235181263954395,
-      "within_study_std": 0.1394574368477348,
-      "n_features": 52
+      "spearman_mean": 0.033589987848469074,
+      "spearman_std": 0.297545273919128,
+      "within_study_mean": 0.5641557102204419,
+      "within_study_std": 0.08434317654135551,
+      "n_features": 53
     },
     "prior_only": {
-      "spearman_mean": 0.28179450299092224,
-      "spearman_std": 0.19937397236545837,
-      "within_study_mean": 0.6631293182765596,
-      "within_study_std": 0.06178989997248869,
+      "spearman_mean": -0.10669749140050597,
+      "spearman_std": 0.22255596305391,
+      "within_study_mean": 0.6547078937709576,
+      "within_study_std": 0.10373564487278429,
       "n_features": 1
     },
     "esm_only": {
-      "spearman_mean": -0.060722932273487726,
-      "spearman_std": 0.23116891045300988,
-      "within_study_mean": 0.6913686390669117,
-      "within_study_std": 0.0841814510249279,
+      "spearman_mean": 0.020814630970051963,
+      "spearman_std": 0.272606327563956,
+      "within_study_mean": 0.6534159041068749,
+      "within_study_std": 0.10316677011533637,
       "n_features": 480
     },
     "esm_plus_prior": {
-      "spearman_mean": 0.24927586260451268,
-      "spearman_std": 0.1957650065459735,
-      "within_study_mean": 0.6180715951131278,
-      "within_study_std": 0.07878411497783681,
+      "spearman_mean": 0.08201598253260076,
+      "spearman_std": 0.22766954963539757,
+      "within_study_mean": 0.6617654410041591,
+      "within_study_std": 0.1046169151934244,
       "n_features": 481
     },
     "esm_plus_surface_environment": {
-      "spearman_mean": 0.24475614486239614,
-      "spearman_std": 0.12626879131212015,
-      "within_study_mean": 0.612282177205872,
-      "within_study_std": 0.11299180284953825,
-      "n_features": 511
+      "spearman_mean": -0.04733269051928067,
+      "spearman_std": 0.20069734560555683,
+      "within_study_mean": 0.6526699091705028,
+      "within_study_std": 0.11442789814443977,
+      "n_features": 512
     },
     "esm_plus_zero_block_control": {
-      "spearman_mean": 0.19675261057210516,
-      "spearman_std": 0.18409898481880363,
-      "within_study_mean": 0.6199462387644841,
-      "within_study_std": 0.08126896148122495,
-      "n_features": 511
+      "spearman_mean": 0.07135185159767457,
+      "spearman_std": 0.21538169739100774,
+      "within_study_mean": 0.6633263950592777,
+      "within_study_std": 0.10496951777689989,
+      "n_features": 512
     },
     "esm_plus_prior_surface_environment": {
-      "spearman_mean": 0.2711749544144103,
-      "spearman_std": 0.25932072877134926,
-      "within_study_mean": 0.5399394631222261,
-      "within_study_std": 0.11202082545143216,
-      "n_features": 512
+      "spearman_mean": 0.22085663147094126,
+      "spearman_std": 0.2771168437528963,
+      "within_study_mean": 0.6461817556853257,
+      "within_study_std": 0.0747924559615066,
+      "n_features": 513
     }
   },
   "caveats": [

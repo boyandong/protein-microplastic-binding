@@ -1,176 +1,180 @@
-# BAD 2.0: first whole-protein protein × surface × environment experiment
+# BAD 2.0: protein identity, and what this dataset can actually teach
 
 Produced by `tools/bad2_experiment.py`; raw payloads in `outputs/bad2_evaluation/`.
 
-**Read the diversity constraint first. It governs every number below.**
+---
 
-## 0. The binding constraint
+## 0. Correction: the PDB chain is not the experimental construct
+
+An earlier version of this analysis claimed:
+
+> "the model is fed the experimental construct sequence, which is what an adsorption
+> measurement would have used"
+
+**That inference was not supported and has been removed.** BAD 2.0 associates a PDB
+entry with each protein so that structure-derived descriptors can be computed. It
+does not claim that a 1985 adsorption experiment used a crystallographic construct
+deposited decades later. A commercial lysozyme sample in 1985 and PDB 2LYZ are
+different objects.
+
+The corrected model separates five things that were previously conflated:
+
+| concept | meaning |
+|---|---|
+| `adsorbate_identity` | the protein the paper says it measured |
+| `canonical_sequence` | the reference sequence for that protein (UniProt) |
+| `reference_structure` | the PDB entry BAD supplies, for structure evidence only |
+| `structure_coverage` | how much of the canonical sequence that structure covers |
+| `actual_construct` | the construct the experiment used, **only** if the source states one |
+
+Consequences:
+
+* the **sequence branch is fed the canonical sequence** and is **not gated by
+  structure coverage**. A protein whose reference structure covers 28% of it still
+  has a complete sequence, and a sequence representation can use it;
+* only the **structure branch** is limited by coverage;
+* refusing a record because its PDB entity was fragmentary was a **category error** —
+  it is a statement about structure evidence, not about which protein was measured.
+  Records are no longer dropped for that reason.
+
+## 1. Recovery of all 18 proteins
+
+The earlier run reported 13 proteins, then 8, and dropped up to 634 of 860 records.
+Both were bugs, not data limitations:
+
+1. the BAD loader **was not carrying the PDB column at all** (fixed earlier);
+2. `resolve_many` **keyed some results by protein name and others by PDB id**, so a
+   lookup by PDB id missed entries that had in fact resolved. It now registers every
+   result under both keys.
+
+Result after the fix:
 
 | quantity | count |
 |---|---|
-| adsorption records in BAD 2.0 | 860 |
-| records that could be given a sequence | **806** |
-| distinct PDB entries in the table | 18 |
-| PDB entries successfully resolved | **13** |
-| distinct UniProt accessions | **13** |
-| **distinct protein sequences** | **13** |
-| distinct studies | 65 |
+| records in BAD 2.0 | 860 |
+| records given a canonical sequence | **860 of 860** |
+| distinct protein identities | **18** |
+| distinct UniProt accessions | **18** |
+| distinct sequences | **18** |
+| records whose reference structure supports the structure branch | 806 |
+| reference structures covering < 100% of the canonical sequence | 35 of 37 keys |
 
-**860 records are 13 proteins measured many times.** Nineteen proteins carry the
-whole dataset: lysozyme, lactoferrin, HSA, β-lactoglobulin, myoglobin, haemoglobin,
-fibrinogen, IgG, IgM, insulin, lactalbumin, glucose oxidase, α-amylase,
-α-2-macroglobulin, cytochrome c, α-lactalbumin, ovomucoid, trypsin inhibitor and
-one 1474-residue α-2-macroglobulin construct.
+18 identities matches the paper's own list. Two reported names (`Immunoglobulin G`
+and `anti-hPSA`) map to the same PDB entry `1IGT` and the same UniProt accession, so
+19 (structure, name) pairs correspond to 18 proteins.
 
-This is the opposite situation from PLA corona (244 proteins, 464 records). Here the
-**condition** dimension is rich and the **protein** dimension is nearly empty. Any
-claim about the protein-sequence representation on this dataset rests on 13 points.
+## 2. The binding constraint, stated once
 
-## 1. Sequence resolution
-
-Resolution order, per the requirement not to read a chain out of a coordinate file
-naively:
-
-**PDB → SIFTS UniProt mapping → RCSB polymer-entity construct → UniProt canonical**
-
-For each entry the following are recorded separately (`sequence_resolution.json`):
-PDB chain, experimental construct sequence, UniProt canonical sequence, the SIFTS
-residue span, identity and coverage over that span, mutation count, chain count in
-the entry, and whether the entry carries ligands.
-
-| outcome | count |
+| quantity | value |
 |---|---|
-| entries resolved | 13 |
-| entries where the construct **differs** from the canonical | **12 of 13** |
-| entries that are multi-chain complexes | 5 |
-| entries **refused** | 5 |
+| adsorption records | **860** |
+| distinct protein sequences | **18** |
+| distinct studies | 67 |
+| varying surface/environment columns | **26** |
+| constant columns | 6 (missingness flags only) |
 
-Refusals were deliberate, not failures. `1CHO` maps to a **13-residue entity at 5%
-coverage** of its UniProt entry; embedding that and calling it "the protein" would
-misrepresent the record. A record is refused when its sequence is under 40 residues
-or covers under 50% of the reference protein.
+**860 records are 18 proteins measured many times.** The condition dimension is
+rich; the protein dimension is nearly empty.
 
-**Which sequence is fed to the model: the experimental construct.** That is what an
-adsorption measurement would have used. It differs from the canonical sequence in
-12 of 13 entries, and the difference is recorded on every row rather than silently
-substituted — the same rule already applied to the C0HKC5 fragment.
+This is the opposite of PLA corona (244 proteins, 464 records). Neither dataset has
+both dimensions wide, and no retrieved source does.
 
-54 records were dropped because their PDB entry could not be resolved at all;
-806 of 860 records were retained.
+## 3. Targets
 
-## 2. Labels
+Labels span **22,857×** (0 to 80 mg/m², median 2.20, 3 zeros), so regression is
+trained on `log1p(surface concentration)`, with raw values preserved.
 
-| statistic | value |
-|---|---|
-| min / median / max (mg/m²) | 0.000 / 2.175 / 80.000 |
-| zero values | 2 of 806 |
-| range among positive values | **22,857×** |
+Two targets, trained and reported separately:
 
-The raw label spans more than four orders of magnitude, so regression is trained on
-**log1p(surface concentration)**, with the original value preserved alongside.
+* **absolute regression** — Spearman on log1p;
+* **within-study ranking** — pairwise concordance over pairs from the *same* study,
+  because 2.4 mg/m² from one paper and 2.7 mg/m² from another are not the same
+  measurement.
 
-Two targets are trained and reported separately, as required:
+## 4. Results
 
-* **absolute regression** — Spearman correlation of the predicted log1p value;
-* **within-study ranking** — pairwise concordance pooled over pairs that come from
-  the *same study*, because 2.4 mg/m² from one paper and 2.7 mg/m² from another are
-  not the same measurement.
-
-## 3. Arms
-
-Repeated **study-grouped, sequence-disjoint** splits, 5 repeats, 65 study units,
+Repeated study-grouped, sequence-disjoint splits, 5 repeats, 67 study units,
 GROUP LEAKAGE = 0.
 
-| arm | Spearman | within-study concordance | width |
+| arm | Spearman | within-study | width |
 |---|---|---|---|
-| protein_only_composition | 0.073 ± 0.440 | 0.663 ± 0.060 | 21 |
-| surface_environment_only | 0.070 ± 0.209 | 0.571 ± 0.091 | 62 |
-| protein_composition_plus_surface_env | 0.256 ± 0.296 | 0.624 ± 0.139 | 52 |
-| **prior_only** | **0.282 ± 0.199** | 0.663 ± 0.062 | 1 |
-| esm_only | −0.061 ± 0.231 | 0.691 ± 0.084 | 480 |
-| esm_plus_prior | 0.249 ± 0.196 | 0.618 ± 0.079 | 481 |
-| esm_plus_surface_environment | 0.245 ± 0.126 | 0.612 ± 0.113 | 511 |
-| esm_plus_zero_block_control | 0.197 ± 0.184 | 0.620 ± 0.081 | 511 |
-| esm_plus_prior_surface_environment | 0.271 ± 0.259 | 0.540 ± 0.112 | 512 |
+| protein_only_composition | 0.047 ± 0.187 | 0.652 ± 0.103 | 21 |
+| surface_environment_only | −0.074 ± 0.303 | 0.560 ± 0.103 | 64 |
+| protein_composition_plus_surface_env | 0.034 ± 0.298 | 0.564 ± 0.084 | 53 |
+| prior_only | −0.107 ± 0.223 | 0.655 ± 0.104 | 1 |
+| esm_only | 0.021 ± 0.273 | 0.653 ± 0.103 | 480 |
+| esm_plus_prior | 0.082 ± 0.228 | 0.662 ± 0.105 | 481 |
+| esm_plus_surface_environment | −0.047 ± 0.201 | 0.653 ± 0.114 | 512 |
+| esm_plus_zero_block_control | 0.071 ± 0.215 | 0.663 ± 0.105 | 512 |
+| esm_plus_prior_surface_environment | 0.221 ± 0.277 | 0.646 ± 0.075 | 513 |
 
-## 4. What the controls say
+**Every arm has a standard deviation larger than its mean.** The best absolute arm
+(0.221) has a spread of 0.277. The within-study column is flat at 0.56–0.66 across
+all nine arms, including the 64-column condition-only model and the shuffled-width
+control.
 
-**The surface/environment block genuinely varies here** — 25 varying columns against
-6 constant ones (the constant ones are the missingness flags, because BAD 2.0 states
-pH, ionic strength, temperature and concentration for every record). This is the
-first dataset in the project where that ablation is testable at all.
+**No arm is distinguished from any other, and the null baseline is not beaten.**
+This is the honest result.
 
-| control | result | reading |
-|---|---|---|
-| surface/environment vs same-width **zero block** | 0.245 vs 0.197 = **+0.048** | small positive, but both spreads are ~0.13–0.18, so this is **not established** |
-| prior as a single constant feature | **0.282** | the best absolute-regression arm, and it is one column of hand-written physics |
-| ESM alone | **−0.061** | worse than the composition baseline, worse than chance |
-| composition only | 0.073 | the null baseline ESM fails to beat |
+## 5. Why the earlier 13-protein run looked different, and why neither number means much
 
-## 5. The honest conclusion
+The previous run scored `prior_only` at 0.282 and `esm_only` at −0.061 on 13
+proteins. With 18 proteins and 860 records, `prior_only` is −0.107 and `esm_only` is
+0.021. The two runs disagree in sign for the same arms.
 
-**ESM does not transfer to whole-protein adsorption here, and the prior does.**
-`esm_only` at −0.061 is worse than a 21-column amino-acid composition baseline at
-0.073, and adding ESM to the prior *lowers* it (0.282 → 0.249).
+That is the point: **an 18-point sample cannot distinguish a 1-dimensional prior from
+a 480-dimensional embedding from a 64-column condition model.** The earlier
+"ESM fails, prior wins" reading was an n=13 artifact and is withdrawn, as is any
+reading of the current numbers as a ranking of the arms.
 
-That result should **not** be read as "pretrained representations are useless for
-adsorption". It should be read as:
+What survives both runs:
 
-> **with 13 distinct proteins, a 480-dimensional embedding has nothing to learn from
-> and everything to overfit.**
+* the **conditions genuinely vary** here (26 varying columns) — this is the only
+  dataset in the project where the surface/environment ablation is even testable;
+* **no arm, including the condition-only model, shows a stable held-out signal**;
+* the shuffled-width control behaves like the real arms, which is what a null result
+  looks like.
 
-Thirteen points cannot support a 480-dimensional input plus a hidden layer. The
-comparison is not ESM versus the prior; it is *a high-capacity representation with
-13 training proteins* versus *a one-dimensional physical prior*. The prior wins
-because it is the only thing here that does not need data.
+## 6. What BAD 2.0 should be used for
 
-The peptide result (208 sequences) and the corona result (244 proteins) both showed
-ESM working. This dataset is simply too narrow in the protein dimension for that
-question, and saying so is more useful than reporting 0.282 as a success.
+Not this:
 
-Within-study ranking is the more trustworthy target on heterogeneous literature
-data, and there the picture is flatter: 0.691 (ESM) vs 0.663 (prior) vs 0.663
-(composition), all inside one standard deviation. **No arm is distinguished.**
+> "860 whole-protein training examples for sequence → adsorption"
 
-## 6. What this dataset *can* and *cannot* support
+This:
 
-**Can support**
+> **a context-response dataset: 18 proteins measured across many surfaces and
+> conditions.**
 
-* condition-driven modelling: 25 varying surface/environment columns across 22
-  surface classes, pH and ionic strength present for every record;
-* within-study ranking as a target form for heterogeneous literature data;
-* a demonstration that the construct-versus-canonical distinction matters
-  (12 of 13 entries);
-* testing whether a *condition-only* model beats a *protein-only* model, which is a
-  real question with this much condition data.
+Its natural question is *"for a given protein, how does adsorption change when the
+surface, concentration, pH or salt change?"* — a within-protein, between-condition
+question, where the 18-protein limit does not bind, rather than a
+sequence-to-adsorption question, where it binds absolutely.
 
-**Cannot support**
+The appropriate model class for that is a **hierarchical / mixed-effects** form with
+protein and study as grouping factors and surface/environment as the varying
+predictors, compared against plain gradient boosting. That is not implemented yet and
+is the next thing to build for this dataset.
 
-* validating a protein-sequence representation — 13 proteins is not enough, and no
-  amount of additional records for the same 13 proteins fixes that;
-* any microplastic claim: BAD 2.0 surfaces are flat films and wafers, 310 of 860 on
-  polymers but also silica, glass, mica and metals, and there are **no particles and
-  no PLA**;
-* calibration: the endpoint is an adsorbed amount on solid surfaces, not the
-  microplastic system the project is about.
+## 7. Still cannot support
 
-## 7. The uncomfortable arithmetic
+* any microplastic claim: BAD 2.0 surfaces are flat films and wafers — 310 of 860 on
+  polymers including PS, PE, PP, PET, but also silica, glass, mica and metals. There
+  are **no particles and no PLA**;
+* calibration: the endpoint is an adsorbed amount on flat solid surfaces;
+* validating a protein-sequence representation, at 18 proteins.
 
-The project needs whole proteins measured on microplastic surfaces under varied
-conditions. What exists:
+## 8. A surface-chemistry warning that applies to the whole evidence layer
 
-| source | proteins | records | surface | conditions vary |
-|---|---|---|---|---|
-| PSBinder | — (peptides) | 208 | PS plate | no |
-| PepBD | — (peptides, simulated) | 2.3M | PE/PP/PS/PET | no |
-| BAD 2.0 | **13** | 860 | flat solids incl. polymers | **yes** |
-| PLA corona | **244** | 464 | PLA particles | **no** |
-| own experiments | **0** | 0 | — | — |
+BAD records lysozyme adsorption on a surface it labels simply `Poly(styrene)`. The
+underlying work (Haynes & Norde) describes **negatively charged polystyrene latex
+microspheres** — a different object from a plain PS film.
 
-**No single source has both a wide protein dimension and a varying environment on a
-microplastic surface.** That combination is exactly what the project's central
-question needs, and it does not exist in the retrieved data. It can come from two
-places: joining BAD's condition modelling to a protein-wide dataset, or the
-project's own prospective experiments.
+So even a curated database compresses away exactly the surface-chemistry detail this
+project depends on. The rule that follows:
 
-This is the concrete, quantified form of the `OWN_EXPERIMENT = 0` blocker.
+> database row → **not** truth. database row → original paper → recover surface
+> charge, particle morphology, functionalisation.
+
+This is the same conclusion the retrieval layer was built on, now with a concrete
+example of where it matters.

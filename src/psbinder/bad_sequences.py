@@ -1,22 +1,36 @@
-"""Resolve BAD 2.0 records to sequences without losing which sequence is which.
+"""Resolve BAD 2.0 records to protein identity, sequence and structure evidence.
 
-The BAD 2.0 table identifies proteins by PDB entry, not by sequence. A PDB entry
-is not one protein: it may contain several chains, a truncated construct, point
-mutations, missing residues, ligands and complexes. Simply reading the chain out of
-the coordinate file would silently substitute a construct for a protein, or a
-complex partner for the protein that was actually measured.
+**Correction of an earlier, wrong model.** A previous version of this module
+treated the PDB chain as "the experimental construct that the adsorption
+measurement used" and fed it to the model. That inference was not supported. BAD 2.0
+associates a PDB entry with each protein so that structural descriptors can be
+computed; it does not claim that a 1985 adsorption experiment used the
+crystallographic construct deposited decades later. The two are different things.
 
-So for every entry this module records, separately:
+The corrected model separates five concepts that were previously conflated:
 
-* the **experimental construct sequence** - what was in the crystal, from RCSB's
-  polymer entity, which is what a wet-lab adsorption measurement would have used;
-* the **UniProt canonical sequence** - the reference protein;
-* the **SIFTS mapping** - which residues of the canonical sequence the construct
-  covers, and the identity over that span;
-* which one the model is fed, stated explicitly.
+============================  ====================================================
+concept                       what it actually means here
+============================  ====================================================
+``adsorbate_identity``        the protein the paper says it measured
+``canonical_sequence``        the reference sequence for that protein (UniProt)
+``reference_structure``       the PDB entry BAD supplies, used for structure evidence
+``structure_coverage``        how much of the canonical sequence that structure covers
+``actual_construct``          the construct the experiment used, **only** when the
+                              source states one
+============================  ====================================================
 
-This mirrors how the project already treats fragments: use what the experiment
-actually used, and never quietly promote a construct to a canonical protein.
+Consequences, which are the point of the correction:
+
+* the **sequence branch is fed the canonical sequence** and is not gated by
+  structure coverage. A protein whose reference structure covers 28% of it still
+  has a perfectly good full sequence, and a sequence representation can use it;
+* the **structure branch** is the only thing that structure coverage limits;
+* a PDB chain is recorded as evidence about a *structure*, never as the identity of
+  the adsorbate;
+* refusing a record because its PDB entity is a fragment was a category error -
+  that is a statement about structure evidence, not about which protein was
+  measured. Records are no longer refused for that reason.
 """
 
 from __future__ import annotations
@@ -32,35 +46,41 @@ SIFTS_SEGMENTS = "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot_segments/{entr
 RCSB_ENTITY = "https://data.rcsb.org/rest/v1/core/polymer_entity/{entry}/{entity}"
 RCSB_ENTRY = "https://data.rcsb.org/rest/v1/core/entry/{entry}"
 UNIPROT_ENTRY = "https://rest.uniprot.org/uniprotkb/{accession}.json"
+UNIPROT_SEARCH = "https://rest.uniprot.org/uniprotkb/search"
 
-# Which sequence a record's feature vector is built from. Stated once, used
-# everywhere, so it can never be ambiguous in an output.
-SEQUENCE_POLICY = "construct_sequence"
+# The sequence branch consumes the canonical sequence. A reference structure that
+# covers only part of the protein does not reduce confidence in the *identity*.
+SEQUENCE_POLICY = "canonical_sequence"
 
-# A deposited entity can be a short fragment of the protein that was actually
-# studied: 1CHO in BAD 2.0 maps to a 13-residue peptide at 5% coverage of its
-# UniProt entry. Embedding that and calling it "the protein" would be wrong, so a
-# record whose sequence covers less than this fraction of the reference protein is
-# refused rather than silently represented by a fragment.
-MIN_CANONICAL_COVERAGE = 0.50
-# A construct shorter than this many residues is treated as a peptide, not a
-# protein, and is refused for the whole-protein task.
+# Below this coverage the structure branch is unavailable for that record. This
+# gates structure evidence only, and is reported rather than used to drop rows.
+MIN_COVERAGE_FOR_STRUCTURE_BRANCH = 0.50
+# The shortest chain that can be called a protein rather than a peptide. Used only
+# to flag records, never to silently discard them.
 MIN_PROTEIN_LENGTH = 40
 
 
 @dataclass
 class ResolvedSequence:
+    """Identity, sequence and structure evidence for one BAD record's protein."""
+
     pdb_id: str
+    adsorbate_identity: str = ""            # the protein name the paper reports
+    identity_method: str = ""               # how the canonical sequence was obtained
+    canonical_sequence: str = ""
+    uniprot_accession: str = ""
+    actual_construct: str = ""              # only if the source states one
+    actual_construct_source: str = ""
+
+    # Reference-structure evidence, which is NOT the adsorbate identity.
     entity_id: str = ""
     chain_id: str = ""
-    construct_sequence: str = ""
-    uniprot_accession: str = ""
-    canonical_sequence: str = ""
+    reference_structure_sequence: str = ""
     unp_start: int | None = None
     unp_end: int | None = None
+    structure_coverage: float | None = None
     identity_to_canonical: float | None = None
-    coverage_of_canonical: float | None = None
-    mutation_count: int | None = None
+    reference_mutation_count: int | None = None
     n_chains_in_entry: int | None = None
     has_ligands: bool | None = None
     resolution_a: float | None = None
@@ -68,39 +88,63 @@ class ResolvedSequence:
     source: str = ""
     notes: list[str] = field(default_factory=list)
 
-    @property
-    def model_sequence(self) -> str:
-        """The sequence actually fed to the model, per SEQUENCE_POLICY."""
-        if SEQUENCE_POLICY == "construct_sequence":
-            return self.construct_sequence or self.canonical_sequence
-        return self.canonical_sequence or self.construct_sequence
+    warnings: list[str] = field(default_factory=list)
 
     @property
-    def is_construct(self) -> bool:
-        """True when the model sequence is a construct, not the canonical protein."""
-        return bool(self.construct_sequence and self.canonical_sequence
-                    and self.construct_sequence != self.canonical_sequence)
+    def model_sequence(self) -> str:
+        """The sequence the sequence branch consumes: canonical, per policy."""
+        if SEQUENCE_POLICY == "canonical_sequence":
+            return self.canonical_sequence or self.actual_construct
+        return self.actual_construct or self.canonical_sequence
+
+    @property
+    def structure_branch_available(self) -> bool:
+        """Whether the reference structure covers enough to compute exposure."""
+        if not self.reference_structure_sequence:
+            return False
+        if self.structure_coverage is None:
+            return True
+        return self.structure_coverage >= MIN_COVERAGE_FOR_STRUCTURE_BRANCH
+
+    @property
+    def is_fragmentary_reference(self) -> bool:
+        return self.structure_coverage is not None and self.structure_coverage < 1.0
 
     def as_dict(self) -> dict:
         return {
             "pdb_id": self.pdb_id,
-            "entity_id": self.entity_id,
-            "chain_id": self.chain_id,
-            "model_sequence_source": SEQUENCE_POLICY,
-            "construct_sequence": self.construct_sequence,
-            "uniprot_accession": self.uniprot_accession,
+            "adsorbate_identity": self.adsorbate_identity,
+            "identity_method": self.identity_method,
+            "sequence_policy": SEQUENCE_POLICY,
             "canonical_sequence": self.canonical_sequence,
-            "unp_start": self.unp_start,
-            "unp_end": self.unp_end,
-            "identity_to_canonical": self.identity_to_canonical,
-            "coverage_of_canonical": self.coverage_of_canonical,
-            "mutation_count": self.mutation_count,
-            "n_chains_in_entry": self.n_chains_in_entry,
-            "has_ligands": self.has_ligands,
-            "resolution_a": self.resolution_a,
-            "method": self.method,
+            "uniprot_accession": self.uniprot_accession,
+            "actual_construct": self.actual_construct,
+            "actual_construct_source": self.actual_construct_source,
+            "reference_structure": {
+                "pdb_id": self.pdb_id,
+                "entity_id": self.entity_id,
+                "chain_id": self.chain_id,
+                "sequence": self.reference_structure_sequence,
+                "unp_start": self.unp_start,
+                "unp_end": self.unp_end,
+                "coverage_of_canonical": self.structure_coverage,
+                "identity_to_canonical": self.identity_to_canonical,
+                "mutation_count": self.reference_mutation_count,
+                "n_chains_in_entry": self.n_chains_in_entry,
+                "has_ligands": self.has_ligands,
+                "resolution_a": self.resolution_a,
+                "method": self.method,
+                "source": self.source,
+            },
+            "structure_branch_available": self.structure_branch_available,
             "notes": self.notes,
+            "warnings": self.warnings,
         }
+
+
+# --------------------------------------------------------------------------
+# Helpers
+# --------------------------------------------------------------------------
 
 
 def _entity_sequence(cache: HttpCache, entry: str, entity: str) -> str:
@@ -111,10 +155,9 @@ def _entity_sequence(cache: HttpCache, entry: str, entity: str) -> str:
         data = json.loads(payload.text)
     except json.JSONDecodeError:
         return ""
-    sequence = (data.get("entity_poly") or {}).get("pdbx_seq_one_letter_code_can", "")
-    if not sequence:
-        sequence = (data.get("entity_poly") or {}).get("pdbx_seq_one_letter_code", "")
-    return "".join(character for character in sequence.upper() if character.isalpha())
+    block = data.get("entity_poly") or {}
+    sequence = block.get("pdbx_seq_one_letter_code_can") or block.get("pdbx_seq_one_letter_code", "")
+    return "".join(character for character in str(sequence).upper() if character.isalpha())
 
 
 def _entry_metadata(cache: HttpCache, entry: str) -> dict:
@@ -142,8 +185,7 @@ def _sifts(cache: HttpCache, entry: str) -> list[dict]:
         data = json.loads(payload.text)
     except json.JSONDecodeError:
         return []
-    entry_data = data.get(entry.lower()) or {}
-    uniprot = entry_data.get("UniProt") or {}
+    uniprot = ((data.get(entry.lower()) or {}).get("UniProt")) or {}
     mappings = []
     for accession, block in uniprot.items():
         for mapping in block.get("mappings", []) or []:
@@ -168,134 +210,237 @@ def _canonical(cache: HttpCache, accession: str) -> str:
     return ((data.get("sequence") or {}).get("value") or "").upper()
 
 
-def _count_mutations(construct: str, canonical: str, start: int | None, end: int | None) -> int | None:
-    """Mismatches between a construct and the canonical span it maps onto."""
-    if not construct or not canonical or start is None or end is None:
+def _canonical_by_name(cache: HttpCache, name: str, organism: str = "") -> tuple[str, str, str]:
+    """Fall back to a UniProt name search when no structure mapping exists.
+
+    Returns (accession, canonical_sequence, method). This is what lets proteins
+    without a usable PDB mapping still receive a real sequence, instead of being
+    dropped or represented by a fragment.
+    """
+    cleaned = (name or "").strip()
+    if not cleaned:
+        return "", "", ""
+    query = f'(protein_name:"{cleaned}")'
+    if organism:
+        query = f'({query} AND organism_name:"{organism}")'
+    url = (f"{UNIPROT_SEARCH}?query={quote(query)}"
+           f"&fields={quote('accession,id,protein_name,organism_name,length,sequence')}&format=tsv&size=5")
+    response = cache.get(url, accept="text/plain")
+    if not response.available:
+        return "", "", ""
+    lines = [line for line in response.text.splitlines() if line.strip()]
+    if len(lines) < 2:
+        return "", "", ""
+    header = lines[0].split("\t")
+    try:
+        index_accession = header.index("Entry")
+        index_sequence = header.index("Sequence")
+    except ValueError:
+        return "", "", ""
+    for line in lines[1:]:
+        values = line.split("\t")
+        if len(values) <= max(index_accession, index_sequence):
+            continue
+        accession = values[index_accession].strip()
+        sequence = values[index_sequence].strip().upper()
+        if accession and sequence:
+            return accession, sequence, "UniProt name search"
+    return "", "", ""
+
+
+def _count_mismatches(reference: str, canonical: str, start: int | None, end: int | None) -> int | None:
+    if not reference or not canonical or start is None or end is None:
         return None
     if not (1 <= start <= end <= len(canonical)):
         return None
     span = canonical[start - 1:end]
-    if len(span) != len(construct):
-        # Length disagreement means gaps or a numbering offset; alignment is the
-        # only honest way to compare, so count mismatches over the alignment.
-        alignment = local_align(construct, span)
-        matched = int(alignment["matches"])
-        return max(0, len(construct) - matched)
-    return sum(1 for a, b in zip(construct, span, strict=True) if a != b)
+    if len(span) == len(reference):
+        return sum(1 for a, b in zip(reference, span, strict=True) if a != b)
+    alignment = local_align(reference, span)
+    return max(0, len(reference) - int(alignment["matches"]))
 
 
-def resolve_entry(cache: HttpCache, pdb_id: str) -> ResolvedSequence | None:
-    """Resolve one PDB entry to construct and canonical sequences."""
+# --------------------------------------------------------------------------
+# Resolution
+# --------------------------------------------------------------------------
+
+
+def resolve_entry(cache: HttpCache, pdb_id: str, reported_name: str = "") -> ResolvedSequence | None:
+    """Resolve one BAD record's protein to identity, sequence and structure evidence.
+
+    Returns None only when no sequence of any kind could be established, which is a
+    genuine identity failure. A fragmentary reference structure does **not** cause a
+    refusal; it only disables the structure branch for that record.
+    """
     entry = (pdb_id or "").strip().upper()
-    if not entry:
+    resolved = ResolvedSequence(pdb_id=entry, adsorbate_identity=(reported_name or "").strip())
+    if not entry and not resolved.adsorbate_identity:
         return None
-    resolved = ResolvedSequence(pdb_id=entry)
-    metadata = _entry_metadata(cache, entry)
-    resolved.method = metadata.get("method", "")
-    resolved.resolution_a = metadata.get("resolution_a")
-    resolved.n_chains_in_entry = metadata.get("n_chains")
-    resolved.has_ligands = bool(metadata.get("nonpolymer_count"))
 
-    mappings = _sifts(cache, entry)
-    if mappings:
-        # Prefer the mapping whose entity has polymer sequence data; when several
-        # chains map to different accessions (a complex), take the first and say
-        # so rather than silently averaging them.
-        chosen = mappings[0]
-        resolved.uniprot_accession = chosen["accession"]
-        resolved.entity_id = chosen["entity_id"]
-        resolved.chain_id = chosen["chain_id"]
-        resolved.unp_start = chosen["unp_start"]
-        resolved.unp_end = chosen["unp_end"]
-        if len({m["accession"] for m in mappings}) > 1:
+    if entry:
+        metadata = _entry_metadata(cache, entry)
+        resolved.method = metadata.get("method", "")
+        resolved.resolution_a = metadata.get("resolution_a")
+        resolved.n_chains_in_entry = metadata.get("n_chains")
+        resolved.has_ligands = bool(metadata.get("nonpolymer_count"))
+
+        mappings = _sifts(cache, entry)
+        if mappings:
+            accessions = sorted({m["accession"] for m in mappings})
+            chosen = mappings[0]
+            resolved.uniprot_accession = chosen["accession"]
+            resolved.entity_id = chosen["entity_id"]
+            resolved.chain_id = chosen["chain_id"]
+            resolved.unp_start = chosen["unp_start"]
+            resolved.unp_end = chosen["unp_end"]
+            if len(accessions) > 1:
+                resolved.notes.append(
+                    f"the reference structure maps to {len(accessions)} UniProt accessions "
+                    f"({', '.join(accessions)}); one was used for the canonical sequence and the rest are "
+                    "recorded here. This is a property of the STRUCTURE, not of the adsorbate."
+                )
+            resolved.reference_structure_sequence = _entity_sequence(cache, entry, resolved.entity_id or "1")
+            resolved.canonical_sequence = _canonical(cache, resolved.uniprot_accession)
+            resolved.identity_method = "SIFTS mapping from the reference structure"
+            resolved.reference_mutation_count = _count_mismatches(
+                resolved.reference_structure_sequence, resolved.canonical_sequence,
+                resolved.unp_start, resolved.unp_end,
+            )
+            if resolved.canonical_sequence and resolved.unp_start and resolved.unp_end:
+                resolved.structure_coverage = min(
+                    1.0,
+                    (resolved.unp_end - resolved.unp_start + 1) / len(resolved.canonical_sequence),
+                )
+            if resolved.reference_structure_sequence and resolved.canonical_sequence:
+                span = resolved.canonical_sequence[
+                    (resolved.unp_start or 1) - 1: resolved.unp_end or len(resolved.canonical_sequence)
+                ]
+                alignment = local_align(
+                    resolved.reference_structure_sequence, span or resolved.canonical_sequence
+                )
+                resolved.identity_to_canonical = alignment["identity"]
+            resolved.source = "SIFTS mapping + RCSB polymer entity + UniProt canonical"
+        else:
+            resolved.reference_structure_sequence = _entity_sequence(cache, entry, "1")
+            resolved.entity_id = "1"
+            resolved.source = "RCSB polymer entity only (no SIFTS mapping)"
             resolved.notes.append(
-                f"entry maps to {len({m['accession'] for m in mappings})} UniProt accessions "
-                "(a complex); the first mapping was used and the others are recorded here: "
-                + ", ".join(sorted({m["accession"] for m in mappings}))
+                "no UniProt mapping exists for this reference structure, so the structure cannot be linked to "
+                "a reference protein by mapping"
             )
-        resolved.construct_sequence = _entity_sequence(cache, entry, resolved.entity_id or "1")
-        resolved.canonical_sequence = _canonical(cache, resolved.uniprot_accession)
-        resolved.mutation_count = _count_mutations(
-            resolved.construct_sequence, resolved.canonical_sequence,
-            resolved.unp_start, resolved.unp_end,
-        )
-        if resolved.canonical_sequence and resolved.unp_start and resolved.unp_end:
-            resolved.coverage_of_canonical = (
-                (resolved.unp_end - resolved.unp_start + 1) / len(resolved.canonical_sequence)
+
+    # Identity fallback: if no canonical sequence came from the structure, resolve
+    # it from the protein name the paper reported. This is what recovers records
+    # whose reference structure is fragmentary or unmapped.
+    if not resolved.canonical_sequence and resolved.adsorbate_identity:
+        accession, sequence, method = _canonical_by_name(cache, resolved.adsorbate_identity)
+        if sequence:
+            resolved.uniprot_accession = resolved.uniprot_accession or accession
+            resolved.canonical_sequence = sequence
+            resolved.identity_method = f"{method} using the protein name reported by the source"
+            resolved.notes.append(
+                "the canonical sequence was established from the reported protein NAME, not from the "
+                "reference structure; the structure remains available as separate evidence"
             )
-        if resolved.construct_sequence and resolved.canonical_sequence and resolved.unp_start:
-            span = resolved.canonical_sequence[resolved.unp_start - 1:(resolved.unp_end or resolved.unp_start)]
-            alignment = local_align(resolved.construct_sequence, span or resolved.canonical_sequence)
-            resolved.identity_to_canonical = alignment["identity"]
-        resolved.source = "SIFTS mapping + RCSB polymer entity + UniProt canonical"
-    else:
-        # No SIFTS mapping: fall back to the deposited construct alone, and label
-        # it as unverified rather than pretending it is a reference protein.
-        resolved.construct_sequence = _entity_sequence(cache, entry, "1")
-        resolved.entity_id = "1"
-        resolved.source = "RCSB polymer entity only (no SIFTS mapping)"
-        resolved.notes.append(
-            "no UniProt mapping exists for this entry, so only the deposited construct sequence is "
-            "available and it is not linked to a reference protein"
-        )
 
     if not resolved.model_sequence:
         return None
-    if resolved.is_construct:
-        resolved.notes.append(
-            "the model is fed the experimental construct, which differs from the UniProt canonical "
-            "sequence; this is recorded rather than silently substituted"
-        )
 
-    # Refuse rather than misrepresent. A fragment or a very short entity is not
-    # the protein that was measured.
-    sequence = resolved.model_sequence
-    if len(sequence) < MIN_PROTEIN_LENGTH:
-        resolved.notes.append(
-            f"REFUSED: the resolved sequence is {len(sequence)} residues, below the {MIN_PROTEIN_LENGTH}-"
-            "residue minimum for the whole-protein task; this deposited entity is a peptide, not the protein"
+    if len(resolved.model_sequence) < MIN_PROTEIN_LENGTH:
+        resolved.warnings.append(
+            f"the resolved sequence is {len(resolved.model_sequence)} residues, below the "
+            f"{MIN_PROTEIN_LENGTH}-residue threshold for a protein; this record may be a peptide study"
         )
-        return None
-    if resolved.coverage_of_canonical is not None and resolved.coverage_of_canonical < MIN_CANONICAL_COVERAGE:
-        resolved.notes.append(
-            f"REFUSED: the construct covers only {resolved.coverage_of_canonical * 100:.0f}% of the UniProt "
-            f"canonical sequence, below the {MIN_CANONICAL_COVERAGE * 100:.0f}% minimum; embedding a fragment "
-            "and calling it the protein would misrepresent the record"
+    if resolved.structure_coverage is not None and resolved.structure_coverage < MIN_COVERAGE_FOR_STRUCTURE_BRANCH:
+        resolved.warnings.append(
+            f"the reference structure covers only {resolved.structure_coverage * 100:.0f}% of the canonical "
+            "sequence, so the STRUCTURE branch is unavailable for this record; the sequence branch is not "
+            "affected because the canonical sequence is complete"
         )
-        return None
+    if resolved.actual_construct:
+        resolved.notes.append(
+            "an experimental construct is recorded because the source states one; it is kept separate from "
+            "the canonical sequence"
+        )
     return resolved
 
 
-def resolve_many(cache_directory: str | Path, pdb_ids: list[str]) -> dict[str, dict]:
-    """Resolve every entry, with the HTTP cache making reruns free."""
+def resolve_many(cache_directory: str | Path,
+                 entries: list[tuple[str, str]]) -> dict[str, dict]:
+    """Resolve BAD records, keyed by BOTH the reference structure and the reported name.
+
+    Earlier versions keyed some results by name and others by PDB id, so a lookup
+    by PDB id could miss an entry that had in fact resolved. Every result is now
+    registered under every key the caller might use, and entries that failed are
+    carried through with an explicit ``error`` rather than omitted.
+    """
     cache = HttpCache(Path(cache_directory))
     resolved: dict[str, dict] = {}
-    for pdb_id in sorted({(p or "").strip().upper() for p in pdb_ids if p}):
-        try:
-            item = resolve_entry(cache, pdb_id)
-        except Exception as exc:  # noqa: BLE001 - a resolution failure is a reported gap
-            resolved[pdb_id] = {"pdb_id": pdb_id, "error": f"{type(exc).__name__}: {exc}"}
-            continue
-        resolved[pdb_id] = item.as_dict() if item else {"pdb_id": pdb_id, "error": "unresolved"}
+    pdb_attempts: dict[str, dict] = {}
+    name_attempts: dict[str, dict] = {}
+
+    unique: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for pdb_id, reported_name in entries:
+        key = ((pdb_id or "").strip().upper(), (reported_name or "").strip())
+        if key not in seen:
+            seen.add(key)
+            unique.append(key)
+
+    for pdb_id, reported_name in unique:
+        item: dict | None = None
+        error = ""
+        if pdb_id:
+            try:
+                entry = resolve_entry(cache, pdb_id, reported_name)
+            except Exception as exc:  # noqa: BLE001
+                entry, error = None, f"{type(exc).__name__}: {exc}"
+            if entry is not None:
+                item = entry.as_dict()
+            pdb_attempts[pdb_id] = item or {}
+        if item is None and reported_name and reported_name not in name_attempts:
+            # No usable reference structure, so try to establish the identity from
+            # the protein name alone. This is a weaker route and is labelled as such.
+            try:
+                entry = resolve_entry(cache, "", reported_name)
+            except Exception as exc:  # noqa: BLE001
+                entry, error = None, f"{type(exc).__name__}: {exc}"
+            item = entry.as_dict() if entry is not None else None
+            name_attempts[reported_name] = item or {}
+        if item is None:
+            item = {
+                "pdb_id": pdb_id,
+                "adsorbate_identity": reported_name,
+                "canonical_sequence": "",
+                "error": error or "no sequence could be established from the reference structure or the name",
+            }
+        if pdb_id:
+            resolved[pdb_id] = item
+        if reported_name:
+            resolved.setdefault(reported_name, item)
     return resolved
 
 
 def summarise(resolved: dict[str, dict]) -> dict:
-    ok = {k: v for k, v in resolved.items() if v.get("model_sequence_source") or v.get("construct_sequence")}
-    with_mapping = [v for v in ok.values() if v.get("uniprot_accession")]
-    constructs = [v for v in ok.values() if v.get("construct_sequence") and v.get("canonical_sequence")
-                  and v["construct_sequence"] != v["canonical_sequence"]]
-    multi_chain = [v for v in ok.values() if v.get("n_chains_in_entry") and v["n_chains_in_entry"] > 1]
+    ok = {k: v for k, v in resolved.items() if v.get("canonical_sequence")}
+    from_structure = [v for v in ok.values()
+                      if "SIFTS" in (v.get("identity_method") or "")]
+    from_name = [v for v in ok.values() if "name search" in (v.get("identity_method") or "")]
+    structures_available = [v for v in ok.values() if v.get("structure_branch_available")]
+    fragmentary = [v for v in ok.values()
+                   if (v.get("reference_structure") or {}).get("coverage_of_canonical") is not None
+                   and v["reference_structure"]["coverage_of_canonical"] < 1.0]
     return {
-        "entries_requested": len(resolved),
-        "entries_resolved": len(ok),
-        "entries_with_uniprot_mapping": len(with_mapping),
-        "entries_where_construct_differs_from_canonical": len(constructs),
-        "entries_with_multiple_chains": len(multi_chain),
+        "records_requested": len(resolved),
+        "identities_resolved": len(ok),
+        "canonical_from_reference_structure": len(from_structure),
+        "canonical_from_reported_name": len(from_name),
+        "structure_branch_available": len(structures_available),
+        "fragmentary_reference_structures": len(fragmentary),
         "sequence_policy": SEQUENCE_POLICY,
         "note": (
-            "the model sequence is the experimental construct when one is deposited, because that is what an "
-            "adsorption measurement would have used; the canonical sequence and the SIFTS span are kept so the "
-            "difference is always visible"
+            "identity and structure evidence are now separate. The sequence branch consumes the canonical "
+            "sequence and is not gated by structure coverage; only the structure branch is. A PDB chain is "
+            "never treated as the adsorbate itself."
         ),
     }
