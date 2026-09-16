@@ -278,6 +278,47 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(assignment["a"], assignment["b"])
         self.assertNotEqual(assignment["a"], assignment["c"])
 
+    def test_clustering_does_not_depend_on_input_order(self):
+        """Greedy clustering is order dependent unless the order is canonical.
+
+        A dataset handed to the splitter in a different order must produce the same
+        partition. Otherwise the same input yields two different folds depending on
+        the caller, and a held-out metric stops being reproducible.
+        """
+        samples = [
+            DatasetSample(sample_id=f"p{i}", tier="SIMULATION", endpoint="affinity",
+                          entity_type="peptide",
+                          sequence=f"ACDEFGHIKL{['M', 'W', 'Y', 'V', 'T'][i % 5]}"
+                                   f"{'ACDEF'[:i % 5]}",
+                          label=float(i % 2), polymer="PS", source="s")
+            for i in range(10)
+        ]
+        forward, _ = sequence_clusters(samples)
+        backward, _ = sequence_clusters(list(reversed(samples)))
+
+        def partition(assignment):
+            groups: dict[str, set[str]] = {}
+            for sample_id, cluster in assignment.items():
+                groups.setdefault(cluster, set()).add(sample_id)
+            return sorted(sorted(members) for members in groups.values())
+
+        self.assertEqual(partition(forward), partition(backward))
+
+    def test_cached_and_uncached_clustering_agree(self):
+        from psbinder.datasplits import _CLUSTER_CACHE, cached_sequence_clusters
+
+        samples = [
+            DatasetSample(sample_id=f"p{i}", tier="SIMULATION", endpoint="affinity",
+                          entity_type="peptide", sequence=f"ACDEFGHIKL{'MWYVT'[i % 5]}",
+                          label=float(i % 2), polymer="PS", source="s")
+            for i in range(10)
+        ]
+        _CLUSTER_CACHE.clear()
+        direct, _ = sequence_clusters(samples)
+        cached, _ = cached_sequence_clusters(samples)
+        _CLUSTER_CACHE.clear()
+        self.assertEqual(direct, cached)
+
     def test_bad_fractions_are_rejected(self):
         with self.assertRaises(ValueError):
             assign_splits(self._samples(10), fractions={"train": 0.5, "test": 0.2})

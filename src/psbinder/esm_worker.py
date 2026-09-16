@@ -21,7 +21,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 DEFAULT_VENV_PYTHON = Path("D:/moringa-venv/Scripts/python.exe")
-DEFAULT_HF_HOME = Path("cache/huggingface")
+
+#: Repository root, derived from this file rather than the working directory.
+#: The HuggingFace cache must not depend on where a tool was invoked from: run
+#: from a subdirectory, "cache/huggingface" resolves to a different, empty store,
+#: the model is reported as absent, and the encoder silently re-downloads a second
+#: copy of the checkpoint. That makes "the same input produces the same embedding"
+#: depend on the caller's cwd.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+DEFAULT_HF_HOME = REPO_ROOT / "cache" / "huggingface"
 BACKEND_MODELS = {
     "esm": "facebook/esm2_t12_35M_UR50D",
     "esm650m": "facebook/esm2_t33_650M_UR50D",
@@ -95,7 +104,7 @@ if __name__ == "__main__":
 class WorkerConfig:
     python: Path = DEFAULT_VENV_PYTHON
     hf_home: Path = DEFAULT_HF_HOME
-    worker_path: Path = Path("cache/embedding_worker.py")
+    worker_path: Path = REPO_ROOT / "cache" / "embedding_worker.py"
     timeout_s: float = 1800.0
     pooling: str = "mean"
     layer: int = -1

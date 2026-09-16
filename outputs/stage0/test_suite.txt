@@ -1,0 +1,212 @@
+==============================================================================
+D:\Anaconda3\python.exe -m pytest tests -q -p no:cacheprovider --no-header -rN
+==============================================================================
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 96%]
+...............                                                          [100%]
+375 passed in 170.45s (0:02:50)
+
+
+==============================================================================
+D:\Anaconda3\python.exe -m unittest discover -s tests -v
+==============================================================================
+test_audit_reports_duplicate_sequences (test_calibration_and_data.AuditTests.test_audit_reports_duplicate_sequences) ... ok
+test_audit_reports_missing_conditions (test_calibration_and_data.AuditTests.test_audit_reports_missing_conditions) ... ok
+test_audit_reports_tiers_and_lengths (test_calibration_and_data.AuditTests.test_audit_reports_tiers_and_lengths) ... ok
+test_audit_states_what_the_data_cannot_support (test_calibration_and_data.AuditTests.test_audit_states_what_the_data_cannot_support) ... ok
+test_branch_capabilities_are_always_reported (test_calibration_and_data.BranchGatingTests.test_branch_capabilities_are_always_reported) ... ok
+test_directly_supplied_structure_is_not_graded_as_exact (test_calibration_and_data.BranchGatingTests.test_directly_supplied_structure_is_not_graded_as_exact) ... ok
+test_low_coverage_disables_only_the_structure_branch (test_calibration_and_data.BranchGatingTests.test_low_coverage_disables_only_the_structure_branch) ... ok
+test_missing_plastic_charge_does_not_silence_the_assessment (test_calibration_and_data.BranchGatingTests.test_missing_plastic_charge_does_not_silence_the_assessment) ... ok
+test_sequence_branch_orders_composition_sensibly (test_calibration_and_data.BranchGatingTests.test_sequence_branch_orders_composition_sensibly) ... ok
+test_sequence_branch_produces_no_probability (test_calibration_and_data.BranchGatingTests.test_sequence_branch_produces_no_probability) ... ok
+test_sequence_branch_runs_without_a_structure (test_calibration_and_data.BranchGatingTests.test_sequence_branch_runs_without_a_structure) ... ok
+test_brier_and_ece_of_a_perfect_forecast (test_calibration_and_data.CalibrationMetricTests.test_brier_and_ece_of_a_perfect_forecast) ... ok
+test_mismatched_inputs_are_rejected (test_calibration_and_data.CalibrationMetricTests.test_mismatched_inputs_are_rejected) ... ok
+test_overconfident_and_wrong_forecast_has_worse_metrics (test_calibration_and_data.CalibrationMetricTests.test_overconfident_and_wrong_forecast_has_worse_metrics) ... ok
+test_platt_fit_improves_a_miscalibrated_score (test_calibration_and_data.CalibrationMetricTests.test_platt_fit_improves_a_miscalibrated_score) ... ok
+test_reliability_curve_covers_non_empty_bins (test_calibration_and_data.CalibrationMetricTests.test_reliability_curve_covers_non_empty_bins) ... ok
+test_calibrator_round_trip (test_calibration_and_data.CalibrationNamingTests.test_calibrator_round_trip) ... ok
+test_fitted_calibrator_is_used_when_supplied (test_calibration_and_data.CalibrationNamingTests.test_fitted_calibrator_is_used_when_supplied) ... ok
+test_fusion_block_never_claims_a_probability (test_calibration_and_data.CalibrationNamingTests.test_fusion_block_never_claims_a_probability) ... ok
+test_invalid_calibration_state_is_rejected (test_calibration_and_data.CalibrationNamingTests.test_invalid_calibration_state_is_rejected) ... ok
+test_model_score_is_not_reported_as_a_probability (test_calibration_and_data.CalibrationNamingTests.test_model_score_is_not_reported_as_a_probability) ... ok
+test_unavailable_calibrator_refuses_to_apply (test_calibration_and_data.CalibrationNamingTests.test_unavailable_calibrator_refuses_to_apply) ... ok
+test_backend_capability_reflects_the_environment (test_calibration_and_data.ESMWorkerTests.test_backend_capability_reflects_the_environment) ... ok
+test_environment_report_is_honest_when_the_venv_is_absent (test_calibration_and_data.ESMWorkerTests.test_environment_report_is_honest_when_the_venv_is_absent) ... ok
+test_unknown_backend_is_refused (test_calibration_and_data.ESMWorkerTests.test_unknown_backend_is_refused) ... ok
+test_a_sample_without_a_source_is_rejected (test_calibration_and_data.RegistryTierTests.test_a_sample_without_a_source_is_rejected) ... ok
+test_every_tier_declares_its_use_rules (test_calibration_and_data.RegistryTierTests.test_every_tier_declares_its_use_rules) ... ok
+test_guard_blocks_illegal_use (test_calibration_and_data.RegistryTierTests.test_guard_blocks_illegal_use) ... ok
+test_only_experimental_tiers_may_calibrate (test_calibration_and_data.RegistryTierTests.test_only_experimental_tiers_may_calibrate) ... ok
+test_registry_round_trip (test_calibration_and_data.RegistryTierTests.test_registry_round_trip) ... ok
+test_simulation_labels_cannot_calibrate (test_calibration_and_data.RegistryTierTests.test_simulation_labels_cannot_calibrate) ... ok
+test_unknown_tier_is_rejected (test_calibration_and_data.RegistryTierTests.test_unknown_tier_is_rejected) ... ok
+test_weak_negative_is_not_a_verified_non_binder (test_calibration_and_data.RegistryTierTests.test_weak_negative_is_not_a_verified_non_binder) ... ok
+test_bad_fractions_are_rejected (test_calibration_and_data.SplitTests.test_bad_fractions_are_rejected) ... ok
+test_cached_and_uncached_clustering_agree (test_calibration_and_data.SplitTests.test_cached_and_uncached_clustering_agree) ... ok
+test_clustering_does_not_depend_on_input_order (test_calibration_and_data.SplitTests.test_clustering_does_not_depend_on_input_order)
+Greedy clustering is order dependent unless the order is canonical. ... ok
+test_family_grouping_is_recorded (test_calibration_and_data.SplitTests.test_family_grouping_is_recorded) ... ok
+test_few_units_produces_a_degenerate_warning (test_calibration_and_data.SplitTests.test_few_units_produces_a_degenerate_warning) ... ok
+test_identical_sequences_cluster_together (test_calibration_and_data.SplitTests.test_identical_sequences_cluster_together) ... ok
+test_non_disjoint_split_says_so (test_calibration_and_data.SplitTests.test_non_disjoint_split_says_so) ... ok
+test_plenty_of_units_is_not_degenerate (test_calibration_and_data.SplitTests.test_plenty_of_units_is_not_degenerate) ... ok
+test_sequence_disjoint_split_has_no_duplicate_across_splits (test_calibration_and_data.SplitTests.test_sequence_disjoint_split_has_no_duplicate_across_splits) ... ok
+test_schema_creates_all_core_tables (test_database.DatabaseSchemaTests.test_schema_creates_all_core_tables) ... ok
+test_conditions_are_present_for_most_records (test_datasets.BAD2LoaderTests.test_conditions_are_present_for_most_records) ... ok
+test_grouping_keys_prevent_splitting_one_protein (test_datasets.BAD2LoaderTests.test_grouping_keys_prevent_splitting_one_protein) ... ok
+test_no_microplastic_surface_is_silently_claimed (test_datasets.BAD2LoaderTests.test_no_microplastic_surface_is_silently_claimed) ... ok
+test_record_count_from_the_published_file (test_datasets.BAD2LoaderTests.test_record_count_from_the_published_file) ... ok
+test_records_are_experimental_direct_and_quantitative (test_datasets.BAD2LoaderTests.test_records_are_experimental_direct_and_quantitative) ... ok
+test_sequences_are_absent_and_that_is_recorded (test_datasets.BAD2LoaderTests.test_sequences_are_absent_and_that_is_recorded) ... ok
+test_surfaces_are_flat_films_not_microplastics (test_datasets.BAD2LoaderTests.test_surfaces_are_flat_films_not_microplastics) ... ok
+test_counts_match_the_paper (test_datasets.PSBinderLoaderTests.test_counts_match_the_paper) ... ok
+test_every_sample_cites_its_source (test_datasets.PSBinderLoaderTests.test_every_sample_cites_its_source) ... ok
+test_lengths_are_not_all_twelve (test_datasets.PSBinderLoaderTests.test_lengths_are_not_all_twelve) ... ok
+test_negatives_are_tiered_as_weak_not_as_verified (test_datasets.PSBinderLoaderTests.test_negatives_are_tiered_as_weak_not_as_verified) ... ok
+test_positives_and_negatives_do_not_overlap (test_datasets.PSBinderLoaderTests.test_positives_and_negatives_do_not_overlap) ... ok
+test_positives_cannot_calibrate_either (test_datasets.PSBinderLoaderTests.test_positives_cannot_calibrate_either) ... ok
+test_file_row_counts_are_reported (test_datasets.PepBDLoaderTests.test_file_row_counts_are_reported) ... ok
+test_labels_are_simulation_tier (test_datasets.PepBDLoaderTests.test_labels_are_simulation_tier) ... ok
+test_random_coil_rows_are_filtered (test_datasets.PepBDLoaderTests.test_random_coil_rows_are_filtered) ... ok
+test_subsample_is_deterministic_and_all_twelve_mers (test_datasets.PepBDLoaderTests.test_subsample_is_deterministic_and_all_twelve_mers) ... ok
+test_bad2_provenance_warns_that_it_is_not_microplastic_data (test_datasets.ProvenanceContractTests.test_bad2_provenance_warns_that_it_is_not_microplastic_data) ... ok
+test_every_provenance_block_has_a_citation_and_a_label_definition (test_datasets.ProvenanceContractTests.test_every_provenance_block_has_a_citation_and_a_label_definition) ... ok
+test_pepbd_provenance_states_the_label_definition (test_datasets.ProvenanceContractTests.test_pepbd_provenance_states_the_label_definition) ... ok
+test_non_polymer_surfaces_are_not_forced_into_a_polymer_class (test_datasets.SurfaceClassificationTests.test_non_polymer_surfaces_are_not_forced_into_a_polymer_class) ... ok
+test_polymer_films_are_recognised (test_datasets.SurfaceClassificationTests.test_polymer_films_are_recognised) ... ok
+test_unknown_surface_is_unclassified_rather_than_guessed (test_datasets.SurfaceClassificationTests.test_unknown_surface_is_unclassified_rather_than_guessed) ... ok
+test_acidic_sequence_is_negative (test_features.FeatureTests.test_acidic_sequence_is_negative) ... ok
+test_basic_sequence_is_positive (test_features.FeatureTests.test_basic_sequence_is_positive) ... ok
+test_hydropathy_order (test_features.FeatureTests.test_hydropathy_order) ... ok
+test_pi_order (test_features.FeatureTests.test_pi_order) ... ok
+test_transmembrane_flag (test_features.FeatureTests.test_transmembrane_flag) ... ok
+test_fast_window_features_match_reference (test_legacy_v1.V1LegacyTests.test_fast_window_features_match_reference) ... ok
+test_invalid_sequence_is_rejected (test_legacy_v1.V1LegacyTests.test_invalid_sequence_is_rejected) ... ok
+test_v1_panel_has_requested_size_and_roles (test_legacy_v1.V1LegacyTests.test_v1_panel_has_requested_size_and_roles) ... ok
+test_v1_ranking_still_produces_tiers (test_legacy_v1.V1LegacyTests.test_v1_ranking_still_produces_tiers) ... ok
+test_fragment_maps_into_longer_relative (test_pipeline.AlignmentTests.test_fragment_maps_into_longer_relative) ... ok
+test_identical_sequences_score_one (test_pipeline.AlignmentTests.test_identical_sequences_score_one) ... ok
+test_no_overlap_gives_zero (test_pipeline.AlignmentTests.test_no_overlap_gives_zero) ... ok
+test_partial_match_reports_partial_coverage (test_pipeline.AlignmentTests.test_partial_match_reports_partial_coverage) ... ok
+test_repetitive_sequence_aligns_locally (test_pipeline.AlignmentTests.test_repetitive_sequence_aligns_locally) ... ok
+test_lysozyme_is_more_positive_at_low_ph (test_pipeline.ChargeTests.test_lysozyme_is_more_positive_at_low_ph) ... ok
+test_residue_charge_titration (test_pipeline.ChargeTests.test_residue_charge_titration) ... ok
+test_agreement_when_model_and_study_point_the_same_way (test_pipeline.ConflictAnalyzerTests.test_agreement_when_model_and_study_point_the_same_way) ... ok
+test_disagreement_lists_drivers_and_does_not_resolve (test_pipeline.ConflictAnalyzerTests.test_disagreement_lists_drivers_and_does_not_resolve) ... ok
+test_no_evidence_leaves_the_model_prediction_standing (test_pipeline.ConflictAnalyzerTests.test_no_evidence_leaves_the_model_prediction_standing) ... ok
+test_debye_length_matches_known_values (test_pipeline.EnvironmentTests.test_debye_length_matches_known_values) ... ok
+test_divalent_salt_counts_more (test_pipeline.EnvironmentTests.test_divalent_salt_counts_more) ... ok
+test_ionic_strength_estimated_from_buffer_text (test_pipeline.EnvironmentTests.test_ionic_strength_estimated_from_buffer_text) ... ok
+test_ionic_strength_not_invented_when_unknown (test_pipeline.EnvironmentTests.test_ionic_strength_not_invented_when_unknown) ... ok
+test_salt_written_before_the_name_is_parsed (test_pipeline.EnvironmentTests.test_salt_written_before_the_name_is_parsed) ... ok
+test_different_surface_is_a_mismatch (test_pipeline.EvidenceMatchingTests.test_different_surface_is_a_mismatch) ... ok
+test_loose_condition_match_is_not_close (test_pipeline.EvidenceMatchingTests.test_loose_condition_match_is_not_close) ... ok
+test_matching_is_reported_per_axis (test_pipeline.EvidenceMatchingTests.test_matching_is_reported_per_axis) ... ok
+test_observation_file_is_valid_and_cited (test_pipeline.EvidenceMatchingTests.test_observation_file_is_valid_and_cited) ... ok
+test_observation_without_provenance_is_rejected (test_pipeline.EvidenceMatchingTests.test_observation_without_provenance_is_rejected) ... ok
+test_ionic_strength_changes_the_answer (test_pipeline.LegacyPredictTests.test_ionic_strength_changes_the_answer) ... ok
+test_rating_bands_are_monotonic (test_pipeline.LegacyPredictTests.test_rating_bands_are_monotonic) ... ok
+test_surface_chemistry_changes_the_answer (test_pipeline.LegacyPredictTests.test_surface_chemistry_changes_the_answer) ... ok
+test_unknown_when_structure_missing (test_pipeline.LegacyPredictTests.test_unknown_when_structure_missing) ... ok
+test_repeat_unit_available_but_conditional_properties_are_not (test_pipeline.MaterialEvidenceTests.test_repeat_unit_available_but_conditional_properties_are_not) ... ok
+test_unknown_polymer_is_reported_not_guessed (test_pipeline.MaterialEvidenceTests.test_unknown_polymer_is_reported_not_guessed) ... ok
+test_aromatic_anchoring_is_not_double_counted (test_pipeline.MechanismBranchTests.test_aromatic_anchoring_is_not_double_counted) ... ok
+test_contributions_are_named_and_signed (test_pipeline.MechanismBranchTests.test_contributions_are_named_and_signed) ... ok
+test_every_coefficient_declares_its_provenance (test_pipeline.MechanismBranchTests.test_every_coefficient_declares_its_provenance) ... ok
+test_unknown_when_no_structure (test_pipeline.MechanismBranchTests.test_unknown_when_no_structure) ... ok
+test_contact_clusters_use_the_full_apolar_set (test_pipeline.ResidueSetTests.test_contact_clusters_use_the_full_apolar_set) ... ok
+test_hydrophobic_and_aromatic_are_disjoint (test_pipeline.ResidueSetTests.test_hydrophobic_and_aromatic_are_disjoint) ... ok
+test_buried_aromatics_are_recognised (test_pipeline.StructureTests.test_buried_aromatics_are_recognised) ... ok
+test_contact_clusters_are_local_not_whole_surface (test_pipeline.StructureTests.test_contact_clusters_are_local_not_whole_surface) ... ok
+test_exposure_analysis_is_deterministic (test_pipeline.StructureTests.test_exposure_analysis_is_deterministic) ... ok
+test_lysozyme_structure_parses (test_pipeline.StructureTests.test_lysozyme_structure_parses) ... ok
+test_sasa_matches_published_magnitude (test_pipeline.StructureTests.test_sasa_matches_published_magnitude) ... ok
+test_grahame_round_trip (test_pipeline.SurfaceChargeTests.test_grahame_round_trip) ... ok
+test_preset_is_labelled_rather_than_treated_as_a_measurement (test_pipeline.SurfaceChargeTests.test_preset_is_labelled_rather_than_treated_as_a_measurement) ... ok
+test_presets_are_internally_consistent (test_pipeline.SurfaceChargeTests.test_presets_are_internally_consistent) ... ok
+test_specific_area_of_spheres (test_pipeline.SurfaceChargeTests.test_specific_area_of_spheres) ... ok
+test_supplied_charge_density_wins_over_preset (test_pipeline.SurfaceChargeTests.test_supplied_charge_density_wins_over_preset) ... ok
+test_dimensionless_bookkeeping_can_be_excluded (test_pipeline.WeakestProvenanceTests.test_dimensionless_bookkeeping_can_be_excluded) ... ok
+test_measured_values_do_not_degrade_the_result (test_pipeline.WeakestProvenanceTests.test_measured_values_do_not_degrade_the_result) ... ok
+test_negligible_terms_are_ignored (test_pipeline.WeakestProvenanceTests.test_negligible_terms_are_ignored) ... ok
+test_weakest_link_is_reported (test_pipeline.WeakestProvenanceTests.test_weakest_link_is_reported) ... ok
+test_a_construct_is_kept_separate_from_the_canonical_sequence (test_priors_and_identity.BadIdentityModelTests.test_a_construct_is_kept_separate_from_the_canonical_sequence) ... ok
+test_adequate_coverage_keeps_the_structure_branch (test_priors_and_identity.BadIdentityModelTests.test_adequate_coverage_keeps_the_structure_branch) ... ok
+test_as_dict_separates_identity_from_structure (test_priors_and_identity.BadIdentityModelTests.test_as_dict_separates_identity_from_structure) ... ok
+test_model_sequence_is_canonical_even_when_the_structure_is_a_fragment (test_priors_and_identity.BadIdentityModelTests.test_model_sequence_is_canonical_even_when_the_structure_is_a_fragment) ... ok
+test_sequence_policy_is_the_canonical_sequence (test_priors_and_identity.BadIdentityModelTests.test_sequence_policy_is_the_canonical_sequence) ... ok
+test_structure_coverage_gates_only_the_structure_branch (test_priors_and_identity.BadIdentityModelTests.test_structure_coverage_gates_only_the_structure_branch) ... ok
+test_all_eighteen_proteins_are_present (test_priors_and_identity.BadResolutionOutputTests.test_all_eighteen_proteins_are_present) ... ok
+test_every_entry_has_a_canonical_sequence_or_an_explicit_error (test_priors_and_identity.BadResolutionOutputTests.test_every_entry_has_a_canonical_sequence_or_an_explicit_error) ... ok
+test_fragmentary_references_do_not_remove_the_sequence (test_priors_and_identity.BadResolutionOutputTests.test_fragmentary_references_do_not_remove_the_sequence) ... ok
+test_identity_and_structure_are_recorded_separately (test_priors_and_identity.BadResolutionOutputTests.test_identity_and_structure_are_recorded_separately) ... ok
+test_describe_all_covers_every_declared_endpoint (test_priors_and_identity.FusionPolicyTests.test_describe_all_covers_every_declared_endpoint) ... ok
+test_direct_adsorption_prior_is_optional_not_mandatory (test_priors_and_identity.FusionPolicyTests.test_direct_adsorption_prior_is_optional_not_mandatory) ... ok
+test_policy_states_why_a_mandatory_baseline_is_wrong (test_priors_and_identity.FusionPolicyTests.test_policy_states_why_a_mandatory_baseline_is_wrong) ... ok
+test_removal_is_prior_free (test_priors_and_identity.FusionPolicyTests.test_removal_is_prior_free) ... ok
+test_corona_prior_prefers_a_larger_protein (test_priors_and_identity.PriorComputationTests.test_corona_prior_prefers_a_larger_protein) ... ok
+test_corona_prior_sees_no_aromatic_burial_term (test_priors_and_identity.PriorComputationTests.test_corona_prior_sees_no_aromatic_burial_term)
+The direct prior fails on corona precisely because it is built on contact. ... ok
+test_corona_prior_uses_different_terms_than_the_direct_prior (test_priors_and_identity.PriorComputationTests.test_corona_prior_uses_different_terms_than_the_direct_prior) ... ok
+test_direct_contact_ranks_apolar_above_charged (test_priors_and_identity.PriorComputationTests.test_direct_contact_ranks_apolar_above_charged) ... ok
+test_direct_contact_terms_are_composition_based (test_priors_and_identity.PriorComputationTests.test_direct_contact_terms_are_composition_based) ... ok
+test_inapplicable_endpoint_returns_no_terms_and_not_a_number (test_priors_and_identity.PriorComputationTests.test_inapplicable_endpoint_returns_no_terms_and_not_a_number) ... ok
+test_corona_declaration_records_the_measurement_that_forced_the_split (test_priors_and_identity.PriorDeclarationTests.test_corona_declaration_records_the_measurement_that_forced_the_split) ... ok
+test_corona_declaration_records_why_it_is_different (test_priors_and_identity.PriorDeclarationTests.test_corona_declaration_records_why_it_is_different) ... ok
+test_corona_does_not_reuse_the_direct_contact_prior (test_priors_and_identity.PriorDeclarationTests.test_corona_does_not_reuse_the_direct_contact_prior) ... ok
+test_direct_adsorption_has_an_applicable_prior (test_priors_and_identity.PriorDeclarationTests.test_direct_adsorption_has_an_applicable_prior) ... ok
+test_every_declaration_has_a_rationale (test_priors_and_identity.PriorDeclarationTests.test_every_declaration_has_a_rationale) ... ok
+test_removal_and_aggregation_have_no_prior (test_priors_and_identity.PriorDeclarationTests.test_removal_and_aggregation_have_no_prior) ... ok
+test_unknown_endpoint_gets_no_prior_rather_than_a_default (test_priors_and_identity.PriorDeclarationTests.test_unknown_endpoint_gets_no_prior_rather_than_a_default) ... ok
+test_binding_does_not_imply_removal (test_semantics.EndpointSeparationTests.test_binding_does_not_imply_removal) ... ok
+test_curated_observations_declare_their_endpoints (test_semantics.EndpointSeparationTests.test_curated_observations_declare_their_endpoints) ... ok
+test_invalid_endpoint_kind_is_rejected (test_semantics.EndpointSeparationTests.test_invalid_endpoint_kind_is_rejected) ... ok
+test_targets_cannot_merge_endpoints (test_semantics.EndpointSeparationTests.test_targets_cannot_merge_endpoints) ... ok
+test_a_matching_non_adsorbing_study_does_not_turn_the_model_low (test_semantics.EvidenceDoesNotOverrideTests.test_a_matching_non_adsorbing_study_does_not_turn_the_model_low) ... ok
+test_both_assessments_are_always_present_in_the_output (test_semantics.EvidenceDoesNotOverrideTests.test_both_assessments_are_always_present_in_the_output) ... ok
+test_model_only_rating_does_not_depend_on_the_evidence_file (test_semantics.EvidenceDoesNotOverrideTests.test_model_only_rating_does_not_depend_on_the_evidence_file) ... ok
+test_backends_are_probed_and_reported (test_semantics.LearnedBranchTests.test_backends_are_probed_and_reported) ... ok
+test_cache_key_changes_with_encoder_version_inputs (test_semantics.LearnedBranchTests.test_cache_key_changes_with_encoder_version_inputs) ... ok
+test_context_exposes_the_protein_to_surface_area_ratio (test_semantics.LearnedBranchTests.test_context_exposes_the_protein_to_surface_area_ratio) ... ok
+test_embedding_cache_round_trip (test_semantics.LearnedBranchTests.test_embedding_cache_round_trip) ... ok
+test_mismatched_head_is_refused_rather_than_broadcast (test_semantics.LearnedBranchTests.test_mismatched_head_is_refused_rather_than_broadcast) ... ok
+test_missing_context_is_flagged_rather_than_zeroed_silently (test_semantics.LearnedBranchTests.test_missing_context_is_flagged_rather_than_zeroed_silently) ... ok
+test_per_residue_matrix_shape (test_semantics.LearnedBranchTests.test_per_residue_matrix_shape) ... ok
+test_residual_is_bounded_by_lambda_max (test_semantics.LearnedBranchTests.test_residual_is_bounded_by_lambda_max) ... ok
+test_structural_backend_is_deterministic_and_cached (test_semantics.LearnedBranchTests.test_structural_backend_is_deterministic_and_cached) ... ok
+test_trained_branch_can_flip_the_final_prediction (test_semantics.LearnedBranchTests.test_trained_branch_can_flip_the_final_prediction)
+The residual pathway must be real, not decorative. ... ok
+test_untrained_branch_contributes_exactly_zero (test_semantics.LearnedBranchTests.test_untrained_branch_contributes_exactly_zero) ... ok
+test_every_coefficient_is_in_the_ledger (test_semantics.LedgerTests.test_every_coefficient_is_in_the_ledger) ... ok
+test_every_entry_has_a_source (test_semantics.LedgerTests.test_every_entry_has_a_source) ... ok
+test_ledger_states_that_nothing_is_fitted (test_semantics.LedgerTests.test_ledger_states_that_nothing_is_fitted) ... ok
+test_an_unknown_polymer_is_not_silently_defaulted (test_semantics.MissingSurfaceDataTests.test_an_unknown_polymer_is_not_silently_defaulted) ... ok
+test_missing_condition_fields_are_listed_and_cap_confidence (test_semantics.MissingSurfaceDataTests.test_missing_condition_fields_are_listed_and_cap_confidence) ... ok
+test_preset_surface_charge_lowers_the_evidence_component (test_semantics.MissingSurfaceDataTests.test_preset_surface_charge_lowers_the_evidence_component) ... ok
+test_model_only_predict_has_no_observation_parameter (test_semantics.ModelOnlyIsolationTests.test_model_only_predict_has_no_observation_parameter) ... ok
+test_module_does_not_import_observation_types_at_runtime (test_semantics.ModelOnlyIsolationTests.test_module_does_not_import_observation_types_at_runtime)
+A weak but real structural check: no Observation object is constructed in analysis. ... ok
+test_poisoned_evidence_bundle_cannot_change_the_prediction (test_semantics.ModelOnlyIsolationTests.test_poisoned_evidence_bundle_cannot_change_the_prediction)
+Even if a bundle carried a fake outcome, the prediction must not move. ... ok
+test_coverage_is_carried_into_the_model_and_the_confidence (test_semantics.PartialHomologTests.test_coverage_is_carried_into_the_model_and_the_confidence) ... ok
+test_low_coverage_disables_the_structure_branch_but_not_the_assessment (test_semantics.PartialHomologTests.test_low_coverage_disables_the_structure_branch_but_not_the_assessment)
+A partly covered structure must not silence the whole system. ... ok
+test_low_coverage_never_becomes_exact_evidence (test_semantics.PartialHomologTests.test_low_coverage_never_becomes_exact_evidence) ... ok
+test_required_sections_are_present (test_semantics.ReportTests.test_required_sections_are_present) ... ok
+test_diagnostic_cases_are_kept_outside_training (test_semantics.SplitProvenanceTests.test_diagnostic_cases_are_kept_outside_training) ... ok
+test_distinct_systems_do_not_trigger_a_warning (test_semantics.SplitProvenanceTests.test_distinct_systems_do_not_trigger_a_warning) ... ok
+test_invalid_split_is_rejected (test_semantics.SplitProvenanceTests.test_invalid_split_is_rejected) ... ok
+test_leakage_across_splits_is_detected (test_semantics.SplitProvenanceTests.test_leakage_across_splits_is_detected) ... ok
+test_components_are_reported_separately (test_semantics.UncertaintyTests.test_components_are_reported_separately) ... ok
+test_no_training_data_means_out_of_domain (test_semantics.UncertaintyTests.test_no_training_data_means_out_of_domain) ... ok
+test_unknown_inputs_force_low_confidence (test_semantics.UncertaintyTests.test_unknown_inputs_force_low_confidence) ... ok
+
+----------------------------------------------------------------------
+Ran 186 tests in 122.369s
+
+OK

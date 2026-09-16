@@ -116,9 +116,19 @@ def sequence_clusters(
     on 240 whole proteins it does not finish in a usable time. With the prefilter
     the result is the same - near-identical sequences cannot have disjoint 3-mer
     sets - but the cost drops by orders of magnitude.
+
+    The samples are sorted by ``sample_id`` before clustering, so the partition is
+    a function of the *set* of samples and not of the order they arrived in.
+    Greedy clustering is order dependent in general - whichever sequence is visited
+    first becomes a representative - so without a canonical order the same dataset
+    can produce two different folds, and a held-out metric stops being reproducible
+    across callers even though the memoised path happens to sort. The cluster
+    *labels* are positional (``cluster_00007``); only membership is a claim, and
+    membership is now order-stable.
     """
     from .protein_retrieval import local_align
 
+    samples = sorted(samples, key=lambda item: item.sample_id)
     representatives: list[tuple[str, str, frozenset[str]]] = []
     assignment: dict[str, str] = {}
     for sample in samples:

@@ -1,0 +1,2428 @@
+{
+ "stage": "MORINGA-STAGE0-20260917-TRUNK-VERIFICATION",
+ "generated_at": "2026-09-17T03:44:45",
+ "config": {
+  "split_strategy": "sequence_cluster",
+  "identity_threshold": 0.7,
+  "split_fractions": {
+   "train": 0.7,
+   "validation": 0.15,
+   "test": 0.15
+  },
+  "split_seeds": [
+   20240917,
+   20240918,
+   20240919
+  ],
+  "cv_folds": 5,
+  "cv_seed": 20240917,
+  "ridge_alpha": 1.0,
+  "embedding_backend": "esm",
+  "embedding_model": "facebook/esm2_t12_35M_UR50D",
+  "embedding_pooling": "mean",
+  "contrasts": [
+   {
+    "state_a": "100_N",
+    "state_b": "100_+",
+    "name": "delta_plus_amine"
+   },
+   {
+    "state_a": "100_N",
+    "state_b": "100_-",
+    "name": "delta_minus_carboxyl"
+   },
+   {
+    "state_a": "100_N",
+    "state_b": "1000_N",
+    "name": "delta_size_1000N"
+   }
+  ],
+  "treatment": "serum",
+  "n_permutations": 20,
+  "permutation_seed": 20240917
+ },
+ "gates": [
+  {
+   "gate": "E",
+   "name": "environment_and_test_suite",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "canonical suite interpreter D:\\Anaconda3\\python.exe (python 3.11.13) has every required module",
+    "isolated encoder interpreter present with torch 2.14.0+cpu"
+   ],
+   "findings": [],
+   "warnings": [
+    "9 uncommitted path(s) at verification time; provenance is COMMIT PENDING for anything produced from them"
+   ],
+   "escalations": [],
+   "evidence": {
+    "interpreters": {
+     "default_python": {
+      "executable": "D:\\Anaconda3\\python.exe",
+      "version": "3.11.13",
+      "modules": {
+       "numpy": "1.26.4",
+       "scipy": "1.13.1",
+       "sklearn": "1.7.1",
+       "torch": "absent",
+       "transformers": "2.1.1",
+       "openpyxl": "3.1.5",
+       "pytest": "8.4.2"
+      }
+     },
+     "py_-3": {
+      "executable": "D:\\python\\python.exe",
+      "version": "3.13.2",
+      "modules": {
+       "numpy": "2.2.2",
+       "scipy": "1.16.1",
+       "sklearn": "1.7.1",
+       "torch": "2.7.1+cpu",
+       "transformers": "absent",
+       "openpyxl": "3.1.5",
+       "pytest": "absent"
+      }
+     },
+     "isolated_venv": {
+      "executable": "D:\\moringa-venv\\Scripts\\python.exe",
+      "version": "3.11.13",
+      "modules": {
+       "numpy": "2.4.6",
+       "scipy": "1.17.1",
+       "sklearn": "1.9.1",
+       "torch": "2.14.0+cpu",
+       "transformers": "5.17.0",
+       "openpyxl": "3.1.5",
+       "pytest": "absent"
+      }
+     }
+    },
+    "canonical_suite_interpreter": {
+     "executable": "D:\\Anaconda3\\python.exe",
+     "version": "3.11.13",
+     "required_modules_present": true
+    },
+    "isolated_encoder_interpreter": {
+     "executable": "D:\\moringa-venv\\Scripts\\python.exe",
+     "exists": false,
+     "version": "3.11.13",
+     "torch": "2.14.0+cpu",
+     "transformers": "5.17.0",
+     "can_run_encoder": true
+    },
+    "encoder_checkpoint": {
+     "path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D",
+     "present": true,
+     "weights_bytes": 136008798,
+     "weights_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0"
+    },
+    "documented_versions": {},
+    "documented_version_conflicts": [],
+    "git": {
+     "head": "f691377a605560a086ce77f48563095403a69733",
+     "dirty_files": [
+      " M src/psbinder/datasplits.py",
+      " M src/psbinder/esm_worker.py",
+      " M tests/test_calibration_and_data.py",
+      "?? docs/STAGE0_VERIFICATION.md",
+      "?? docs/research_reviews/",
+      "?? outputs/stage0/",
+      "?? tools/reconcile_imputation_stats.py",
+      "?? tools/stage0_stats.py",
+      "?? tools/stage0_verify.py"
+     ]
+    }
+   }
+  },
+  {
+   "gate": "T",
+   "name": "test_suite_canonical_execution",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "pytest: 375/375 passed in 171s, exit 0, 0 failed, 0 error, 0 skipped",
+    "unittest discover: 186 tests ran in 123s, verdict 'OK', exit 0",
+    "reconciliation: 375 declared methods = 186 executed by unittest + 189 executed only by pytest"
+   ],
+   "findings": [],
+   "warnings": [
+    "189 declared test(s) across 6 module(s) are invisible to the README's documented command: test_analog.py, test_expertfusion.py, test_physics_corrections.py, test_proteineffects.py, test_pscorona.py, test_systemstate_and_patches.py"
+   ],
+   "escalations": [],
+   "evidence": {
+    "suites": {
+     "pytest": {
+      "command": "D:\\Anaconda3\\python.exe -m pytest tests -q -p no:cacheprovider --no-header -rN",
+      "exit_code": 0,
+      "seconds": 171.4,
+      "collected": null,
+      "passed": 375,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "summary": "375 passed in 170.45s (0:02:50)"
+     },
+     "unittest": {
+      "command": "D:\\Anaconda3\\python.exe -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "seconds": 123.5,
+      "ran": 186,
+      "ran_summary_line": "Ran 186 tests in 122.369s",
+      "ok_verdicts": 186,
+      "failed": 0,
+      "errors": 0,
+      "verdict": "OK"
+     },
+     "pytest_collect_only": {
+      "command": "pytest tests --collect-only -q",
+      "exit_code": 0,
+      "collected": 375
+     }
+    },
+    "declared_test_methods": {
+     "total": 375,
+     "by_file": {
+      "test_analog.py": 41,
+      "test_calibration_and_data.py": 42,
+      "test_database.py": 1,
+      "test_datasets.py": 23,
+      "test_expertfusion.py": 27,
+      "test_features.py": 5,
+      "test_legacy_v1.py": 4,
+      "test_physics_corrections.py": 34,
+      "test_pipeline.py": 46,
+      "test_priors_and_identity.py": 27,
+      "test_proteineffects.py": 17,
+      "test_pscorona.py": 34,
+      "test_semantics.py": 38,
+      "test_systemstate_and_patches.py": 36
+     }
+    },
+    "readme_claim": {
+     "claimed_offline_tests": 94
+    },
+    "discovery_split": {
+     "files_inheriting_unittest_TestCase": [
+      "test_calibration_and_data.py",
+      "test_database.py",
+      "test_datasets.py",
+      "test_features.py",
+      "test_legacy_v1.py",
+      "test_pipeline.py",
+      "test_priors_and_identity.py",
+      "test_semantics.py"
+     ],
+     "files_invisible_to_unittest_discovery": [
+      "test_analog.py",
+      "test_expertfusion.py",
+      "test_physics_corrections.py",
+      "test_proteineffects.py",
+      "test_pscorona.py",
+      "test_systemstate_and_patches.py"
+     ],
+     "methods_visible_to_both": 186,
+     "methods_invisible_to_unittest": 189,
+     "declared_total_matches_pytest_collected": false,
+     "declared_vs_pytest_delta": null
+    },
+    "root_cause": "The two counts are not in conflict; they count different things and the repository documents the narrower command. `python -m unittest discover -s tests` collects only unittest.TestCase subclasses, so 6 test modules that define plain classes with no base class are never executed by it: 189 of 375 declared test methods. `python -m pytest tests` executes all of them. The README's `94 offline tests` predates the modules added after it was written and is stale by 281 methods."
+   }
+  },
+  {
+   "gate": "D",
+   "name": "ps_corona_data_and_labels",
+   "status": "FAIL",
+   "failure_class": "data-protocol",
+   "verifications": [
+    "the digested+serum slice is refused as required: only the 'serum' treatment is a valid training slice. The imputation share is sy...",
+    "the committed audit's 19.9% imputation-mode share reproduces exactly (1340 of 6720 cells in the log2 bin [18.98, 19.98))",
+    "the audit's separation claim holds under a fresh read: every digested condition is more imputed than every serum condition, under both definitions"
+   ],
+   "findings": [
+    "the PS-corona task's registered endpoint 'corona_surface_response' is not in registry.ENDPOINTS ['binding', 'adsorption_amount', 'corona_abundance', 'aggregation', 'removal', 'affinity'], so no DatasetSample can carry it and analog.canonical_endpoint() cannot map it. The endpoint is declared in pscorona.dataset_card() and in the provenance record but is not usable by the rest of the repository."
+   ],
+   "warnings": [
+    "8 of 8 per-condition imputation shares in the provenance record do not reproduce as a condition-level mean under either the mode-bin or the valley-floor definition, while the pooled 19.9% headline reproduces exactly",
+    "11 of 280 protein groups carry more than one accession (semicolon-separated), including 2 with a CON__ contaminant. The loader keys a row by its full `T: Protein IDs` string and derives species from the first fasta header."
+   ],
+   "escalations": [
+    "registry.ENDPOINTS and analog.CANONICAL_ENDPOINT do not contain 'corona_surface_response'. Either it is added as a distinct scientific endpoint (meaning the analog/evidence machinery must never equate it with corona_enrichment), or it is declared an alias of corona_enrichment. Those are different scientific statements: the first says a response to a surface perturbation is not an abundance, the second says they are comparable enough to share evidence.",
+    "SIGN ORIENTATION, must be frozen before Stage 1: build_contrasts(100_N, 100_+) returns mean(neutral) - mean(amine), i.e. the negative of the registered hypothesis label Delta_plus = Y(amine) - Y(neutral). The same holds for 100_N->100_-. rank correlation is sign-blind so Stage 0 cannot detect a mistake here, which is exactly why it must be declared in code and tested before Stage 1 rather than left to the caller. Choose one: (a) define Delta = Y(target) - Y(neutral) in a Stage 1 label function and assert its sign against the loader, or (b) re-register the hypothesis as Y(neutral) - Y(target).",
+    "IMPUTATION PROXY is much broader than the audit's headline number. pscorona._imputation_probability() treats every cell at or below the valley floor (log2 <= 21.0) as certainly imputed — that is 3076 of 6720 cells (45.8%) — while the audit's `fraction_in_imputation_mode` counts only the single dominant histogram bin (1340 cells, 19.9%), which is the figure quoted in the provenance record and which I reproduce exactly. `reliability` and `high_confidence` are derived from the valley, not the bin, so `high_confidence` is defined by an abundance threshold far above the imputation floor: only 3455 of 6720 cells (51.4%) count as fully measured anywhere in the matrix. Consequence: the high-confidence-only versus full-data comparison that the provenance record registers as the first benchmark would compare a high-abundance protein subset against all proteins, so a difference between them would not be interpretable as 'imputation sensitivity'. The delta itself is unaffected (it is an unweighted mean), so gates D/S/P/B/L are unaffected. Decision needed: is the valley the intended definition of 'measured', or is `high_confidence` meant to mark something closer to the mode-bin definition?",
+    "PROVENANCE PER-CONDITION TABLE does not reproduce. The provenance record (data/raw/PROVENANCE_ps_corona_brouwer_2024.md section 5.5) and outputs/ps_corona_audit.json both publish per-condition imputation shares (Ser_100_pos 15.7% ... DIG_SER_100 31.4%) and derive from them 'within serum spread 2.5 points' and 'within digested+serum spread 11.1 points'. Recomputed from the same workbook, none of the 8 values reproduce as a condition-level mean under either definition: the dominant-mode means are 13.81-26.07% (spreads 3.1 and 6.3 points) and the valley-floor means are 31.55-61.55% (spreads 9.6 and 17.7 points). The pooled 19.9% headline reproduces exactly, and the qualitative conclusion survives under both definitions (every digested condition is more imputed than every serum condition), so the decision that depends on it - 'only the serum slice is a valid training slice' - is not affected. What is affected is the quoted spread, and the provenance record's use of '2.5 points' as evidence that charge contrasts within serum are safe. Decision needed: regenerate the per-condition table with a recorded definition, or mark the published spreads as withdrawn. Reproduce with `python tools/reconcile_imputation_stats.py`.",
+    "11 protein groups are multi-accession and 3 span both Bos taurus and Sus scrofa. Resolving a group to a sequence requires choosing one accession (usually the first), which silently discards the others, and the 'species' field then attributes the whole group to one species. This is a label semantics decision, not an engineering one: should multi-accession groups be (a) resolved to their first accession, (b) resolved to all accessions and expanded into several rows, or (c) excluded? Stage 0 uses (a) and labels it as such."
+   ],
+   "evidence": {
+    "source": {
+     "path": "data\\raw\\ps_corona_brouwer_2024\\12989_2024_563_MOESM2_ESM.xlsx",
+     "bytes": 291708,
+     "sha256": "696735cc980091527180265b7cbdaf7ebaac708b1a91ab20638c642cb9e5d8ed",
+     "md5_documented": "dc0b430083de1cad2223a685a9d6161e",
+     "md5_actual": "dc0b430083de1cad2223a685a9d6161e"
+    },
+    "dataset_card": {
+     "validates": true,
+     "problems": []
+    },
+    "endpoint_vocabulary": {
+     "declared_by_pscorona_card": "corona_surface_response",
+     "registry_ENDPOINTS": [
+      "binding",
+      "adsorption_amount",
+      "corona_abundance",
+      "aggregation",
+      "removal",
+      "affinity"
+     ],
+     "registry_accepts_it": false,
+     "analog_canonical_endpoint": "corona_surface_response",
+     "analog_aliases": "()"
+    },
+    "independent_read": {
+     "proteins": 280,
+     "lfq_cells": 6720,
+     "missing_cells": 0,
+     "blank_id_rows": 0,
+     "value_range": [
+      15.982,
+      37.953
+     ],
+     "n_conditions": 8
+    },
+    "imputation_model": {
+     "valley_log2": [
+      21.0,
+      23.25
+     ],
+     "values_with_zero_imputation_probability": 3455,
+     "values_with_full_imputation_probability": 3076,
+     "mean_measured_weight": 0.5279479365079365,
+     "fraction_suspected_imputed": 0.4720520634920635,
+     "audit_documented_fraction": 0.199
+    },
+    "audit_artifact": {
+     "path": "outputs\\ps_corona_audit.json",
+     "n_proteins": 280,
+     "value_range": [
+      15.982,
+      37.953
+     ],
+     "missing_cells": 0,
+     "fraction_in_imputation_mode": 0.1994,
+     "agrees_with_independent_read": true
+    },
+    "contrasts": {
+     "delta_plus_amine": {
+      "state_a": "100_N",
+      "state_b": "100_+",
+      "orientation": "mean(100_N) - mean(100_+)",
+      "n_proteins": 280,
+      "median_delta": -0.09156666666666524,
+      "range": [
+       -13.975133333333329,
+       10.668100000000003
+      ],
+      "median_reliability": 0.7246302311329222,
+      "high_confidence": 123
+     },
+     "delta_minus_carboxyl": {
+      "state_a": "100_N",
+      "state_b": "100_-",
+      "orientation": "mean(100_N) - mean(100_-)",
+      "n_proteins": 280,
+      "median_delta": 0.2335666666666647,
+      "range": [
+       -7.790466666666667,
+       6.755933333333335
+      ],
+      "median_reliability": 0.975295660844635,
+      "high_confidence": 138
+     },
+     "delta_size_1000N": {
+      "state_a": "100_N",
+      "state_b": "1000_N",
+      "orientation": "mean(100_N) - mean(1000_N)",
+      "n_proteins": 280,
+      "median_delta": -0.11426666666666563,
+      "range": [
+       -8.9585,
+       6.996333333333336
+      ],
+      "median_reliability": 0.975295660844635,
+      "high_confidence": 139
+     }
+    },
+    "loader_vs_independent": {
+     "compared_rows": 840,
+     "mismatches": [],
+     "n_mismatches": 0
+    },
+    "published_table_reproduced": {
+     "100_N->100_+": {
+      "median_delta_computed": -0.092,
+      "median_delta_published": -0.092,
+      "median_matches": true,
+      "median_reliability_computed": 0.725,
+      "median_reliability_published": 0.725,
+      "reliability_matches": true,
+      "high_confidence_computed": 123,
+      "high_confidence_published": 123,
+      "high_confidence_matches": true
+     },
+     "100_N->100_-": {
+      "median_delta_computed": 0.234,
+      "median_delta_published": 0.234,
+      "median_matches": true,
+      "median_reliability_computed": 0.975,
+      "median_reliability_published": 0.975,
+      "reliability_matches": true,
+      "high_confidence_computed": 138,
+      "high_confidence_published": 138,
+      "high_confidence_matches": true
+     },
+     "100_N->1000_N": {
+      "median_delta_computed": -0.114,
+      "median_delta_published": -0.114,
+      "median_matches": true,
+      "median_reliability_computed": 0.975,
+      "median_reliability_published": 0.975,
+      "reliability_matches": true,
+      "high_confidence_computed": 139,
+      "high_confidence_published": 139,
+      "high_confidence_matches": true
+     }
+    },
+    "sign_convention": {
+     "loader": "delta = mean(state_a) - mean(state_b); callers pass state_a = neutral",
+     "hypothesis_as_registered": "Delta_target = Y(target) - Y(neutral)",
+     "per_contrast": {
+      "delta_plus_amine": {
+       "loader_orientation": "mean(100_N) - mean(100_+)",
+       "hypothesis_orientation": "mean(100_+) - mean(100_N)",
+       "rho_between_orientations": -1.0,
+       "max_abs_difference_of_negatives": 0.0
+      },
+      "delta_minus_carboxyl": {
+       "loader_orientation": "mean(100_N) - mean(100_-)",
+       "hypothesis_orientation": "mean(100_-) - mean(100_N)",
+       "rho_between_orientations": -1.0,
+       "max_abs_difference_of_negatives": 0.0
+      }
+     },
+     "identical_localisation": "a rank statistic is invariant to a global sign flip, so the orientation does not change rho; it changes the sign of rho and the meaning of a positive prediction"
+    },
+    "identifiability": {
+     "outcomes": {
+      "100_+->1000_N": "refused (the contrast 100_+ -> 1000_N changes size AND charge at once...)",
+      "100_N->1000_+": "refused (unknown particle state '1000_+'; the proteomics design has (...)",
+      "100_N->1000_-": "refused (unknown particle state '1000_-'; the proteomics design has (...)",
+      "100_N->1000_N": "allowed",
+      "100_N->100_+": "allowed",
+      "100_N->100_-": "allowed",
+      "100_N->100_N": "refused (a contrast needs two different particle states...)",
+      "100_N->50_N": "refused (unknown particle state '50_N'; the proteomics design has ('1...)"
+     },
+     "allowed_as_required": [
+      "100_N->1000_N",
+      "100_N->100_+",
+      "100_N->100_-"
+     ],
+     "refused_as_required": [
+      "100_+->1000_N",
+      "100_N->1000_+",
+      "100_N->1000_-",
+      "100_N->100_N",
+      "100_N->50_N"
+     ]
+    },
+    "imputation_definitions": {
+     "dominant_mode_bin_log2": [
+      18.978,
+      19.977
+     ],
+     "dominant_mode_bin_cells": 1340,
+     "dominant_mode_bin_share": 0.1994,
+     "audit_documented_share": 0.1994,
+     "dominant_mode_bin_reproduces_audit": true,
+     "valley_floor_log2": 21.0,
+     "cells_at_or_below_valley_floor": 3076,
+     "cells_at_or_below_valley_floor_share": 0.4577,
+     "per_condition_dominant_mode_pct": {
+      "Ser_100": 16.79,
+      "Ser_100_pos": 13.81,
+      "Ser_100_neg": 16.9,
+      "Ser_1000": 15.6,
+      "DIG_SER_100": 26.07,
+      "DIG_SER_100_pos": 19.76,
+      "DIG_SER_100_neg": 25.24,
+      "DIG_SER_1000": 25.36
+     },
+     "per_condition_valley_floor_pct": {
+      "Ser_100": 40.71,
+      "Ser_100_pos": 31.55,
+      "Ser_100_neg": 41.19,
+      "Ser_1000": 33.33,
+      "DIG_SER_100": 61.55,
+      "DIG_SER_100_pos": 43.81,
+      "DIG_SER_100_neg": 59.17,
+      "DIG_SER_1000": 54.88
+     },
+     "serum_range_dominant_mode": [
+      13.81,
+      16.9
+     ],
+     "digested_range_dominant_mode": [
+      19.76,
+      26.07
+     ],
+     "serum_range_valley_floor": [
+      31.55,
+      41.19
+     ],
+     "digested_range_valley_floor": [
+      43.81,
+      61.55
+     ],
+     "every_digested_condition_exceeds_every_serum_condition": true
+    },
+    "imputation_proxy_conservatism": {
+     "valley_floor_share": 0.4577,
+     "mode_bin_share": 0.1994,
+     "ratio": 2.296
+    },
+    "provenance_per_condition_table": {
+     "rows": {
+      "Ser_100": {
+       "documented": 16.07,
+       "mode_bin_condition_mean": 16.79,
+       "valley_floor_condition_mean": 40.71,
+       "reproduces_under_either": false
+      },
+      "Ser_100_pos": {
+       "documented": 15.71,
+       "mode_bin_condition_mean": 13.81,
+       "valley_floor_condition_mean": 31.55,
+       "reproduces_under_either": false
+      },
+      "Ser_100_neg": {
+       "documented": 18.21,
+       "mode_bin_condition_mean": 16.9,
+       "valley_floor_condition_mean": 41.19,
+       "reproduces_under_either": false
+      },
+      "Ser_1000": {
+       "documented": 16.07,
+       "mode_bin_condition_mean": 15.6,
+       "valley_floor_condition_mean": 33.33,
+       "reproduces_under_either": false
+      },
+      "DIG_SER_100": {
+       "documented": 31.43,
+       "mode_bin_condition_mean": 26.07,
+       "valley_floor_condition_mean": 61.55,
+       "reproduces_under_either": false
+      },
+      "DIG_SER_100_pos": {
+       "documented": 20.36,
+       "mode_bin_condition_mean": 19.76,
+       "valley_floor_condition_mean": 43.81,
+       "reproduces_under_either": false
+      },
+      "DIG_SER_100_neg": {
+       "documented": 22.14,
+       "mode_bin_condition_mean": 25.24,
+       "valley_floor_condition_mean": 59.17,
+       "reproduces_under_either": false
+      },
+      "DIG_SER_1000": {
+       "documented": 24.64,
+       "mode_bin_condition_mean": 25.36,
+       "valley_floor_condition_mean": 54.88,
+       "reproduces_under_either": false
+      }
+     },
+     "n_reproduced": 0,
+     "n_documented": 8,
+     "reproducible_by": "python tools/reconcile_imputation_stats.py"
+    },
+    "protein_groups": {
+     "n_rows": 280,
+     "n_multi_accession": 11,
+     "n_contaminant_groups": 2,
+     "contaminant_examples": {
+      "Q2UVX4;CON__sp|P12247|CO3_RABIT": "sp|Q2UVX4|CO3_BOVIN Complement C3 OS=Bos taurus OX=9913 GN=C3 PE=1 SV=2",
+      "G5E513;CON__sp|P03988|IGHM_RABIT;CON__sp|P04221|MUCM_RABIT": "tr|G5E513|G5E513_BOVIN Uncharacterized protein OS=Bos taurus OX=9913 PE=1 SV=2"
+     },
+     "n_groups_spanning_species": 3,
+     "spanning_examples": [
+      {
+       "protein_id": "Q3MHL4;A0A5G2Q7X1",
+       "header": "sp|Q3MHL4|SAHH_BOVIN Adenosylhomocysteinase OS=Bos taurus OX=9913 GN=AHCY PE=2 SV=3;tr|A0A5G2Q7X1|A0A5G2Q7X1_PIG Adenosylhomocysteinase OS=Sus scrofa OX=9823 GN=AHCY PE=3 SV=1",
+       "tags": [
+        "_BOVIN",
+        "_PIG"
+       ]
+      },
+      {
+       "protein_id": "G3X7N4;A0A5G2R4C4",
+       "header": "tr|G3X7N4|G3X7N4_BOVIN Phosphoglycerate kinase OS=Bos taurus OX=9913 GN=PGK1 PE=1 SV=2;tr|A0A5G2R4C4|A0A5G2R4C4_PIG Phosphoglycerate kinase OS=Sus scrofa OX=9823 GN=PGK1 PE=1 SV=1",
+       "tags": [
+        "_BOVIN",
+        "_PIG"
+       ]
+      },
+      {
+       "protein_id": "P81947;F1RYV9",
+       "header": "sp|P81947|TBA1B_BOVIN Tubulin alpha-1B chain OS=Bos taurus OX=9913 PE=1 SV=2;tr|F1RYV9|F1RYV9_PIG Tubulin alpha chain OS=Sus scrofa OX=9823 GN=LOC100127131 PE=1 SV=4",
+       "tags": [
+        "_BOVIN",
+        "_PIG"
+       ]
+      }
+     ]
+    },
+    "row_accounting": {
+     "workbook_rows": 280,
+     "per_contrast_loader_rows": {
+      "delta_plus_amine": 280,
+      "delta_minus_carboxyl": 280,
+      "delta_size_1000N": 280
+     },
+     "discrepancies": []
+    }
+   }
+  },
+  {
+   "gate": "S",
+   "name": "grouped_sequence_cluster_split",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "280 proteins cluster into 253 sequence units at identity 0.7",
+    "assign_splits is bit-identical across reordered input; 3 seeds produce populated, non-degenerate splits",
+    "all three contrasts of every protein land in the same fold"
+   ],
+   "findings": [],
+   "warnings": [],
+   "escalations": [],
+   "evidence": {
+    "sequence_resolution": {
+     "n_resolved": 280,
+     "n_unresolved": 0,
+     "unresolved_examples": [],
+     "artifact": "outputs/stage0/resolved_sequences.json"
+    },
+    "n_proteins": 280,
+    "clustering": {
+     "identity_threshold": 0.7,
+     "seconds": 134.3,
+     "n_sequences": 280,
+     "n_clusters": 253,
+     "size_distribution": {
+      "1": 229,
+      "2": 22,
+      "3": 1,
+      "4": 1
+     },
+     "largest_cluster": 4,
+     "singletons": 229
+    },
+    "clustering_deterministic_under_reordering": true,
+    "per_seed": {
+     "20240917": {
+      "method": "sequence_cluster",
+      "counts": {
+       "train": 196,
+       "validation": 42,
+       "test": 42
+      },
+      "n_units": 253,
+      "degenerate": false,
+      "sequence_disjoint": true,
+      "leakage": []
+     },
+     "20240918": {
+      "method": "sequence_cluster",
+      "counts": {
+       "train": 196,
+       "validation": 42,
+       "test": 42
+      },
+      "n_units": 253,
+      "degenerate": false,
+      "sequence_disjoint": true,
+      "leakage": []
+     },
+     "20240919": {
+      "method": "sequence_cluster",
+      "counts": {
+       "train": 196,
+       "validation": 42,
+       "test": 42
+      },
+      "n_units": 253,
+      "degenerate": false,
+      "sequence_disjoint": true,
+      "leakage": []
+     }
+    },
+    "all_contrasts_stay_together": {
+     "n_proteins": 280,
+     "n_proteins_spanning_folds": 0,
+     "examples": {},
+     "counts": {
+      "train": 588,
+      "validation": 126,
+      "test": 126
+     }
+    },
+    "seed_sensitivity": {
+     "proteins_changing_fold_between_seed_0_and_1": 128,
+     "n_proteins": 280
+    }
+   }
+  },
+  {
+   "gate": "P",
+   "name": "frozen_esm_embedding",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "280 sequences embedded at width 480; matrix fingerprint 1793f00da00fcc021bf9d40b",
+    "280 served from cache, 0 computed in 3s",
+    "recomputing 5 sequences from a cold cache reproduced the cached vectors bit-for-bit (max |delta| = 0)"
+   ],
+   "findings": [],
+   "warnings": [],
+   "escalations": [],
+   "evidence": {
+    "worker_environment": {
+     "isolated_python": "D:\\moringa-venv\\Scripts\\python.exe",
+     "isolated_python_exists": true,
+     "hf_home": "C:\\Users\\董伯言\\Desktop\\AI moringa\\cache\\huggingface",
+     "hf_home_exists": true,
+     "backends": {
+      "esm": "facebook/esm2_t12_35M_UR50D",
+      "esm650m": "facebook/esm2_t33_650M_UR50D",
+      "prott5": "Rostlab/prot_t5_xl_uniref50"
+     },
+     "main_python": "D:\\Anaconda3\\python.exe",
+     "torch": "2.14.0+cpu",
+     "cuda": false,
+     "transformers": "5.17.0"
+    },
+    "n_unique_sequences": 280,
+    "first_pass": {
+     "ok": true,
+     "n_embeddings": 280,
+     "n_computed": 0,
+     "n_from_cache": 280,
+     "seconds": 3.3,
+     "model_name": "facebook/esm2_t12_35M_UR50D"
+    },
+    "dimensions": {
+     "480": 280
+    },
+    "finite": true,
+    "matrix_fingerprint": "1793f00da00fcc021bf9d40b",
+    "matrix_shape": [
+     280,
+     480
+    ],
+    "degenerate_rows": 0,
+    "recomputation": {
+     "n": 5,
+     "n_computed": 5,
+     "n_from_cache": 0,
+     "worst_max_abs_delta": 0.0,
+     "per_sequence": [
+      {
+       "sequence_sha256": "7d7c1ee1068d",
+       "max_abs_delta": 0.0,
+       "bit_identical": true
+      },
+      {
+       "sequence_sha256": "bb3cd457d3ca",
+       "max_abs_delta": 0.0,
+       "bit_identical": true
+      },
+      {
+       "sequence_sha256": "80cf998fcc8a",
+       "max_abs_delta": 0.0,
+       "bit_identical": true
+      },
+      {
+       "sequence_sha256": "0918548d875a",
+       "max_abs_delta": 0.0,
+       "bit_identical": true
+      },
+      {
+       "sequence_sha256": "e3955222efc3",
+       "max_abs_delta": 0.0,
+       "bit_identical": true
+      }
+     ]
+    },
+    "unknown_backend_refused": true
+   }
+  },
+  {
+   "gate": "B",
+   "name": "minimal_baseline_pipeline",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "the pooled rank statistic reproduces four synthetic arms with known answers (perfect = 1, reversed = -1, fold-constant = undefined, shifted-perfect = 1)",
+    "a second identical run reproduced every prediction bit-for-bit",
+    "the train-mean control is constant within every fold and equals that fold's training mean; between folds it varies by sd 0.152",
+    "the fold-constant control scores undefined on the pooled statistic in all 3 contrasts, as an arm with no within-fold ranking must",
+    "3 contrasts x 5 grouped folds ran on 280 proteins with the frozen config",
+    "folds form an exact partition and no sequence unit is shared between train and test",
+    "Stage 1 scope check: the registered Stage 1 endpoint is the two charge contrasts ['delta_minus_carboxyl', 'delta_plus_amine']. This gate also runs ['delta_size_1000N'] because it is identifiable and is computed by the same code, but that contrast is OUT OF STAGE 1 SCOPE and is reported for apparatus verification only, not as a second hypothesis"
+   ],
+   "findings": [],
+   "warnings": [],
+   "escalations": [],
+   "evidence": {
+    "frozen_config": {
+     "split_strategy": "sequence_cluster",
+     "identity_threshold": 0.7,
+     "split_fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+     },
+     "split_seeds": [
+      20240917,
+      20240918,
+      20240919
+     ],
+     "cv_folds": 5,
+     "cv_seed": 20240917,
+     "ridge_alpha": 1.0,
+     "embedding_backend": "esm",
+     "embedding_model": "facebook/esm2_t12_35M_UR50D",
+     "embedding_pooling": "mean",
+     "contrasts": [
+      {
+       "state_a": "100_N",
+       "state_b": "100_+",
+       "name": "delta_plus_amine"
+      },
+      {
+       "state_a": "100_N",
+       "state_b": "100_-",
+       "name": "delta_minus_carboxyl"
+      },
+      {
+       "state_a": "100_N",
+       "state_b": "1000_N",
+       "name": "delta_size_1000N"
+      }
+     ],
+     "treatment": "serum",
+     "n_permutations": 20,
+     "permutation_seed": 20240917
+    },
+    "fold_standardized_rho_self_test": {
+     "passed": true,
+     "problems": [],
+     "diagnostics": [
+      {
+       "arm": "perfect within fold",
+       "expected": 1.0,
+       "got": 1.0,
+       "folds": [
+        {
+         "fold_size": 40,
+         "prediction_unique_in_fold": 40,
+         "prediction_rank_unique_in_fold": 40,
+         "prediction_rank_first_three": [
+          25.0,
+          19.0,
+          33.0
+         ],
+         "target_rank_unique_in_fold": 40
+        },
+        {
+         "fold_size": 60,
+         "prediction_unique_in_fold": 60,
+         "prediction_rank_unique_in_fold": 60,
+         "prediction_rank_first_three": [
+          7.0,
+          52.0,
+          50.0
+         ],
+         "target_rank_unique_in_fold": 60
+        }
+       ],
+       "assembled_rank_std": 16.03901493234544,
+       "assembled_rank_unique": 60
+      },
+      {
+       "arm": "reversed within fold",
+       "expected": -1.0,
+       "got": -1.0,
+       "folds": [
+        {
+         "fold_size": 40,
+         "prediction_unique_in_fold": 40,
+         "prediction_rank_unique_in_fold": 40,
+         "prediction_rank_first_three": [
+          16.0,
+          22.0,
+          8.0
+         ],
+         "target_rank_unique_in_fold": 40
+        },
+        {
+         "fold_size": 60,
+         "prediction_unique_in_fold": 60,
+         "prediction_rank_unique_in_fold": 60,
+         "prediction_rank_first_three": [
+          54.0,
+          9.0,
+          11.0
+         ],
+         "target_rank_unique_in_fold": 60
+        }
+       ],
+       "assembled_rank_std": 16.03901493234544,
+       "assembled_rank_unique": 60
+      },
+      {
+       "arm": "fold-constant",
+       "expected": null,
+       "got": null,
+       "folds": [
+        {
+         "fold_size": 40,
+         "prediction_unique_in_fold": 1,
+         "prediction_rank_unique_in_fold": 1,
+         "prediction_rank_first_three": [
+          20.5,
+          20.5,
+          20.5
+         ],
+         "target_rank_unique_in_fold": 40
+        },
+        {
+         "fold_size": 60,
+         "prediction_unique_in_fold": 1,
+         "prediction_rank_unique_in_fold": 1,
+         "prediction_rank_first_three": [
+          30.5,
+          30.5,
+          30.5
+         ],
+         "target_rank_unique_in_fold": 60
+        }
+       ],
+       "assembled_rank_std": 4.898979485566356,
+       "assembled_rank_unique": 2
+      },
+      {
+       "arm": "perfect with a per-fold constant shift",
+       "expected": 1.0,
+       "got": 1.0,
+       "folds": [
+        {
+         "fold_size": 40,
+         "prediction_unique_in_fold": 40,
+         "prediction_rank_unique_in_fold": 40,
+         "prediction_rank_first_three": [
+          25.0,
+          19.0,
+          33.0
+         ],
+         "target_rank_unique_in_fold": 40
+        },
+        {
+         "fold_size": 60,
+         "prediction_unique_in_fold": 60,
+         "prediction_rank_unique_in_fold": 60,
+         "prediction_rank_first_three": [
+          7.0,
+          52.0,
+          50.0
+         ],
+         "target_rank_unique_in_fold": 60
+        }
+       ],
+       "assembled_rank_std": 16.03901493234544,
+       "assembled_rank_unique": 60
+      }
+     ]
+    },
+    "runs": {
+     "delta_plus_amine": {
+      "contrast": "delta_plus_amine",
+      "label_sign": -1,
+      "n_proteins": 280,
+      "target_sd": 4.088886932657568,
+      "folds": [
+       {
+        "fold": 0,
+        "n_train": 223,
+        "n_test": 57,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": 0.23563602391629318,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.23563602391629318,
+        "test_index_min": 0,
+        "test_index_max": 56,
+        "test_index_digest": "43f1a99a51253ac9"
+       },
+       {
+        "fold": 1,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": 0.3663953869047621,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.3663953869047621,
+        "test_index_min": 57,
+        "test_index_max": 112,
+        "test_index_digest": "0285daf93432da74"
+       },
+       {
+        "fold": 2,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 203,
+        "test_units": 50,
+        "control_value": 0.18617187500000026,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.18617187500000026,
+        "test_index_min": 113,
+        "test_index_max": 168,
+        "test_index_digest": "a4c986279101e9d7"
+       },
+       {
+        "fold": 3,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 205,
+        "test_units": 48,
+        "control_value": 0.4685505952380954,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.4685505952380954,
+        "test_index_min": 169,
+        "test_index_max": 224,
+        "test_index_digest": "fe0d259d4216de1f"
+       },
+       {
+        "fold": 4,
+        "n_train": 225,
+        "n_test": 55,
+        "train_units": 204,
+        "test_units": 49,
+        "control_value": 0.5468917037037038,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.5468917037037038,
+        "test_index_min": 225,
+        "test_index_max": 279,
+        "test_index_digest": "9908187f9f937f30"
+       }
+      ],
+      "fold_partition_is_exact": true,
+      "fold_integrity_problems": [],
+      "sequence_units_shared_between_folds": [],
+      "metrics": {
+       "control_train_mean": {
+        "rho_pooled": -0.0871560863504596,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": null,
+        "unique_values_per_fold": [
+         1,
+         1,
+         1,
+         1,
+         1
+        ],
+        "rho_without_tie_correction": -0.09842672920390748,
+        "rho_per_fold": [
+         null,
+         null,
+         null,
+         null,
+         null
+        ],
+        "rho_per_fold_mean": null,
+        "rho_per_fold_sd": null,
+        "mae": 2.912779906185006,
+        "prediction_sd": 0.13571071287515932,
+        "target_sd": 4.088886932657568,
+        "constant_target_mae": 2.9062260595238096
+       },
+       "treatment_esm_ridge": {
+        "rho_pooled": 0.36808687428593295,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": 0.35592664461996776,
+        "unique_values_per_fold": [
+         57,
+         56,
+         56,
+         56,
+         55
+        ],
+        "rho_without_tie_correction": 0.36808687428593295,
+        "rho_per_fold": [
+         0.34372569354420535,
+         0.10915926179084073,
+         0.31886534518113463,
+         0.5727272727272728,
+         0.44025974025974024
+        ],
+        "rho_per_fold_mean": 0.35694746270063876,
+        "rho_per_fold_sd": 0.17067946374104648,
+        "mae": 2.959410644743123,
+        "prediction_sd": 2.6038654845416853,
+        "target_sd": 4.088886932657568,
+        "constant_target_mae": 2.9062260595238096
+       }
+      },
+      "comparison": {
+       "pooled_vs_fold_standardized_gap": 0.012160229665965194,
+       "control_rho_fold_standardized": null,
+       "control_rho_naive_concatenation": -0.0871560863504596,
+       "mean_of_fold_rho_minus_fold_standardized": 0.0010208180806710043,
+       "treatment_minus_control": null,
+       "treatment_minus_control_reason": "the control's fold-standardized value is undefined, so no difference exists; the endpoint is compared against the permutation null and against a trivial-baseline bound, not against a subtraction from an undefined quantity"
+      },
+      "assembled_control": {
+       "unique_per_fold": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "pooled_unique": 5,
+       "n_folds": 5
+      },
+      "fold_partition": [
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+       ],
+       [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+       ],
+       [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168
+       ],
+       [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+       ],
+       [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+       ]
+      ],
+      "target_sha256": "25474eff014778ca18ec19b2"
+     },
+     "delta_minus_carboxyl": {
+      "contrast": "delta_minus_carboxyl",
+      "label_sign": -1,
+      "n_proteins": 280,
+      "target_sd": 1.629034577135921,
+      "folds": [
+       {
+        "fold": 0,
+        "n_train": 223,
+        "n_test": 57,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": -0.1652306427503737,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": -0.1652306427503737,
+        "test_index_min": 0,
+        "test_index_max": 56,
+        "test_index_digest": "43f1a99a51253ac9"
+       },
+       {
+        "fold": 1,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": -0.10937916666666658,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": -0.10937916666666658,
+        "test_index_min": 57,
+        "test_index_max": 112,
+        "test_index_digest": "0285daf93432da74"
+       },
+       {
+        "fold": 2,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 203,
+        "test_units": 50,
+        "control_value": -0.04969568452380946,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": -0.04969568452380946,
+        "test_index_min": 113,
+        "test_index_max": 168,
+        "test_index_digest": "a4c986279101e9d7"
+       },
+       {
+        "fold": 3,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 205,
+        "test_units": 48,
+        "control_value": -0.12846547619047607,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": -0.12846547619047607,
+        "test_index_min": 169,
+        "test_index_max": 224,
+        "test_index_digest": "fe0d259d4216de1f"
+       },
+       {
+        "fold": 4,
+        "n_train": 225,
+        "n_test": 55,
+        "train_units": 204,
+        "test_units": 49,
+        "control_value": -0.13803081481481488,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": -0.13803081481481488,
+        "test_index_min": 225,
+        "test_index_max": 279,
+        "test_index_digest": "9908187f9f937f30"
+       }
+      ],
+      "fold_partition_is_exact": true,
+      "fold_integrity_problems": [],
+      "sequence_units_shared_between_folds": [],
+      "metrics": {
+       "control_train_mean": {
+        "rho_pooled": -0.04394515946966309,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": null,
+        "unique_values_per_fold": [
+         1,
+         1,
+         1,
+         1,
+         1
+        ],
+        "rho_without_tie_correction": -0.01191760827853125,
+        "rho_per_fold": [
+         null,
+         null,
+         null,
+         null,
+         null
+        ],
+        "rho_per_fold_mean": null,
+        "rho_per_fold_sd": null,
+        "mae": 1.0519272337399883,
+        "prediction_sd": 0.0387650093346139,
+        "target_sd": 1.629034577135921,
+        "constant_target_mae": 1.049368912414966
+       },
+       "treatment_esm_ridge": {
+        "rho_pooled": 0.009622207280340675,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": 0.032168137964962144,
+        "unique_values_per_fold": [
+         57,
+         56,
+         56,
+         56,
+         55
+        ],
+        "rho_without_tie_correction": 0.009622207280340675,
+        "rho_per_fold": [
+         0.009398496240601503,
+         0.10348598769651401,
+         0.08393711551606288,
+         0.07012987012987013,
+         -0.11248196248196249
+        ],
+        "rho_per_fold_mean": 0.030893901420217203,
+        "rho_per_fold_sd": 0.08752334772173666,
+        "mae": 1.2269523437564722,
+        "prediction_sd": 0.856822604161013,
+        "target_sd": 1.629034577135921,
+        "constant_target_mae": 1.049368912414966
+       }
+      },
+      "comparison": {
+       "pooled_vs_fold_standardized_gap": -0.02254593068462147,
+       "control_rho_fold_standardized": null,
+       "control_rho_naive_concatenation": -0.04394515946966309,
+       "mean_of_fold_rho_minus_fold_standardized": -0.0012742365447449416,
+       "treatment_minus_control": null,
+       "treatment_minus_control_reason": "the control's fold-standardized value is undefined, so no difference exists; the endpoint is compared against the permutation null and against a trivial-baseline bound, not against a subtraction from an undefined quantity"
+      },
+      "assembled_control": {
+       "unique_per_fold": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "pooled_unique": 5,
+       "n_folds": 5
+      },
+      "fold_partition": [
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+       ],
+       [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+       ],
+       [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168
+       ],
+       [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+       ],
+       [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+       ]
+      ],
+      "target_sha256": "984c7a37a9b9cc4d393a928f"
+     },
+     "delta_size_1000N": {
+      "contrast": "delta_size_1000N",
+      "label_sign": -1,
+      "n_proteins": 280,
+      "target_sd": 2.7364560787915457,
+      "folds": [
+       {
+        "fold": 0,
+        "n_train": 223,
+        "n_test": 57,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": 0.3482355754857997,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.3482355754857997,
+        "test_index_min": 0,
+        "test_index_max": 56,
+        "test_index_digest": "43f1a99a51253ac9"
+       },
+       {
+        "fold": 1,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 200,
+        "test_units": 53,
+        "control_value": 0.4023342261904762,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.4023342261904762,
+        "test_index_min": 57,
+        "test_index_max": 112,
+        "test_index_digest": "0285daf93432da74"
+       },
+       {
+        "fold": 2,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 203,
+        "test_units": 50,
+        "control_value": 0.4507845238095241,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.4507845238095241,
+        "test_index_min": 113,
+        "test_index_max": 168,
+        "test_index_digest": "a4c986279101e9d7"
+       },
+       {
+        "fold": 3,
+        "n_train": 224,
+        "n_test": 56,
+        "train_units": 205,
+        "test_units": 48,
+        "control_value": 0.3906113095238095,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.3906113095238095,
+        "test_index_min": 169,
+        "test_index_max": 224,
+        "test_index_digest": "fe0d259d4216de1f"
+       },
+       {
+        "fold": 4,
+        "n_train": 225,
+        "n_test": 55,
+        "train_units": 204,
+        "test_units": 49,
+        "control_value": 0.4542474074074073,
+        "control_is_constant": true,
+        "control_unique_values": 1,
+        "control_train_mean": 0.4542474074074073,
+        "test_index_min": 225,
+        "test_index_max": 279,
+        "test_index_digest": "9908187f9f937f30"
+       }
+      ],
+      "fold_partition_is_exact": true,
+      "fold_integrity_problems": [],
+      "sequence_units_shared_between_folds": [],
+      "metrics": {
+       "control_train_mean": {
+        "rho_pooled": -0.01936622142260491,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": null,
+        "unique_values_per_fold": [
+         1,
+         1,
+         1,
+         1,
+         1
+        ],
+        "rho_without_tie_correction": -0.033816575648741874,
+        "rho_per_fold": [
+         null,
+         null,
+         null,
+         null,
+         null
+        ],
+        "rho_per_fold_mean": null,
+        "rho_per_fold_sd": null,
+        "mae": 1.8764251199244395,
+        "prediction_sd": 0.03974279396223989,
+        "target_sd": 2.7364560787915457,
+        "constant_target_mae": 1.876949868197279
+       },
+       "treatment_esm_ridge": {
+        "rho_pooled": 0.18129130655821046,
+        "rho_pooled_undefined_because_constant": false,
+        "rho_fold_standardized": 0.17229221897291536,
+        "unique_values_per_fold": [
+         57,
+         56,
+         56,
+         56,
+         55
+        ],
+        "rho_without_tie_correction": 0.18129130655821046,
+        "rho_per_fold": [
+         0.04031630801140783,
+         0.27259056732740944,
+         0.16493506493506493,
+         0.09849624060150376,
+         0.298989898989899
+        ],
+        "rho_per_fold_mean": 0.17506561597305698,
+        "rho_per_fold_sd": 0.11066979868416417,
+        "mae": 2.09198230247249,
+        "prediction_sd": 1.52594381141755,
+        "target_sd": 2.7364560787915457,
+        "constant_target_mae": 1.876949868197279
+       }
+      },
+      "comparison": {
+       "pooled_vs_fold_standardized_gap": 0.008999087585295107,
+       "control_rho_fold_standardized": null,
+       "control_rho_naive_concatenation": -0.01936622142260491,
+       "mean_of_fold_rho_minus_fold_standardized": 0.0027733970001416197,
+       "treatment_minus_control": null,
+       "treatment_minus_control_reason": "the control's fold-standardized value is undefined, so no difference exists; the endpoint is compared against the permutation null and against a trivial-baseline bound, not against a subtraction from an undefined quantity"
+      },
+      "assembled_control": {
+       "unique_per_fold": [
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "pooled_unique": 5,
+       "n_folds": 5
+      },
+      "fold_partition": [
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+       ],
+       [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+       ],
+       [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168
+       ],
+       [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+       ],
+       [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+       ]
+      ],
+      "target_sha256": "8f64915c2c68f32b4053c5e3"
+     }
+    },
+    "rerun_is_bit_identical": true,
+    "control_between_fold_spread": {
+     "per_fold_train_mean": [
+      0.23563602391629318,
+      0.3663953869047621,
+      0.18617187500000026,
+      0.4685505952380954,
+      0.5468917037037038
+     ],
+     "sd": 0.1520136499990964,
+     "target_sd": 4.088886932657568,
+     "ratio_to_target_sd": 0.03717726914505197,
+     "affects": "the pooled MAE figure; a rank statistic is invariant to a per-fold shift"
+    }
+   }
+  },
+  {
+   "gate": "L",
+   "name": "permutation_and_leakage_controls",
+   "status": "PASS",
+   "failure_class": "none",
+   "verifications": [
+    "permutation null over 20 shuffles: mean -0.0012, sd 0.0783 against an expected 0.0599 for n=280 (ratio 1.31)",
+    "leakage positive control (target supplied as a feature) scores rho 1.000, so the harness can detect leakage",
+    "trivial bounds on this contrast: random predictor rho -0.0211, best constant rho +nan"
+   ],
+   "findings": [],
+   "warnings": [],
+   "escalations": [],
+   "evidence": {
+    "fold_integrity_problems": [],
+    "permutation_null": {
+     "contrast": "delta_plus_amine",
+     "n_proteins": 280,
+     "n_permutations": 20,
+     "rho_values": [
+      -0.044207275410642545,
+      0.00572576457405231,
+      0.1312552953073328,
+      -0.07738664625980486,
+      0.13420700210445763,
+      -0.04207548716827462,
+      0.026210063133728718,
+      0.135696520812266,
+      -0.13606548416190659,
+      -0.07149689797480117,
+      0.013829292956899615,
+      0.019104102325835634,
+      0.07205717565388504,
+      -0.06920112602148186,
+      -0.10154691300664134,
+      -0.025513132362185355,
+      0.05684768646314466,
+      -0.04940009292410287,
+      0.026838667359042334,
+      -0.029708382300691463
+     ],
+     "mean": -0.0012414933449943991,
+     "sd": 0.07828953121377828,
+     "min": -0.13606548416190659,
+     "max": 0.135696520812266,
+     "max_abs": 0.13606548416190659,
+     "expected_sd_under_null": 0.05986843400892496,
+     "sd_ratio_observed_over_expected": 1.30769298562423,
+     "mean_z_vs_standard_error": 0.09273880498050875
+    },
+    "controls": {
+     "statistic": "fold_standardized_rho (see fold_standardized_rho docstring)",
+     "real_arm_rho": 0.35592664461996776,
+     "permutation_mean_rho": -0.0012414933449943991,
+     "permutation_sd_rho": 0.07828953121377828,
+     "random_predictor_rho": -0.021098665617090596,
+     "constant_predictor_rho": NaN,
+     "positive_control_leaked_feature_rho": 0.999986334690754
+    },
+    "fold_target_balance": {
+     "per_fold_mean": {
+      "0": 0.851493567251462,
+      "1": 0.3394535714285718,
+      "2": 1.0603476190476187,
+      "3": -0.06916726190476188,
+      "4": -0.39943030303030236
+     },
+     "spread": 1.459777922077921,
+     "target_sd": 4.088886932657568
+    }
+   }
+  }
+ ],
+ "summary": {
+  "PASS": 6,
+  "FAIL": 1,
+  "UNKNOWN": 0,
+  "by_gate": {
+   "E": "PASS",
+   "T": "PASS",
+   "D": "FAIL",
+   "S": "PASS",
+   "P": "PASS",
+   "B": "PASS",
+   "L": "PASS"
+  },
+  "escalations": [
+   {
+    "gate": "D",
+    "question": "registry.ENDPOINTS and analog.CANONICAL_ENDPOINT do not contain 'corona_surface_response'. Either it is added as a distinct scientific endpoint (meaning the analog/evidence machinery must never equate it with corona_enrichment), or it is declared an alias of corona_enrichment. Those are different scientific statements: the first says a response to a surface perturbation is not an abundance, the second says they are comparable enough to share evidence."
+   },
+   {
+    "gate": "D",
+    "question": "SIGN ORIENTATION, must be frozen before Stage 1: build_contrasts(100_N, 100_+) returns mean(neutral) - mean(amine), i.e. the negative of the registered hypothesis label Delta_plus = Y(amine) - Y(neutral). The same holds for 100_N->100_-. rank correlation is sign-blind so Stage 0 cannot detect a mistake here, which is exactly why it must be declared in code and tested before Stage 1 rather than left to the caller. Choose one: (a) define Delta = Y(target) - Y(neutral) in a Stage 1 label function and assert its sign against the loader, or (b) re-register the hypothesis as Y(neutral) - Y(target)."
+   },
+   {
+    "gate": "D",
+    "question": "IMPUTATION PROXY is much broader than the audit's headline number. pscorona._imputation_probability() treats every cell at or below the valley floor (log2 <= 21.0) as certainly imputed — that is 3076 of 6720 cells (45.8%) — while the audit's `fraction_in_imputation_mode` counts only the single dominant histogram bin (1340 cells, 19.9%), which is the figure quoted in the provenance record and which I reproduce exactly. `reliability` and `high_confidence` are derived from the valley, not the bin, so `high_confidence` is defined by an abundance threshold far above the imputation floor: only 3455 of 6720 cells (51.4%) count as fully measured anywhere in the matrix. Consequence: the high-confidence-only versus full-data comparison that the provenance record registers as the first benchmark would compare a high-abundance protein subset against all proteins, so a difference between them would not be interpretable as 'imputation sensitivity'. The delta itself is unaffected (it is an unweighted mean), so gates D/S/P/B/L are unaffected. Decision needed: is the valley the intended definition of 'measured', or is `high_confidence` meant to mark something closer to the mode-bin definition?"
+   },
+   {
+    "gate": "D",
+    "question": "PROVENANCE PER-CONDITION TABLE does not reproduce. The provenance record (data/raw/PROVENANCE_ps_corona_brouwer_2024.md section 5.5) and outputs/ps_corona_audit.json both publish per-condition imputation shares (Ser_100_pos 15.7% ... DIG_SER_100 31.4%) and derive from them 'within serum spread 2.5 points' and 'within digested+serum spread 11.1 points'. Recomputed from the same workbook, none of the 8 values reproduce as a condition-level mean under either definition: the dominant-mode means are 13.81-26.07% (spreads 3.1 and 6.3 points) and the valley-floor means are 31.55-61.55% (spreads 9.6 and 17.7 points). The pooled 19.9% headline reproduces exactly, and the qualitative conclusion survives under both definitions (every digested condition is more imputed than every serum condition), so the decision that depends on it - 'only the serum slice is a valid training slice' - is not affected. What is affected is the quoted spread, and the provenance record's use of '2.5 points' as evidence that charge contrasts within serum are safe. Decision needed: regenerate the per-condition table with a recorded definition, or mark the published spreads as withdrawn. Reproduce with `python tools/reconcile_imputation_stats.py`."
+   },
+   {
+    "gate": "D",
+    "question": "11 protein groups are multi-accession and 3 span both Bos taurus and Sus scrofa. Resolving a group to a sequence requires choosing one accession (usually the first), which silently discards the others, and the 'species' field then attributes the whole group to one species. This is a label semantics decision, not an engineering one: should multi-accession groups be (a) resolved to their first accession, (b) resolved to all accessions and expanded into several rows, or (c) excluded? Stage 0 uses (a) and labels it as such."
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "model": "facebook/esm2_t12_35M_UR50D",
+ "pooling": "mean",
+ "n_sequences": 280,
+ "shape": [
+  280,
+  480
+ ],
+ "fingerprint_sha256_24": "1793f00da00fcc021bf9d40b",
+ "sequence_sha256": "c79758ad62eb8153d2e419cd077ab99f69afddc90960108e1afa2480837c08f6"
+}

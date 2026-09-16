@@ -186,11 +186,21 @@ structures/  cache/                  coordinates and response caches
 
 ```powershell
 $env:PYTHONPATH = "src"
-py -3 -m unittest discover -s tests -v
+python -m pytest tests -q
 ```
 
-94 offline tests. Beyond the physics and retrieval regressions they cover the
-architecture itself: that evidence cannot override the model, that the model-only
-path cannot read an outcome label, that endpoints stay separate, that split leakage
-is detected, that a partial structure cannot issue a call, and that an untrained
-learned branch contributes exactly zero.
+375 offline tests, all passing. Beyond the physics and retrieval regressions they
+cover the architecture itself: that evidence cannot override the model, that the
+model-only path cannot read an outcome label, that endpoints stay separate, that
+split leakage is detected, that a partial structure cannot issue a call, and that an
+untrained learned branch contributes exactly zero.
+
+**Use pytest, not `unittest discover`.** Six test modules define plain classes with no
+base class, so `python -m unittest discover -s tests` collects only the 186 methods in
+the eight `unittest.TestCase` modules and reports `OK` while skipping the other 189.
+Both counts are real; pytest executes all 375. Verified in
+`docs/STAGE0_VERIFICATION.md`.
+
+The interpreter matters too: `python` (Anaconda, 3.11.13) has scipy, scikit-learn and
+pytest, while `py -3` (`D:\python\python.exe`) has none of them and fails at import.
+
