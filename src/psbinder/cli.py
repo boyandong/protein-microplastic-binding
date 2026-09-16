@@ -33,6 +33,7 @@ from .inputs import (
     surface_from_dict,
 )
 from .ledger import build_ledger, render_ledger_text, write_ledger
+from .priors import declaration_for
 from .models import Environment, PlasticSurface
 from .observations import load_observation_records
 from .plastic import describe_surface, load_presets
@@ -101,6 +102,11 @@ def build_parser() -> argparse.ArgumentParser:
                       choices=[MODEL_STATE_NOT_TRAINED, MODEL_STATE_INSUFFICIENT_DATA],
                       help="declared state of the learned branch when no trained head is loaded")
     rank.add_argument("--chain", default=None)
+    rank.add_argument(
+        "--endpoint", default="direct_adsorption",
+        choices=["direct_adsorption", "corona_enrichment", "aggregation", "removal", "peptide_binding"],
+        help="which physical endpoint is being predicted; this selects the applicable prior",
+    )
     rank.add_argument("--surface-json", type=Path, default=None)
     rank.add_argument("--environment-json", type=Path, default=None)
     rank.add_argument("--write-ledger", action="store_true", help="also write the coefficient ledger")
@@ -294,6 +300,7 @@ def run_rank(args: argparse.Namespace) -> int:
             model=model,
             embedding_backend=args.embedding_backend,
             embedding_cache=embedding_cache,
+            endpoint=args.endpoint,
         )
         items.append(_RankItem(record, surface, environment, analysis))
 
@@ -349,6 +356,9 @@ def run_rank(args: argparse.Namespace) -> int:
         "protein_count": len(ranked),
         "retrieval_enabled": not args.no_retrieval,
         "evidence_enabled": not args.no_evidence,
+        "endpoint": args.endpoint,
+        "applicable_prior": declaration_for(args.endpoint).prior,
+        "prior_applicable": declaration_for(args.endpoint).applicable,
         "observations_path": str(args.observations),
         "surface": context["surface"],
         "environment": context["environment"],

@@ -84,6 +84,10 @@ def render_analysis_text(analysis, *, include_evidence: bool = True, surface=Non
     for note in (model.calibration.get("notes") or [])[:1]:
         add(f"    {note}")
     add("")
+    add(f"  Endpoint               : {model.endpoint}")
+    add(f"    applicable prior     : {model.applicable_prior}"
+        f"  ({'applicable' if model.prior_applicable else 'NOT applicable to this endpoint'})")
+    add("")
     add("  Branch capability")
     for name, capability in model.branch_capabilities.items():
         add(f"    {name:<26} {capability.get('state', 'unknown'):<12} {capability.get('method', '')}")

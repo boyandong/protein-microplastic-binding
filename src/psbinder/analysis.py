@@ -49,6 +49,7 @@ from .models import (
 )
 from .observations import Observation
 from .pipeline import analyse_structure, constants_from_config
+from .priors import declaration_for
 from .plastic import resolve_surface_charge
 from .protein_retrieval import retrieve
 from .rigor import Capability, Value, summarise_provenance, weakest_provenance
@@ -95,6 +96,12 @@ class ModelOnlyAssessment:
     warnings: list[str] = field(default_factory=list)
     provenance: dict = field(default_factory=dict)
     labels: list[str] = field(default_factory=list)
+    # Which endpoint this assessment is for, and which prior is declared applicable
+    # to that endpoint. An inapplicable prior is reported as such rather than being
+    # fed in as a zero-valued block.
+    endpoint: str = "direct_adsorption"
+    applicable_prior: str = "direct_contact"
+    prior_applicable: bool = True
     resolved_surface_charge_c_m2: float | None = None
     surface_charge_source: str = ""
     surface_charge_is_preset: bool = False
@@ -142,6 +149,9 @@ class ModelOnlyAssessment:
             "warnings": self.warnings,
             "provenance": self.provenance,
             "labels": self.labels,
+            "endpoint": self.endpoint,
+            "applicable_prior": self.applicable_prior,
+            "prior_applicable": self.prior_applicable,
             "resolved_surface_charge_c_m2": self.resolved_surface_charge_c_m2,
             "surface_charge_source": self.surface_charge_source,
             "surface_charge_is_preset": self.surface_charge_is_preset,
@@ -196,6 +206,7 @@ def model_only_predict(
     embedding_cache: EmbeddingCache | None = None,
     constants: dict[str, float] | None = None,
     calibrator: Calibrator | None = None,
+    endpoint: str = "direct_adsorption",
 ) -> ModelOnlyAssessment:
     """Branch A: the independent, model-only prediction.
 
@@ -321,7 +332,8 @@ def model_only_predict(
 
     # --- sequence branch (runs whenever the sequence is usable) -------------
     sequence_mechanism = build_sequence_prediction(
-        record.scored_sequence, ph, constants, structure_available=structure_branch_available
+        record.scored_sequence, ph, constants, structure_available=structure_branch_available,
+        endpoint=endpoint,
     )
 
     learned_input_mechanism = mechanism if structure_branch_available else sequence_mechanism
@@ -480,6 +492,9 @@ def model_only_predict(
         warnings=sorted(set(warnings + learned_input_mechanism.notes[:3])),
         provenance=provenance,
         labels=list(learned_input_mechanism.labels),
+        endpoint=endpoint,
+        applicable_prior=declaration_for(endpoint).prior,
+        prior_applicable=declaration_for(endpoint).applicable,
         resolved_surface_charge_c_m2=charge["value"],
         surface_charge_source=str(charge["source"]),
         surface_charge_is_preset=bool(charge.get("is_preset")),
@@ -501,6 +516,7 @@ def full_analysis(
     embedding_backend: str | None = None,
     embedding_cache: EmbeddingCache | None = None,
     constants: dict[str, float] | None = None,
+    endpoint: str = "direct_adsorption",
 ) -> FullAnalysis:
     """Run all three branches and compare them.
 
@@ -518,6 +534,7 @@ def full_analysis(
         embedding_backend=embedding_backend,
         embedding_cache=embedding_cache,
         constants=constants,
+        endpoint=endpoint,
     )
 
     identity = dict(evidence_bundle.identity) if evidence_bundle else {"accession": record.uniprot_id}

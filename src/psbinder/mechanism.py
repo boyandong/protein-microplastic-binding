@@ -473,6 +473,7 @@ def build_sequence_prediction(
     ph: float,
     constants: dict[str, float],
     structure_available: bool = False,
+    endpoint: str = "direct_adsorption",
 ) -> MechanismPrediction:
     """Structure-free contact propensity from sequence composition.
 
@@ -656,6 +657,50 @@ def build_sequence_prediction(
     prior_logit = 0.0
     prior_score = None
 
+    # Endpoint-specific prior declaration. If no prior is applicable to this
+    # endpoint, the branch says so and reports no propensity rather than silently
+    # emitting a number built from inapplicable physics.
+    from .priors import declaration_for, prior_terms
+
+    declaration = declaration_for(endpoint)
+    endpoint_terms: dict[str, float] = {}
+    endpoint_propensity: float | None = None
+    if declaration.applicable and declaration.prior != "none":
+        endpoint_terms, endpoint_propensity = prior_terms(endpoint, sequence, ph, constants)
+    if not declaration.applicable:
+        notes_extra = [
+            f"endpoint '{endpoint}': no prior is applicable ({declaration.prior}). The direct-contact "
+            "terms above are reported for transparency only and do not define a propensity for this "
+            "endpoint.",
+            f"reason: {declaration.rationale}",
+        ]
+        contributions.append(Contribution(
+            name="endpoint_prior_applicability",
+            value=0.0,
+            provenance="assumed",
+            source=f"prior '{declaration.prior}' declared inapplicable to endpoint '{endpoint}'",
+            notes=notes_extra,
+        ))
+    elif declaration.prior == "corona_competition":
+        contributions.append(Contribution(
+            name="endpoint_prior_terms",
+            value=0.0,
+            provenance="assumed",
+            source=(
+                "competitive-corona prior: size and bulk composition proxies. This is a placeholder for "
+                "a prior that cannot be built without source-fluid abundance data."
+            ),
+            index=endpoint_propensity,
+            notes=[
+                f"endpoint '{endpoint}' uses the corona prior, not the direct-contact prior",
+                "missing inputs: " + ", ".join(declaration.missing_inputs),
+            ],
+        ))
+        band_thresholds = constants.get("sequence_band_thresholds", [0.45, 0.70])
+        low, high = float(band_thresholds[0]), float(band_thresholds[1])
+        propensity_index = endpoint_propensity if endpoint_propensity is not None else propensity_index
+        band = "Weak" if propensity_index < low else ("Possible" if propensity_index < high else "Likely")
+
     notes = [
         "SEQUENCE-ONLY BRANCH: every contact term here is a proxy computed from residue composition and "
         "reference accessibilities, not from a measured exposed surface",
@@ -682,6 +727,7 @@ def build_sequence_prediction(
         confidence="Low",
         weakest_provenance="assumed",
         provenance_summary=summarise_provenance(list(values.values())),
-        labels=["sequence-only branch", f"ordinal band: {band}"],
+        labels=["sequence-only branch", f"ordinal band: {band}",
+                f"endpoint: {endpoint}", f"prior: {declaration.prior}"],
         notes=notes,
     )
