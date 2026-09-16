@@ -1,0 +1,121 @@
+{
+  "tool_version": "0.2.0",
+  "model_name": "protein_surface_environment_v2",
+  "model_version": "0.2.0",
+  "scope": "Three-branch evidence-aware assessment. The model-only prediction is independent of the experimental evidence and is never modified by it. Binding is never interpreted as removal.",
+  "created_at_utc": "2026-09-16T06:57:08.937500+00:00",
+  "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\inputs\\query_002.fasta",
+  "input_sha256": "b258257dd7bfd3bd8d85a8722c14e420ac1517dde9f3ed60bd98a3337866b464",
+  "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_v2.json",
+  "config_sha256": "fcb3852d9faa9e74cf5010d8cd1b28d60f6f76555eee209a09d5b37a944bc118",
+  "protein_count": 1,
+  "retrieval_enabled": true,
+  "evidence_enabled": true,
+  "observations_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\data\\published_observations.jsonl",
+  "surface": {
+    "label": "PS_unspecified",
+    "polymer": "PS",
+    "form": "film",
+    "functional_group": "none",
+    "particle_diameter_nm": null,
+    "contact_angle_deg": 90.0,
+    "zeta_potential_mv": null,
+    "charge_density_c_m2": -0.0015,
+    "charge_density_source": "literature preset 'PS|none|film'",
+    "charge_density_band": [
+      -0.005,
+      -0.0002
+    ],
+    "charge_density_note": "Unfunctionalised polystyrene: weak, batch-dependent negative charge arising mainly from hydroxide and ion adsorption rather than from covalently bound groups. The nominal value reproduces a typical measured zeta potential of roughly -40 mV after Grahame conversion at 1 mM. The real magnitude depends strongly on preparation (spin-coated film vs surfactant-free latex) and on ion-specific adsorption at hydrophobic surfaces, and it dominates the uncertainty of the V0.2 electrostatic term.",
+    "preset": "PS|none|film",
+    "preset_origin": "built-in literature preset",
+    "surface_potential_mv": -20.24594605896962,
+    "aged": null,
+    "supplier": "",
+    "missing": [
+      "surface charge density (or zeta potential, or titratable group density)"
+    ]
+  },
+  "environment": {
+    "ph": 4.8,
+    "ionic_strength_m": 0.001,
+    "ionic_strength_source": "supplied",
+    "ionic_strength_note": "",
+    "buffer": "unbuffered D2O",
+    "buffer_parsed": [],
+    "temperature_c": 25.0,
+    "debye_length_nm": 9.61370079831734,
+    "dielectric": 78.4,
+    "protein_concentration_mg_ml": 5.0,
+    "plastic_concentration_mg_ml": null,
+    "solution_volume_ml": 0.5,
+    "incubation_time_h": 18.0,
+    "available_surface_area_m2": 0.00036,
+    "available_surface_area_source": "supplied",
+    "available_surface_area_note": "",
+    "solvent": "D2O",
+    "missing": [],
+    "notes": [
+      "solvent is D2O: treated numerically as water for electrostatics (relative permittivity differs by well under 1%), but D2O isotope effects on pKa, protein stability and hydrophobic hydration are not modelled"
+    ]
+  },
+  "learned_branch": {
+    "state": "insufficient_data",
+    "backend": "structural",
+    "lambda_max": 2.0,
+    "training": {},
+    "notes": [
+      "no calibrated protein-on-plastic adsorption dataset is available in this repository",
+      "the learned branch is therefore untrained and contributes exactly zero",
+      "see docs/LEARNING_PLAN.md for the dataset requirements and split rules"
+    ]
+  },
+  "embedding_backends": {
+    "esm": {
+      "name": "embedding:esm",
+      "state": "unavailable",
+      "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ESM checkpoint)",
+      "detail": {
+        "description": "ESM-2 protein language model embeddings (frozen backbone)"
+      }
+    },
+    "prott5": {
+      "name": "embedding:prott5",
+      "state": "unavailable",
+      "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ProtT5 checkpoint)",
+      "detail": {
+        "description": "ProtT5 protein language model embeddings (frozen backbone)"
+      }
+    },
+    "structural": {
+      "name": "embedding:structural",
+      "state": "available",
+      "reason": "",
+      "detail": {
+        "description": "structure/sequence composition encoder built from coordinates and residue scales"
+      }
+    }
+  },
+  "observation_splits": {
+    "counts": {
+      "external": 2
+    },
+    "leakage_warnings": []
+  },
+  "coefficient_ledger_summary": {
+    "counts_by_provenance": {
+      "unknown": 1,
+      "assumed": 16,
+      "literature": 14,
+      "definition": 3
+    },
+    "warning": "no coefficient in this system has been fitted to a measured adsorption isotherm; every quantitative energy scale is either literature-derived or assumed"
+  },
+  "limitations": [
+    "No layer of this model is a calibrated binding probability.",
+    "intrinsic = protein-only contact potential; compatibility = match to one described plastic surface; condition = whether the protein can reach and occupy that surface.",
+    "A final adsorption call is only issued when all three layers are computable; otherwise the final rating is Unknown and the missing inputs are listed.",
+    "Surface charge density dominates the uncertainty of the electrostatic term; every preset carries a plausible band and the sensitivity of the answer to that band is reported by `psbinder validate`.",
+    "Binding is never interpreted as removal potential."
+  ]
+}

@@ -1,0 +1,3 @@
+experiment_id,protein_id,plastic_id,protein_concentration,protein_concentration_unit,plastic_concentration,plastic_concentration_unit,ph,ionic_strength,temperature_c,incubation_time_h,buffer,replicates,assay_method,batch_id,blinded,reference,binding_value,binding_unit,removal_value,removal_unit,aggregation_value,aggregation_unit,zeta_change_mv,particle_size_change,particle_size_change_unit,qualitative_label,variance,evidence_type,evidence_quality,curation_status,notes
+EXP001,candidate_001,PS_BATCH001,,,,,7.0,,25.0,1.0,,3,,BATCH001,1,,,,,,,,,,,unknown,,direct experiment,A,unreviewed,
+

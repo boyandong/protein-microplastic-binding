@@ -1,0 +1,378 @@
+{
+  "context": {
+    "surface": {
+      "label": "PS_unspecified",
+      "polymer": "PS",
+      "form": "film",
+      "functional_group": "none",
+      "particle_diameter_nm": null,
+      "contact_angle_deg": 90.0,
+      "zeta_potential_mv": null,
+      "charge_density_c_m2": -0.0015,
+      "charge_density_source": "literature preset 'PS|none|film'",
+      "charge_density_band": [
+        -0.005,
+        -0.0002
+      ],
+      "charge_density_note": "Unfunctionalised polystyrene: weak, batch-dependent negative charge arising mainly from hydroxide and ion adsorption rather than from covalently bound groups. The nominal value reproduces a typical measured zeta potential of roughly -40 mV after Grahame conversion at 1 mM. The real magnitude depends strongly on preparation (spin-coated film vs surfactant-free latex) and on ion-specific adsorption at hydrophobic surfaces, and it dominates the uncertainty of the V0.2 electrostatic term.",
+      "preset": "PS|none|film",
+      "preset_origin": "built-in literature preset",
+      "surface_potential_mv": -20.24594605896962,
+      "aged": null,
+      "supplier": "",
+      "missing": [
+        "surface charge density (or zeta potential, or titratable group density)"
+      ]
+    },
+    "environment": {
+      "ph": 4.8,
+      "ionic_strength_m": 0.001,
+      "ionic_strength_source": "supplied",
+      "ionic_strength_note": "",
+      "buffer": "unbuffered D2O",
+      "buffer_parsed": [],
+      "temperature_c": 25.0,
+      "debye_length_nm": 9.61370079831734,
+      "dielectric": 78.4,
+      "protein_concentration_mg_ml": 5.0,
+      "plastic_concentration_mg_ml": null,
+      "solution_volume_ml": 0.5,
+      "incubation_time_h": 18.0,
+      "available_surface_area_m2": 0.00036,
+      "available_surface_area_source": "supplied",
+      "available_surface_area_note": "",
+      "solvent": "D2O",
+      "missing": [],
+      "notes": [
+        "solvent is D2O: treated numerically as water for electrostatics (relative permittivity differs by well under 1%), but D2O isotope effects on pKa, protein stability and hydrophobic hydration are not modelled"
+      ]
+    }
+  },
+  "proteins": [
+    {
+      "protein_id": "query_002",
+      "rank": 1,
+      "layers": {
+        "intrinsic": {
+          "rating": "Low–Medium",
+          "index": 32.509634678919525,
+          "confidence": "Medium",
+          "components": {
+            "exposed_hydrophobic_fraction": 0.12123528150814597,
+            "aromatic_residue_exposure": 0.08333333333333333,
+            "polar_exposed_fraction_of_max": 0.3451823360786167,
+            "contact_area_sufficiency": 1.0,
+            "self_energy_penalty": 0.04184178289252234,
+            "exposed_hydrophobic_area_a2": 1163.3737613521687,
+            "exposed_aromatic_area_a2": 452.2757667129536,
+            "contact_area_a2": 317.26646440256144,
+            "total_asa_a2": 6513.018625485833
+          },
+          "notes": [
+            "1 of 12 aromatic residues are solvent exposed",
+            "9 of 51 hydrophobic residues are solvent exposed",
+            "largest apolar contact cluster: 317 A^2 (5 apolar clusters, 1 surface regions)",
+            "surface is moderately charged (net charge +10.07 at the stated pH)"
+          ]
+        },
+        "compatibility": {
+          "rating": "Very High",
+          "index": 93.25465805020701,
+          "confidence": "Low",
+          "components": {
+            "total_interaction_kt": -7.8794454732028445,
+            "hydrophobic_drive_kt": -6.345329288051229,
+            "electrostatic_min_kt": -1.5341161851516163,
+            "electrostatic_barrier_kt": 2.1548120934103183,
+            "dielectric_self_energy_kt": 1.9910795648290667,
+            "contact_area_a2": 317.26646440256144,
+            "surface_potential_mv": -20.24594605896962,
+            "debye_length_nm": 9.61370079831734
+          },
+          "notes": [
+            "surface charge from literature preset 'PS|none|film'",
+            "plausible surface-charge band: -0.005 to -0.0002 C/m2",
+            "net interaction energy: -7.88 kT (hydrophobic -6.35, electrostatic -1.53)",
+            "diffuse-layer potential -20.2 mV (negative surface)"
+          ]
+        },
+        "condition": {
+          "rating": "Very High",
+          "index": 95.31816996249078,
+          "confidence": "Low",
+          "components": {
+            "kinetic_access_index": 0.9085553524998281,
+            "surface_availability_index": 1.0,
+            "capacity_monolayers": 0.5760000000000001
+          },
+          "notes": [
+            "access: unfavourable self/ion terms 1.99 kT against a favourable drive of 7.88 kT",
+            "surface area 3.6 cm^2 from supplied; capacity ~1.13e+12 contact footprints"
+          ]
+        }
+      },
+      "final": {
+        "rating": "Low",
+        "index": 53.38504731041649,
+        "confidence": "High"
+      },
+      "missing_information": [],
+      "reasons": [
+        "retrieved experiment: no detectable lysozyme adsorption on the planar unfunctionalised PS film",
+        "1/12 aromatics and 9/51 hydrophobic residues are solvent exposed",
+        "hydrophobic contact -6.3 kT over 317 A^2; screened electrostatics -1.5 kT at Debye length 9.61 nm",
+        "surface potential -20.2 mV (literature preset 'PS|none|film')"
+      ],
+      "warnings": [
+        "2 curated observation(s) compared; 1 kept as candidate evidence on protein and surface agreement",
+        "THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME",
+        "plausible surface-charge band: -0.005 to -0.0002 C/m2"
+      ],
+      "metadata": {
+        "mode": "structure",
+        "structure_kind": "experimental",
+        "structure_identifier": "193L",
+        "structure_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\structures\\193L.pdb",
+        "structure_method": "X-RAY DIFFRACTION",
+        "structure_resolution_a": 1.33,
+        "structure_note": "THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME; chain A; retrieved evidence grade exact_experimental (5/5 stars); identity 100%, coverage 100%",
+        "evidence": {
+          "query_sequence_length": 129,
+          "identified_as": "P00698",
+          "identity_method": "uniprot name+organism search (sequence similarity endpoint unavailable)",
+          "identity_coverage": null,
+          "identity_similarity": null,
+          "structure_grade": "exact_experimental",
+          "structure_stars": 5,
+          "structure_identifier": "193L",
+          "structure_method": "X-RAY DIFFRACTION",
+          "structure_resolution_a": 1.33,
+          "structure_coverage": 1.0,
+          "structure_identity": 1.0,
+          "structure_homolog": "",
+          "structure_template_region": "",
+          "structure_alternatives": [
+            {
+              "identifier": "132L",
+              "grade": "homolog_experimental",
+              "coverage": 0.961,
+              "identity": 0.969,
+              "resolution_a": 1.8,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "193L",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.33,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "194L",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.4,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "1AKI",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.5,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "1AT6",
+              "grade": "exact_experimental",
+              "coverage": 0.992,
+              "identity": 0.992,
+              "resolution_a": 1.8,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "1AZF",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.8,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "1B0D",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.84,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "1B2K",
+              "grade": "exact_experimental",
+              "coverage": 1.0,
+              "identity": 1.0,
+              "resolution_a": 1.6,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            }
+          ],
+          "structure_notes": [
+            "THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME"
+          ],
+          "very_low_confidence_residues": 0,
+          "experiment_count": 1,
+          "direct_experiment": "obs_lysozyme_plainPS_film_pD4.8",
+          "missing": [],
+          "sources": [
+            {
+              "kind": "rcsb",
+              "identifier": "193L",
+              "url": "https://www.rcsb.org/fasta/entry/193L",
+              "from_cache": true
+            },
+            {
+              "kind": "uniprot",
+              "identifier": "name search",
+              "url": "https://rest.uniprot.org/uniprotkb/search?query=%28%28protein_name%3A%22LYSOZYME%22%29%20AND%20organism_name%3A%22Gallus%20gallus%22%29&fields=accession%2Cid%2Cprotein_name%2Corganism_name%2Cgene_names%2Clength%2Cxref_pdb%2Cxref_alphafolddb%2Cprotein_families&format=tsv&size=5",
+              "from_cache": true
+            }
+          ],
+          "offline": false,
+          "material": {
+            "polymer": "PS",
+            "repeat_unit": "C8H8",
+            "aromatic": true,
+            "polar": false,
+            "notes": [
+              "Polystyrene: aromatic pendant ring, fully apolar backbone and side chain.",
+              "conditional surface properties (zeta potential, oxidation, particle size, functionalisation) are not substituted from a database average; they are reported as missing until the user supplies them"
+            ]
+          }
+        },
+        "direct_experiment_override": {
+          "observation_id": "obs_lysozyme_plainPS_film_pD4.8",
+          "outcome_label": "non_adsorbing",
+          "outcome_detail": "no detectable lysozyme adsorption on the planar unfunctionalised PS film",
+          "protein_match": "exact",
+          "surface_match": "exact",
+          "condition_match": "exact",
+          "source": "primary experimental report supplied with the project brief",
+          "source_url": ""
+        },
+        "ph_assumed": false,
+        "ionic_strength_source": "supplied",
+        "ionic_strength_components": [],
+        "surface_charge_source": "literature preset 'PS|none|film'",
+        "surface_charge_band": [
+          -0.005,
+          -0.0002
+        ],
+        "surface_preset": "PS|none|film",
+        "final_layer_notes": [
+          "final index combines intrinsic 32.5, compatibility 93.3 and condition 95.3 (uncalibrated ordinal combination, not a probability)",
+          "DIRECT EXPERIMENTAL EVIDENCE retrieved and closely matched; the mechanistic model is reported as supporting information only"
+        ]
+      },
+      "interaction": {
+        "debye_length_nm": 9.61370079831734,
+        "surface_potential_mv": -20.24594605896962,
+        "surface_potential_source": "literature preset 'PS|none|film'",
+        "hydrophobic_drive_kt": -6.345329288051229,
+        "electrostatic_min_kt": -1.5341161851516163,
+        "electrostatic_barrier_kt": 2.1548120934103183,
+        "dielectric_self_energy_kt": 1.9910795648290667,
+        "total_interaction_kt": -7.8794454732028445,
+        "contact_area_a2": 317.26646440256144,
+        "best_separation_nm": 0.2,
+        "notes": [
+          "surface charge from literature preset 'PS|none|film'",
+          "plausible surface-charge band: -0.005 to -0.0002 C/m2"
+        ]
+      },
+      "access": {
+        "kinetic_access_index": 0.9085553524998281,
+        "surface_availability_index": 1.0,
+        "blocking_factors": [],
+        "predicted_surface_excess_mg_m2": 0.5760000000000001,
+        "predicted_depletion_fraction": 0.28800000000000003,
+        "notes": [
+          "access: unfavourable self/ion terms 1.99 kT against a favourable drive of 7.88 kT",
+          "surface area 3.6 cm^2 from supplied; capacity ~1.13e+12 contact footprints"
+        ]
+      },
+      "top_contact_clusters": [
+        {
+          "patch_id": 3,
+          "residues": "WL",
+          "sequence_positions": [
+            62,
+            75
+          ],
+          "hydrophobic_area_a2": 190.48715138948305,
+          "aromatic_area_a2": 126.77931301307841,
+          "contact_score": 1.6655530942024366
+        },
+        {
+          "patch_id": 2,
+          "residues": "CAL",
+          "sequence_positions": [
+            6,
+            10,
+            129
+          ],
+          "hydrophobic_area_a2": 180.6771868511866,
+          "aromatic_area_a2": 0,
+          "contact_score": 1.0
+        },
+        {
+          "patch_id": 4,
+          "residues": "AV",
+          "sequence_positions": [
+            107,
+            109
+          ],
+          "hydrophobic_area_a2": 136.77621597336199,
+          "aromatic_area_a2": 0,
+          "contact_score": 1.0
+        },
+        {
+          "patch_id": 1,
+          "residues": "V",
+          "sequence_positions": [
+            2
+          ],
+          "hydrophobic_area_a2": 100.26653842713054,
+          "aromatic_area_a2": 0,
+          "contact_score": 1.0
+        },
+        {
+          "patch_id": 5,
+          "residues": "A",
+          "sequence_positions": [
+            122
+          ],
+          "hydrophobic_area_a2": 32.6679741402399,
+          "aromatic_area_a2": 0,
+          "contact_score": 1.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moringa-ps-binder"
+version = "0.2.0"
+description = "Retrieval-first protein x plastic surface x environment adsorption-potential system"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+psbinder = "psbinder.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

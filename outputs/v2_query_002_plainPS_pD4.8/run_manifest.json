@@ -1,0 +1,97 @@
+{
+  "tool_version": "0.1.0",
+  "model_name": "protein_surface_environment_v2",
+  "model_version": "0.2.0",
+  "scope": "Four-layer adsorption-potential assessment. Not a binding probability, not a removal prediction.",
+  "created_at_utc": "2026-09-16T06:17:42.646115+00:00",
+  "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\inputs\\query_002.fasta",
+  "input_sha256": "b258257dd7bfd3bd8d85a8722c14e420ac1517dde9f3ed60bd98a3337866b464",
+  "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_v2.json",
+  "config_sha256": "fcb3852d9faa9e74cf5010d8cd1b28d60f6f76555eee209a09d5b37a944bc118",
+  "protein_count": 1,
+  "surface": {
+    "label": "PS_unspecified",
+    "polymer": "PS",
+    "form": "film",
+    "functional_group": "none",
+    "particle_diameter_nm": null,
+    "contact_angle_deg": 90.0,
+    "zeta_potential_mv": null,
+    "charge_density_c_m2": -0.0015,
+    "charge_density_source": "literature preset 'PS|none|film'",
+    "charge_density_band": [
+      -0.005,
+      -0.0002
+    ],
+    "charge_density_note": "Unfunctionalised polystyrene: weak, batch-dependent negative charge arising mainly from hydroxide and ion adsorption rather than from covalently bound groups. The nominal value reproduces a typical measured zeta potential of roughly -40 mV after Grahame conversion at 1 mM. The real magnitude depends strongly on preparation (spin-coated film vs surfactant-free latex) and on ion-specific adsorption at hydrophobic surfaces, and it dominates the uncertainty of the V0.2 electrostatic term.",
+    "preset": "PS|none|film",
+    "preset_origin": "built-in literature preset",
+    "surface_potential_mv": -20.24594605896962,
+    "aged": null,
+    "supplier": "",
+    "missing": [
+      "surface charge density (or zeta potential, or titratable group density)"
+    ]
+  },
+  "environment": {
+    "ph": 4.8,
+    "ionic_strength_m": 0.001,
+    "ionic_strength_source": "supplied",
+    "ionic_strength_note": "",
+    "buffer": "unbuffered D2O",
+    "buffer_parsed": [],
+    "temperature_c": 25.0,
+    "debye_length_nm": 9.61370079831734,
+    "dielectric": 78.4,
+    "protein_concentration_mg_ml": 5.0,
+    "plastic_concentration_mg_ml": null,
+    "solution_volume_ml": 0.5,
+    "incubation_time_h": 18.0,
+    "available_surface_area_m2": 0.00036,
+    "available_surface_area_source": "supplied",
+    "available_surface_area_note": "",
+    "solvent": "D2O",
+    "missing": [],
+    "notes": [
+      "solvent is D2O: treated numerically as water for electrostatics (relative permittivity differs by well under 1%), but D2O isotope effects on pKa, protein stability and hydrophobic hydration are not modelled"
+    ]
+  },
+  "constants": {
+    "dielectric_water": 78.4,
+    "hydrophobic_kt_per_a2": 0.02,
+    "contact_area_sufficiency_a2": 300.0,
+    "self_penalty_normaliser_kt": 12.0,
+    "compatibility_midpoint_kt": 0.0,
+    "compatibility_slope_kt": 3.0,
+    "access_midpoint_kt": 1.0,
+    "access_slope_kt": 3.0,
+    "access_blocking_threshold": 0.35,
+    "monolayer_surface_excess_mg_m2": 2.0,
+    "min_footprints_for_detectable_coverage": 1.0,
+    "intrinsic_weight_hydrophobic": 0.4,
+    "intrinsic_weight_aromatic": 0.2,
+    "intrinsic_weight_hbond": 0.15,
+    "intrinsic_weight_contact_area": 0.25,
+    "peptide_max_length": 50,
+    "peptide_window_sizes": [
+      9,
+      15,
+      21,
+      31
+    ]
+  },
+  "limitations": [
+    "No layer of this model is a calibrated binding probability.",
+    "intrinsic = protein-only contact potential; compatibility = match to one described plastic surface; condition = whether the protein can reach and occupy that surface.",
+    "A final adsorption call is only issued when all three layers are computable; otherwise the final rating is Unknown and the missing inputs are listed.",
+    "Surface charge density dominates the uncertainty of the electrostatic term; every preset carries a plausible band and the sensitivity of the answer to that band is reported by `psbinder validate`.",
+    "Binding is never interpreted as removal potential."
+  ],
+  "structures_directory": "C:\\Users\\董伯言\\Desktop\\AI moringa\\structures",
+  "retrieval_enabled": true,
+  "offline": false,
+  "refresh": false,
+  "observations_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\data\\published_observations.jsonl",
+  "cache_directory": "C:\\Users\\董伯言\\Desktop\\AI moringa\\cache\\http",
+  "sequence_fallback_allowed": false
+}

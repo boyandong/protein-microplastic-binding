@@ -1,0 +1,96 @@
+# Evidence-aware adsorption assessment
+
+> Three branches are reported separately and are never merged: the model-only prediction, the
+> experimental evidence, and the comparison between them.
+
+==============================================================================
+PROTEIN query_002
+==============================================================================
+
+MODEL-ONLY ASSESSMENT  [predicted]
+  Binding           : Very High
+  Confidence        : Low
+  Limiting factor   : domain
+  Model-only p      : 0.848
+
+  Known-mechanism prediction  [inferred]
+    aliphatic_contact                   -1.274 kT   [literature] favours adsorption
+    aromatic_contact                    -3.803 kT   [literature] favours adsorption
+    aromatic_anchoring                       0 kT   [assumed] neutral
+    hydrogen_bond_potential             -1.188 kT   [assumed] favours adsorption
+    electrostatic_interaction           -1.534 kT   [literature] favours adsorption
+    charge_complementarity                  -0 kT   [assumed] neutral
+    interfacial_dielectric               0.641 kT   [assumed] opposes adsorption
+    reduced_screening_self_energy        1.991 kT   [assumed] opposes adsorption
+    TOTAL                               -5.168 kT
+    prior logit 1.723, prior probability 0.848
+    weakest coefficient provenance: assumed
+
+  Deep-model correction
+    state            : insufficient_data
+    backend          : structural
+    residual (logit) : 0  (bounded by lambda_max = 2)
+    note             : the learned branch is implemented but deliberately untrained because there is no calibrated adsorption dataset; it contributes exactly zero and the system reports the prior alone
+
+  Final model-only prediction : 0.848  -> Very High
+
+PROTEIN EVIDENCE
+  Exact identity      : P00698
+  Identity method     : uniprot name+organism search (sequence similarity endpoint unavailable)  [retrieved]
+  Structure source    : 193L (X-RAY DIFFRACTION)  [retrieved]
+  Structure grade     : exact_experimental (5/5 stars)  identity 1, coverage 1
+  Homolog evidence    : 132L (homolog_experimental, id 0.97, cov 0.96); 193L (exact_experimental, id 1, cov 1); 194L (exact_experimental, id 1, cov 1); 1AKI (exact_experimental, id 1, cov 1)
+
+PLASTIC / SURFACE
+  Polymer             : PS  [measured]
+  Surface chemistry   : none  [measured]
+  Surface form        : film
+  Particle size       : Unknown
+  Contact angle       : 90 deg
+  Surface charge      : -0.0015 C/m2  [retrieved]
+    source            : literature preset 'PS|none|film'
+    is a preset       : yes   (a preset is a literature value for a reference material, not a measurement of this sample)
+    diffuse-layer potential: -20.246 mV  [inferred]
+    Debye length      : 9.614 nm  [inferred]
+
+ENVIRONMENT
+  pH                  : 4.8  [measured]
+  Ionic strength      : 0.001 M
+  Temperature         : 25 C
+  Protein conc.       : 5 mg/mL  [measured]
+  Plastic conc.       : Unknown
+  Incubation time     : 18 h
+  Missing variables   : none
+
+EXPERIMENTAL EVIDENCE  [measured, retrieved from the literature]
+  Study 1: obs_lysozyme_plainPS_film_pD4.8
+    result          : binding=non_adsorbing [qualitative]
+    condition match : protein=exact, surface=exact, condition=exact
+    evidence quality: 0.5  review_status=unreviewed  split=external
+    quality caveats : is a numeric value reported?; are pH, ionic strength, concentrations and time stated?
+    source          : primary experimental report supplied with the project brief
+  Study 2: obs_lysozyme_sulfatePS_particle_pH7
+    result          : binding=strong [percentage_bound]
+    condition match : protein=exact, surface=mismatch, condition=mismatch
+    evidence quality: 0.5  review_status=unreviewed  split=external
+    quality caveats : is a numeric value reported?; are pH, ionic strength, concentrations and time stated?
+    source          : primary experimental report supplied with the project brief
+
+MODEL <-> EVIDENCE COMPARISON
+  Agreement           : disagree
+  Detail              : model says Very High, closest study reports non_adsorbing (ordinal gap 5.5)
+  Possible disagreement drivers:
+    1. [assay endpoint] 'no detectable adsorption' is a statement about the detection limit of a method, not necessarily about zero adsorption; a planar film offers little surface area and a small adsorbed amount can be invisible
+    2. [evidence quality] the study reports limited controls, replicates or condition detail, which weakens it as a reference point without implying it is wrong
+    3. [protein to surface-area ratio] the amount of surface offered per unit protein is a first-order control on how much can adsorb, and it is not known precisely here
+    4. [curation status] the recorded conditions have not been checked against the primary source, so a transcription difference cannot be excluded
+  Could not be checked : particle size; plastic concentration
+
+FINAL SYNTHESIS
+  Model-only assessment      : Very High (confidence Low)
+  Evidence-informed assessment: Unresolved
+  Basis                      : model-only prediction (Very High) and the closest study (non_adsorbing) disagree by 5.5 ordinal units; neither is privileged, and the drivers above are the candidate explanations to test
+  Main uncertainty           : the source of the model/evidence disagreement: surface chemistry, ionic strength, detection limit and curation status are all unresolved
+  Most informative next experiment: vary one axis at a time against the same protein and the same plastic chemistry: an ionic-strength titration at fixed surface chemistry separates a surface-charge effect from a salt-screening effect, and it is the cheapest test that can discriminate between the candidate drivers
+
+  The model-only assessment above is an independent prediction and is not modified by the experimental evidence. The evidence-informed assessment is a separate judgement that takes both into account.

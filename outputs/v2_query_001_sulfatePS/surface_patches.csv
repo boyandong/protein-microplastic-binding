@@ -1,0 +1,3 @@
+﻿protein_id,patch_kind,patch_id,sequence_positions,residues,n_residues,total_accessible_area_a2,hydrophobic_area_a2,aromatic_area_a2,contact_score,positive_charge,negative_charge
+query_001,apolar contact cluster,1,1-39,LAYVIAICLM,10,775.9,708.9,66.9,1.0,0.91,-0.05
+query_001,surface region,1,1-40,LRQAQSQQQGQGPQQGHYRVRIAICNLQPMR,31,3194.2,708.9,66.9,0.243,4.0,-0.05

@@ -1,0 +1,773 @@
+{
+  "context": {
+    "surface": {
+      "label": "PS_unspecified",
+      "polymer": "PS",
+      "form": "particle",
+      "functional_group": "sulfate",
+      "particle_diameter_nm": 100.0,
+      "contact_angle_deg": null,
+      "zeta_potential_mv": null,
+      "charge_density_c_m2": -0.005,
+      "charge_density_source": "literature preset 'PS|sulfate|particle'",
+      "charge_density_band": [
+        -0.01,
+        -0.0015
+      ],
+      "charge_density_note": "Sulfate-terminated PS latex: strong-acid groups, essentially fully ionised above pH 3, so the charge density is pH-independent. Nominal value corresponds to roughly 0.03 sulfate groups per nm2, in the range quoted for commercial sulfate latices, and reproduces a typical measured zeta potential of about -70 mV at 1 mM. About three times the charge density of a plain PS surface.",
+      "preset": "PS|sulfate|particle",
+      "preset_origin": "built-in literature preset",
+      "surface_potential_mv": -21.283743056886998,
+      "aged": null,
+      "supplier": "",
+      "missing": [
+        "surface charge density (or zeta potential, or titratable group density)",
+        "water contact angle"
+      ]
+    },
+    "environment": {
+      "ph": 7.0,
+      "ionic_strength_m": 0.01,
+      "ionic_strength_source": "supplied",
+      "ionic_strength_note": "",
+      "buffer": "10 mM phosphate",
+      "buffer_parsed": [],
+      "temperature_c": 25.0,
+      "debye_length_nm": 3.0401191266061844,
+      "dielectric": 78.4,
+      "protein_concentration_mg_ml": 0.1,
+      "plastic_concentration_mg_ml": 0.1,
+      "solution_volume_ml": 1.0,
+      "incubation_time_h": 18.0,
+      "available_surface_area_m2": 5.714285714285715e-06,
+      "available_surface_area_source": "geometric sphere area from the supplied particle diameter",
+      "available_surface_area_note": "0.1 mg plastic, 57.14 m2/g",
+      "solvent": "water",
+      "missing": [],
+      "notes": []
+    },
+    "embedding_backends": {
+      "esm": {
+        "name": "embedding:esm",
+        "state": "unavailable",
+        "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ESM checkpoint)",
+        "detail": {
+          "description": "ESM-2 protein language model embeddings (frozen backbone)"
+        }
+      },
+      "prott5": {
+        "name": "embedding:prott5",
+        "state": "unavailable",
+        "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ProtT5 checkpoint)",
+        "detail": {
+          "description": "ProtT5 protein language model embeddings (frozen backbone)"
+        }
+      },
+      "structural": {
+        "name": "embedding:structural",
+        "state": "available",
+        "reason": "",
+        "detail": {
+          "description": "structure/sequence composition encoder built from coordinates and residue scales"
+        }
+      }
+    },
+    "learned_branch": {
+      "state": "insufficient_data",
+      "backend": "structural",
+      "lambda_max": 2.0,
+      "training": {},
+      "notes": [
+        "no calibrated protein-on-plastic adsorption dataset is available in this repository",
+        "the learned branch is therefore untrained and contributes exactly zero",
+        "see docs/LEARNING_PLAN.md for the dataset requirements and split rules"
+      ]
+    },
+    "observation_splits": {
+      "counts": {
+        "external": 2
+      },
+      "leakage_warnings": []
+    }
+  },
+  "proteins": [
+    {
+      "model_only_assessment": {
+        "protein_id": "query_002",
+        "rating": "Very High",
+        "confidence": "Low",
+        "final_probability": 0.9056450901680521,
+        "final_logit": 2.2615841876343166,
+        "mechanism": {
+          "total_kt": -6.78475256290295,
+          "prior_logit": 2.2615841876343166,
+          "prior_probability": 0.9056450901680521,
+          "rating": "Very High",
+          "confidence": "Low",
+          "weakest_provenance": "assumed",
+          "provenance_summary": {
+            "assumed": [
+              "contact_area_sufficiency_a2",
+              "hbond_kt_per_a2",
+              "interface_screening_ratio",
+              "interfacial_penalty_damping",
+              "prior_midpoint_kt",
+              "prior_slope_kt",
+              "self_penalty_normaliser_kt"
+            ],
+            "literature": [
+              "aromatic_kt_per_a2",
+              "hydrophobic_kt_per_a2"
+            ]
+          },
+          "contributions": [
+            {
+              "name": "aliphatic_contact",
+              "value": -1.2741567675280927,
+              "unit": "kT",
+              "index": null,
+              "provenance": "literature",
+              "source": "macroscopic hydrophobic free-energy scale of roughly 20-50 mJ/m^2 converted to kT/A^2; a range from physical chemistry, not a fit to adsorption data",
+              "coefficient": 0.02,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "64 A^2 of exposed aliphatic contact area"
+              ]
+            },
+            {
+              "name": "aromatic_contact",
+              "value": -3.8033793903923523,
+              "unit": "kT",
+              "index": null,
+              "provenance": "literature",
+              "source": "aromatic residues are enriched at polystyrene-binding interfaces in peptide-binding datasets, so the per-area rate is set above the aliphatic rate (1.5x). The size of that preference is a hypothesis.",
+              "coefficient": 0.03,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "127 A^2 of exposed aromatic contact area"
+              ]
+            },
+            {
+              "name": "aromatic_anchoring",
+              "value": 0.0,
+              "unit": "kT",
+              "index": 0.6338965650653919,
+              "provenance": "assumed",
+              "source": "the aromatic rate above the aliphatic rate, times the aromatic contact area; the size of that preference is a hypothesis",
+              "coefficient": 0.009999999999999998,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "neutral",
+              "notes": [
+                "1.27 kT of the aromatic_contact term is attributable to the aromatic preference over aliphatic contact",
+                "reported for interpretation only and NOT added to the total"
+              ]
+            },
+            {
+              "name": "hydrogen_bond_potential",
+              "value": -1.1881354804884985,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "polar contact contribution on a hydrophobic surface; chosen small because polar groups are largely desolvated at a polystyrene interface and burying a charged group there is unfavourable. No independent constraint.",
+              "coefficient": 0.008,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "149 A^2 of exposed polar area in the contact patch"
+              ]
+            },
+            {
+              "name": "electrostatic_interaction",
+              "value": -2.319876906623108,
+              "unit": "kT",
+              "index": null,
+              "provenance": "literature",
+              "source": "linearised Poisson-Boltzmann (Debye-Huckel) between a charged body and a diffuse layer; mean-field, no charge regulation",
+              "coefficient": null,
+              "coefficient_unit": "",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "net charge +7.62, diffuse-layer potential -21.3 mV, Debye length 3.04 nm",
+                "mean-field theory is weakest for a highly charged protein at low ionic strength, which is exactly the regime of the plain-PS low-salt diagnostic case"
+              ]
+            },
+            {
+              "name": "charge_complementarity",
+              "value": -0.0,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "counterion release from oppositely charged surface groups, Bjerrum formulation; the prefactor is a model choice",
+              "coefficient": null,
+              "coefficient_unit": "",
+              "signed_label": "neutral",
+              "notes": [
+                "0.00 opposite charges in the contact patch"
+              ]
+            },
+            {
+              "name": "interfacial_dielectric",
+              "value": 0.6606310129798788,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "discrete-point Born models overestimate the interfacial penalty; damping is a correction factor with no independent calibration",
+              "coefficient": 0.35,
+              "coefficient_unit": "dimensionless damping",
+              "signed_label": "opposes adsorption",
+              "notes": [
+                "cost of moving the protein's charge distribution next to a low-permittivity surface"
+              ]
+            },
+            {
+              "name": "reduced_screening_self_energy",
+              "value": 1.140164969149222,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "reduced screening of the protein ion cloud at the interface; chosen to give a 1-3 kT penalty for a protein like lysozyme, and the single most in need of independent constraint",
+              "coefficient": 2.25,
+              "coefficient_unit": "dimensionless volume ratio",
+              "signed_label": "opposes adsorption",
+              "notes": [
+                "net charge squared drives this term; at 3.04 nm Debye length the ion cloud is weakly confined"
+              ]
+            }
+          ],
+          "labels": [
+            "surface accessibility depends on a 3.04 nm Debye length at I = 0.01 M"
+          ],
+          "notes": [
+            "structural evidence grade is exact_experimental; the mechanism branch uses those coordinates, so its exposure terms inherit that grade while its coefficients do not",
+            "weakest coefficient provenance in this branch: assumed; no coefficient in this branch has been fitted to a measured isotherm",
+            "aromatic_contact already contains aromatic_anchoring; the two are listed separately for interpretation and must not be summed twice"
+          ]
+        },
+        "learned": {
+          "state": "insufficient_data",
+          "residual_logit": 0.0,
+          "lambda_max": 2.0,
+          "backend": "structural",
+          "capability": {
+            "name": "embedding:structural",
+            "state": "available",
+            "reason": "",
+            "detail": {
+              "description": "structure/sequence composition encoder built from coordinates and residue scales"
+            }
+          },
+          "embedding_info": {
+            "cache": {
+              "directory": "C:\\Users\\董伯言\\Desktop\\AI moringa\\cache\\embeddings",
+              "enabled": true,
+              "hits": 1,
+              "misses": 0,
+              "files_written": 0
+            },
+            "from_cache": true,
+            "key": "563a4c86af7a4b9df87b202872d405dd"
+          },
+          "context_names": [
+            "is_PS",
+            "is_PE",
+            "is_PET",
+            "is_PMMA",
+            "is_PVC",
+            "is_PP",
+            "group_none",
+            "group_sulfate",
+            "group_carboxyl",
+            "group_amine",
+            "group_hydroxyl",
+            "group_unknown",
+            "form_film",
+            "form_particle",
+            "form_unknown",
+            "ph",
+            "ph__missing",
+            "ionic_strength_m",
+            "ionic_strength_m__missing",
+            "debye_length_nm",
+            "debye_length_nm__missing",
+            "temperature_c",
+            "temperature_c__missing",
+            "protein_concentration_mg_ml",
+            "protein_concentration_mg_ml__missing",
+            "plastic_concentration_mg_ml",
+            "plastic_concentration_mg_ml__missing",
+            "incubation_time_h",
+            "incubation_time_h__missing",
+            "log10_ionic_strength",
+            "log10_ionic_strength__missing",
+            "contact_angle_deg",
+            "contact_angle_deg__missing",
+            "particle_diameter_nm",
+            "particle_diameter_nm__missing",
+            "surface_charge_density_c_m2",
+            "surface_charge_density_c_m2__missing",
+            "aged",
+            "aged__missing",
+            "protein_to_plastic_mass_ratio__log10"
+          ],
+          "context_missing": [
+            "contact_angle_deg",
+            "aged"
+          ],
+          "uncertainty_logit": null,
+          "notes": [
+            "the learned branch is implemented but deliberately untrained because there is no calibrated adsorption dataset; it contributes exactly zero and the system reports the prior alone"
+          ]
+        },
+        "fusion": {
+          "mechanistic_expected": 0.9056450901680521,
+          "learned_correction_logit": 0.0,
+          "learned_branch_state": "insufficient_data",
+          "final_model_only": 0.9056450901680521,
+          "note": "the learned correction is added to the prior in logit space and is bounded; when the learned branch is untrained it is exactly zero and the final prediction equals the prior"
+        },
+        "uncertainty": {
+          "confidence": "Low",
+          "limiting_factor": "domain",
+          "components": [
+            {
+              "name": "model",
+              "score": 0.3,
+              "reason": "learned branch did not contribute (state: insufficient_data); the prior is uncalibrated and its weakest coefficient provenance is 'assumed'",
+              "detail": {
+                "learned_state": "insufficient_data",
+                "weakest_provenance": "assumed"
+              }
+            },
+            {
+              "name": "evidence",
+              "score": 0.7124999999999999,
+              "reason": "structure evidence grade 'exact_experimental' (5/5 stars) at 100% coverage; surface charge is assumed",
+              "detail": {
+                "structure_grade": "exact_experimental",
+                "structure_stars": 5,
+                "coverage": 1.0,
+                "surface_charge_provenance": "assumed",
+                "charge_band_c_m2": [
+                  -0.01,
+                  -0.0015
+                ]
+              }
+            },
+            {
+              "name": "domain",
+              "score": 0.0,
+              "reason": "there is no trained model population yet, so every query is out of domain by definition; this becomes a real distance measure once a training set exists",
+              "detail": {
+                "training_present": false
+              }
+            },
+            {
+              "name": "completeness",
+              "score": 0.7111111111111111,
+              "reason": "1 required input(s) missing; context fields unavailable: aged, contact_angle_deg",
+              "detail": {
+                "missing": [
+                  "plastic water contact angle"
+                ],
+                "context_missing": [
+                  "aged",
+                  "contact_angle_deg"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            "the plastic surface charge is a literature preset rather than a measurement of the user's material, which limits the evidence quality",
+            "a required input is missing, so confidence is capped at Low"
+          ]
+        },
+        "structure_grade": "exact_experimental",
+        "structure_stars": 5,
+        "missing_information": [
+          "plastic water contact angle"
+        ],
+        "warnings": [
+          "THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME",
+          "structural evidence grade is exact_experimental; the mechanism branch uses those coordinates, so its exposure terms inherit that grade while its coefficients do not",
+          "weakest coefficient provenance in this branch: assumed; no coefficient in this branch has been fitted to a measured isotherm"
+        ],
+        "provenance": {
+          "weakest_coefficient_provenance": "assumed",
+          "provenance_by_value": {
+            "literature": [
+              "surface_charge_density"
+            ],
+            "measured": [
+              "protein_radius"
+            ]
+          },
+          "coefficients": {
+            "assumed": [
+              "contact_area_sufficiency_a2",
+              "hbond_kt_per_a2",
+              "interface_screening_ratio",
+              "interfacial_penalty_damping",
+              "prior_midpoint_kt",
+              "prior_slope_kt",
+              "self_penalty_normaliser_kt"
+            ],
+            "literature": [
+              "aromatic_kt_per_a2",
+              "hydrophobic_kt_per_a2"
+            ]
+          },
+          "surface_charge_source": "literature preset 'PS|sulfate|particle'",
+          "structure_grade": "exact_experimental",
+          "structure_stars": 5
+        },
+        "labels": [
+          "surface accessibility depends on a 3.04 nm Debye length at I = 0.01 M"
+        ],
+        "resolved_surface_charge_c_m2": -0.005,
+        "surface_charge_source": "literature preset 'PS|sulfate|particle'",
+        "surface_charge_is_preset": true,
+        "surface_charge_provenance": "literature",
+        "debye_length_nm": 3.0401191266061844,
+        "surface_potential_mv": -21.283743056886998
+      },
+      "experimental_evidence": [
+        {
+          "observation_id": "obs_lysozyme_sulfatePS_particle_pH7",
+          "citation": "primary experimental report supplied with the project brief",
+          "source_url": "",
+          "split": "external",
+          "review_status": "unreviewed",
+          "protein": {
+            "accession": "P00698",
+            "label": "Hen egg-white lysozyme"
+          },
+          "surface": {
+            "polymer": "PS",
+            "functional_group": "sulfate",
+            "form": "particle",
+            "particle_diameter_nm": null
+          },
+          "conditions": {
+            "ph": 7.0,
+            "ionic_strength_m": 0.01,
+            "ionic_strength_note": "10 mM phosphate buffer",
+            "temperature_c": 25.0,
+            "protein_concentration_mg_ml": 0.1,
+            "plastic_concentration_mg_ml": null,
+            "incubation_time_h": null,
+            "solvent": "water"
+          },
+          "matches": {
+            "protein": "exact",
+            "surface": "exact",
+            "condition": "exact",
+            "detail": {
+              "protein": "accession P00698",
+              "surface": "PS/sulfate/particle",
+              "condition": "dpH 0.00; I ratio 1.0x; dT 0 C"
+            }
+          },
+          "targets": [
+            {
+              "kind": "binding",
+              "measurement_type": "percentage_bound",
+              "qualitative_label": "strong",
+              "value": null,
+              "unit": "",
+              "uncertainty": null,
+              "detail": "lysozyme bound almost completely to the sulfate-terminated PS particles"
+            }
+          ],
+          "quality": {
+            "direct_measurement": true,
+            "quantitative": false,
+            "controls_reported": null,
+            "replicates_reported": null,
+            "assay_described": null,
+            "conditions_complete": false,
+            "raw_data_available": null,
+            "independently_replicated": null,
+            "score": 0.5,
+            "gaps": [
+              "are controls described?",
+              "are replicates or error estimates reported?",
+              "is the assay method named?",
+              "is raw data available?",
+              "has another study reported the same system?"
+            ],
+            "failed": [
+              "is a numeric value reported?",
+              "are pH, ionic strength, concentrations and time stated?"
+            ],
+            "notes": [
+              "the reported endpoint is a percentage bound rather than an adsorbed amount, so it is not directly comparable to a surface excess"
+            ]
+          },
+          "notes": [
+            "endpoint is binding only; removal is not reported and must stay Unknown"
+          ]
+        },
+        {
+          "observation_id": "obs_lysozyme_plainPS_film_pD4.8",
+          "citation": "primary experimental report supplied with the project brief",
+          "source_url": "",
+          "split": "external",
+          "review_status": "unreviewed",
+          "protein": {
+            "accession": "P00698",
+            "label": "Hen egg-white lysozyme"
+          },
+          "surface": {
+            "polymer": "PS",
+            "functional_group": "none",
+            "form": "film",
+            "particle_diameter_nm": null
+          },
+          "conditions": {
+            "ph": 4.8,
+            "ph_note": "reported as pD 4.8 in D2O",
+            "ionic_strength_m": 0.001,
+            "ionic_strength_note": "reported as very low; the numeric value is an estimate, not a measurement",
+            "temperature_c": 25.0,
+            "protein_concentration_mg_ml": 5.0,
+            "plastic_concentration_mg_ml": null,
+            "incubation_time_h": 18.0,
+            "solvent": "D2O"
+          },
+          "matches": {
+            "protein": "exact",
+            "surface": "mismatch",
+            "condition": "mismatch",
+            "detail": {
+              "protein": "accession P00698",
+              "surface": "functional group none vs sulfate",
+              "condition": "dpH 2.20; I ratio 10.0x; dT 0 C"
+            }
+          },
+          "targets": [
+            {
+              "kind": "binding",
+              "measurement_type": "qualitative",
+              "qualitative_label": "non_adsorbing",
+              "value": null,
+              "unit": "",
+              "uncertainty": null,
+              "detail": "no detectable lysozyme adsorption on the planar unfunctionalised PS film"
+            }
+          ],
+          "quality": {
+            "direct_measurement": true,
+            "quantitative": false,
+            "controls_reported": null,
+            "replicates_reported": null,
+            "assay_described": null,
+            "conditions_complete": false,
+            "raw_data_available": null,
+            "independently_replicated": null,
+            "score": 0.5,
+            "gaps": [
+              "are controls described?",
+              "are replicates or error estimates reported?",
+              "is the assay method named?",
+              "is raw data available?",
+              "has another study reported the same system?"
+            ],
+            "failed": [
+              "is a numeric value reported?",
+              "are pH, ionic strength, concentrations and time stated?"
+            ],
+            "notes": [
+              "planar-film geometry offers little surface area, so this is a statement about the detection limit as much as about adsorption"
+            ]
+          },
+          "notes": [
+            "endpoint is binding only; removal is not reported and must stay Unknown"
+          ]
+        }
+      ],
+      "model_evidence_comparison": {
+        "model_rating": "Very High",
+        "model_probability": 0.9056450901680521,
+        "comparable_evidence": [
+          {
+            "observation_id": "obs_lysozyme_sulfatePS_particle_pH7",
+            "reported": "strong",
+            "detail": "lysozyme bound almost completely to the sulfate-terminated PS particles",
+            "citation": "primary experimental report supplied with the project brief",
+            "split": "external",
+            "review_status": "unreviewed",
+            "match": {
+              "protein": "exact",
+              "surface": "exact",
+              "condition": "exact"
+            },
+            "quality_score": 0.5,
+            "ordinal_value": 5.0
+          },
+          {
+            "observation_id": "obs_lysozyme_plainPS_film_pD4.8",
+            "reported": "non_adsorbing",
+            "detail": "no detectable lysozyme adsorption on the planar unfunctionalised PS film",
+            "citation": "primary experimental report supplied with the project brief",
+            "split": "external",
+            "review_status": "unreviewed",
+            "match": {
+              "protein": "exact",
+              "surface": "mismatch",
+              "condition": "mismatch"
+            },
+            "quality_score": 0.5,
+            "ordinal_value": 0.5
+          }
+        ],
+        "agreement": "agree",
+        "agreement_detail": "model says Very High, closest study reports strong (ordinal gap 1.0)",
+        "disagreement_magnitude": 1.0,
+        "possible_disagreement_drivers": [],
+        "could_not_be_checked": [],
+        "evidence_informed_assessment": "Very High",
+        "basis": "model-only prediction (Very High) and the closest study (strong) point the same way; the agreement is reported without merging the two",
+        "main_uncertainty": "the agreement rests on a single closest study",
+        "most_informative_next_experiment": "repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface",
+        "notes": [
+          "drivers are possible explanations, not established causes",
+          "the evidence-informed assessment does not overwrite the model-only prediction"
+        ]
+      },
+      "synthesis": {
+        "model_only_assessment": "Very High",
+        "model_only_confidence": "Low",
+        "model_only_probability": 0.9056450901680521,
+        "experimental_evidence_available": true,
+        "agreement": "agree",
+        "evidence_informed_assessment": "Very High",
+        "evidence_informed_basis": "model-only prediction (Very High) and the closest study (strong) point the same way; the agreement is reported without merging the two",
+        "main_uncertainty": "the agreement rests on a single closest study",
+        "most_informative_next_experiment": "repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface",
+        "statement": "The model-only assessment above is an independent prediction and is not modified by the experimental evidence. The evidence-informed assessment is a separate judgement that takes both into account."
+      },
+      "evidence_retrieval": {
+        "query_sequence_length": 129,
+        "identified_as": "P00698",
+        "identity_method": "uniprot name+organism search (sequence similarity endpoint unavailable)",
+        "identity_coverage": null,
+        "identity_similarity": null,
+        "structure_grade": "exact_experimental",
+        "structure_stars": 5,
+        "structure_identifier": "193L",
+        "structure_method": "X-RAY DIFFRACTION",
+        "structure_resolution_a": 1.33,
+        "structure_coverage": 1.0,
+        "structure_identity": 1.0,
+        "structure_homolog": "",
+        "structure_template_region": "",
+        "structure_alternatives": [
+          {
+            "identifier": "132L",
+            "grade": "homolog_experimental",
+            "coverage": 0.961,
+            "identity": 0.969,
+            "resolution_a": 1.8,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "193L",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.33,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "194L",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.4,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "1AKI",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.5,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "1AT6",
+            "grade": "exact_experimental",
+            "coverage": 0.992,
+            "identity": 0.992,
+            "resolution_a": 1.8,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "1AZF",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.8,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "1B0D",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.84,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          },
+          {
+            "identifier": "1B2K",
+            "grade": "exact_experimental",
+            "coverage": 1.0,
+            "identity": 1.0,
+            "resolution_a": 1.6,
+            "method": "X-RAY DIFFRACTION",
+            "origin": "RCSB sequence similarity search",
+            "search_score": 1.0
+          }
+        ],
+        "structure_notes": [
+          "THE 1.33 A STRUCTURE OF TETRAGONAL HEN EGG WHITE LYSOZYME"
+        ],
+        "very_low_confidence_residues": 0,
+        "experiment_count": 0,
+        "direct_experiment": "",
+        "missing": [],
+        "sources": [
+          {
+            "kind": "rcsb",
+            "identifier": "193L",
+            "url": "https://www.rcsb.org/fasta/entry/193L",
+            "from_cache": true
+          },
+          {
+            "kind": "uniprot",
+            "identifier": "name search",
+            "url": "https://rest.uniprot.org/uniprotkb/search?query=%28%28protein_name%3A%22LYSOZYME%22%29%20AND%20organism_name%3A%22Gallus%20gallus%22%29&fields=accession%2Cid%2Cprotein_name%2Corganism_name%2Cgene_names%2Clength%2Cxref_pdb%2Cxref_alphafolddb%2Cprotein_families&format=tsv&size=5",
+            "from_cache": true
+          }
+        ],
+        "offline": false
+      }
+    }
+  ]
+}

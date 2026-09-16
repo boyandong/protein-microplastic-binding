@@ -1,0 +1,563 @@
+{
+  "diagnostics": [
+    {
+      "case_id": "lysozyme_plain_PS_film_pD4.8",
+      "description": "Hen egg-white lysozyme against a spin-coated planar film of unfunctionalised polystyrene, in D2O at pD 4.8 with very low ionic strength. The report describes no detectable adsorption.",
+      "protein_id": "query_002",
+      "observed_label": "none_detected",
+      "observed_detail": "no detectable lysozyme adsorption on the planar PS film",
+      "observed_source": "primary experimental report supplied with the project brief",
+      "mechanism_rating": "Very High",
+      "mechanism_total_kt": -5.168011403768949,
+      "mechanism_prior_probability": 0.8484724897838497,
+      "mechanism_contributions": [
+        {
+          "name": "aliphatic_contact",
+          "value": -1.2741567675280927,
+          "provenance": "literature"
+        },
+        {
+          "name": "aromatic_contact",
+          "value": -3.8033793903923523,
+          "provenance": "literature"
+        },
+        {
+          "name": "aromatic_anchoring",
+          "value": 0.0,
+          "provenance": "assumed"
+        },
+        {
+          "name": "hydrogen_bond_potential",
+          "value": -1.1881354804884985,
+          "provenance": "assumed"
+        },
+        {
+          "name": "electrostatic_interaction",
+          "value": -1.5341161851516163,
+          "provenance": "literature"
+        },
+        {
+          "name": "charge_complementarity",
+          "value": -0.0,
+          "provenance": "assumed"
+        },
+        {
+          "name": "interfacial_dielectric",
+          "value": 0.6406968549625458,
+          "provenance": "assumed"
+        },
+        {
+          "name": "reduced_screening_self_energy",
+          "value": 1.9910795648290667,
+          "provenance": "assumed"
+        }
+      ],
+      "weakest_coefficient_provenance": "assumed",
+      "learned_state": "insufficient_data",
+      "learned_residual_logit": 0.0,
+      "model_only_rating": "Very High",
+      "model_only_probability": 0.8484724897838497,
+      "model_only_confidence": "Low",
+      "direction_agreement": false,
+      "evidence_grade": "exact_experimental",
+      "evidence_stars": 5,
+      "evidence_structure": "193L",
+      "evidence_identity": 1.0,
+      "evidence_coverage": 1.0,
+      "agreement": "disagree",
+      "disagreement_magnitude": 5.5,
+      "evidence_informed_assessment": "Unresolved",
+      "driver_axes": [
+        "[assay endpoint] 'no detectable adsorption' is a statement about the detection limit of a method, not necessarily about zero adsorption; a planar film offers little surface area and a small adsorbed amount can be invisible",
+        "[evidence quality] the study reports limited controls, replicates or condition detail, which weakens it as a reference point without implying it is wrong",
+        "[protein to surface-area ratio] the amount of surface offered per unit protein is a first-order control on how much can adsorb, and it is not known precisely here",
+        "[curation status] the recorded conditions have not been checked against the primary source, so a transcription difference cannot be excluded"
+      ],
+      "main_uncertainty": "the source of the model/evidence disagreement: surface chemistry, ionic strength, detection limit and curation status are all unresolved",
+      "next_experiment": "vary one axis at a time against the same protein and the same plastic chemistry: an ionic-strength titration at fixed surface chemistry separates a surface-charge effect from a salt-screening effect, and it is the cheapest test that can discriminate between the candidate drivers",
+      "missing_information": [],
+      "surface_charge_density_c_m2": {
+        "literature": [
+          "surface_charge_density"
+        ],
+        "measured": [
+          "protein_radius"
+        ]
+      }
+    },
+    {
+      "case_id": "lysozyme_sulfate_PS_particle_pH7",
+      "description": "The same lysozyme sequence against sulfate-terminated polystyrene particles at pH 7 in 10 mM phosphate. The report describes essentially complete binding.",
+      "protein_id": "query_002",
+      "observed_label": "high",
+      "observed_detail": "essentially complete binding of lysozyme to the sulfate-terminated particles",
+      "observed_source": "primary experimental report supplied with the project brief",
+      "mechanism_rating": "Very High",
+      "mechanism_total_kt": -6.78475256290295,
+      "mechanism_prior_probability": 0.9056450901680521,
+      "mechanism_contributions": [
+        {
+          "name": "aliphatic_contact",
+          "value": -1.2741567675280927,
+          "provenance": "literature"
+        },
+        {
+          "name": "aromatic_contact",
+          "value": -3.8033793903923523,
+          "provenance": "literature"
+        },
+        {
+          "name": "aromatic_anchoring",
+          "value": 0.0,
+          "provenance": "assumed"
+        },
+        {
+          "name": "hydrogen_bond_potential",
+          "value": -1.1881354804884985,
+          "provenance": "assumed"
+        },
+        {
+          "name": "electrostatic_interaction",
+          "value": -2.319876906623108,
+          "provenance": "literature"
+        },
+        {
+          "name": "charge_complementarity",
+          "value": -0.0,
+          "provenance": "assumed"
+        },
+        {
+          "name": "interfacial_dielectric",
+          "value": 0.6606310129798788,
+          "provenance": "assumed"
+        },
+        {
+          "name": "reduced_screening_self_energy",
+          "value": 1.140164969149222,
+          "provenance": "assumed"
+        }
+      ],
+      "weakest_coefficient_provenance": "assumed",
+      "learned_state": "insufficient_data",
+      "learned_residual_logit": 0.0,
+      "model_only_rating": "Very High",
+      "model_only_probability": 0.9056450901680521,
+      "model_only_confidence": "Low",
+      "direction_agreement": true,
+      "evidence_grade": "exact_experimental",
+      "evidence_stars": 5,
+      "evidence_structure": "193L",
+      "evidence_identity": 1.0,
+      "evidence_coverage": 1.0,
+      "agreement": "agree",
+      "disagreement_magnitude": 1.0,
+      "evidence_informed_assessment": "Very High",
+      "driver_axes": [],
+      "main_uncertainty": "the agreement rests on a single closest study",
+      "next_experiment": "repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface",
+      "missing_information": [],
+      "surface_charge_density_c_m2": {
+        "literature": [
+          "surface_charge_density"
+        ],
+        "measured": [
+          "protein_radius"
+        ]
+      }
+    }
+  ],
+  "model_only_agreement": "1/2",
+  "agreement_breakdown": {
+    "disagree": 1,
+    "agree": 1
+  },
+  "sensitivity": [
+    {
+      "charge_band_c_m2": [
+        -0.005,
+        -0.0002
+      ],
+      "ionic_strengths_m": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1
+      ],
+      "grid": [
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -110.79919291850355,
+          "total_interaction_kt": -54.98784330149518,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -78.94014343110294,
+          "total_interaction_kt": -29.830721723314454,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -8.717153910542452,
+          "total_interaction_kt": -4.673600145133724,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -83.88140244246145,
+          "total_interaction_kt": -24.981241629753555,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -54.767236851427555,
+          "total_interaction_kt": -14.358565757889458,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -5.048898098375727,
+          "total_interaction_kt": -3.735889886025359,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -56.890447799443216,
+          "total_interaction_kt": -11.25942887930152,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -33.5688296144136,
+          "total_interaction_kt": -7.454844681885555,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -2.768507561321279,
+          "total_interaction_kt": -3.6502604844695856,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -36.762078889777044,
+          "total_interaction_kt": -6.949274454385076,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -20.26020633476374,
+          "total_interaction_kt": -5.541884033556591,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -1.5989139716506777,
+          "total_interaction_kt": -4.134493612728107,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -21.283743056886998,
+          "total_interaction_kt": -6.047376776291941,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -11.295544184041567,
+          "total_interaction_kt": -5.5994325443471595,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -0.8758601669268061,
+          "total_interaction_kt": -5.151488312402378,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -12.518369391920288,
+          "total_interaction_kt": -6.753206756173734,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -6.556330003843152,
+          "total_interaction_kt": -6.603583542069303,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -0.5056944266435964,
+          "total_interaction_kt": -6.4539603279648725,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.005,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -6.903828806540466,
+          "total_interaction_kt": -8.214332200725561,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.0026,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -3.597860859350925,
+          "total_interaction_kt": -8.172130782295323,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.0002,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -0.2769833743069831,
+          "total_interaction_kt": -8.129929363865088,
+          "final_rating": "Medium"
+        }
+      ],
+      "distinct_final_ratings": [
+        "Medium",
+        "Medium–High"
+      ],
+      "band_stable": true,
+      "note": "band_stable is True when every point inside the plausible surface-charge band and the swept ionic strengths lands on the same side of the adsorbing/non-adsorbing divide.",
+      "case_id": "lysozyme_plain_PS_film_pD4.8"
+    },
+    {
+      "charge_band_c_m2": [
+        -0.01,
+        -0.0015
+      ],
+      "ionic_strengths_m": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1
+      ],
+      "grid": [
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -145.89939497768387,
+          "total_interaction_kt": -87.14647528306405,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -117.81439224803559,
+          "total_interaction_kt": -51.55236242741899,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0001,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 30.401191266061844,
+          "surface_potential_mv": -54.73727409148061,
+          "total_interaction_kt": -15.958249571773933,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -118.01978179596327,
+          "total_interaction_kt": -38.26339084015362,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -90.59581292843593,
+          "total_interaction_kt": -23.5580154650291,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.0003,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 17.552135961146107,
+          "surface_potential_mv": -35.12714172248443,
+          "total_interaction_kt": -8.852640089904583,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -88.24769945458166,
+          "total_interaction_kt": -16.27075885886729,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -62.79448554425407,
+          "total_interaction_kt": -11.113995907492303,
+          "final_rating": "Medium–High"
+        },
+        {
+          "ionic_strength_m": 0.001,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 9.61370079831734,
+          "surface_potential_mv": -20.24594605896962,
+          "total_interaction_kt": -5.957232956117316,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -62.97071223313325,
+          "total_interaction_kt": -9.259981878709802,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -41.362470316077115,
+          "total_interaction_kt": -7.370264220770039,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.003,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 5.5504727438170365,
+          "surface_potential_mv": -11.887472691509238,
+          "total_interaction_kt": -5.480546562830276,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -39.71982094671646,
+          "total_interaction_kt": -7.313873436270832,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -24.26974364813802,
+          "total_interaction_kt": -6.713572647307876,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.01,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 3.0401191266061844,
+          "surface_potential_mv": -6.5515049786427335,
+          "total_interaction_kt": -6.11327185834492,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -24.362135027837095,
+          "total_interaction_kt": -7.6912180910300165,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -14.351635025269191,
+          "total_interaction_kt": -7.490717197421047,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.03,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 1.7552135961146107,
+          "surface_potential_mv": -3.789333998885346,
+          "total_interaction_kt": -7.290216303812077,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.01,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -13.686822440146166,
+          "total_interaction_kt": -9.02666034900701,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.00575,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -7.9317749181048045,
+          "total_interaction_kt": -8.970108829873372,
+          "final_rating": "Medium"
+        },
+        {
+          "ionic_strength_m": 0.1,
+          "charge_density_c_m2": -0.0015,
+          "debye_length_nm": 0.9613700798317342,
+          "surface_potential_mv": -2.076819902776963,
+          "total_interaction_kt": -8.91355731073973,
+          "final_rating": "Medium"
+        }
+      ],
+      "distinct_final_ratings": [
+        "Medium",
+        "Medium–High"
+      ],
+      "band_stable": true,
+      "note": "band_stable is True when every point inside the plausible surface-charge band and the swept ionic strengths lands on the same side of the adsorbing/non-adsorbing divide.",
+      "case_id": "lysozyme_sulfate_PS_particle_pH7"
+    }
+  ],
+  "note": "These cases are diagnostics. They were not used to fit any coefficient, and the model is allowed to disagree with them. Agreement is not accuracy; a disagreement is a finding about a missing mechanism, and the candidate drivers are listed per case.",
+  "created_at_utc": "2026-09-16T06:58:33.578132+00:00",
+  "calibration_status": "UNCALIBRATED: no coefficient in this system was fitted to a measured adsorption isotherm. The diagnostic cases are used to expose missing mechanisms, not to fit parameters."
+}

@@ -1,0 +1,293 @@
+{
+  "context": {
+    "surface": {
+      "label": "PS_unspecified",
+      "polymer": "PS",
+      "form": "particle",
+      "functional_group": "sulfate",
+      "particle_diameter_nm": 100.0,
+      "contact_angle_deg": null,
+      "zeta_potential_mv": null,
+      "charge_density_c_m2": -0.005,
+      "charge_density_source": "literature preset 'PS|sulfate|particle'",
+      "charge_density_band": [
+        -0.01,
+        -0.0015
+      ],
+      "charge_density_note": "Sulfate-terminated PS latex: strong-acid groups, essentially fully ionised above pH 3, so the charge density is pH-independent. Nominal value corresponds to roughly 0.03 sulfate groups per nm2, in the range quoted for commercial sulfate latices, and reproduces a typical measured zeta potential of about -70 mV at 1 mM. About three times the charge density of a plain PS surface.",
+      "preset": "PS|sulfate|particle",
+      "preset_origin": "built-in literature preset",
+      "surface_potential_mv": -21.283743056886998,
+      "aged": null,
+      "supplier": "",
+      "missing": [
+        "surface charge density (or zeta potential, or titratable group density)",
+        "water contact angle"
+      ]
+    },
+    "environment": {
+      "ph": 7.0,
+      "ionic_strength_m": 0.01,
+      "ionic_strength_source": "supplied",
+      "ionic_strength_note": "",
+      "buffer": "",
+      "buffer_parsed": [],
+      "temperature_c": 25.0,
+      "debye_length_nm": 3.0401191266061844,
+      "dielectric": 78.4,
+      "protein_concentration_mg_ml": 0.1,
+      "plastic_concentration_mg_ml": 0.1,
+      "solution_volume_ml": 1.0,
+      "incubation_time_h": 18.0,
+      "available_surface_area_m2": 5.714285714285715e-06,
+      "available_surface_area_source": "geometric sphere area from the supplied particle diameter",
+      "available_surface_area_note": "0.1 mg plastic, 57.14 m2/g",
+      "solvent": "water",
+      "missing": [],
+      "notes": []
+    }
+  },
+  "proteins": [
+    {
+      "protein_id": "query_001",
+      "rank": 1,
+      "layers": {
+        "intrinsic": {
+          "rating": "Medium–High",
+          "index": 64.75740715998643,
+          "confidence": "Medium",
+          "components": {
+            "exposed_hydrophobic_fraction": 0.318228171761824,
+            "aromatic_residue_exposure": 1.0,
+            "polar_exposed_fraction_of_max": 0.5199426933834821,
+            "contact_area_sufficiency": 1.0,
+            "self_energy_penalty": 0.0077086011123876285,
+            "exposed_hydrophobic_area_a2": 834.7124945312644,
+            "exposed_aromatic_area_a2": 66.90570651578918,
+            "contact_area_a2": 420.0,
+            "total_asa_a2": 3416.5132354780567
+          },
+          "notes": [
+            "1 of 1 aromatic residues are solvent exposed",
+            "9 of 15 hydrophobic residues are solvent exposed",
+            "largest apolar contact cluster: 420 A^2 (1 apolar clusters, 1 surface regions)",
+            "surface is moderately charged (net charge +3.95 at the stated pH)",
+            "modelled chain does not match the supplied sequence one-to-one; exposure is reported per modelled residue",
+            "exposure computed over residues 22-61 of the model (40 of 65 modelled residues); the rest of the model is not part of the query"
+          ]
+        },
+        "compatibility": {
+          "rating": "Very High",
+          "index": 95.61707986816789,
+          "confidence": "Low",
+          "components": {
+            "total_interaction_kt": -9.247908794395089,
+            "hydrophobic_drive_kt": -8.4,
+            "electrostatic_min_kt": -0.8479087943950893,
+            "electrostatic_barrier_kt": 0.4905348570329481,
+            "dielectric_self_energy_kt": 0.4231221910929731,
+            "contact_area_a2": 420.0,
+            "surface_potential_mv": -21.283743056886998,
+            "debye_length_nm": 3.0401191266061844
+          },
+          "notes": [
+            "surface charge from literature preset 'PS|sulfate|particle'",
+            "plausible surface-charge band: -0.01 to -0.0015 C/m2",
+            "net interaction energy: -9.25 kT (hydrophobic -8.40, electrostatic -0.85)",
+            "diffuse-layer potential -21.3 mV (negative surface)"
+          ]
+        },
+        "condition": {
+          "rating": "Very High",
+          "index": 98.16102266010091,
+          "confidence": "Low",
+          "components": {
+            "kinetic_access_index": 0.9635586369676845,
+            "surface_availability_index": 1.0,
+            "capacity_monolayers": 0.2285714285714286
+          },
+          "notes": [
+            "access: unfavourable self/ion terms 0.42 kT against a favourable drive of 9.25 kT",
+            "surface area 0.0571 cm^2 from geometric sphere area from the supplied particle diameter; capacity ~1.36e+10 contact footprints"
+          ]
+        }
+      },
+      "final": {
+        "rating": "High",
+        "index": 77.74812294468963,
+        "confidence": "Low"
+      },
+      "missing_information": [
+        "plastic water contact angle",
+        "structure coverage: only 28% of the query sequence is represented by the retrieved structure"
+      ],
+      "reasons": [
+        "1/1 aromatics and 9/15 hydrophobic residues are solvent exposed",
+        "hydrophobic contact -8.4 kT over 420 A^2; screened electrostatics -0.8 kT at Debye length 3.04 nm",
+        "surface potential -21.3 mV (literature preset 'PS|sulfate|particle')"
+      ],
+      "warnings": [
+        "2 curated observation(s) compared; 0 kept as candidate evidence on protein and surface agreement",
+        "Moringa seed protein Mo-CBP3-4",
+        "PARTIAL EVIDENCE: 72% of the query sequence is not represented by this structure, so nothing can be concluded about exposure there",
+        "PARTIAL STRUCTURAL EVIDENCE: exposure was computed over the matched region only; nothing can be concluded about the uncovered part of the sequence",
+        "exposure computed over residues 22-61 of the model (40 of 65 modelled residues); the rest of the model is not part of the query",
+        "modelled chain does not match the supplied sequence one-to-one; exposure is reported per modelled residue",
+        "plausible surface-charge band: -0.01 to -0.0015 C/m2",
+        "structure 6S3F matches the query at 72% identity over 28% of the query; the matched region is model residues 22-61, and exposure is computed on that region only"
+      ],
+      "metadata": {
+        "mode": "structure",
+        "structure_kind": "experimental",
+        "structure_identifier": "6S3F",
+        "structure_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\structures\\6S3F.pdb",
+        "structure_method": "X-RAY DIFFRACTION",
+        "structure_resolution_a": 1.68,
+        "structure_note": "MORINGA SEED PROTEIN MO-CBP3-4; chain A; retrieved evidence grade partial_homolog (2/5 stars); identity 72%, coverage 28%",
+        "evidence": {
+          "query_sequence_length": 104,
+          "identified_as": "W5S3M0",
+          "identity_method": "uniprot name+organism search (sequence similarity endpoint unavailable)",
+          "identity_coverage": null,
+          "identity_similarity": null,
+          "structure_grade": "partial_homolog",
+          "structure_stars": 2,
+          "structure_identifier": "6S3F",
+          "structure_method": "X-RAY DIFFRACTION",
+          "structure_resolution_a": 1.68,
+          "structure_coverage": 0.27884615384615385,
+          "structure_identity": 0.725,
+          "structure_homolog": "",
+          "structure_template_region": "22-61",
+          "structure_alternatives": [
+            {
+              "identifier": "5DOM",
+              "grade": "partial_homolog",
+              "coverage": 0.279,
+              "identity": 0.725,
+              "resolution_a": 1.69,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "6S3F",
+              "grade": "partial_homolog",
+              "coverage": 0.279,
+              "identity": 0.725,
+              "resolution_a": 1.68,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 1.0
+            },
+            {
+              "identifier": "6VJ0",
+              "grade": "partial_homolog",
+              "coverage": 0.26,
+              "identity": 0.692,
+              "resolution_a": 1.9,
+              "method": "X-RAY DIFFRACTION",
+              "origin": "RCSB sequence similarity search",
+              "search_score": 0.0
+            }
+          ],
+          "structure_notes": [
+            "Moringa seed protein Mo-CBP3-4",
+            "structure 6S3F matches the query at 72% identity over 28% of the query; the matched region is model residues 22-61, and exposure is computed on that region only",
+            "PARTIAL EVIDENCE: 72% of the query sequence is not represented by this structure, so nothing can be concluded about exposure there"
+          ],
+          "very_low_confidence_residues": 0,
+          "experiment_count": 0,
+          "direct_experiment": "",
+          "missing": [],
+          "sources": [
+            {
+              "kind": "rcsb",
+              "identifier": "6S3F",
+              "url": "https://www.rcsb.org/fasta/entry/6S3F",
+              "from_cache": true
+            },
+            {
+              "kind": "uniprot",
+              "identifier": "name search",
+              "url": "https://rest.uniprot.org/uniprotkb/search?query=%28%28protein_name%3A%222S%20albumin%22%29%20AND%20organism_name%3A%22Moringa%20oleifera%22%29&fields=accession%2Cid%2Cprotein_name%2Corganism_name%2Cgene_names%2Clength%2Cxref_pdb%2Cxref_alphafolddb%2Cprotein_families&format=tsv&size=5",
+              "from_cache": true
+            }
+          ],
+          "offline": false,
+          "material": {
+            "polymer": "PS",
+            "repeat_unit": "C8H8",
+            "aromatic": true,
+            "polar": false,
+            "notes": [
+              "Polystyrene: aromatic pendant ring, fully apolar backbone and side chain.",
+              "conditional surface properties (zeta potential, oxidation, particle size, functionalisation) are not substituted from a database average; they are reported as missing until the user supplies them"
+            ]
+          }
+        },
+        "direct_experiment_override": null,
+        "ph_assumed": false,
+        "ionic_strength_source": "supplied",
+        "ionic_strength_components": [],
+        "surface_charge_source": "literature preset 'PS|sulfate|particle'",
+        "surface_charge_band": [
+          -0.01,
+          -0.0015
+        ],
+        "surface_preset": "PS|sulfate|particle",
+        "final_layer_notes": [
+          "final index combines intrinsic 64.8, compatibility 95.6 and condition 98.2 (uncalibrated ordinal combination, not a probability)"
+        ]
+      },
+      "interaction": {
+        "debye_length_nm": 3.0401191266061844,
+        "surface_potential_mv": -21.283743056886998,
+        "surface_potential_source": "literature preset 'PS|sulfate|particle'",
+        "hydrophobic_drive_kt": -8.4,
+        "electrostatic_min_kt": -0.8479087943950893,
+        "electrostatic_barrier_kt": 0.4905348570329481,
+        "dielectric_self_energy_kt": 0.4231221910929731,
+        "total_interaction_kt": -9.247908794395089,
+        "contact_area_a2": 420.0,
+        "best_separation_nm": 0.2,
+        "notes": [
+          "surface charge from literature preset 'PS|sulfate|particle'",
+          "plausible surface-charge band: -0.01 to -0.0015 C/m2"
+        ]
+      },
+      "access": {
+        "kinetic_access_index": 0.9635586369676845,
+        "surface_availability_index": 1.0,
+        "blocking_factors": [],
+        "predicted_surface_excess_mg_m2": 0.2285714285714286,
+        "predicted_depletion_fraction": 0.1142857142857143,
+        "notes": [
+          "access: unfavourable self/ion terms 0.42 kT against a favourable drive of 9.25 kT",
+          "surface area 0.0571 cm^2 from geometric sphere area from the supplied particle diameter; capacity ~1.36e+10 contact footprints"
+        ]
+      },
+      "top_contact_clusters": [
+        {
+          "patch_id": 1,
+          "residues": "LAYVIAICLM",
+          "sequence_positions": [
+            1,
+            4,
+            24,
+            26,
+            30,
+            32,
+            33,
+            34,
+            36,
+            39
+          ],
+          "hydrophobic_area_a2": 708.9479842407878,
+          "aromatic_area_a2": 66.90570651578918,
+          "contact_score": 0.9999999999999999
+        }
+      ]
+    }
+  ]
+}

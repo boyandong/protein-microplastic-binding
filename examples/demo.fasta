@@ -1,0 +1,21 @@
+>demo_aromatic_positive|Aromatic positive demonstration protein||synthetic
+MKKWFYRWFLKKASGQWYYRKLAASTNQST
+>demo_hydrophobic|Hydrophobic demonstration protein||synthetic
+MAVILMFWVAILMFWVAILMFWVAILMFW
+>demo_balanced|Balanced demonstration protein||synthetic
+MSTNPKPQRKTKRNTNRRPQDVKFPGG
+>demo_acidic|Acidic comparison protein||synthetic
+MDEDEDEDEGSSNQDEDEDEGSSNQDEDE
+>demo_mixed|Mixed demonstration protein||synthetic
+MANGKSTLVCGQDSVYFQKLAEAGADVVVV
+>demo_low_complexity|Low complexity comparison||synthetic
+SSSSSSSSSSGGGGGGGGGGNNNNNNNNNN
+>demo_cysteine_rich|Cysteine rich demonstration||synthetic
+MCKGCGSCQKCYCGTCTNCCRKWFYQ
+>demo_neutral|Neutral comparison||synthetic
+MAGSTNQAPGTSNQAPGTSNQAPGTSNQA
+>demo_long|Long mixed demonstration||synthetic
+MSTNPKPQRITFVGGNWKMNGRKQSLGELIGTLNAAKVPADTEVVCAPPTAYIDFARQIGSEV
+>demo_short|Short peptide demonstration||synthetic
+WFYRKL
+

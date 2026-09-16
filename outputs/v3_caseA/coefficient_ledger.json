@@ -1,0 +1,402 @@
+{
+  "entries": [
+    {
+      "section": "mechanism coefficient",
+      "name": "hydrophobic_kt_per_a2",
+      "value": 0.02,
+      "unit": "kT / A^2",
+      "provenance": "literature",
+      "source": "macroscopic hydrophobic free-energy scale of roughly 20-50 mJ/m^2 converted to kT/A^2; a range from physical chemistry, not a fit to adsorption data",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "aromatic_kt_per_a2",
+      "value": 0.03,
+      "unit": "kT / A^2",
+      "provenance": "literature",
+      "source": "aromatic residues are enriched at polystyrene-binding interfaces in peptide-binding datasets, so the per-area rate is set above the aliphatic rate (1.5x). The size of that preference is a hypothesis.",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "hbond_kt_per_a2",
+      "value": 0.004,
+      "unit": "kT / A^2",
+      "provenance": "assumed",
+      "source": "polar contact contribution on a hydrophobic surface; chosen small because polar groups are largely desolvated at a polystyrene interface and burying a charged group there is unfavourable. No independent constraint.",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "prior_midpoint_kt",
+      "value": -8.0,
+      "unit": "kT",
+      "provenance": "assumed",
+      "source": "energy at which the prior branch is indifferent. Chosen so that a protein with a small apolar contact patch (about 200 A^2) lands near the decision boundary. Placeholder until calibration data exists.",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "prior_slope_kt",
+      "value": 3.5,
+      "unit": "kT",
+      "provenance": "assumed",
+      "source": "logistic slope of the prior branch; placeholder until calibration data exists",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "self_penalty_normaliser_kt",
+      "value": 12.0,
+      "unit": "kT",
+      "provenance": "assumed",
+      "source": "normaliser for the dielectric penalty inside the intrinsic index",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "contact_area_sufficiency_a2",
+      "value": 300.0,
+      "unit": "A^2",
+      "provenance": "assumed",
+      "source": "reference contact patch size; a scale choice, not a measurement",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "interface_screening_ratio",
+      "value": 2.25,
+      "unit": "dimensionless",
+      "provenance": "assumed",
+      "source": "reduced screening of the protein ion cloud at the interface; chosen to give a 1-3 kT penalty for a protein like lysozyme, and the single most in need of independent constraint",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "mechanism coefficient",
+      "name": "interfacial_penalty_damping",
+      "value": 0.35,
+      "unit": "dimensionless",
+      "provenance": "assumed",
+      "source": "discrete-point Born models overestimate the interfacial penalty; damping is a correction factor with no independent calibration",
+      "used_for": "mechanism branch"
+    },
+    {
+      "section": "physical constant",
+      "name": "DEBYE_LENGTH",
+      "value": null,
+      "unit": "nm",
+      "provenance": "definition",
+      "source": "Debye-Huckel closed form for a 1:1 electrolyte at the stated ionic strength and temperature",
+      "used_for": "electrostatics"
+    },
+    {
+      "section": "physical constant",
+      "name": "BJERRUM_LENGTH",
+      "value": null,
+      "unit": "nm",
+      "provenance": "definition",
+      "source": "l_B = e^2 / (4 pi eps0 eps_r kT); 0.71 nm in water at 25 C",
+      "used_for": "counterion release"
+    },
+    {
+      "section": "physical constant",
+      "name": "GRAHAME_RELATION",
+      "value": null,
+      "unit": "C/m^2 <-> V",
+      "provenance": "definition",
+      "source": "Gouy-Chapman surface charge/potential relation for a 1:1 electrolyte",
+      "used_for": "surface potential"
+    },
+    {
+      "section": "physical constant",
+      "name": "MAX_ASA",
+      "value": null,
+      "unit": "A^2",
+      "provenance": "literature",
+      "source": "Tien et al., PLoS ONE 8(11):e80635 (2013), maximum allowed solvent accessibilities",
+      "used_for": "exposure normalisation"
+    },
+    {
+      "section": "physical constant",
+      "name": "VDW_RADII",
+      "value": null,
+      "unit": "A",
+      "provenance": "literature",
+      "source": "Bondi van der Waals radii",
+      "used_for": "SASA"
+    },
+    {
+      "section": "physical constant",
+      "name": "WATER_RADIUS",
+      "value": null,
+      "unit": "A",
+      "provenance": "literature",
+      "source": "1.4 A probe radius, the standard convention",
+      "used_for": "SASA"
+    },
+    {
+      "section": "physical constant",
+      "name": "SASA_POINTS",
+      "value": null,
+      "unit": "count",
+      "provenance": "assumed",
+      "source": "92 Fibonacci points per atom; a convergence choice, fixed so runs are reproducible",
+      "used_for": "SASA"
+    },
+    {
+      "section": "physical constant",
+      "name": "PKA_SIDE",
+      "value": null,
+      "unit": "pH",
+      "provenance": "literature",
+      "source": "free-amino-acid pKa values; a folded protein's pKa values differ, and no charge regulation is modelled",
+      "used_for": "charge"
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PS|none|film",
+      "value": -0.0015,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Unfunctionalised polystyrene: weak, batch-dependent negative charge arising mainly from hydroxide and ion adsorption rather than from covalently bound groups. The nominal value reproduces a typical measured zeta potential of roughly -40 mV after Grahame conversion at 1 mM. The real magnitude depends strongly on preparation (spin-coated film vs surfactant-free latex) and on ion-specific adsorption at hydrophobic surfaces, and it dominates the uncertainty of the V0.2 electrostatic term.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.005,
+        -0.0002
+      ],
+      "reference_zeta_mv": -40.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PS|sulfate|particle",
+      "value": -0.005,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Sulfate-terminated PS latex: strong-acid groups, essentially fully ionised above pH 3, so the charge density is pH-independent. Nominal value corresponds to roughly 0.03 sulfate groups per nm2, in the range quoted for commercial sulfate latices, and reproduces a typical measured zeta potential of about -70 mV at 1 mM. About three times the charge density of a plain PS surface.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.01,
+        -0.0015
+      ],
+      "reference_zeta_mv": -70.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PS|carboxyl|particle",
+      "value": -0.0035,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Carboxyl-terminated PS latex. Weak acid groups, so the charge density falls strongly as pH drops below about 5.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.008,
+        -0.001
+      ],
+      "reference_zeta_mv": -60.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PS|amine|particle",
+      "value": 0.0015,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Amino-functionalised PS. Positive over the acidic-to-neutral range.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        0.0004,
+        0.004
+      ],
+      "reference_zeta_mv": 35.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PS|hydroxyl|particle",
+      "value": -0.0018,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Hydroxyl-rich / mildly oxidised PS. More hydrophilic than plain PS, still weakly negative.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.005,
+        -0.0005
+      ],
+      "reference_zeta_mv": -45.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PE|none|film",
+      "value": -0.0012,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Unfunctionalised polyethylene. Hydrophobic but with no strong acid/base groups.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.004,
+        -0.0002
+      ],
+      "reference_zeta_mv": -40.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PET|none|film",
+      "value": -0.0025,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Polyethylene terephthalate: ester groups hydrolyse slowly, giving a weakly negative, pH-dependent surface.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.007,
+        -0.0005
+      ],
+      "reference_zeta_mv": -50.0
+    },
+    {
+      "section": "plastic surface preset",
+      "name": "PMMA|none|particle",
+      "value": -0.002,
+      "unit": "C/m^2",
+      "provenance": "literature",
+      "source": "Poly(methyl methacrylate): moderately hydrophilic, weakly negative.",
+      "used_for": "electrostatics when the user supplies no surface charge measurement",
+      "band": [
+        -0.006,
+        -0.0004
+      ],
+      "reference_zeta_mv": -45.0
+    },
+    {
+      "section": "threshold",
+      "name": "PH_TOLERANCE_CLOSE",
+      "value": 0.5,
+      "unit": "pH",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "condition matching"
+    },
+    {
+      "section": "threshold",
+      "name": "IONIC_STRENGTH_RATIO_CLOSE",
+      "value": 3.0,
+      "unit": "ratio",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "condition matching"
+    },
+    {
+      "section": "threshold",
+      "name": "TEMPERATURE_TOLERANCE_CLOSE",
+      "value": 5.0,
+      "unit": "C",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "condition matching"
+    },
+    {
+      "section": "threshold",
+      "name": "PROTEIN_IDENTITY_CLOSE",
+      "value": 0.9,
+      "unit": "fraction",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "protein matching"
+    },
+    {
+      "section": "threshold",
+      "name": "MIN_EXACT_COVERAGE",
+      "value": 0.98,
+      "unit": "fraction",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "structure grading"
+    },
+    {
+      "section": "threshold",
+      "name": "MIN_PARTIAL_COVERAGE",
+      "value": 0.15,
+      "unit": "fraction",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "structure grading"
+    },
+    {
+      "section": "threshold",
+      "name": "AGREEMENT_THRESHOLD",
+      "value": 1.5,
+      "unit": "ordinal units",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "model/evidence comparison"
+    },
+    {
+      "section": "threshold",
+      "name": "MAX_CONTACT_AREA_A2",
+      "value": 420.0,
+      "unit": "A^2",
+      "provenance": "assumed",
+      "source": "chosen by the author; not calibrated against data",
+      "used_for": "contact patch cap"
+    },
+    {
+      "section": "predictive model",
+      "name": "learned_residual_head",
+      "value": 0.0,
+      "unit": "logit",
+      "provenance": "unknown",
+      "source": "the learned branch is implemented but untrained: no calibrated protein-on-plastic adsorption dataset exists in this repository, so it contributes exactly zero",
+      "used_for": "learning patterns the mechanism branch does not encode"
+    }
+  ],
+  "counts_by_provenance": {
+    "unknown": 1,
+    "assumed": 16,
+    "literature": 14,
+    "definition": 3
+  },
+  "fitted_coefficients": [],
+  "warning": "no coefficient in this system has been fitted to a measured adsorption isotherm; every quantitative energy scale is either literature-derived or assumed",
+  "by_provenance": {
+    "unknown": [
+      "learned_residual_head"
+    ],
+    "assumed": [
+      "AGREEMENT_THRESHOLD",
+      "IONIC_STRENGTH_RATIO_CLOSE",
+      "MAX_CONTACT_AREA_A2",
+      "MIN_EXACT_COVERAGE",
+      "MIN_PARTIAL_COVERAGE",
+      "PH_TOLERANCE_CLOSE",
+      "PROTEIN_IDENTITY_CLOSE",
+      "SASA_POINTS",
+      "TEMPERATURE_TOLERANCE_CLOSE",
+      "contact_area_sufficiency_a2",
+      "hbond_kt_per_a2",
+      "interface_screening_ratio",
+      "interfacial_penalty_damping",
+      "prior_midpoint_kt",
+      "prior_slope_kt",
+      "self_penalty_normaliser_kt"
+    ],
+    "literature": [
+      "MAX_ASA",
+      "PET|none|film",
+      "PE|none|film",
+      "PKA_SIDE",
+      "PMMA|none|particle",
+      "PS|amine|particle",
+      "PS|carboxyl|particle",
+      "PS|hydroxyl|particle",
+      "PS|none|film",
+      "PS|sulfate|particle",
+      "VDW_RADII",
+      "WATER_RADIUS",
+      "aromatic_kt_per_a2",
+      "hydrophobic_kt_per_a2"
+    ],
+    "definition": [
+      "BJERRUM_LENGTH",
+      "DEBYE_LENGTH",
+      "GRAHAME_RELATION"
+    ]
+  }
+}

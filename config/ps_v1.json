@@ -1,0 +1,40 @@
+{
+  "model_name": "ps_mechanism_baseline",
+  "model_version": "0.1.0",
+  "plastic": "PS",
+  "ph": 7.0,
+  "window_sizes": [9, 15, 21, 31],
+  "top_hotspots_per_protein": 3,
+  "window_weights": {
+    "hydrophobicity": 0.30,
+    "aromaticity": 0.30,
+    "positive_charge": 0.18,
+    "hbond_potential": 0.10,
+    "amphipathicity": 0.07,
+    "charge_contrast": 0.05
+  },
+  "protein_weights": {
+    "hotspot_max": 0.45,
+    "hotspot_top3_mean": 0.25,
+    "global_hydrophobicity": 0.10,
+    "global_aromaticity": 0.08,
+    "best_positive_patch": 0.07,
+    "global_hbond_potential": 0.05
+  },
+  "risk_penalties": {
+    "transmembrane_like": 0.10,
+    "low_complexity": 0.05,
+    "aggregation_prone": 0.06,
+    "ambiguous_residues": 0.08
+  },
+  "rank_quantiles": {
+    "high": 0.20,
+    "low": 0.30
+  },
+  "notes": [
+    "PS-specific weights are mechanistic hypotheses, not experimentally calibrated probabilities.",
+    "Aromatic and hydrophobic local patches are emphasized; local positive charge is treated as supportive rather than universally causal.",
+    "Binding ranking must not be interpreted as removal potential."
+  ]
+}
+

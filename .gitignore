@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Response cache (reconstructible from the recorded URLs)
+cache/http/
+cache/embeddings/
+cache/embeddings_esm/
+cache/embeddings_esm_smoke.pt
+cache/huggingface/
+cache/embedding_worker.py
+cache/*.pt
+
+# Large datasets.
+# ---------------------------------------------------------------------------
+# The raw files are NOT committed: they are third-party data with their own
+# licences (PepBD is CC BY-NC 4.0) and several hundreds of MB in total. The
+# exact provenance, download URL and byte size of every file is recorded in
+# docs/DATASET_AUDIT.md and data/raw/PROVENANCE_*.md, and the loaders in
+# src/psbinder/datasets.py reproduce the parsing, so the datasets can be
+# re-obtained and re-derived. What is committed is the code, the provenance
+# record and the audit, which is what must not be lost.
+data/raw/
+data/processed/
+
+# Structures fetched at runtime; re-obtainable from RCSB / AlphaFold DB.
+structures/fetched/
+
+# Experiment outputs are large and derivative; the JSON summaries are the record.
+outputs/**/*.html
+
+# Environment
+.venv/
+venv/
+moringa-venv/
+*.log

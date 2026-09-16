@@ -1,0 +1,19 @@
+{
+  "tool_version": "0.1.0",
+  "model_name": "ps_mechanism_baseline",
+  "model_version": "0.1.0",
+  "plastic": "PS",
+  "scope": "Binding candidate ranking only; Removal is not predicted",
+  "created_at_utc": "2026-09-12T16:18:05.874460+00:00",
+  "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\examples\\demo.fasta",
+  "input_sha256": "7bd66235483bf447ca777990b69a8201359c34854e415031999cff4e7a02fdb2",
+  "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_v1.json",
+  "config_sha256": "caeaf5b384ab894a0c3dab67ac16d3f7384c753e7a81ae4895879bcd3051da20",
+  "protein_count": 10,
+  "panel_size": 8,
+  "limitations": [
+    "PS-specific weights are mechanistic hypotheses, not experimentally calibrated probabilities.",
+    "Aromatic and hydrophobic local patches are emphasized; local positive charge is treated as supportive rather than universally causal.",
+    "Binding ranking must not be interpreted as removal potential."
+  ]
+}

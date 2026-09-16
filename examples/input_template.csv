@@ -1,0 +1,4 @@
+protein_id,name,uniprot_id,organism,source_type,sequence,construct_sequence,prior_evidence,feasibility
+candidate_001,Example protein,,Moringa oleifera,natural protein,MKKWFYRWFLKKASGQWYYRKLAASTNQST,,unknown,0.8
+candidate_002,Comparison protein,,Moringa oleifera,natural protein,MDEDEDEDEGSSNQDEDEDEGSSNQDEDE,,unknown,0.9
+

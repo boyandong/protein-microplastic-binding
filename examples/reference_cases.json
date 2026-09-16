@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "description": "Documented lysozyme reference cases. Both use the same hen egg-white lysozyme sequence; they differ only in the plastic surface and the experimental conditions. Reproducing opposite behaviour from the same sequence is the V0.2 acceptance test.",
+  "provenance": {
+    "note": "Conditions are transcribed from the two experimental reports supplied with the project brief. The reports themselves should be filed with these cases so the transcription can be checked against the source.",
+    "curation_status": "unreviewed - verify the transcription against the primary sources before citing"
+  },
+  "cases": [
+    {
+      "case_id": "lysozyme_plain_PS_film_pD4.8",
+      "description": "Hen egg-white lysozyme against a spin-coated planar film of unfunctionalised polystyrene, in D2O at pD 4.8 with very low ionic strength. The report describes no detectable adsorption.",
+      "proteins": "inputs/query_002.fasta",
+      "protein_id": "query_002",
+      "structure_path": "structures/2LYZ.pdb",
+      "surface": {
+        "preset": "PS|none|film",
+        "label": "PS_plain_planar_film",
+        "polymer": "PS",
+        "form": "film",
+        "functional_group": "none",
+        "water_contact_angle_deg": 90.0,
+        "aged": false
+      },
+      "environment": {
+        "ph": 4.8,
+        "ionic_strength_m": 0.001,
+        "temperature_c": 25.0,
+        "protein_concentration_mg_ml": 5.0,
+        "incubation_time_h": 18.0,
+        "buffer": "unbuffered D2O",
+        "solvent": "D2O",
+        "solution_volume_ml": 0.5,
+        "available_surface_area_m2": 0.00036
+      },
+      "observed": {
+        "label": "none_detected",
+        "detail": "no detectable lysozyme adsorption on the planar PS film",
+        "source": "primary experimental report supplied with the project brief"
+      },
+      "acceptance": "non_adsorbing",
+      "sensitivity": true
+    },
+    {
+      "case_id": "lysozyme_sulfate_PS_particle_pH7",
+      "description": "The same lysozyme sequence against sulfate-terminated polystyrene particles at pH 7 in 10 mM phosphate. The report describes essentially complete binding.",
+      "proteins": "inputs/query_002.fasta",
+      "protein_id": "query_002",
+      "structure_path": "structures/2LYZ.pdb",
+      "surface": {
+        "preset": "PS|sulfate|particle",
+        "label": "PS_sulfate_particle",
+        "polymer": "PS",
+        "form": "particle",
+        "functional_group": "sulfate",
+        "particle_diameter_nm": 100.0,
+        "water_contact_angle_deg": 85.0,
+        "aged": false
+      },
+      "environment": {
+        "ph": 7.0,
+        "ionic_strength_m": 0.01,
+        "temperature_c": 25.0,
+        "protein_concentration_mg_ml": 0.1,
+        "plastic_concentration_mg_ml": 0.1,
+        "incubation_time_h": 18.0,
+        "buffer": "10 mM phosphate",
+        "solvent": "water",
+        "solution_volume_ml": 1.0
+      },
+      "observed": {
+        "label": "high",
+        "detail": "essentially complete binding of lysozyme to the sulfate-terminated particles",
+        "source": "primary experimental report supplied with the project brief"
+      },
+      "acceptance": "adsorbing",
+      "sensitivity": true
+    }
+  ]
+}

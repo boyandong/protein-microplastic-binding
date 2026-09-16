@@ -1,0 +1,7 @@
+﻿protein_id,patch_kind,patch_id,sequence_positions,residues,n_residues,total_accessible_area_a2,hydrophobic_area_a2,aromatic_area_a2,contact_score,positive_charge,negative_charge
+query_002,apolar contact cluster,3,62-75,WL,2,190.5,190.5,126.8,1.666,0.0,0.0
+query_002,apolar contact cluster,2,6-129,CAL,3,180.7,180.7,0,1.0,0.0,-1.05
+query_002,apolar contact cluster,4,107-109,AV,2,136.8,136.8,0,1.0,0.0,0.0
+query_002,apolar contact cluster,1,2-2,V,1,100.3,100.3,0,1.0,0.0,0.0
+query_002,apolar contact cluster,5,122-122,A,1,32.7,32.7,0,1.0,0.0,0.0
+query_002,surface region,1,1-129,KVGCEAKRGDNRGSKNQTNRNTDWNGRPGRNLNPSSSDTNKSDGNAVRNRKGTDQARGRL,60,5314.1,640.9,126.8,0.144,14.91,-7.04

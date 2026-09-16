@@ -1,0 +1,20 @@
+{
+  "tool_version": "0.1.0",
+  "model_name": "ps_mechanism_baseline_pd4.8_d2o_approximation",
+  "model_version": "0.1.0",
+  "plastic": "PS",
+  "scope": "Binding candidate ranking only; Removal is not predicted",
+  "created_at_utc": "2026-09-12T16:49:52.259919+00:00",
+  "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\inputs\\query_002.fasta",
+  "input_sha256": "b258257dd7bfd3bd8d85a8722c14e420ac1517dde9f3ed60bd98a3337866b464",
+  "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_pd4.8_v1.json",
+  "config_sha256": "481f20c2d96a75b993c84e7ae08dbe2b060c5087006ae2fdf5bd6c48ce5e7203",
+  "protein_count": 1,
+  "panel_size": 1,
+  "limitations": [
+    "The supplied pD 4.8 is used numerically as pH 4.8 for an approximate charge calculation.",
+    "D2O isotope effects on residue pKa, conformation, hydration, and PS adsorption are not calibrated in V1.",
+    "Protein concentration is recorded externally and does not change the sequence-only score.",
+    "Binding ranking must not be interpreted as removal potential."
+  ]
+}

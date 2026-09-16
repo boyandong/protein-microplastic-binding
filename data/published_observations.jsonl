@@ -1,0 +1,30 @@
+# Published protein-on-plastic adsorption observations.
+#
+# One JSON object per line. Every record requires a "provenance" block with a
+# citation; records without one are rejected by the loader, because an
+# observation with no citation must never enter the evidence base.
+#
+# CURATION STATUS: the records below were transcribed from the experimental
+# reports described in the project brief. The transcription has NOT been checked
+# against the primary sources, so every record carries
+# "review_status": "unreviewed" and the quality block records what is unknown.
+# Do not promote a record to "reviewed" without checking it against the paper.
+#
+# SPLIT RULE: "split" records which dataset partition a record belongs to
+# (train / validation / test / external). A record used for training must never
+# later be presented as independent validation evidence. The two diagnostic
+# lysozyme cases are kept as "external".
+#
+# Fields:
+#   protein.accession / protein.sequence    matched against the query
+#   surface.polymer / functional_group / form
+#   conditions                              compared with explicit tolerances
+#   targets[]                               one entry per measured endpoint;
+#                                           binding, aggregation and removal are
+#                                           separate and are never merged
+#   quality                                 reproducibility / completeness items
+#   provenance.citation                     required
+
+{"observation_id": "obs_lysozyme_plainPS_film_pD4.8", "split": "external", "review_status": "unreviewed", "protein": {"label": "Hen egg-white lysozyme", "accession": "P00698", "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL"}, "surface": {"polymer": "PS", "functional_group": "none", "form": "film", "label": "spin-coated planar unfunctionalised polystyrene film on silicon", "water_contact_angle_deg": 90.0, "particle_diameter_nm": null}, "conditions": {"ph": 4.8, "ph_note": "reported as pD 4.8 in D2O", "ionic_strength_m": 0.001, "ionic_strength_note": "reported as very low; the numeric value is an estimate, not a measurement", "temperature_c": 25.0, "protein_concentration_mg_ml": 5.0, "plastic_concentration_mg_ml": null, "incubation_time_h": 18.0, "solvent": "D2O"}, "targets": [{"kind": "binding", "measurement_type": "qualitative", "qualitative_label": "non_adsorbing", "value": null, "unit": "", "detail": "no detectable lysozyme adsorption on the planar unfunctionalised PS film"}], "quality": {"direct_measurement": true, "quantitative": false, "controls_reported": null, "replicates_reported": null, "assay_described": null, "conditions_complete": false, "raw_data_available": null, "independently_replicated": null, "notes": ["planar-film geometry offers little surface area, so this is a statement about the detection limit as much as about adsorption"]}, "provenance": {"citation": "primary experimental report supplied with the project brief", "url": "", "note": "author interpretation: highly charged lysozyme at very low ionic strength experiences an additional electrostatic barrier near the low-permittivity PS surface"}, "notes": ["endpoint is binding only; removal is not reported and must stay Unknown"]}
+
+{"observation_id": "obs_lysozyme_sulfatePS_particle_pH7", "split": "external", "review_status": "unreviewed", "protein": {"label": "Hen egg-white lysozyme", "accession": "P00698", "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL"}, "surface": {"polymer": "PS", "functional_group": "sulfate", "form": "particle", "label": "sulfate-terminated polystyrene particles", "particle_diameter_nm": null}, "conditions": {"ph": 7.0, "ionic_strength_m": 0.01, "ionic_strength_note": "10 mM phosphate buffer", "temperature_c": 25.0, "protein_concentration_mg_ml": 0.1, "plastic_concentration_mg_ml": null, "incubation_time_h": null, "solvent": "water"}, "targets": [{"kind": "binding", "measurement_type": "percentage_bound", "qualitative_label": "strong", "value": null, "unit": "", "detail": "lysozyme bound almost completely to the sulfate-terminated PS particles"}], "quality": {"direct_measurement": true, "quantitative": false, "controls_reported": null, "replicates_reported": null, "assay_described": null, "conditions_complete": false, "raw_data_available": null, "independently_replicated": null, "notes": ["the reported endpoint is a percentage bound rather than an adsorbed amount, so it is not directly comparable to a surface excess"]}, "provenance": {"citation": "primary experimental report supplied with the project brief", "url": "", "note": "positively charged lysozyme against a strongly negatively charged surface at pH 7"}, "notes": ["endpoint is binding only; removal is not reported and must stay Unknown"]}

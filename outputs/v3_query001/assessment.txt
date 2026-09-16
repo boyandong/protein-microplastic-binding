@@ -1,0 +1,91 @@
+# Evidence-aware adsorption assessment
+
+> Three branches are reported separately and are never merged: the model-only prediction, the
+> experimental evidence, and the comparison between them.
+
+==============================================================================
+PROTEIN query_001
+==============================================================================
+
+MODEL-ONLY ASSESSMENT  [predicted]
+  Binding           : Unknown
+  Confidence        : Low
+  Limiting factor   : domain
+  Model-only p      : Unknown
+
+  Known-mechanism prediction  [inferred]
+    aliphatic_contact                  -14.179 kT   [literature] favours adsorption
+    aromatic_contact                    -2.007 kT   [literature] favours adsorption
+    aromatic_anchoring                       0 kT   [assumed] neutral
+    hydrogen_bond_potential                 -0 kT   [assumed] neutral
+    electrostatic_interaction           -0.848 kT   [literature] favours adsorption
+    charge_complementarity              -0.161 kT   [assumed] favours adsorption
+    interfacial_dielectric               0.085 kT   [assumed] opposes adsorption
+    reduced_screening_self_energy        0.423 kT   [assumed] opposes adsorption
+    TOTAL                              -16.686 kT
+    prior logit 5.562, prior probability 0.996
+    weakest coefficient provenance: assumed
+
+  Deep-model correction
+    state            : insufficient_data
+    backend          : structural
+    residual (logit) : 0  (bounded by lambda_max = 2)
+    note             : the learned branch is implemented but deliberately untrained because there is no calibrated adsorption dataset; it contributes exactly zero and the system reports the prior alone
+
+  Final model-only prediction : Unknown  -> Unknown
+
+PROTEIN EVIDENCE
+  Exact identity      : W5S3M0
+  Identity method     : uniprot name+organism search (sequence similarity endpoint unavailable)  [retrieved]
+  Structure source    : 6S3F (X-RAY DIFFRACTION)  [retrieved]
+  Structure grade     : partial_homolog (2/5 stars)  identity 0.725, coverage 0.279
+  Mapped region       : model residues 22-61  [inferred]
+  Homolog evidence    : 5DOM (partial_homolog, id 0.72, cov 0.28); 6S3F (partial_homolog, id 0.72, cov 0.28); 6VJ0 (partial_homolog, id 0.69, cov 0.26)
+
+PLASTIC / SURFACE
+  Polymer             : PS  [measured]
+  Surface chemistry   : sulfate  [measured]
+  Surface form        : particle
+  Particle size       : 100 nm
+  Contact angle       : Unknown
+  Surface charge      : -0.005 C/m2  [retrieved]
+    source            : literature preset 'PS|sulfate|particle'
+    is a preset       : yes   (a preset is a literature value for a reference material, not a measurement of this sample)
+    diffuse-layer potential: -21.284 mV  [inferred]
+    Debye length      : 3.04 nm  [inferred]
+
+ENVIRONMENT
+  pH                  : 7  [measured]
+  Ionic strength      : 0.01 M
+  Temperature         : 25 C
+  Protein conc.       : 0.1 mg/mL  [measured]
+  Plastic conc.       : 0.1 mg/mL
+  Incubation time     : 18 h
+  Missing variables   : plastic water contact angle; structural coverage: only 28% of the query sequence is represented by the retrieved structure (at least 50% is required for a call)
+
+EXPERIMENTAL EVIDENCE  [measured, retrieved from the literature]
+  Study 1: obs_lysozyme_sulfatePS_particle_pH7
+    result          : binding=strong [percentage_bound]
+    condition match : protein=mismatch, surface=exact, condition=exact
+    evidence quality: 0.5  review_status=unreviewed  split=external
+    quality caveats : is a numeric value reported?; are pH, ionic strength, concentrations and time stated?
+    source          : primary experimental report supplied with the project brief
+  Study 2: obs_lysozyme_plainPS_film_pD4.8
+    result          : binding=non_adsorbing [qualitative]
+    condition match : protein=mismatch, surface=mismatch, condition=mismatch
+    evidence quality: 0.5  review_status=unreviewed  split=external
+    quality caveats : is a numeric value reported?; are pH, ionic strength, concentrations and time stated?
+    source          : primary experimental report supplied with the project brief
+
+MODEL <-> EVIDENCE COMPARISON
+  Agreement           : not_comparable
+  Detail              : the model rating or the reported outcome could not be placed on a common ordinal scale
+
+FINAL SYNTHESIS
+  Model-only assessment      : Unknown (confidence Low)
+  Evidence-informed assessment: Unknown
+  Basis                      : the two results could not be placed on a common scale
+  Main uncertainty           : the agreement rests on a single closest study
+  Most informative next experiment: repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface
+
+  The model-only assessment above is an independent prediction and is not modified by the experimental evidence. The evidence-informed assessment is a separate judgement that takes both into account.

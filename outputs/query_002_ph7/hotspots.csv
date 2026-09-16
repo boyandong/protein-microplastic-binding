@@ -1,0 +1,4 @@
+﻿protein_id,protein_rank,hotspot_rank,start,end,window_size,sequence,score,hydrophobicity,aromaticity,positive_charge,hbond_potential,amphipathicity,net_charge
+query_002,1,1,108,116,9,WVAWRNRCK,58.059,0.1844,0.7407,1.0,0.6838,0.0666,2.861
+query_002,1,2,20,34,15,YRGYSLGNWVCAAKF,56.635,0.3987,0.8889,0.4959,0.6154,0.1232,1.86
+query_002,1,3,106,114,9,NAWVAWRNR,53.387,0.1778,0.7407,0.8485,0.6838,0.0264,1.909

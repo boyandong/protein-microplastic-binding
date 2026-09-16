@@ -1,0 +1,690 @@
+{
+  "registry": "C:/Users/董伯言/Desktop/AI moringa/outputs/data_audit/registry.json",
+  "load_reports": {
+    "psbinder": {
+      "dataset": "psbinder",
+      "files": [
+        "data\\raw\\psbinder\\positive.txt",
+        "data\\raw\\psbinder\\negative.txt"
+      ],
+      "n_loaded": 208,
+      "n_skipped": 0,
+      "skip_reasons": {},
+      "counts_by_tier": {
+        "PHAGE_DISPLAY_POSITIVE": 104,
+        "WEAK_NEGATIVE": 104
+      },
+      "notes": [
+        "the negatives are not experimentally verified non-binders; binary training on this set must be reported as 'positive vs weak-negative', never as 'binder vs non-binder'"
+      ]
+    },
+    "bad2": {
+      "dataset": "bad2",
+      "files": [
+        "data\\raw\\bad2_molecularsense\\am4c06759_si_001.xlsx"
+      ],
+      "n_loaded": 860,
+      "n_skipped": 1,
+      "skip_reasons": {
+        "trailing note or empty row": 1
+      },
+      "counts_by_tier": {
+        "EXPERIMENTAL_DIRECT": 860
+      },
+      "notes": [
+        "distinct surface classes: 22; polymer classes: ['NYLON', 'PC', 'PDMS', 'PE', 'PET', 'PMMA', 'PNIPAM', 'PP', 'PS', 'PSU', 'PTFE']",
+        "BAD 2.0 is NOT a microplastics dataset: all surfaces are flat films or wafers and there are no particle records, no PLA and no microplastic entries",
+        "the paper states 865 records; the published file contains 860 usable rows after removing one trailing note row. The five-record difference is unexplained and is recorded rather than smoothed over.",
+        "sequences are not included; each record carries a PDB identifier instead, so a sequence-based representation needs an additional structure lookup"
+      ]
+    },
+    "pepbd": {
+      "dataset": "pepbd",
+      "files": [
+        "data\\raw\\pepbd\\Data__PE.xlsx",
+        "data\\raw\\pepbd\\Data__PP.xlsx",
+        "data\\raw\\pepbd\\Data__PS.xlsx",
+        "data\\raw\\pepbd\\Data__PET.xlsx"
+      ],
+      "n_loaded": 1600,
+      "n_skipped": 0,
+      "skip_reasons": {},
+      "counts_by_tier": {
+        "SIMULATION": 1600
+      },
+      "notes": [
+        "PE: 939184 peptide rows in the file, 400 sampled with stride 2347",
+        "PP: 484255 peptide rows in the file, 400 sampled with stride 1210",
+        "PS: 457568 peptide rows in the file, 400 sampled with stride 1143",
+        "PET: 441978 peptide rows in the file, 400 sampled with stride 1104",
+        "these labels are computational; they may train representation and ranking and may never be used for probability calibration or external validation"
+      ]
+    }
+  },
+  "audits": {
+    "all": {
+      "total_samples": 2668,
+      "by_dataset": {
+        "psbinder": 208,
+        "bad2": 860,
+        "pepbd": 1600
+      },
+      "by_tier": {
+        "PHAGE_DISPLAY_POSITIVE": 104,
+        "WEAK_NEGATIVE": 104,
+        "EXPERIMENTAL_DIRECT": 860,
+        "SIMULATION": 1600
+      },
+      "by_endpoint": {
+        "binding": 208,
+        "adsorption_amount": 860,
+        "affinity": 1600
+      },
+      "entity_types": {
+        "peptide": 1808,
+        "protein": 860
+      },
+      "target_types": {
+        "binary": 208,
+        "regression": 2460
+      },
+      "polymers": {
+        "PS": 672,
+        "PTFE": 24,
+        "unclassified": 161,
+        "silicon": 194,
+        "silica": 133,
+        "PE": 460,
+        "gold": 66,
+        "titania": 25,
+        "PNIPAM": 42,
+        "carbon": 28,
+        "PP": 402,
+        "PET": 402,
+        "NYLON": 1,
+        "glass": 32,
+        "steel": 15,
+        "mica": 3,
+        "PDMS": 3,
+        "PMMA": 1,
+        "PC": 1,
+        "PSU": 1,
+        "oxide": 1,
+        "alumina": 1
+      },
+      "functional_groups": {
+        "unspecified": 2668
+      },
+      "sequence_length": {
+        "min": 7,
+        "max": 38,
+        "median": 12,
+        "mean": 12.3,
+        "under_50": 1808,
+        "50_to_200": 0,
+        "over_200": 0
+      },
+      "missing_conditions": {
+        "ph": 1808,
+        "ionic_strength_m": 1808,
+        "temperature_c": 1808,
+        "protein_concentration_mg_ml": 1808,
+        "incubation_time_h": 2668
+      },
+      "duplicate_sequences": {
+        "n_duplicate_sequences": 0,
+        "n_extra_rows": 0,
+        "examples": []
+      },
+      "sequence_clusters": {
+        "n_clusters": 5,
+        "size_distribution": {
+          "1": 1757,
+          "2": 92,
+          "3": 14,
+          "4": 3,
+          "5": 1
+        },
+        "largest_cluster": 5
+      },
+      "families": {
+        "n_families": 19,
+        "top": [
+          [
+            "Human Serum Albumin",
+            431
+          ],
+          [
+            "Fibrinogen",
+            111
+          ],
+          [
+            "Lysozyme",
+            80
+          ],
+          [
+            "Immunoglobulin G",
+            68
+          ],
+          [
+            "Myoglobin",
+            30
+          ],
+          [
+            "Alpha-lactalbulmin",
+            25
+          ],
+          [
+            "anti-hPSA",
+            25
+          ],
+          [
+            "Fibronectin",
+            19
+          ],
+          [
+            "Insulin",
+            16
+          ],
+          [
+            "Beta-lactoglobulin",
+            12
+          ]
+        ]
+      },
+      "splits": {
+        "method": "sequence_cluster",
+        "grouping_keys": [
+          "sequence_cluster"
+        ],
+        "sequence_disjoint": true,
+        "counts": {
+          "train": 1867,
+          "validation": 400,
+          "test": 401
+        },
+        "n_units": 2412,
+        "largest_units": [
+          {
+            "unit": "cluster_00196",
+            "size": 5
+          },
+          {
+            "unit": "cluster_00204",
+            "size": 5
+          },
+          {
+            "unit": "cluster_00266",
+            "size": 5
+          },
+          {
+            "unit": "cluster_00566",
+            "size": 5
+          },
+          {
+            "unit": "cluster_00568",
+            "size": 5
+          },
+          {
+            "unit": "cluster_00289",
+            "size": 4
+          },
+          {
+            "unit": "cluster_00335",
+            "size": 4
+          },
+          {
+            "unit": "cluster_00567",
+            "size": 4
+          },
+          {
+            "unit": "cluster_00913",
+            "size": 4
+          },
+          {
+            "unit": "cluster_00918",
+            "size": 4
+          }
+        ],
+        "cluster_size_distribution": {
+          "1": 2212,
+          "2": 159,
+          "3": 31,
+          "5": 5,
+          "4": 5
+        },
+        "ungrouped": [
+          "bad2_0002",
+          "bad2_0003",
+          "bad2_0004",
+          "bad2_0005",
+          "bad2_0006",
+          "bad2_0007",
+          "bad2_0008",
+          "bad2_0009",
+          "bad2_0010",
+          "bad2_0011",
+          "bad2_0012",
+          "bad2_0013",
+          "bad2_0014",
+          "bad2_0015",
+          "bad2_0016",
+          "bad2_0017",
+          "bad2_0018",
+          "bad2_0019",
+          "bad2_0020",
+          "bad2_0021"
+        ],
+        "degenerate": false,
+        "notes": [
+          "the unit that is never split is the sequence cluster; grouping method 'sequence_cluster'",
+          "unit count 2412, largest unit 5",
+          "sequence-disjoint splitting is on: identical and near-identical sequences cannot straddle a boundary, so a held-out metric is not inflated by sequence redundancy",
+          "860 sample(s) had no grouping key and were placed individually"
+        ]
+      },
+      "can_be_used_for": [
+        "binary training with weak negatives, reporting the weak-negative semantics",
+        "external validation on direct experimental labels",
+        "peptide-level positive enrichment learning",
+        "probability calibration on direct experimental labels",
+        "representation and ranking pre-training on simulation labels"
+      ],
+      "must_not_be_used_for": [
+        "claiming experimentally verified non-binders",
+        "external validation using simulation labels",
+        "probability calibration using simulation labels"
+      ],
+      "tier_rules": {
+        "EXPERIMENTAL_DIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a direct adsorption/binding measurement on the stated system"
+        },
+        "EXPERIMENTAL_INDIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": true,
+          "description": "an experimental readout that reports an endpoint other than the target quantity, or a derived quantity such as corona abundance"
+        },
+        "PHAGE_DISPLAY_POSITIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a peptide recovered by selection against the plastic; a true positive for the selection, not a quantitative binding measurement"
+        },
+        "WEAK_NEGATIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a negative by construction (selected against another target, or a library member never recovered). NOT an experimentally verified non-binder"
+        },
+        "SIMULATION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by a biophysical or docking calculation"
+        },
+        "COMPUTATIONAL_PREDICTION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by another predictive model"
+        },
+        "OWN_EXPERIMENT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a measurement produced by this project, with its own record"
+        }
+      },
+      "leakage_report": [
+        "RELATED GROUPS SPLIT: study:psbinder2017 spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: family:Alpha-2-Macroglobulin spans splits ['test', 'train'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: study:10.1016/0005-2795(81)90049-0 spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: study:10.1088/0953-8984/20/40/404226 spans splits ['test', 'train'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: study:10.1021/bk-2012-1120.ch008 spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: family:Alpha-lactalbulmin spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: study:10.1006/jcis.1995.1039 spans splits ['test', 'train'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related",
+        "RELATED GROUPS SPLIT: study:10.1016/0021-9797(92)90147-E spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related"
+      ]
+    },
+    "psbinder_peptides": {
+      "total_samples": 208,
+      "by_dataset": {
+        "psbinder": 208
+      },
+      "by_tier": {
+        "PHAGE_DISPLAY_POSITIVE": 104,
+        "WEAK_NEGATIVE": 104
+      },
+      "by_endpoint": {
+        "binding": 208
+      },
+      "entity_types": {
+        "peptide": 208
+      },
+      "target_types": {
+        "binary": 208
+      },
+      "polymers": {
+        "PS": 208
+      },
+      "functional_groups": {
+        "unspecified": 208
+      },
+      "sequence_length": {
+        "min": 7,
+        "max": 38,
+        "median": 12,
+        "mean": 14.7,
+        "under_50": 208,
+        "50_to_200": 0,
+        "over_200": 0
+      },
+      "missing_conditions": {
+        "ph": 208,
+        "ionic_strength_m": 208,
+        "temperature_c": 208,
+        "protein_concentration_mg_ml": 208,
+        "incubation_time_h": 208
+      },
+      "duplicate_sequences": {
+        "n_duplicate_sequences": 0,
+        "n_extra_rows": 0,
+        "examples": []
+      },
+      "sequence_clusters": {
+        "n_clusters": 3,
+        "size_distribution": {
+          "1": 179,
+          "2": 13,
+          "3": 1
+        },
+        "largest_cluster": 3
+      },
+      "families": {
+        "n_families": 0,
+        "top": []
+      },
+      "splits": {
+        "method": "sequence_cluster",
+        "grouping_keys": [
+          "sequence_cluster"
+        ],
+        "sequence_disjoint": true,
+        "counts": {
+          "train": 146,
+          "validation": 31,
+          "test": 31
+        },
+        "n_units": 193,
+        "largest_units": [
+          {
+            "unit": "cluster_00056",
+            "size": 3
+          },
+          {
+            "unit": "cluster_00015",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00019",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00021",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00043",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00052",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00060",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00067",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00090",
+            "size": 2
+          },
+          {
+            "unit": "cluster_00109",
+            "size": 2
+          }
+        ],
+        "cluster_size_distribution": {
+          "1": 179,
+          "2": 13,
+          "3": 1
+        },
+        "ungrouped": [],
+        "degenerate": false,
+        "notes": [
+          "the unit that is never split is the sequence cluster; grouping method 'sequence_cluster'",
+          "unit count 193, largest unit 3",
+          "sequence-disjoint splitting is on: identical and near-identical sequences cannot straddle a boundary, so a held-out metric is not inflated by sequence redundancy"
+        ]
+      },
+      "can_be_used_for": [
+        "binary training with weak negatives, reporting the weak-negative semantics",
+        "peptide-level positive enrichment learning"
+      ],
+      "must_not_be_used_for": [
+        "claiming experimentally verified non-binders",
+        "probability calibration: no EXPERIMENTAL_DIRECT or OWN_EXPERIMENT samples are present"
+      ],
+      "tier_rules": {
+        "EXPERIMENTAL_DIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a direct adsorption/binding measurement on the stated system"
+        },
+        "EXPERIMENTAL_INDIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": true,
+          "description": "an experimental readout that reports an endpoint other than the target quantity, or a derived quantity such as corona abundance"
+        },
+        "PHAGE_DISPLAY_POSITIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a peptide recovered by selection against the plastic; a true positive for the selection, not a quantitative binding measurement"
+        },
+        "WEAK_NEGATIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a negative by construction (selected against another target, or a library member never recovered). NOT an experimentally verified non-binder"
+        },
+        "SIMULATION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by a biophysical or docking calculation"
+        },
+        "COMPUTATIONAL_PREDICTION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by another predictive model"
+        },
+        "OWN_EXPERIMENT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a measurement produced by this project, with its own record"
+        }
+      },
+      "leakage_report": [
+        "RELATED GROUPS SPLIT: study:psbinder2017 spans splits ['test', 'train', 'validation'] while grouping used ['sequence_cluster']; the unit was respected but the two sides are related"
+      ]
+    },
+    "pepbd_simulation": {
+      "total_samples": 1600,
+      "by_dataset": {
+        "pepbd": 1600
+      },
+      "by_tier": {
+        "SIMULATION": 1600
+      },
+      "by_endpoint": {
+        "affinity": 1600
+      },
+      "entity_types": {
+        "peptide": 1600
+      },
+      "target_types": {
+        "regression": 1600
+      },
+      "polymers": {
+        "PE": 400,
+        "PP": 400,
+        "PS": 400,
+        "PET": 400
+      },
+      "functional_groups": {
+        "unspecified": 1600
+      },
+      "sequence_length": {
+        "min": 12,
+        "max": 12,
+        "median": 12,
+        "mean": 12.0,
+        "under_50": 1600,
+        "50_to_200": 0,
+        "over_200": 0
+      },
+      "missing_conditions": {
+        "ph": 1600,
+        "ionic_strength_m": 1600,
+        "temperature_c": 1600,
+        "protein_concentration_mg_ml": 1600,
+        "incubation_time_h": 1600
+      },
+      "duplicate_sequences": {
+        "n_duplicate_sequences": 0,
+        "n_extra_rows": 0,
+        "examples": []
+      },
+      "sequence_clusters": {
+        "n_clusters": 5,
+        "size_distribution": {
+          "2": 142,
+          "3": 29,
+          "5": 5,
+          "1": 1184,
+          "4": 5
+        },
+        "largest_cluster": 5
+      },
+      "families": {
+        "n_families": 0,
+        "top": []
+      },
+      "splits": {
+        "method": "study",
+        "grouping_keys": [
+          "study",
+          "sequence_cluster"
+        ],
+        "sequence_disjoint": true,
+        "counts": {
+          "train": 1200,
+          "validation": 400
+        },
+        "n_units": 4,
+        "largest_units": [
+          {
+            "unit": "study:pepbd_PE",
+            "size": 400
+          },
+          {
+            "unit": "study:pepbd_PP",
+            "size": 400
+          },
+          {
+            "unit": "study:pepbd_PS",
+            "size": 400
+          },
+          {
+            "unit": "study:pepbd_PET",
+            "size": 400
+          }
+        ],
+        "cluster_size_distribution": {},
+        "ungrouped": [],
+        "degenerate": false,
+        "notes": [
+          "the unit that is never split is the group; grouping method 'study'",
+          "unit count 4, largest unit 400",
+          "study-level grouping means split boundaries fall between studies; the same protein or sequence measured in two studies will legitimately appear on both sides, and that is condition generalisation rather than sequence generalisation"
+        ]
+      },
+      "can_be_used_for": [
+        "representation and ranking pre-training on simulation labels"
+      ],
+      "must_not_be_used_for": [
+        "external validation using simulation labels",
+        "probability calibration using simulation labels",
+        "probability calibration: no EXPERIMENTAL_DIRECT or OWN_EXPERIMENT samples are present"
+      ],
+      "tier_rules": {
+        "EXPERIMENTAL_DIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a direct adsorption/binding measurement on the stated system"
+        },
+        "EXPERIMENTAL_INDIRECT": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": true,
+          "description": "an experimental readout that reports an endpoint other than the target quantity, or a derived quantity such as corona abundance"
+        },
+        "PHAGE_DISPLAY_POSITIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a peptide recovered by selection against the plastic; a true positive for the selection, not a quantitative binding measurement"
+        },
+        "WEAK_NEGATIVE": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a negative by construction (selected against another target, or a library member never recovered). NOT an experimentally verified non-binder"
+        },
+        "SIMULATION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by a biophysical or docking calculation"
+        },
+        "COMPUTATIONAL_PREDICTION": {
+          "train_allowed": true,
+          "calibration_allowed": false,
+          "external_validation_allowed": false,
+          "description": "a label produced by another predictive model"
+        },
+        "OWN_EXPERIMENT": {
+          "train_allowed": true,
+          "calibration_allowed": true,
+          "external_validation_allowed": true,
+          "description": "a measurement produced by this project, with its own record"
+        }
+      },
+      "leakage_report": []
+    }
+  }
+}

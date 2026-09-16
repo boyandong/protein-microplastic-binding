@@ -1,0 +1,120 @@
+{
+  "tool_version": "0.2.0",
+  "model_name": "protein_surface_environment_v2",
+  "model_version": "0.2.0",
+  "scope": "Three-branch evidence-aware assessment. The model-only prediction is independent of the experimental evidence and is never modified by it. Binding is never interpreted as removal.",
+  "created_at_utc": "2026-09-16T06:57:10.457882+00:00",
+  "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\inputs\\query_002.fasta",
+  "input_sha256": "b258257dd7bfd3bd8d85a8722c14e420ac1517dde9f3ed60bd98a3337866b464",
+  "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_v2.json",
+  "config_sha256": "fcb3852d9faa9e74cf5010d8cd1b28d60f6f76555eee209a09d5b37a944bc118",
+  "protein_count": 1,
+  "retrieval_enabled": true,
+  "evidence_enabled": true,
+  "observations_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\data\\published_observations.jsonl",
+  "surface": {
+    "label": "PS_unspecified",
+    "polymer": "PS",
+    "form": "particle",
+    "functional_group": "sulfate",
+    "particle_diameter_nm": 100.0,
+    "contact_angle_deg": null,
+    "zeta_potential_mv": null,
+    "charge_density_c_m2": -0.005,
+    "charge_density_source": "literature preset 'PS|sulfate|particle'",
+    "charge_density_band": [
+      -0.01,
+      -0.0015
+    ],
+    "charge_density_note": "Sulfate-terminated PS latex: strong-acid groups, essentially fully ionised above pH 3, so the charge density is pH-independent. Nominal value corresponds to roughly 0.03 sulfate groups per nm2, in the range quoted for commercial sulfate latices, and reproduces a typical measured zeta potential of about -70 mV at 1 mM. About three times the charge density of a plain PS surface.",
+    "preset": "PS|sulfate|particle",
+    "preset_origin": "built-in literature preset",
+    "surface_potential_mv": -21.283743056886998,
+    "aged": null,
+    "supplier": "",
+    "missing": [
+      "surface charge density (or zeta potential, or titratable group density)",
+      "water contact angle"
+    ]
+  },
+  "environment": {
+    "ph": 7.0,
+    "ionic_strength_m": 0.01,
+    "ionic_strength_source": "supplied",
+    "ionic_strength_note": "",
+    "buffer": "10 mM phosphate",
+    "buffer_parsed": [],
+    "temperature_c": 25.0,
+    "debye_length_nm": 3.0401191266061844,
+    "dielectric": 78.4,
+    "protein_concentration_mg_ml": 0.1,
+    "plastic_concentration_mg_ml": 0.1,
+    "solution_volume_ml": 1.0,
+    "incubation_time_h": 18.0,
+    "available_surface_area_m2": 5.714285714285715e-06,
+    "available_surface_area_source": "geometric sphere area from the supplied particle diameter",
+    "available_surface_area_note": "0.1 mg plastic, 57.14 m2/g",
+    "solvent": "water",
+    "missing": [],
+    "notes": []
+  },
+  "learned_branch": {
+    "state": "insufficient_data",
+    "backend": "structural",
+    "lambda_max": 2.0,
+    "training": {},
+    "notes": [
+      "no calibrated protein-on-plastic adsorption dataset is available in this repository",
+      "the learned branch is therefore untrained and contributes exactly zero",
+      "see docs/LEARNING_PLAN.md for the dataset requirements and split rules"
+    ]
+  },
+  "embedding_backends": {
+    "esm": {
+      "name": "embedding:esm",
+      "state": "unavailable",
+      "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ESM checkpoint)",
+      "detail": {
+        "description": "ESM-2 protein language model embeddings (frozen backbone)"
+      }
+    },
+    "prott5": {
+      "name": "embedding:prott5",
+      "state": "unavailable",
+      "reason": "python module 'torch' is not installed (torch + transformers + a downloadable ProtT5 checkpoint)",
+      "detail": {
+        "description": "ProtT5 protein language model embeddings (frozen backbone)"
+      }
+    },
+    "structural": {
+      "name": "embedding:structural",
+      "state": "available",
+      "reason": "",
+      "detail": {
+        "description": "structure/sequence composition encoder built from coordinates and residue scales"
+      }
+    }
+  },
+  "observation_splits": {
+    "counts": {
+      "external": 2
+    },
+    "leakage_warnings": []
+  },
+  "coefficient_ledger_summary": {
+    "counts_by_provenance": {
+      "unknown": 1,
+      "assumed": 16,
+      "literature": 14,
+      "definition": 3
+    },
+    "warning": "no coefficient in this system has been fitted to a measured adsorption isotherm; every quantitative energy scale is either literature-derived or assumed"
+  },
+  "limitations": [
+    "No layer of this model is a calibrated binding probability.",
+    "intrinsic = protein-only contact potential; compatibility = match to one described plastic surface; condition = whether the protein can reach and occupy that surface.",
+    "A final adsorption call is only issued when all three layers are computable; otherwise the final rating is Unknown and the missing inputs are listed.",
+    "Surface charge density dominates the uncertainty of the electrostatic term; every preset carries a plausible band and the sensitivity of the answer to that band is reported by `psbinder validate`.",
+    "Binding is never interpreted as removal potential."
+  ]
+}
