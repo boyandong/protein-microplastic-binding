@@ -8,10 +8,32 @@ PROTEIN query_001
 ==============================================================================
 
 MODEL-ONLY ASSESSMENT  [predicted]
-  Binding           : Unknown
-  Confidence        : Low
-  Limiting factor   : domain
-  Model-only p      : Unknown
+  Overall assessment     : Unresolved
+    no studied branch could run: the structure-supported branch is unavailable and no trained
+    deep model is loaded. The sequence heuristic is a prior and does not carry the verdict.
+  Confidence             : Low
+  Limiting factor        : domain
+  Model score            : not issued (no studied branch produced one)
+  Calibrated probability : unavailable
+    calibration state    : unavailable
+    no calibrator has been fitted on held-out experimental data, so no calibrated probability is reported
+
+  Branch capability
+    sequence_heuristic_prior   available    mechanism concepts computed from sequence composition and reference accessibilities
+      role  : prior only; never carries the overall assessment
+      caveat: composition heuristic, not a studied predictive model; it reports the ordinal band 'Weak' and no probability
+    structure_supported        unavailable  mechanism concepts computed from measured solvent exposure of the retrieved structure
+      role  : can carry the overall assessment
+      caveat: only 28% of the query is represented by the retrieved structure, so the structure-supported branch is unavailable (at least 50% is required); the mapped region is still reported as partial evidence
+    deep_sequence_model        insufficient_data backend 'structural' with a residual head
+      role  : can carry the overall assessment once trained
+      caveat: no trained head is loaded, so this branch contributes exactly zero; the pretrained encoder exists but has not been fitted to adsorption data
+    plastic_environment        available    surface descriptors and solution conditions
+      role  : context for the other branches
+      caveat: surface charge is a literature preset
+    overall_assessment         unresolved   carried by a studied branch: structure-supported mechanism, or a trained deep model
+      role  : the system-level verdict
+      caveat: no studied branch could run, so no overall assessment is issued
 
   Known-mechanism prediction  [inferred]
     aliphatic_contact                  -14.179 kT   [literature] favours adsorption
@@ -23,8 +45,19 @@ MODEL-ONLY ASSESSMENT  [predicted]
     interfacial_dielectric               0.085 kT   [assumed] opposes adsorption
     reduced_screening_self_energy        0.423 kT   [assumed] opposes adsorption
     TOTAL                              -16.686 kT
-    prior logit 5.562, prior probability 0.996
+    prior logit 5.562, prior score 0.996 (uncalibrated propensity)
     weakest coefficient provenance: assumed
+
+  Sequence-only branch (runs when no structure is available)
+    sequence_aliphatic_proxy            -2.496 kT   [assumed]
+    sequence_aromatic_proxy               -3.6 kT   [assumed]
+    sequence_hbond_proxy                -2.129 kT   [assumed]
+    sequence_hotspot_window                  0 kT   [assumed]
+    sequence_proxy_saturation            1.668 kT   [assumed]
+    sequence_propensity_index                0 kT   [assumed]
+    sequence band: Weak  (ordinal; this branch produces no probability)
+    note: SEQUENCE-ONLY BRANCH: every contact term here is a proxy computed from residue composition and reference accessibilities, not from a measured exposed surface
+    note: for a folded protein this branch systematically overestimates exposure; it is reported separately from the structure-supported branch and must not be read as that branch
 
   Deep-model correction
     state            : insufficient_data
@@ -32,7 +65,7 @@ MODEL-ONLY ASSESSMENT  [predicted]
     residual (logit) : 0  (bounded by lambda_max = 2)
     note             : the learned branch is implemented but deliberately untrained because there is no calibrated adsorption dataset; it contributes exactly zero and the system reports the prior alone
 
-  Final model-only prediction : Unknown  -> Unknown
+  Final model-only score : Unknown  -> Unresolved  (uncalibrated)
 
 PROTEIN EVIDENCE
   Exact identity      : W5S3M0
@@ -61,7 +94,7 @@ ENVIRONMENT
   Protein conc.       : 0.1 mg/mL  [measured]
   Plastic conc.       : 0.1 mg/mL
   Incubation time     : 18 h
-  Missing variables   : plastic water contact angle; structural coverage: only 28% of the query sequence is represented by the retrieved structure (at least 50% is required for a call)
+  Missing variables   : plastic water contact angle; structural coverage: only 28% of the query sequence is represented by the retrieved structure
 
 EXPERIMENTAL EVIDENCE  [measured, retrieved from the literature]
   Study 1: obs_lysozyme_sulfatePS_particle_pH7
@@ -82,8 +115,8 @@ MODEL <-> EVIDENCE COMPARISON
   Detail              : the model rating or the reported outcome could not be placed on a common ordinal scale
 
 FINAL SYNTHESIS
-  Model-only assessment      : Unknown (confidence Low)
-  Evidence-informed assessment: Unknown
+  Model-only assessment      : Unresolved (confidence Low)
+  Evidence-informed assessment: Unresolved
   Basis                      : the two results could not be placed on a common scale
   Main uncertainty           : the agreement rests on a single closest study
   Most informative next experiment: repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface

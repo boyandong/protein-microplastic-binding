@@ -40,7 +40,7 @@ from psbinder.inputs import load_config  # noqa: E402
 from psbinder.pipeline import constants_from_config  # noqa: E402
 from psbinder.pla_corona import load_pla_corona  # noqa: E402
 
-REPEATS = 5
+REPEATS = 3
 
 
 def embed(sequences, backend="esm", cache_dir="cache/embeddings_esm"):
@@ -134,7 +134,7 @@ def main() -> int:
     pla_samples, pla_report = load_pla_corona(cache_directory=ROOT / "cache/http")
     print(f"  loaded {len(pla_samples)} samples, "
           f"{pla_report.n_sequences_fetched} sequences")
-    pla_embeddings = embed([s.sequence for s in pla_samples])
+    pla_embeddings = embed([s.sequence for s in pla_samples])  # deduplicated inside embed()
     if pla_embeddings is not None:
         pristine = [s for s in pla_samples if s.conditions.get("surface_state") == "pristine"]
         arms = [

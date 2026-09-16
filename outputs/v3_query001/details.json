@@ -94,15 +94,33 @@
     {
       "model_only_assessment": {
         "protein_id": "query_001",
-        "rating": "Unknown",
+        "rating": "Unresolved",
+        "rating_qualifier": "uncalibrated",
         "confidence": "Low",
-        "final_probability": null,
-        "final_logit": 5.562094776896667,
+        "model_score": null,
+        "model_score_label": "uncalibrated_propensity",
+        "calibrated_probability": null,
+        "calibration": {
+          "state": "unavailable",
+          "usable": false,
+          "slope": 1.0,
+          "intercept": 0.0,
+          "n_samples": 0,
+          "provenance": "",
+          "metrics": {},
+          "notes": [
+            "no calibrator has been fitted on held-out experimental data, so no calibrated probability is reported"
+          ]
+        },
+        "combined_score": null,
+        "final_logit": 0.0,
         "mechanism": {
           "total_kt": -16.68628433069,
           "prior_logit": 5.562094776896667,
-          "prior_probability": 0.9961739722028494,
+          "prior_score": 0.9961739722028494,
+          "prior_score_label": "uncalibrated_propensity",
           "rating": "Very High",
+          "rating_qualifier": "uncalibrated",
           "confidence": "Low",
           "weakest_provenance": "assumed",
           "provenance_summary": {
@@ -244,6 +262,131 @@
             "aromatic_contact already contains aromatic_anchoring; the two are listed separately for interpretation and must not be summed twice"
           ]
         },
+        "sequence_branch": {
+          "total_kt": -6.5561047759000735,
+          "prior_logit": 0.0,
+          "prior_score": null,
+          "prior_score_label": "uncalibrated_propensity",
+          "rating": "Weak",
+          "rating_qualifier": "uncalibrated",
+          "confidence": "Low",
+          "weakest_provenance": "assumed",
+          "provenance_summary": {
+            "assumed": [
+              "contact_area_sufficiency_a2",
+              "hbond_kt_per_a2",
+              "interface_screening_ratio",
+              "interfacial_penalty_damping",
+              "prior_midpoint_kt",
+              "prior_slope_kt",
+              "self_penalty_normaliser_kt"
+            ],
+            "literature": [
+              "aromatic_kt_per_a2",
+              "hydrophobic_kt_per_a2"
+            ]
+          },
+          "contributions": [
+            {
+              "name": "sequence_aliphatic_proxy",
+              "value": -2.4958677443056576,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "apolar reference accessibility x assumed exposed fraction 0.35; a PROXY for exposed contact area, not a measurement",
+              "coefficient": 0.02,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "125 A^2 of presumed aliphatic contact area"
+              ]
+            },
+            {
+              "name": "sequence_aromatic_proxy",
+              "value": -3.5999999999999996,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "aromatic reference accessibility x assumed exposed fraction; a PROXY",
+              "coefficient": 0.03,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "120 A^2 of presumed aromatic contact area"
+              ]
+            },
+            {
+              "name": "sequence_hbond_proxy",
+              "value": -2.1285513592946357,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "polar reference accessibility x assumed exposed fraction; a PROXY",
+              "coefficient": 0.008,
+              "coefficient_unit": "kT / A^2",
+              "signed_label": "favours adsorption",
+              "notes": [
+                "266 A^2 of presumed polar contact area"
+              ]
+            },
+            {
+              "name": "sequence_hotspot_window",
+              "value": 0.0,
+              "unit": "kT",
+              "index": 0.44697817270736206,
+              "provenance": "assumed",
+              "source": "best linear window from a peptide-oriented scoring scheme; reported, not added",
+              "coefficient": null,
+              "coefficient_unit": "",
+              "signed_label": "neutral",
+              "notes": [
+                "best window aa 4-12: FQRCPSLRC",
+                "a sequence hotspot is not a surface hotspot"
+              ]
+            },
+            {
+              "name": "sequence_proxy_saturation",
+              "value": 1.6683143277002204,
+              "unit": "kT",
+              "index": null,
+              "provenance": "assumed",
+              "source": "the sequence proxies are composition-based and overestimate exposed apolar area, so their total is compressed towards a floor instead of being used at face value",
+              "coefficient": -6.0,
+              "coefficient_unit": "kT floor",
+              "signed_label": "opposes adsorption",
+              "notes": [
+                "uncapped -8.22 kT compressed to -6.56 kT"
+              ]
+            },
+            {
+              "name": "sequence_propensity_index",
+              "value": 0.0,
+              "unit": "kT",
+              "index": 0.17526600810950554,
+              "provenance": "assumed",
+              "source": "bounded index from the apolar, aromatic and polar reference fractions; the band thresholds are chosen constants, not calibrated cut-offs",
+              "coefficient": null,
+              "coefficient_unit": "",
+              "signed_label": "neutral",
+              "notes": [
+                "apolar 0.319, aromatic 0.036, polar 0.603",
+                "band 'Weak' from thresholds 0.45/0.7",
+                "reported as an ordinal band, NOT as a probability"
+              ]
+            }
+          ],
+          "labels": [
+            "sequence-only branch",
+            "ordinal band: Weak"
+          ],
+          "notes": [
+            "SEQUENCE-ONLY BRANCH: every contact term here is a proxy computed from residue composition and reference accessibilities, not from a measured exposed surface",
+            "for a folded protein this branch systematically overestimates exposure; it is reported separately from the structure-supported branch and must not be read as that branch",
+            "assumed exposed fraction 0.35, footprint floor 120 A^2 and band thresholds 0.45/0.7 are all uncalibrated",
+            "the branch reports an ordinal band and deliberately produces no probability; a sequence-only probability requires a trained model, which does not exist here yet",
+            "no reliable structure is available for this protein; this is the only mechanism-based branch that can run, so the overall prediction rests on proxies alone and confidence is capped at Low"
+          ]
+        },
         "learned": {
           "state": "insufficient_data",
           "residual_logit": 0.0,
@@ -254,7 +397,7 @@
             "state": "available",
             "reason": "",
             "detail": {
-              "description": "structure/sequence composition encoder built from coordinates and residue scales"
+              "description": "composition/exposure encoder, NOT pretrained; a test stand-in"
             }
           },
           "embedding_info": {
@@ -320,11 +463,52 @@
           ]
         },
         "fusion": {
-          "mechanistic_expected": 0.9961739722028494,
+          "mechanistic_expected": null,
+          "mechanistic_note": "uncalibrated propensity from the prior branch, not a probability",
           "learned_correction_logit": 0.0,
           "learned_branch_state": "insufficient_data",
-          "final_model_only": null,
-          "note": "the learned correction is added to the prior in logit space and is bounded; when the learned branch is untrained it is exactly zero and the final prediction equals the prior"
+          "model_score": null,
+          "model_score_label": "uncalibrated_propensity",
+          "calibrated_probability": null,
+          "calibration_state": "unavailable",
+          "note": "the learned correction is added to the prior in logit space and is bounded; when the learned branch is untrained it is exactly zero and the model score equals the prior score. The model score is NOT a probability and must not be reported as one until a calibrator has been fitted on held-out experimental data."
+        },
+        "branch_capabilities": {
+          "sequence_heuristic_prior": {
+            "state": "available",
+            "method": "mechanism concepts computed from sequence composition and reference accessibilities",
+            "evidence": "protein sequence only",
+            "caveat": "composition heuristic, not a studied predictive model; it reports the ordinal band 'Weak' and no probability",
+            "role": "prior only; never carries the overall assessment"
+          },
+          "structure_supported": {
+            "state": "unavailable",
+            "method": "mechanism concepts computed from measured solvent exposure of the retrieved structure",
+            "evidence": "partial_homolog (2/5 stars), coverage 0.28",
+            "caveat": "only 28% of the query is represented by the retrieved structure, so the structure-supported branch is unavailable (at least 50% is required); the mapped region is still reported as partial evidence",
+            "role": "can carry the overall assessment"
+          },
+          "deep_sequence_model": {
+            "state": "insufficient_data",
+            "method": "backend 'structural' with a residual head",
+            "evidence": "no trained head loaded",
+            "caveat": "no trained head is loaded, so this branch contributes exactly zero; the pretrained encoder exists but has not been fitted to adsorption data",
+            "role": "can carry the overall assessment once trained"
+          },
+          "plastic_environment": {
+            "state": "available",
+            "method": "surface descriptors and solution conditions",
+            "evidence": "literature preset 'PS|sulfate|particle'",
+            "caveat": "surface charge is a literature preset",
+            "role": "context for the other branches"
+          },
+          "overall_assessment": {
+            "state": "unresolved",
+            "method": "carried by a studied branch: structure-supported mechanism, or a trained deep model",
+            "evidence": "sequence_heuristic",
+            "caveat": "no studied branch could run, so no overall assessment is issued",
+            "role": "the system-level verdict"
+          }
         },
         "uncertainty": {
           "confidence": "Low",
@@ -369,7 +553,7 @@
               "detail": {
                 "missing": [
                   "plastic water contact angle",
-                  "structural coverage: only 28% of the query sequence is represented by the retrieved structure (at least 50% is required for a call)"
+                  "structural coverage: only 28% of the query sequence is represented by the retrieved structure"
                 ],
                 "context_missing": [
                   "aged",
@@ -387,17 +571,18 @@
         "structure_stars": 2,
         "missing_information": [
           "plastic water contact angle",
-          "structural coverage: only 28% of the query sequence is represented by the retrieved structure (at least 50% is required for a call)"
+          "structural coverage: only 28% of the query sequence is represented by the retrieved structure"
         ],
         "warnings": [
           "Moringa seed protein Mo-CBP3-4",
           "PARTIAL EVIDENCE: 72% of the query sequence is not represented by this structure, so nothing can be concluded about exposure there",
-          "PROVISIONAL: the retrieved structure covers 28% of this sequence, so exposure is known for only part of it; the contact terms below describe the mapped region, not the protein",
-          "aromatic_contact already contains aromatic_anchoring; the two are listed separately for interpretation and must not be summed twice",
-          "no model-only adsorption call is issued because the structural evidence covers too little of the sequence; the mechanism terms are reported as partial evidence only",
+          "SEQUENCE-ONLY BRANCH: every contact term here is a proxy computed from residue composition and reference accessibilities, not from a measured exposed surface",
+          "STRUCTURE BRANCH UNAVAILABLE: only 28% of the query is represented by the retrieved structure, so the structure-supported branch is unavailable (at least 50% is required); the mapped region is still reported as partial evidence",
+          "assumed exposed fraction 0.35, footprint floor 120 A^2 and band thresholds 0.45/0.7 are all uncalibrated",
+          "for a folded protein this branch systematically overestimates exposure; it is reported separately from the structure-supported branch and must not be read as that branch",
           "only partial coverage was found and no full-length family member could be mapped; the retrieved structure is reported as partial evidence only",
           "structure 6S3F matches the query at 72% identity over 28% of the query; the matched region is model residues 22-61, and exposure is computed on that region only",
-          "weakest coefficient provenance in this branch: assumed; no coefficient in this branch has been fitted to a measured isotherm"
+          "the only branch that could run is the sequence composition heuristic, which is a prior rather than a studied predictive model; the overall assessment is therefore Unresolved. Its own band is reported separately as the sequence heuristic prior."
         ],
         "provenance": {
           "weakest_coefficient_provenance": "assumed",
@@ -429,7 +614,8 @@
           "structure_stars": 2
         },
         "labels": [
-          "surface accessibility depends on a 3.04 nm Debye length at I = 0.01 M"
+          "sequence-only branch",
+          "ordinal band: Weak"
         ],
         "resolved_surface_charge_c_m2": -0.005,
         "surface_charge_source": "literature preset 'PS|sulfate|particle'",
@@ -594,7 +780,7 @@
         }
       ],
       "model_evidence_comparison": {
-        "model_rating": "Unknown",
+        "model_rating": "Unresolved",
         "model_probability": null,
         "comparable_evidence": [
           {
@@ -633,7 +819,7 @@
         "disagreement_magnitude": null,
         "possible_disagreement_drivers": [],
         "could_not_be_checked": [],
-        "evidence_informed_assessment": "Unknown",
+        "evidence_informed_assessment": "Unresolved",
         "basis": "the two results could not be placed on a common scale",
         "main_uncertainty": "the agreement rests on a single closest study",
         "most_informative_next_experiment": "repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface",
@@ -643,12 +829,12 @@
         ]
       },
       "synthesis": {
-        "model_only_assessment": "Unknown",
+        "model_only_assessment": "Unresolved",
         "model_only_confidence": "Low",
-        "model_only_probability": null,
+        "model_only_score": null,
         "experimental_evidence_available": true,
         "agreement": "not_comparable",
-        "evidence_informed_assessment": "Unknown",
+        "evidence_informed_assessment": "Unresolved",
         "evidence_informed_basis": "the two results could not be placed on a common scale",
         "main_uncertainty": "the agreement rests on a single closest study",
         "most_informative_next_experiment": "repeat the measurement in an independent laboratory, and add a second plastic chemistry to test whether the agreement generalises beyond one surface",

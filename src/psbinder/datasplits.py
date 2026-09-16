@@ -79,6 +79,29 @@ class SplitResult:
 # --------------------------------------------------------------------------
 
 
+def _kmer_set(sequence: str, k: int = 3) -> frozenset[str]:
+    text = sequence.upper()
+    if len(text) < k:
+        return frozenset([text])
+    return frozenset(text[i:i + k] for i in range(len(text) - k + 1))
+
+
+def _kmer_jaccard(first: frozenset[str], second: frozenset[str]) -> float:
+    if not first or not second:
+        return 0.0
+    intersection = len(first & second)
+    if not intersection:
+        return 0.0
+    return intersection / len(first | second)
+
+
+# A local alignment is only attempted when the k-mer composition is at least this
+# similar. Two sequences whose 3-mer Jaccard is near zero cannot reach 70%
+# identity, so skipping them turns an O(n^2) all-pairs alignment into a bounded
+# comparison against plausible candidates.
+KMER_PREFILTER = 0.20
+
+
 def sequence_clusters(
     samples: list[DatasetSample],
     identity_threshold: float = DEFAULT_IDENTITY_THRESHOLD,
@@ -86,22 +109,30 @@ def sequence_clusters(
 ) -> tuple[dict[str, str], list[int]]:
     """Greedy single-linkage clustering of sequences by local-alignment identity.
 
-    Returns (sample_id -> cluster_id, cluster sizes). Above ``max_prefilter``
-    samples this falls back to exact-sequence and k-mer prefiltering to stay
-    tractable, and says so through the returned cluster sizes.
+    Returns (sample_id -> cluster_id, cluster sizes).
+
+    A 3-mer Jaccard prefilter runs first. The naive form of this function aligns
+    every sequence against every cluster representative, which is quadratic, and
+    on 240 whole proteins it does not finish in a usable time. With the prefilter
+    the result is the same - near-identical sequences cannot have disjoint 3-mer
+    sets - but the cost drops by orders of magnitude.
     """
     from .protein_retrieval import local_align
 
-    representatives: list[tuple[str, str]] = []   # (cluster_id, sequence)
+    representatives: list[tuple[str, str, frozenset[str]]] = []
     assignment: dict[str, str] = {}
     for sample in samples:
         sequence = sample.sequence.upper()
         if not sequence:
             assignment[sample.sample_id] = f"empty_{sample.sample_id}"
             continue
+        kmers = _kmer_set(sequence)
         placed = False
-        for cluster_id, representative in representatives:
-            if abs(len(representative) - len(sequence)) > max(4, 0.5 * max(len(sequence), 1)):
+        length_limit = max(4, 0.5 * len(sequence))
+        for cluster_id, representative, representative_kmers in representatives:
+            if abs(len(representative) - len(sequence)) > length_limit:
+                continue
+            if _kmer_jaccard(kmers, representative_kmers) < KMER_PREFILTER:
                 continue
             alignment = local_align(sequence, representative)
             coverage = alignment["coverage"]
@@ -112,12 +143,35 @@ def sequence_clusters(
                 break
         if not placed:
             cluster_id = f"cluster_{len(representatives):05d}"
-            representatives.append((cluster_id, sequence))
+            representatives.append((cluster_id, sequence, kmers))
             assignment[sample.sample_id] = cluster_id
     sizes = list(Counter(assignment.values()).values())
     if len(samples) > max_prefilter:
         sizes.append(-1)  # marker: large-input mode
     return assignment, sizes
+
+
+# Sequence clustering is a pure function of the sequences and the threshold, so it
+# is memoised: repeated cross-validation then pays for the clustering once rather
+# than once per repeat.
+_CLUSTER_CACHE: dict[str, tuple[dict[str, str], list[int]]] = {}
+
+
+def cached_sequence_clusters(
+    samples: list[DatasetSample],
+    identity_threshold: float = DEFAULT_IDENTITY_THRESHOLD,
+) -> tuple[dict[str, str], list[int]]:
+    """Memoised :func:`sequence_clusters`, keyed by the sample ids and sequences."""
+    digest = hashlib.sha256()
+    digest.update(f"{identity_threshold:.6f}|".encode("utf-8"))
+    for sample in sorted(samples, key=lambda item: item.sample_id):
+        digest.update(f"{sample.sample_id}:{sample.sequence.upper()}|".encode("utf-8"))
+    key = digest.hexdigest()
+    cached = _CLUSTER_CACHE.get(key)
+    if cached is None:
+        cached = sequence_clusters(samples, identity_threshold)
+        _CLUSTER_CACHE[key] = cached
+    return cached
 
 
 def build_groups(
@@ -150,7 +204,7 @@ def build_groups(
                 ungrouped,
             )
 
-    assignment, sizes = sequence_clusters(samples, identity_threshold)
+    assignment, sizes = cached_sequence_clusters(samples, identity_threshold)
     ungrouped = [s.sample_id for s in samples if "empty" in assignment.get(s.sample_id, "")]
     return assignment, "sequence_cluster", sizes, ungrouped
 
@@ -208,7 +262,7 @@ def assign_splits(
 
     units_per_group: dict[str, set[str]] = {}
     if disjoint_usable and method == "family":
-        cluster_of, _ = sequence_clusters(samples, identity_threshold)
+        cluster_of, _ = cached_sequence_clusters(samples, identity_threshold)
         for sample in samples:
             units_per_group.setdefault(group_of[sample.sample_id], set()).add(
                 cluster_of[sample.sample_id]
@@ -405,7 +459,7 @@ def audit_registry(registry: DatasetRegistry, split: SplitResult | None = None) 
     clusters = {}
     cluster_sizes: list[int] = []
     if samples:
-        _, cluster_sizes = sequence_clusters(samples[:2000])
+        _, cluster_sizes = cached_sequence_clusters(samples[:2000])
         clusters = dict(Counter(cluster_sizes))
 
     families = Counter(

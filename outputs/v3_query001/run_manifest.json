@@ -3,7 +3,7 @@
   "model_name": "protein_surface_environment_v2",
   "model_version": "0.2.0",
   "scope": "Three-branch evidence-aware assessment. The model-only prediction is independent of the experimental evidence and is never modified by it. Binding is never interpreted as removal.",
-  "created_at_utc": "2026-09-16T06:57:10.979194+00:00",
+  "created_at_utc": "2026-09-16T11:15:19.488875+00:00",
   "input_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\inputs\\query_001.fasta",
   "input_sha256": "a22533c01460b208d96a14426c8a79553c29ec0185d80aa6078ee821dd3d63a2",
   "config_path": "C:\\Users\\董伯言\\Desktop\\AI moringa\\config\\ps_v2.json",
