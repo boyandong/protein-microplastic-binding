@@ -511,6 +511,11 @@ def load_bad2(root: Path | None = None) -> tuple[list[DatasetSample], LoadReport
                 measurement={
                     "surface_concentration_mg_m2": value,
                     "method": str(row[idx_method] or "").strip() if idx_method is not None else "",
+                    # The PDB identifier is the only handle this table gives for the
+                    # protein, so it must be carried through: sequence resolution and
+                    # every structure-derived feature depend on it.
+                    "pdb_id": str(row[idx_pdb] or "").strip().upper() if idx_pdb is not None else "",
+                    "protein_name_reported": protein_key,
                     # The source mixes capitalisation and singular/plural for the
                     # same category, so it is normalised here rather than being
                     # reported as three different experiment types.

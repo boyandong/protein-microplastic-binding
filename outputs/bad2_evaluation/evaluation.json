@@ -1,0 +1,155 @@
+{
+  "dataset": "bad2",
+  "records_total": 860,
+  "records_used": 806,
+  "sequence_resolution": {
+    "entries_requested": 18,
+    "entries_resolved": 13,
+    "entries_with_uniprot_mapping": 13,
+    "entries_where_construct_differs_from_canonical": 12,
+    "entries_with_multiple_chains": 5,
+    "sequence_policy": "construct_sequence",
+    "note": "the model sequence is the experimental construct when one is deposited, because that is what an adsorption measurement would have used; the canonical sequence and the SIFTS span are kept so the difference is always visible"
+  },
+  "sequence_stats": {
+    "records_total": 860,
+    "records_with_pdb": 860,
+    "records_with_sequence": 806,
+    "records_dropped_no_pdb": 0,
+    "records_dropped_unresolved": 54
+  },
+  "label_distribution": {
+    "min": 0.0,
+    "median": 2.175,
+    "max": 80.0,
+    "zeros": 2,
+    "n": 806,
+    "log1p_used": true
+  },
+  "condition_columns": {
+    "varying": [
+      "polymer_PC",
+      "polymer_PDMS",
+      "polymer_PE",
+      "polymer_PET",
+      "polymer_PMMA",
+      "polymer_PNIPAM",
+      "polymer_PP",
+      "polymer_PS",
+      "polymer_PSU",
+      "polymer_PTFE",
+      "polymer_alumina",
+      "polymer_carbon",
+      "polymer_glass",
+      "polymer_gold",
+      "polymer_mica",
+      "polymer_oxide",
+      "polymer_silica",
+      "polymer_silicon",
+      "polymer_steel",
+      "polymer_titania",
+      "polymer_unclassified",
+      "ph",
+      "ionic_strength_m",
+      "temperature_c",
+      "protein_concentration_mg_ml"
+    ],
+    "n_constant": 6
+  },
+  "split": {
+    "method": "study",
+    "counts": {
+      "train": 577,
+      "validation": 113,
+      "test": 116
+    },
+    "notes": [
+      "the unit that is never split is the group; grouping method 'study'",
+      "unit count 65, largest unit 84",
+      "study-level grouping means split boundaries fall between studies; the same protein or sequence measured in two studies will legitimately appear on both sides, and that is condition generalisation rather than sequence generalisation"
+    ],
+    "leakage": [
+      "RELATED GROUPS SPLIT: family:P00709 spans splits ['test', 'train'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:P01863 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:O93568 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:P02768 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related",
+      "RELATED GROUPS SPLIT: family:P00698 spans splits ['test', 'train', 'validation'] while grouping used ['study', 'sequence_cluster']; the unit was respected but the two sides are related"
+    ]
+  },
+  "targets": {
+    "regression": "log1p(surface concentration mg/m2)",
+    "ranking": "within-study pairwise concordance"
+  },
+  "repeats": 5,
+  "arms": {
+    "protein_only_composition": {
+      "spearman_mean": 0.07291545934569318,
+      "spearman_std": 0.4399872596820334,
+      "within_study_mean": 0.6630814012280404,
+      "within_study_std": 0.06021907805594832,
+      "n_features": 21
+    },
+    "surface_environment_only": {
+      "spearman_mean": 0.06981983261869283,
+      "spearman_std": 0.20918764198432424,
+      "within_study_mean": 0.5710981039255225,
+      "within_study_std": 0.09119467185941744,
+      "n_features": 62
+    },
+    "protein_composition_plus_surface_env": {
+      "spearman_mean": 0.25565535652587557,
+      "spearman_std": 0.29609585941457206,
+      "within_study_mean": 0.6235181263954395,
+      "within_study_std": 0.1394574368477348,
+      "n_features": 52
+    },
+    "prior_only": {
+      "spearman_mean": 0.28179450299092224,
+      "spearman_std": 0.19937397236545837,
+      "within_study_mean": 0.6631293182765596,
+      "within_study_std": 0.06178989997248869,
+      "n_features": 1
+    },
+    "esm_only": {
+      "spearman_mean": -0.060722932273487726,
+      "spearman_std": 0.23116891045300988,
+      "within_study_mean": 0.6913686390669117,
+      "within_study_std": 0.0841814510249279,
+      "n_features": 480
+    },
+    "esm_plus_prior": {
+      "spearman_mean": 0.24927586260451268,
+      "spearman_std": 0.1957650065459735,
+      "within_study_mean": 0.6180715951131278,
+      "within_study_std": 0.07878411497783681,
+      "n_features": 481
+    },
+    "esm_plus_surface_environment": {
+      "spearman_mean": 0.24475614486239614,
+      "spearman_std": 0.12626879131212015,
+      "within_study_mean": 0.612282177205872,
+      "within_study_std": 0.11299180284953825,
+      "n_features": 511
+    },
+    "esm_plus_zero_block_control": {
+      "spearman_mean": 0.19675261057210516,
+      "spearman_std": 0.18409898481880363,
+      "within_study_mean": 0.6199462387644841,
+      "within_study_std": 0.08126896148122495,
+      "n_features": 511
+    },
+    "esm_plus_prior_surface_environment": {
+      "spearman_mean": 0.2711749544144103,
+      "spearman_std": 0.25932072877134926,
+      "within_study_mean": 0.5399394631222261,
+      "within_study_std": 0.11202082545143216,
+      "n_features": 512
+    }
+  },
+  "caveats": [
+    "BAD 2.0 surfaces are flat films and wafers, including polymer films but also silica, glass, mica and metals; it is NOT a microplastic dataset",
+    "the endpoint is an adsorbed amount, not binding affinity, not corona enrichment and not removal",
+    "the model sequence is the deposited experimental construct, which differs from the UniProt canonical sequence in most of the resolved entries",
+    "records whose deposited entity is a fragment of the reference protein were refused rather than represented by a fragment"
+  ]
+}
