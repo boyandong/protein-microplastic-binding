@@ -12,6 +12,9 @@ cache/embeddings_esm_smoke.pt
 cache/huggingface/
 cache/embedding_worker.py
 cache/*.pt
+# The cache directory holds nothing but re-fetchable responses and derived
+# embeddings, so nothing under it is a research artifact.
+cache/
 
 # Large datasets.
 # ---------------------------------------------------------------------------

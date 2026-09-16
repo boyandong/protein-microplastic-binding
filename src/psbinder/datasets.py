@@ -407,12 +407,93 @@ def _bad2_float(value) -> float | None:
         return None
 
 
-def load_bad2(root: Path | None = None) -> tuple[list[DatasetSample], LoadReport]:
+BAD_IDENTITY_CACHE = PROCESSED_ROOT / "bad_identity_sequences.json"
+
+
+def load_bad_identities(path: str | Path | None = None) -> tuple[dict, dict]:
+    """Load the resolved BAD protein identities.
+
+    Returns ``(identities, meta)``. An absent cache is reported, not raised: the
+    loader must still work without it, only without sequences.
+    """
+    source = Path(path) if path else BAD_IDENTITY_CACHE
+    if not source.is_file():
+        return {}, {"available": False, "path": str(source),
+                    "reason": "the identity cache has not been generated"}
+    try:
+        payload = json.loads(source.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return {}, {"available": False, "path": str(source), "reason": f"invalid JSON ({exc})"}
+    entries = payload.get("entries") or {}
+    meta = {
+        "available": True,
+        "path": str(source),
+        "n_entries": len(entries),
+        "generated_utc": payload.get("_generated_utc", ""),
+        "source": payload.get("_source", ""),
+        "warning": payload.get("_warning", ""),
+    }
+    return entries, meta
+
+
+def _attach_identity(sample: DatasetSample, identities: dict) -> None:
+    """Give one BAD record its canonical sequence, or record why it has none.
+
+    BAD 2.0 supplies a reference-structure PDB id and a protein name. The sequence is
+    the UniProt canonical sequence reached through that structure — so it is the
+    identity of the *protein*, established from a *structure*, and the two are kept
+    as separate facts. The gap between the canonical sequence and whatever the study
+    actually put in the cuvette is recorded in ``actual_construct`` and in the
+    coverage value, never smoothed away.
+    """
+    keys = [sample.measurement.get("pdb_id", ""), sample.measurement.get("protein_name_reported", "")]
+    entry = None
+    for key in keys:
+        if key and key in identities:
+            entry = identities[key]
+            break
+    if not entry:
+        sample.notes.append("no resolved identity for this record; sequence-based components are unavailable")
+        return
+    sequence = entry.get("canonical_sequence") or ""
+    if not sequence:
+        sample.notes.append(
+            f"identity resolution failed for {entry.get('pdb_id') or entry.get('adsorbate_identity')!r}: "
+            f"{entry.get('error') or 'no canonical sequence'}"
+        )
+        return
+    structure = entry.get("reference_structure") or {}
+    sample.sequence = sequence
+    sample.measurement.update({
+        "uniprot_accession": entry.get("uniprot_accession", ""),
+        "sequence_policy": entry.get("sequence_policy", ""),
+        "identity_method": entry.get("identity_method", ""),
+        "structure_coverage_of_canonical": structure.get("coverage_of_canonical"),
+        "reference_structure_sequence": structure.get("sequence", ""),
+        "actual_construct": entry.get("actual_construct", ""),
+    })
+    if entry.get("actual_construct"):
+        sample.notes.append(
+            f"the study's actual construct differs from the canonical sequence: {entry['actual_construct']}"
+        )
+    for warning in entry.get("warnings") or []:
+        sample.notes.append(f"identity warning: {warning}")
+    sample.group_keys["accession"] = entry.get("uniprot_accession", "")
+
+
+def load_bad2(root: Path | None = None, identities: dict | None = None
+              ) -> tuple[list[DatasetSample], LoadReport]:
     """Load the BAD 2.0 protein adsorption table.
 
     Each row is one measured adsorption data point on a flat solid surface. Rows
     are grouped by study, protein and surface so that several concentrations from
     one isotherm can never be split across train and test.
+
+    ``identities`` is the pre-resolved ``pdb_id/name -> ResolvedSequence`` map from
+    :func:`load_bad_identities`. When supplied, each record gets its canonical
+    sequence and the structure-coverage value that gates structure-derived
+    features. Without it every record has an empty sequence, which silently
+    disables every sequence-based component for BAD.
     """
     import openpyxl
 
@@ -549,6 +630,8 @@ def load_bad2(root: Path | None = None) -> tuple[list[DatasetSample], LoadReport
                     "adsorption, not microplastic data"
                 ],
             ))
+            if identities:
+                _attach_identity(samples[-1], identities)
     finally:
         workbook.close()
 
@@ -582,15 +665,23 @@ def load_bad2(root: Path | None = None) -> tuple[list[DatasetSample], LoadReport
 def build_registry(
     roots: dict | None = None,
     pepbd_limit_per_polymer: int | None = 20000,
+    load_bad_identities_flag: bool = True,
 ) -> tuple[DatasetRegistry, dict]:
     """Load every available dataset into one registry, keeping them separate."""
     registry = DatasetRegistry()
     reports: dict[str, dict] = {}
     roots = roots or {}
 
+    bad_identities: dict = {}
+    if load_bad_identities_flag:
+        bad_identities, identity_meta = load_bad_identities()
+    else:
+        identity_meta = {"available": False, "reason": "disabled by the caller"}
+    reports["bad2_identities"] = identity_meta
+
     loaders = (
         ("psbinder", lambda: load_psbinder(roots.get("psbinder"))),
-        ("bad2", lambda: load_bad2(roots.get("bad2"))),
+        ("bad2", lambda: load_bad2(roots.get("bad2"), identities=bad_identities)),
         ("pepbd", lambda: load_pepbd(roots.get("pepbd"), limit_per_polymer=pepbd_limit_per_polymer)),
     )
     for name, loader in loaders:

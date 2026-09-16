@@ -181,6 +181,32 @@ class Observation:
     def condition_detail(self) -> str:
         return str(self.conditions.get("_condition_detail", ""))
 
+    @property
+    def protein_match(self) -> str:
+        return str(self.conditions.get("_protein_match", "unknown"))
+
+    def protein_match_is_exact(self) -> bool:
+        """True only when the observed protein is the same entity, not a homolog.
+
+        "Same entity" means the same accession or the same sequence was reported. A
+        close homolog measured on the same surface is a useful analog but it is not
+        an exact match, and the kernel weight must differ.
+        """
+        if self.protein_match == "exact":
+            return True
+        identity = self.conditions.get("_protein_identity")
+        if isinstance(identity, (int, float)) and identity >= 0.999:
+            return True
+        return False
+
+    def sequence_identity_to(self, other_sequence: str) -> float | None:
+        """Local-alignment identity between this observation and another sequence."""
+        if not self.protein_sequence or not other_sequence:
+            return None
+        from .protein_retrieval import local_align
+
+        return local_align(self.protein_sequence, other_sequence)["identity"]
+
     def match_score(self) -> int:
         return sum(
             MATCH_SCORE.get(str(self.conditions.get(key, "unknown")), 0)
