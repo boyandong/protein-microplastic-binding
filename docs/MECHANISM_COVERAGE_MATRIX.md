@@ -35,7 +35,8 @@ protein-level questions.
 | **PLA corona 2025** | large (244) | PLA pristine/aged | small | corona protein signal | material variation; `Target` is `Difference > 0`, not absolute | loaded, audited |
 | **PS size/charge corona** | ~280 (unverified) | **PS size × charge** | treatment (serum / digested) | **does surface state change the protein ranking?** | absolute amounts; it is a corona, not isolated adsorption | **not yet obtained** |
 | **PXD032162** | sequences usable | PS, PVC | — | sequence presence | **protein-level abundance** (PSM-level only; rollup is in a 12 GB `.msf`) | verified unusable at protein level |
-| **208-polymer LESA** | **3 modelled** of 4 | **208 homopolymers** | fixed (E8, 1 h, 37 °C) | **material chemistry → adsorption** | cross-protein generalisation | **verified, not yet obtained** |
+| **208-polymer LESA** | **3 modelled** of 4 | 208 homopolymers | fixed (E8, 1 h, 37 °C) | nothing yet — **the per-polymer quantitative table is not deposited** | cross-protein generalisation; and currently the material axis itself | **deposit audited: raw MS only, labels missing** |
+| **PS size/charge corona** | 280 (bovine/porcine) | **PS surface state** | treatment fixed to serum | **surface-state response** at 100 nm | size×charge interaction; serum-vs-digested effect; human corona | **audited, registered** |
 | **Silica bound/unbound** | large | silica only | fixed | protein **adaptability** to an interface | anything about plastics | **not obtained** |
 
 ---
@@ -194,10 +195,44 @@ Recorded so nothing is silently assumed:
    the deposited data. Do not cite a count until then.
 2. **PS corona raw data availability** — confirm whether protein-level quantities are
    deposited or only PSM-level, which would repeat the PXD032162 problem.
-3. **208-polymer LESA FigShare contents** — confirm the per-polymer × per-protein
-   quantitative table is present and that polymer descriptors are published alongside it.
+3. **208-polymer LESA FigShare contents** — ❌ **RESOLVED, negatively.** See §9.
 4. **Silica bound/unbound dataset** — identify the specific study and confirm the
    bound/unbound labels are per-protein with sequences.
 5. **PXD061584 and PXD060795** — read-only re-check: these were previously found to be
    bovine serum (must not be pooled with human plasma) and to have an undetermined
    corona-vs-reference column identity respectively.
+
+## 9. LESA deposit: the material axis is not available as labels
+
+Retrieved and audited (`data/raw/PROVENANCE_lesa_meurs_2025.md`). The headline result is
+negative and it changes this matrix.
+
+`E8_quantification.zip` (931 MB, MD5 verified) unpacks to **24 Thermo `.raw` files** — a
+dilution series of E8 medium at 10x/25x/50x, eight replicates each — and **not** to the
+per-protein × per-polymer quantitative table that the paper's models were trained on. That
+intermediate was not published. The polymer-screen spectra are in a separate 4.6 GB set of
+array archives.
+
+What *is* verified from the open-access full text is enough to constrain how the data may
+ever be used:
+
+* the four E8 proteins are co-incubated in **one droplet per polymer spot**, so the
+  measurement is the outcome of **competition**, not single-protein adsorption — the project
+  already treats corona as such;
+* insulin is both the strongest adsorbing and the most abundant protein in the medium, a
+  confound the authors state themselves;
+* **only three of the four proteins were modelled** (insulin, transferrin, FGF-2); TGFβ1 is
+  absent from the modelling with no stated reason;
+* the pipeline imputes missing peptides to a floor of 1000, takes **geometric means across
+  replicates**, and only then applies **SNR > 1.5**, which removes most of the library:
+  70 / 45 / 60 of 208 polymers survive for the three proteins;
+* every material descriptor is **computed** (Dragon / fragment), none measured. Per the
+  project rule they are `computed`, never material facts;
+* the authors state that SNR filtering distorted their own interpretation, and that "the
+  covered chemical space is small".
+
+**Consequence: the Material Expert's dataset is blocked.** Three routes exist — request the
+processed table from the authors (recommended first), rebuild their MATLAB pipeline
+(ProteoWizard + MATLAB R2017a + Bioinformatics Toolbox + Java 8, and the result would be our
+reconstruction rather than their numbers), or treat the deposit as documentation only, which
+is not worth doing because the published descriptor signs are model outputs, not findings.
