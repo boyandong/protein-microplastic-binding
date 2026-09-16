@@ -1,6 +1,6 @@
 {
  "stage": "MORINGA-STAGE0-20260917-TRUNK-VERIFICATION",
- "generated_at": "2026-09-17T03:44:45",
+ "generated_at": "2026-09-17T04:39:07",
  "config": {
   "split_strategy": "sequence_cluster",
   "identity_threshold": 0.7,
@@ -53,7 +53,7 @@
    ],
    "findings": [],
    "warnings": [
-    "9 uncommitted path(s) at verification time; provenance is COMMIT PENDING for anything produced from them"
+    "2 uncommitted path(s) at verification time; provenance is COMMIT PENDING for anything produced from them"
    ],
    "escalations": [],
    "evidence": {
@@ -120,17 +120,10 @@
     "documented_versions": {},
     "documented_version_conflicts": [],
     "git": {
-     "head": "f691377a605560a086ce77f48563095403a69733",
+     "head": "c81b9974bd7aefee212d452caa39e1758a7ba046",
      "dirty_files": [
-      " M src/psbinder/datasplits.py",
-      " M src/psbinder/esm_worker.py",
-      " M tests/test_calibration_and_data.py",
-      "?? docs/STAGE0_VERIFICATION.md",
-      "?? docs/research_reviews/",
-      "?? outputs/stage0/",
-      "?? tools/reconcile_imputation_stats.py",
-      "?? tools/stage0_stats.py",
-      "?? tools/stage0_verify.py"
+      " M data/raw/PROVENANCE_ps_corona_brouwer_2024.md",
+      "?? outputs/stage0/_env_probe.py"
      ]
     }
    }
@@ -141,8 +134,8 @@
    "status": "PASS",
    "failure_class": "none",
    "verifications": [
-    "pytest: 375/375 passed in 171s, exit 0, 0 failed, 0 error, 0 skipped",
-    "unittest discover: 186 tests ran in 123s, verdict 'OK', exit 0",
+    "pytest: 375/375 passed in 351s, exit 0, 0 failed, 0 error, 0 skipped",
+    "unittest discover: 186 tests ran in 315s, verdict 'OK', exit 0",
     "reconciliation: 375 declared methods = 186 executed by unittest + 189 executed only by pytest"
    ],
    "findings": [],
@@ -155,7 +148,7 @@
      "pytest": {
       "command": "D:\\Anaconda3\\python.exe -m pytest tests -q -p no:cacheprovider --no-header -rN",
       "exit_code": 0,
-      "seconds": 171.4,
+      "seconds": 351.4,
       "collected": null,
       "passed": 375,
       "failed": 0,
@@ -163,14 +156,14 @@
       "skipped": 0,
       "xfailed": 0,
       "xpassed": 0,
-      "summary": "375 passed in 170.45s (0:02:50)"
+      "summary": "375 passed in 349.55s (0:05:49)"
      },
      "unittest": {
       "command": "D:\\Anaconda3\\python.exe -m unittest discover -s tests -v",
       "exit_code": 0,
-      "seconds": 123.5,
+      "seconds": 315.4,
       "ran": 186,
-      "ran_summary_line": "Ran 186 tests in 122.369s",
+      "ran_summary_line": "Ran 186 tests in 308.516s",
       "ok_verdicts": 186,
       "failed": 0,
       "errors": 0,
@@ -618,7 +611,7 @@
     "n_proteins": 280,
     "clustering": {
      "identity_threshold": 0.7,
-     "seconds": 134.3,
+     "seconds": 221.3,
      "n_sequences": 280,
      "n_clusters": 253,
      "size_distribution": {
@@ -692,7 +685,7 @@
    "failure_class": "none",
    "verifications": [
     "280 sequences embedded at width 480; matrix fingerprint 1793f00da00fcc021bf9d40b",
-    "280 served from cache, 0 computed in 3s",
+    "280 served from cache, 0 computed in 1s",
     "recomputing 5 sequences from a cold cache reproduced the cached vectors bit-for-bit (max |delta| = 0)"
    ],
    "findings": [],
@@ -720,7 +713,7 @@
      "n_embeddings": 280,
      "n_computed": 0,
      "n_from_cache": 280,
-     "seconds": 3.3,
+     "seconds": 1.1,
      "model_name": "facebook/esm2_t12_35M_UR50D"
     },
     "dimensions": {

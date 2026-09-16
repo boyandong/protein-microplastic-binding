@@ -7,7 +7,7 @@ D:\Anaconda3\python.exe -m pytest tests -q -p no:cacheprovider --no-header -rN
 ........................................................................ [ 76%]
 ........................................................................ [ 96%]
 ...............                                                          [100%]
-375 passed in 170.45s (0:02:50)
+375 passed in 349.55s (0:05:49)
 
 
 ==============================================================================
@@ -207,6 +207,6 @@ test_no_training_data_means_out_of_domain (test_semantics.UncertaintyTests.test_
 test_unknown_inputs_force_low_confidence (test_semantics.UncertaintyTests.test_unknown_inputs_force_low_confidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 186 tests in 122.369s
+Ran 186 tests in 308.516s
 
 OK

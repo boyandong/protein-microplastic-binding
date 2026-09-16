@@ -4,9 +4,10 @@
 session   MORINGA-STAGE0-20260917-TRUNK-VERIFICATION
 scope     verify the experimental apparatus only
 status    6 PASS / 1 FAIL / 0 UNKNOWN
+commit    c81b997 (all gate results reproduced twice; see Provenance below)
 machine   outputs/stage0/report.json
 console   outputs/stage0/run_console.txt
-reproduce py -3 tools/stage0_verify.py --gates E,T,D,S,P,B,L      (from the repository root)
+reproduce python tools/stage0_verify.py --gates E,T,D,S,P,B,L    (from the repository root)
 ```
 
 Stage 0 asks one question: **can the same input produce the same data, the same split,
@@ -345,5 +346,32 @@ counts above say how much is currently on disk.
   differ from what the original MaxQuant search database contained.
 * **Single-contrast-dependent conclusions are not checked.** Gates B and L run all three
   contrasts, but the permutation null is computed for `Δ+` only.
-* **Provenance is COMMIT PENDING.** The run recorded 5 uncommitted paths. The results
-  above are reproducible from the working tree, not from a commit.
+* **Provenance is commit-pinned.** Every result above was produced twice, by two
+  independent full runs, and the two agree exactly: the same gate outcomes, the same
+  pscorona source checksum, the same 280 × 480 matrix fingerprint
+  `1793f00da00fcc021bf9d40b`, the same 253 sequence units, and the same permutation
+  figures to every digit reported. The second run executed against commit
+  **`c81b997`** with no source file modified — the only working-tree differences were an
+  edit to a `.md` provenance record and the harness's own generated probe file, neither
+  of which any gate reads.
+
+## Reproducibility of the run itself
+
+| quantity | run 1 | run 2 (clean commit) |
+|---|---|---|
+| gate outcomes | E,T,S,P,B,L PASS · D FAIL | **identical** |
+| pscorona workbook sha256 | `696735cc980091527180…` | **identical** |
+| loader vs independent recomputation | 0 mismatches / 840 rows | **0 mismatches** |
+| embedding matrix fingerprint | `1793f00da00fcc021bf9d40b` | **identical** |
+| sequence units at identity 0.70 | 253 | **253** |
+| proteins spanning folds | 0 | **0** |
+| `Δ+` fold-standardized ρ | +0.3559266 | **+0.3559266** |
+| permutation null mean / sd | −0.00124 / 0.07829 | **−0.00124 / 0.07829** |
+| leakage positive control | 0.99999 | **0.99999** |
+
+Wall-clock is the one thing that did **not** reproduce, and the cause is known: this
+machine also runs another project's training jobs
+(`…/Desktop/EMG-project-hla-emg`, three `run_stage0_v1.py` seeds). Gate `S` took 513 s
+uncontended and 2317 s under that load; gate `T` ranged 210–669 s. Results were identical
+every time. Runtime is not evidence of anything here and no timeout should be tuned to a
+single observation.

@@ -324,3 +324,54 @@ sequences kept in the same fold.
 4. Locate the silica bound/unbound dataset for the Adaptation Expert — still not obtained.
 5. Do **not** train the PS corona task yet. Designing the Material Expert's interaction
    structure before the LESA material axis is audited would fix it prematurely.
+
+## 8. Stage 0 verification (added 2026-09-17)
+
+Every claim above was re-derived from the workbook by an independent code path during
+`MORINGA-STAGE0-20260917-TRUNK-VERIFICATION`. Nothing in this record has been rewritten;
+this section states what reproduces and what does not. Full detail, evidence and the
+decisions it raises are in [`docs/STAGE0_VERIFICATION.md`](../../docs/STAGE0_VERIFICATION.md).
+Reproduce the whole check with `python tools/stage0_verify.py --gates D`.
+
+**Reproduces exactly:**
+
+* every contrast value — 840 rows across the three contrasts agreed with an independent
+  recomputation to within 1e-9, with 0 mismatches;
+* the table in §6.3: medians −0.092 / +0.234 / −0.114, reliabilities 0.725 / 0.975 / 0.975,
+  high-confidence counts 123 / 138 / 139 of 280;
+* the pooled imputation figure in §5.5: 1,340 of 6,720 cells (19.9%) in the log2 bin
+  [18.98, 19.98);
+* the §6.1 design limits and every refusal in §6.2 — the three marginal contrasts are
+  allowed, the size × charge interaction, the nonexistent `1000_+`/`1000_-` states and the
+  `digested+serum` slice are all refused.
+
+**Does not reproduce:**
+
+* the **per-condition imputation shares** in §5.5. Recomputing from the same workbook, none
+  of the eight values (15.7% … 31.4%) matches a condition-level mean under either the
+  dominant-mode or the valley-floor definition. The mode-bin means are 13.81–26.07%; the
+  valley-floor means are 31.55–61.55%. The derived "within serum spread 2.5 points" and
+  "within digested+serum spread 11.1 points" are therefore **not supported as stated**.
+  See §6.4 for the decision this leaves open, and
+  `python tools/reconcile_imputation_stats.py` to reproduce the discrepancy.
+
+  What survives: the pooled headline, and the qualitative separation — every digested
+  condition is more imputed than every serum condition, under **both** definitions. The
+  conclusion in §6.2 that only the `serum` slice is a valid training slice is unaffected.
+
+**Needs reading with §6.4:** `reliability` and `high_confidence` come from the valley floor,
+which treats 3,076 of 6,720 cells (45.8%) as certainly imputed — 2.3× the 19.9% headline.
+So `high_confidence` is an **abundance** threshold, not a measurement-quality threshold, and
+the §7.1 benchmark would compare a high-abundance subset against all proteins. `delta` is
+unaffected, because it is an unweighted mean.
+
+**Follow-up status:**
+
+| item | status |
+|---|---|
+| §7.1 the two benchmarks | not run — blocked on the §6.4 definition, and Stage 0 forbids tuning |
+| §7.2 accessions resolve to sequences | **done, with a correction**: 244 of 280 resolve from UniProtKB; the other 36 are now **inactive** entries and are recovered from UniParc. Coverage is 280/280 |
+| §7.3 LESA FigShare data | out of Stage 0 scope; the material axis remains unavailable as labels |
+| §7.4 silica bound/unbound | still not obtained |
+| §7.5 do not train yet | **upheld** — Stage 0 verified the apparatus only |
+
