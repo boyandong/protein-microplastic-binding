@@ -1,0 +1,167 @@
+{
+ "source_file": "12989_2024_563_MOESM2_ESM.xlsx",
+ "n_proteins": 280,
+ "n_lfq_columns": 24,
+ "n_conditions": 8,
+ "conditions": [
+  {
+   "condition": "DIG_SER_100",
+   "treatment": "digested+serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "neutral",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "DIG_SER_1000",
+   "treatment": "digested+serum",
+   "nominal_size_nm": 1000,
+   "surface_charge": "neutral",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "DIG_SER_100_neg",
+   "treatment": "digested+serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "neg",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "DIG_SER_100_pos",
+   "treatment": "digested+serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "pos",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "Ser_100",
+   "treatment": "serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "neutral",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "Ser_1000",
+   "treatment": "serum",
+   "nominal_size_nm": 1000,
+   "surface_charge": "neutral",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "Ser_100_neg",
+   "treatment": "serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "neg",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "condition": "Ser_100_pos",
+   "treatment": "serum",
+   "nominal_size_nm": 100,
+   "surface_charge": "pos",
+   "n_replicates": 3,
+   "replicates": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "sizes_present": [
+  100,
+  1000
+ ],
+ "charges_present": [
+  "neg",
+  "neutral",
+  "pos"
+ ],
+ "treatments_present": [
+  "digested+serum",
+  "serum"
+ ],
+ "sizes_in_paper_but_absent_here": [
+  50,
+  200,
+  500
+ ],
+ "species_tags": {
+  "BOVIN": 210,
+  "PIG": 74
+ },
+ "value_scale": "log2 LFQ intensity",
+ "value_range": [
+  15.982,
+  37.953
+ ],
+ "missing_cells": 0,
+ "imputation_mode_log2": [
+  18.978,
+  19.977
+ ],
+ "values_in_imputation_mode": 1340,
+ "fraction_in_imputation_mode": 0.1994,
+ "pre_imputed": true,
+ "per_condition_imputed_pct": {
+  "Ser_100": 16.07,
+  "Ser_100_pos": 15.71,
+  "Ser_100_neg": 18.21,
+  "Ser_1000": 16.07,
+  "DIG_SER_100": 31.43,
+  "DIG_SER_100_pos": 20.36,
+  "DIG_SER_100_neg": 22.14,
+  "DIG_SER_1000": 24.64
+ },
+ "imputation_differential": {
+  "differential": true,
+  "serum_mean_pct": 16.52,
+  "digested_mean_pct": 24.64,
+  "within_serum_spread_pct": 2.5,
+  "within_digested_spread_pct": 11.07,
+  "usable_contrasts": [
+   "charge at 100 nm within serum",
+   "size within serum"
+  ],
+  "risky_contrasts": [
+   "charge or size within digested+serum"
+  ],
+  "unusable_contrasts": [
+   "serum vs digested+serum as a quantitative effect"
+  ],
+  "unusable_reason": "imputation share differs systematically across this split"
+ }
+}
