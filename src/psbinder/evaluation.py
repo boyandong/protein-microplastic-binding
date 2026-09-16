@@ -44,7 +44,26 @@ class Arm:
     use_polymer: bool = False
     use_environment: bool = False
     use_structure: bool = False
+    use_zero_block: bool = False       # same width as the context block, all zeros
     description: str = ""
+
+
+def varying_columns(features: np.ndarray, names: list[str]) -> tuple[list[str], list[str]]:
+    """Split feature columns into those that vary across samples and those that do not.
+
+    A column that is constant across every sample cannot carry information. It can
+    still change a model's optimisation trajectory by widening the input, which is
+    why an ablation that adds constant columns needs a same-width zero-block
+    control before any improvement may be called an information gain.
+    """
+    varying, constant = [], []
+    for index in range(features.shape[1]):
+        name = names[index] if index < len(names) else f"col{index}"
+        if len(np.unique(features[:, index])) > 1:
+            varying.append(name)
+        else:
+            constant.append(name)
+    return varying, constant
 
 
 @dataclass
@@ -70,12 +89,24 @@ class ArmResult:
 
 
 def condition_features(samples: list[DatasetSample]) -> tuple[np.ndarray, list[str]]:
-    """Polymer and environment descriptors, with explicit missingness flags."""
+    """Polymer, surface-state and environment descriptors with missingness flags.
+
+    The surface state is included because "pristine versus photoaged plastic" is a
+    material property that genuinely varies in the PLA dataset, while pH and ionic
+    strength do not (they are not stated in that source). Leaving the state out
+    would make the context block entirely constant, which is what happened in the
+    first version of this evaluation.
+    """
     polymers = sorted({s.polymer for s in samples})
     names = [f"polymer_{p}" for p in polymers]
+    states = sorted({str(s.conditions.get("surface_state") or "") for s in samples})
+    states = [state for state in states if state]
+    names.extend(f"surface_state_{state}" for state in states)
     rows = []
     for sample in samples:
         row = [1.0 if sample.polymer == p else 0.0 for p in polymers]
+        state = str(sample.conditions.get("surface_state") or "")
+        row.extend(1.0 if state == candidate else 0.0 for candidate in states)
         conditions = sample.conditions
         for key, scale in (("ph", 7.0), ("ionic_strength_m", 0.1),
                            ("temperature_c", 25.0), ("protein_concentration_mg_ml", 1.0),
@@ -103,7 +134,12 @@ def _assemble(
         if embedding is None:
             raise ValueError(f"arm '{arm.name}' needs embeddings but none were supplied")
         blocks.append(embedding)
-    if arm.use_polymer or arm.use_environment:
+    if arm.use_zero_block:
+        # Same width as the context block, all zeros. This is the control that
+        # separates "the model had more input columns" from "the additional
+        # columns carried information".
+        blocks.append(np.zeros_like(conditions))
+    elif arm.use_polymer or arm.use_environment:
         blocks.append(conditions)
     if arm.use_structure:
         if structure is None:

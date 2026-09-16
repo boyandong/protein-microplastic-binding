@@ -64,37 +64,83 @@ cannot calibrate a probability.
 | prior_plus_esm_full | 0.748 | 0.031 | 491 |
 | esm_only_shuffled_control | 0.496 | 0.077 | 480 |
 
+> **THIS TABLE HAS BEEN SUPERSEDED. See section 2a below.** The 0.809 figure was
+> an artifact and must not be quoted.
+
 Reading:
 
 * **The learned branch works on folded whole proteins.** 0.785 from ESM alone on
   unseen proteins, against a 0.496 shuffled control. This is the first evidence in
   the project that a representation learned on sequences transfers to a
   whole-protein adsorption-adjacent endpoint.
-* **The prior is worse than useless here**: 0.322, i.e. anti-correlated. That is
-  not a bug. The prior was built for hydrophobic and aromatic contact on a
-  polystyrene surface; corona enrichment from human plasma is dominated by
-  abundance, size and plasma-protein competition, none of which the prior models.
-  Passing the prior into the fusion drags the result down (0.809 → 0.748).
-* **The condition ablation is uninformative on this dataset, and I verified why.**
-  Every one of the 11 condition columns is **constant** across the 240 pristine
-  samples: polymer is always PLA, and pH, ionic strength, temperature, protein
-  concentration and incubation time are not stated anywhere in the source. Three
-  arms therefore produce bit-identical results (0.809), because they add columns
-  that are the same for every row. **The identical numbers are the correct
-  outcome, not a code path that silently ignored the input.**
-* Consequence: this dataset **cannot test** whether plastic and environment
-  descriptors help. That question needs a dataset where those variables actually
-  vary — BAD 2.0 (860 records, 22 surface classes, pH and ionic strength present
-  for every record) is the candidate.
+* **The prior is not applicable to this endpoint.** 0.322, i.e. anti-correlated.
+
+## 2a. Audit of the polymer/environment arms (supersedes the table above)
+
+The claim "adding plastic and environment descriptors raised 0.785 to 0.809" was
+tested directly by `tools/audit_polymer_arm.py`, because those descriptors are
+constant across the pristine subset and a constant block cannot carry information.
+
+What the audit found:
+
+* **All 11 condition columns are constant** across the 240 pristine samples:
+  `polymer_PLA`, `ph`, `ionic_strength_m`, `temperature_c`,
+  `protein_concentration_mg_ml`, `incubation_time_h` and their missingness flags.
+  There is **no varying column at all**, so the block carries exactly zero
+  information.
+* **The surface state (pristine vs photoaged) was not encoded anywhere** in that
+  evaluation. `condition_features` did not include it. So the earlier table cannot
+  have been using pristine/photoaged information either.
+* **A same-width zero-block control reproduces the effect size.** Five repeats,
+  identical splits, identical seeds:
+
+| arm | AUROC | spread | width |
+|---|---|---|---|
+| A `esm_only` | 0.831 | 0.061 | 480 |
+| B `esm_plus_zero_block` (all zeros, no information) | 0.857 | 0.050 | 491 |
+| C `esm_plus_polymer` (real constant block) | 0.831 | 0.046 | 491 |
+
+  The **all-zero** block moves the result by more than the real block does
+  (|B − C| = 0.026). The apparent gain is the widened input changing the
+  optimisation trajectory, not material information.
+
+**Conclusion: there is no evidence that polymer or environment descriptors improve
+prediction on this dataset.** The 0.785 → 0.809 step is within run-to-run
+variation and is attributed to parameterisation, not to information. The earlier
+statement in this document that "the polymer flag and environment columns are
+constant, so those arms were adding nothing" was the right instinct, but the
+conclusion drawn from it was wrong: the numbers should have been reported as
+uninterpretable, not as a gain.
+
+Subsequent runs also show the baseline drifting from 0.785 to 0.831 with different
+seeds, confirming that differences below roughly 0.06 here are noise.
+
+## 2b. Does the surface state carry signal?
+
+Because pristine and photoaged PLA are a genuine material difference, the surface
+state was added to the feature encoder and tested directly: train on both states
+with the state flag present, evaluate on held-out proteins.
+
+| arm | AUROC | spread |
+|---|---|---|
+| esm only | 0.839 | 0.061 |
+| esm + surface state flag | 0.844 | 0.065 |
+
+The flag moves the result by 0.005 against a spread of 0.065. **The surface state
+is not demonstrated to help.** Whether UV-aged versus pristine PLA changes corona
+composition is a real scientific question; this dataset, at this size and with this
+evaluation, does not answer it.
 
 ## 3. What this means for the project
 
 | question | answer | evidence |
 |---|---|---|
-| Can the system learn from folded whole proteins? | **yes, first evidence** | 0.785 vs 0.496 control on unseen proteins |
-| Does the hand-written prior help? | **task-dependent** | helps slightly on peptides (0.772→0.796), actively harms on corona (0.809→0.748) |
-| Do plastic/environment descriptors help? | **not testable yet** | the only whole-protein microplastic dataset has them constant |
+| Can the system learn from folded whole proteins? | **yes, first evidence** | 0.785–0.831 vs ~0.50 control on unseen proteins |
+| Does the hand-written prior help? | **endpoint-specific** | helps slightly on peptides, anti-correlated on corona |
+| Do plastic/environment descriptors help? | **not demonstrated** | the only whole-protein microplastic dataset has them constant |
 | Is the prior robust across tasks? | **no** | 0.322 on corona, below chance |
+
+```
 
 The honest summary is that the deep branch is carrying the whole-protein task
 alone, and the prior should not be fused into it blindly. `prior_plus_esm` should
