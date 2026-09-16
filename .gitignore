@@ -18,14 +18,22 @@ cache/
 
 # Large datasets.
 # ---------------------------------------------------------------------------
-# The raw files are NOT committed: they are third-party data with their own
-# licences (PepBD is CC BY-NC 4.0) and several hundreds of MB in total. The
-# exact provenance, download URL and byte size of every file is recorded in
-# docs/DATASET_AUDIT.md and data/raw/PROVENANCE_*.md, and the loaders in
-# src/psbinder/datasets.py reproduce the parsing, so the datasets can be
-# re-obtained and re-derived. What is committed is the code, the provenance
-# record and the audit, which is what must not be lost.
-data/raw/
+# The raw data files are NOT committed: they are third-party data with their own
+# licences (PepBD is CC BY-NC 4.0) and several hundreds of MB in total. The exact
+# provenance, download URL, byte size and checksum of every file is recorded in
+# data/raw/PROVENANCE_*.md and data/raw/pride/VERIFICATION_REPORT.md, and the
+# loaders in src/psbinder/datasets.py reproduce the parsing, so the datasets can
+# be re-obtained and re-derived. What is committed is the code and THE PROVENANCE
+# RECORD ITSELF, which is what must not be lost.
+#
+# The exclusions below deliberately re-include those .md records. An earlier
+# version ignored all of data/raw/ and therefore committed none of them, while
+# this comment claimed they were committed. Verified with `git ls-files`.
+data/raw/*
+!data/raw/*.md
+!data/raw/pride/
+data/raw/pride/*
+!data/raw/pride/*.md
 data/processed/
 
 # Structures fetched at runtime; re-obtainable from RCSB / AlphaFold DB.
