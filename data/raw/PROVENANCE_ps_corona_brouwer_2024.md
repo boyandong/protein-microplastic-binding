@@ -183,30 +183,144 @@ imputed cells:
 The sign and rough magnitude of each comparison survive dropping the imputed cells, so the
 *ordering* conclusion does not depend on the imputation.
 
-## 6. Verdict
+## 6. Verdict and registered use
 
-**Usable for the specific question, and for nothing else.**
+**Retained as training data, reduced to a strictly limited auxiliary surface-response task.
+Not downgraded to evidence-only.**
 
-* ✅ **Usable:** `protein × surface charge` at fixed 100 nm within serum — the contrast the
-  project actually needs, three charge levels, 280 proteins, protein-level LFQ,
-  triplicates.
-* ⚠ **Usable with care:** 100 vs 1000 nm within serum, two levels only.
-* ❌ **Not usable:** serum vs digested+serum as a quantitative digestion effect; the
-  imputation is differential across precisely that split.
-* ❌ **Not human.** Cow and pig proteins. Never pooled with the human plasma corona data.
-* ❌ **Not seven sizes.** Two, and no measured zeta potentials.
+Being non-human is not by itself disqualifying. What limits the use is the combination of a
+species/biofluid domain shift, the pre-imputation, and an incomplete factorial design — not
+the species alone.
 
-Distance from the ideal is recorded rather than smoothed over: this is not "a PS corona
-dataset with size and charge variation". It is a bovine/porcine serum corona at two sizes
-and three charge states, one fifth of it imputed, with the treatment contrast unusable.
+### 6.1 Design, as actually measured
+
+The proteomics design has **four particle states**, not a full size × charge grid:
+
+```
+S = {100_N, 100_+, 100_-, 1000_N}     T = {serum, digested+serum}
+```
+
+Identifiable:
+
+* **charge response at 100 nm** — `100_N → 100_+`, `100_N → 100_-`
+* **size response for neutral PS** — `100_N → 1000_N`
+
+**Not identifiable: the size × charge interaction.** `1000_+` and `1000_-` were never
+measured, so there is no second size level for either charged state. This is an empty cell
+of the design, not a data shortage, and comparing the two marginal effects and calling the
+difference an interaction would manufacture a result from it.
+
+An earlier summary in this project described the design as `{100,1000} × {neutral,pos,neg}`,
+which implies a full 2 × 3 grid and therefore implies the interaction is available. That was
+wrong. The error is corrected here and the limit is now enforced in code rather than
+documented for people to remember.
+
+### 6.2 Registered schema
+
+Encoded in `src/psbinder/pscorona.py` (`dataset_card()`), tested in
+`tests/test_pscorona.py`.
+
+```yaml
+endpoint:            corona_surface_response      # not corona_enrichment abundance
+supersedes:          corona_enrichment
+evidence_level:      EXPERIMENTAL_INDIRECT
+material:            polystyrene
+species:             [Bos taurus, Sus scrofa]
+biofluid:            fetal bovine serum + porcine digestive components
+particle_states:     [100_N, 100_+, 100_-, 1000_N]
+treatments:          [serum, digested+serum]
+valid_training_slice: serum
+primary_task:        surface_state_response_at_100nm
+secondary_task:      neutral_size_response_100_to_1000nm
+value_scale:         log2 LFQ intensity
+replicates:          3
+forbidden_uses:
+  - direct_adsorption calibration
+  - human corona calibration
+  - serum_vs_digested quantitative effect
+  - size_x_charge interaction
+  - continuous size-response law
+  - absolute binding affinity
+  - pooling with human plasma corona data without an explicit domain term
+```
+
+`assert_identifiable()` refuses a confounded or nonexistent contrast at construction time,
+and `build_contrasts()` refuses any treatment other than `serum`. The prohibition is in the
+code path, not in a README.
+
+### 6.3 What is learned is a response, not an abundance
+
+The label is a **within-protein contrast**:
+
+```
+Δ_i = mean_r log2(LFQ)_i,state_a − mean_r log2(LFQ)_i,state_b
+```
+
+A protein's own bulk abundance, its species-domain baseline and the assay baseline are all
+constant across the two conditions, so they cancel to first order. What survives is the
+surface response plus any domain-specific interaction. That residual interaction is real,
+which is why transfer to human plasma must be **validated separately** and never assumed.
+
+The endpoint is deliberately **not** called a charge effect: amine and carboxyl modification
+changes surface chemistry as well as electrostatics, so attributing the whole difference to
+charge would be an unsupported mechanism claim.
+
+Measured contrast table (serum, all 280 proteins):
+
+| contrast | median Δ (log2) | range | median reliability | high-confidence |
+|---|---|---|---|---|
+| `100_N → 100_+` | −0.092 | −13.98 … +10.67 | 0.725 | 123 / 280 |
+| `100_N → 100_-` | +0.234 | −7.79 … +6.76 | 0.975 | 138 / 280 |
+| `100_N → 1000_N` | −0.114 | −8.96 … +7.00 | 0.975 | 139 / 280 |
+
+**The median shift is near zero while the spread is ±10 log2.** A surface-state change does
+not push the corona up or down as a whole; it **redistributes** it. That is a direct
+argument for a pairwise or contrast objective rather than absolute-LFQ regression, because a
+regression on absolute abundance would be dominated by which proteins are simply abundant.
+
+Note the asymmetry: the positive surface has the lowest reliability (0.725), because the
+aminated particles also have the highest imputed share and the largest measured
+hydrodynamic size (1494 ± 214 nm pristine, from the paper's Table 4). The two are
+consistent — aggregated particles pellet less cleanly — but the charge contrast at `100_+`
+is therefore the least trustworthy of the three.
+
+### 6.4 Imputation is `suspected`, never asserted
+
+The source states missing values were imputed from a normal distribution with downshift 3.0
+after log2 transformation, and the pooled histogram shows a separate low mode. That is
+**evidence, not proof**: without the pre-imputation mask,
+
+```
+low-mode value  ≢  provably imputed cell
+```
+
+So no field says `is_imputed`. `_imputation_probability()` returns a degree of belief — 1
+below the valley, 0 above it, linear in between — and each contrast carries
+`reliability = sqrt(mean(w_a) · mean(w_b))` in `[0, 1]`. Contrasts are additionally flagged
+`high_confidence` when all six contributing replicates lie outside the valley.
+
+The first benchmark uses two settings before any weighted objective is attempted:
+**high-confidence-only** versus **full-data sensitivity**. If the two disagree, the signal is
+not established. A clever uncertainty weighting introduced first would itself become another
+unvalidated model.
+
+### 6.5 Split discipline
+
+Rows are not independent samples: the same protein appears in every condition. A row split
+would let a model memorise `protein → baseline` and score well while learning nothing.
+Evaluation must therefore be **protein-sequence-cluster grouped CV**, inherited from the
+existing PSBinder discipline (`datasplits.build_groups`), with homologous bovine/porcine
+sequences kept in the same fold.
 
 ## 7. Follow-up
 
-1. Confirm the conclusion of §5.6 by fitting the charge effect on measured cells only and
-   reporting the imputation-sensitivity as a range.
-2. Check whether the 280 proteins carry UniProt accessions usable for sequence retrieval
-   (the `T: Protein IDs` column holds UniProt IDs such as `P12763`).
-3. Locate the silica bound/unbound dataset for the Adaptation Expert — still not obtained.
-4. Retrieve the 208-polymer LESA FigShare data
+1. **Run the two benchmarks** (high-confidence-only vs full-data) on the three contrasts
+   before designing any weighted objective.
+2. Confirm UniProt accessions in `T: Protein IDs` resolve to sequences for the embedding and
+   sequence-cluster steps — the column holds IDs such as `P12763`.
+3. Retrieve the 208-polymer LESA FigShare data
    ([doi:10.6084/m9.figshare.28608410](https://doi.org/10.6084/m9.figshare.28608410)) as
-   authorised, second in order.
+   authorised, second in order, and audit it before training anything.
+4. Locate the silica bound/unbound dataset for the Adaptation Expert — still not obtained.
+5. Do **not** train the PS corona task yet. Designing the Material Expert's interaction
+   structure before the LESA material axis is audited would fix it prematurely.
