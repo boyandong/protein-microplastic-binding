@@ -239,7 +239,7 @@ Eight commits carry this work; the tree is clean at the Stage 1E commit.
 | `a0e9edb` | alignment provenance recorded for the Stage 1 preflight |
 | `02fccf5` | Stage 1 executed — amine signal, carboxyl null |
 | `3d4b7c1` | Stage 1D — the amine signal is not a species artefact |
-| `64dcffd` | Stage 1E — within-bovine low-mode sensitivity; verdict D |
+| `586c914` | Stage 1E — within-bovine low-mode sensitivity; verdict D |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
