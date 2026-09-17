@@ -67,3 +67,34 @@ executing `audit/phase3b/20_verify_phase3b.py`.
 Long-running tools write to `outputs/<stage>/`. Two runs of the same tool will contend for
 the same paths and one will overwrite the other's artifacts. Before starting a run, confirm
 no run of the same tool is active — by command line, per rule 1.
+
+## Editing files: never round-trip a file through a shell variable
+
+A concrete destructive incident, recorded so it is not repeated.
+
+A source file was rewritten in place with a PowerShell pattern of the form:
+
+```powershell
+$t = [System.IO.File]::ReadAllText($path)
+$t = $t.Replace(...)
+[System.IO.File]::WriteAllText($path, $t, ...)
+```
+
+An argument error in the read call meant `WriteAllText` received an empty second argument, and
+`tools/stage1e_low_mode_sensitivity.py` was **reduced to 0 bytes**. The tool that had just been
+written was gone and had to be reconstructed from scratch. No artifact was lost, because the
+file was not yet committed, but the work was.
+
+Rules that follow:
+
+1. **Use the `edit` tool for targeted changes.** It matches literal text and fails loudly when
+   the match is not unique, instead of silently replacing nothing or everything.
+2. **If a shell round-trip is unavoidable, never write back to the same path in the same
+   statement.** Write to a temporary path, verify its size and content, then move it.
+3. **Assert before overwriting.** Check the new content is non-empty and contains an expected
+   marker before it replaces the original.
+4. **Prefer a new filename over an in-place rewrite** when the edit is large. A stale file that
+   still exists is recoverable; a truncated one is not.
+5. **Check file size after any scripted write.** A 0-byte file passes a syntax check only
+   because there is nothing to parse — `ast.parse("")` succeeds. Size is the cheap guard.
+

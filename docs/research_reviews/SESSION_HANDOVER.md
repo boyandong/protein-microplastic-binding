@@ -1,61 +1,72 @@
-# Session handover — Stage 0 trunk verification, then Stage 0.5 protocol freeze
+# Session handover — Stage 0 apparatus → Stage 1 trunk → 1D species → 1E low mode
 
 ```
-session retired   MORINGA-STAGE0.6-20260917-HOMOLOGY-FIREWALL-REPLACEMENT
-next session      MORINGA-STAGE1-<date>-PS-SURFACE-RESPONSE
+session retired   MORINGA-STAGE1E-20260917-WITHIN-BOVINE-LOW-MODE
+next session      MORINGA-<PHASE>-<date>-<PURPOSE>
 written           2026-09-17
 ```
 
-Read `docs/STAGE0_6_HOMOLOGY_FIREWALL.md` first, then `docs/STAGE0_5_PROTOCOL_FREEZE.md`
-and `docs/STAGE0_VERIFICATION.md`. This file records only what a successor must know that
-those documents do not: what changed, what is contaminated, what must be re-verified, and
-what to do first.
+Read `docs/STAGE1E_LOW_MODE_SENSITIVITY.md` first, then `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`
+and `docs/STAGE1_RESULTS.md`. The apparatus documents
+(`docs/STAGE0_6_HOMOLOGY_FIREWALL.md`, `docs/STAGE0_5_PROTOCOL_FREEZE.md`,
+`docs/STAGE0_VERIFICATION.md`) are still the reference for how the instrument was built and
+frozen. This file records only what a successor must know that those documents do not: what
+changed, what is contaminated, what must be re-verified, and what to do first.
 
 ## 0. The one thing that matters
 
-**Stage 1 ran; Stage 1D then tested whether its result is a species artefact. It is not.**
+**Stage 1E re-scoped the amine result.** The Stage 1D headline (+0.5116 bovine-only) is
+substantially carried by proteins whose low-mode pattern is imbalanced between the two surface
+states, so it is partly an ordering of which proteins come and go rather than of a graded
+response. A smaller signal survives among reliably measured proteins.
 
 ```
 Stage 1   amine      weighted aggregate +0.3104, null 95th 0.0840, p = 0.00498 (p_adj 0.00995)
 Stage 1   carboxyl   weighted aggregate +0.0037, null 95th 0.1038, p = 0.483   -> NULL
-Stage 1D  bovine-only amine +0.5116, null 95th 0.1253, 5/5 folds positive
-          species-only baseline -0.0717          species eta^2 = 0.0003
+Stage 1D  bovine-only +0.5116, 5/5 folds positive; species-only baseline -0.0717, eta^2 0.0003
+Stage 1E  clean subset (all 6 relevant cells above low mode) +0.2929, but at the 0.0th
+          percentile of same-size random draws
 ```
 
-| contrast | verdict |
-|---|---|
-| **amine vs neutral** | **provisional KEEP** — rank signal beyond the 30% firewall, not a species artefact |
-| **carboxyl vs neutral** | **KILL** for the current hypothesis — null, sign flips across partitions, 0/5 RMSE |
+The decisive decomposition, folds held fixed to the full bovine-only partition:
 
-Raw results: `docs/STAGE1_RESULTS.md` and `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`. Machine
-records: `outputs/stage1/stage1_results.json`, `outputs/stage1/stage1d_results.json`.
+| subset | n | sd Δ | aggregate ρ | null 95th |
+|---|---|---|---|---|
+| balanced (d = 0) | 139 | 2.638 | **+0.1832** | 0.1463 |
+| imbalanced (d ≠ 0) | 61 | 6.883 | **+0.4656** | 0.2128 |
+| all bovine | 200 | 4.428 | **+0.5116** | 0.1253 |
 
-**What this is: ranking information, not calibrated amplitude.** Amine improves aggregate RMSE
-by only 1.1% with 3/5 folds beating the baseline; bovine-only by 12.4% with 4/5. No accuracy
-claim is supported on either contrast.
+Performance scales with the target's spread. C0 is **exactly** the balanced group, so
+"removing low-mode observations" silently selects on target dispersion rather than on
+measurement quality — that is why no mandate category (A/B/C) fits and the verdict is **D**.
+
+Raw results: `docs/STAGE1_RESULTS.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`,
+`docs/STAGE1E_LOW_MODE_SENSITIVITY.md`.
 
 **Still live, in priority order:**
 
-1. **Within-bovine imputation confound.** Stage 1D removed the *species-linked* part of the
-   processed-data concern; it did **not** remove the within-bovine part. Bovine proteins are
-   still 21.2% low-mode in serum-only, with 10 of 200 fully in the low mode.
-2. **Calibrated magnitude.** Untested and parked.
-3. Everything else — material/LESA, mechanism, analog, human transfer, generic corona — parked.
+1. **How much of the imbalanced proteins' Δ is imputed.** The mask does not exist, so this
+   cannot be measured — only bounded by a dataset that publishes one.
+2. **Whether the balanced-protein signal (+0.1832, above its own null) is itself solid.**
+   It is the part that resists the low-mode explanation and is now the more interesting number.
+3. **Calibrated magnitude.** Untested and parked.
+4. Everything else — material/LESA, mechanism, analog, human transfer — parked.
 
-**No next step has been chosen.** Stage 1D was a diagnostic; no architecture, backbone,
-mechanistic feature, material descriptor or analog layer was introduced, and no carboxyl rescue
-was attempted.
+**No next step has been chosen.** Stage 1E was a diagnostic; no architecture, backbone,
+mechanistic feature, material descriptor or analog layer was introduced, and the low-mode
+threshold was not adjusted or scanned.
 
 ## 1. Verified state
 
 **All seven gates PASS after Stage 0.5**, which fixed the endpoint-vocabulary defect that
-made gate D fail. 432 tests pass. The machine-readable record is
+made gate D fail. **467 tests pass** (the figure has grown with each stage; pytest is the
+collection method). The machine-readable record is
 `outputs/stage0/report.json`; the raw console is `outputs/stage0/run_console.txt`.
 
 | gate | status | one-line |
 |---|---|---|
 | E environment | PASS | `python` (`D:\Anaconda3`, 3.11.13) runs everything; `D:\moringa-venv` runs the encoder only |
-| T test suite | PASS | pytest executes 432/432; `unittest discover` executes a subset |
+| T test suite | PASS | pytest executes 467/467; `unittest discover` executes a subset |
 | D data + labels | **PASS** | 840 contrast rows reproduce twice; endpoint+estimand ontology enforced; sign frozen |
 | S split | PASS | 280 proteins → 253 units; order-independent; no unit straddles a fold |
 | P representation | PASS | 280 × 480, finite, bit-reproducible from a cold cache |
@@ -116,6 +127,24 @@ Stage 0.6 (the homology firewall replacement), 457 tests passing:
 * `tests/test_homology_firewall.py` (new) — 25 tests, including the S1 pair as a control.
 * `docs/STAGE0_6_HOMOLOGY_FIREWALL.md` — the report.
 
+Stage 1 (commit `a0e9edb`), then Stage 1D (commit `3d4b7c1`), then Stage 1E (the head):
+
+* `tools/stage1_run.py` (new) — the frozen Stage 1 execution: read-only preflight, both
+  contrasts reported separately, within-fold ρ, weight-pinned partition seeds, permutation
+  null, no rescue path.
+* `tools/stage1d_species_diagnostic.py` (new) — label/data audit, bovine-only subset with its
+  own components and folds, species-only diagnostic baseline.
+* `tools/stage1e_low_mode.py` (new) — the low-mode sensitivity diagnostic and its classifier.
+* `tools/stage1e_balanced_only.py` (new) — the fixed-fold balanced/imbalanced decomposition
+  that decides Stage 1E.
+* `src/psbinder/pscorona.py` — `all_replicates_above_low_mode`, `low_mode_weight` and the
+  documented `low_mode` vocabulary used by both diagnostics.
+* `src/psbinder/stage1_evaluation.py` — `stability` reporting added for the partition audit.
+* `tests/test_stage1d_species.py` (new, 10 tests) plus additions to `test_pscorona.py` and
+  `test_calibration_and_data.py`.
+* `docs/STAGE1_RESULTS.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`,
+  `docs/STAGE1E_LOW_MODE_SENSITIVITY.md` — the three reports.
+
 Also added and committed:
 
 * `tools/stage0_verify.py` — the gate harness. Runs are ~25 min (`S` dominates).
@@ -140,6 +169,25 @@ before the final run is superseded. Two earlier gate-B statistics were computed 
 meaningless; the numbers in `docs/STAGE0_VERIFICATION.md` come from the final run only.
 If `report.json` and the document disagree, the document is wrong — regenerate it.
 
+**Stage 1D's headline number is superseded in interpretation, not in value.** `+0.5116` is a
+correct measurement of the bovine-only partition, but Stage 1E showed it is substantially
+carried by the 61 proteins whose low-mode pattern is imbalanced between the two surface
+states. Do not quote `+0.5116` as the size of the amine signal without the Stage 1E
+decomposition beside it. `docs/STAGE1D_SPECIES_DIAGNOSTIC.md` still says what it said; read
+`docs/STAGE1E_LOW_MODE_SENSITIVITY.md` for what it means.
+
+**`docs/STAGE1D_SPECIES_DIAGNOSTIC.md` records the porcine/bovine low-mode percentages** that
+Stage 1E reused. They were computed by Stage 1D's serum-only audit, which is committed and
+re-runnable; Stage 1E did not recompute them.
+
+**One tool was destroyed and rebuilt during Stage 1E.** `tools/stage1e_low_mode_sensitivity.py`
+was truncated to 0 bytes by a self-referential PowerShell rewrite (`ReadAllText` argument
+error, so `WriteAllText` received empty content) and is gone; it is replaced by
+`tools/stage1e_low_mode.py`. Note that `ast.parse("")` succeeds, so a syntax check is not a
+guard against this — file size is. The rule is recorded in `docs/PROCESS_HYGIENE.md`. No
+Stage 1E number was lost: the rebuilt tool was re-run from scratch and
+`outputs/stage1/stage1e_console.txt` is its raw console.
+
 A long-running background job (`pwsh-33`) was started on stale code and had to be killed;
 its Python children held a file lock on `run_console.txt` and were terminated by matching
 process command lines. Two other jobs (`pwsh-28`, `pwsh-30`) completed on superseded code.
@@ -147,8 +195,11 @@ No process of *this* project should still be running — **verify rather than as
 
 ```powershell
 Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
-  Where-Object { $_.CommandLine -like '*stage0_verify*' } | Select-Object ProcessId
+  Where-Object { $_.CommandLine -like '*stage1e*' } | Select-Object ProcessId, CommandLine
 ```
+
+Replace the pattern with whichever this project's entry point was; the point is to match on
+the command line and then **read the path**, not to match on a stage name.
 
 ### This machine is shared with another project — do not kill broadly
 
@@ -177,14 +228,18 @@ as a hang, and do not tune a timeout to a single observation.
 
 ## 4. Repository state
 
-Four commits carry this work; the tree is clean at the head of the Stage 0.6 commit.
+Eight commits carry this work; the tree is clean at the Stage 1E commit.
 
 | commit | content |
 |---|---|
 | `c81b997` | Stage 0 apparatus verification |
 | `1b6eb93` | every gate re-run against that commit; identical results |
 | `16b5cb3` | Stage 0.5 protocol freeze and the S1 defect |
-| *(Stage 0.6)* | homology firewall replacement, and the Stage 1 config frozen |
+| `4322cc5` | Stage 0.6 homology firewall replacement, Stage 1 config frozen |
+| `a0e9edb` | alignment provenance recorded for the Stage 1 preflight |
+| `02fccf5` | Stage 1 executed — amine signal, carboxyl null |
+| `3d4b7c1` | Stage 1D — the amine signal is not a species artefact |
+| `64dcffd` | Stage 1E — within-bovine low-mode sensitivity; verdict D |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
@@ -211,24 +266,58 @@ tested. Do not reopen them:
    are eligible; every exclusion is recorded with its reason.
 5. **Sign orientation** — frozen in `registered_contrast_delta` and asserted on all 840 rows.
 
-**Finding S1 is resolved by Stage 0.6** (§0). **Nothing blocks Stage 1.**
+**Finding S1 is resolved by Stage 0.6.** Nothing blocked Stage 1, and Stage 1 ran; Stage 1D
+and Stage 1E then qualified its result rather than blocking it. **No blocker is open.** The
+Stage 1E verdict D is a *finding*, not a defect: the diagnostic worked and returned an outcome
+the mandate did not anticipate.
+
+Decision status after Stage 1E:
+
+* **KILL — carboxyl.** Stage 1 was designed to be able to kill either contrast, and it killed
+  this one. p = 0.483, sign flips across partitions, 0/5 folds beat the mean baseline on RMSE.
+  Do not rescue it; a rescue is a new hypothesis and needs its own freeze.
+* **PROVISIONAL KEEP — amine rank signal.** Survives the 30% firewall, survives the species
+  diagnostic. Stage 1E does not kill it but limits what it can be: the signal is concentrated
+  in proteins whose low-mode pattern changes between states, and the part measured on reliably
+  observed proteins is +0.1832 against its own null 95th of 0.1463 — above the null, but not
+  comfortably.
+* **PARKED — calibrated magnitude, generic corona, human transfer, mechanistic
+  interpretation, Material/LESA, analog, fusion.** LESA stays frozen.
 
 ## 6. First concrete actions for the successor
 
-Stage 1 is now definable. The protocol is frozen in `config/stage1_protocol.json`.
+Nothing is queued. The successor's first job is to choose the next question, and the choice is
+the PI's, not the agent's. Stage 1E was a diagnostic; it did not change any endpoint, estimand,
+split, label or metric.
 
-1. Re-run `python tools/stage0_6_firewall.py` (4 seconds) and confirm
-   `max_cross_fold_S_short < 0.30` and 5/5 controls. Do not trust this document — trust a
-   fresh run.
-2. Re-run `python tools/stage0_verify.py --gates E,D` and confirm the gates still pass.
-3. Read `config/stage1_protocol.json` and confirm it matches what is intended. It is frozen;
-   changing it invalidates the pre-registration and must be an explicit decision.
-4. Run Stage 1 against that config. The primary endpoint is the within-fold Spearman rho
-   with the pre-declared test-size-weighted aggregation; the null is a label permutation; the
-   mean baseline is scored on RMSE. Report every per-fold value.
-5. Report the result regardless of direction. A null on Δ⁻ is as informative as a signal on
-   Δ⁺, and if Δ⁺ ≈ +0.356 disappears on the separated split that is a valuable finding: the
-   original signal would have been largely close-sequence transfer.
+If the successor wants to re-establish the ground before proposing anything, in order:
+
+1. `python tools/stage0_6_firewall.py` (~4 s) — confirm `max_cross_fold_S_short < 0.30` and
+   5/5 controls. Do not trust this document; trust a fresh run.
+2. `python -m pytest -q` — confirm the suite is green.
+3. `python tools/stage1_run.py --preflight-only` — confirm the config SHA256 still matches the
+   frozen `config/stage1_protocol.json` and all 10 preflight checks still PASS. There is no
+   `--dry-run`; the flag is `--preflight-only`.
+4. Read the three Stage reports and `outputs/stage1/stage1e_balanced_decomposition.json`. The
+   decomposition is the number that matters now, not the Stage 1D headline.
+
+Three candidate directions, stated as questions rather than plans, because each changes what
+is being studied and so each is a PI decision:
+
+* **Q1 — is the balanced-protein signal real?** +0.1832 on 139 proteins with 4/5 folds positive
+  and its own permutation null at 0.1463 is suggestive, not established. It needs a
+  pre-registered test on a partition that did not produce the number, and it should be
+  declared *before* it is run.
+* **Q2 — can the imputation confound be bounded rather than assumed?** The mask does not exist
+  in this deposit, so no amount of re-analysis inside this dataset settles it. It would need a
+  corpus that publishes the pre-imputation mask, or an independent measurement.
+* **Q3 — is anything about the *rank* claim worth building on?** Stage 1's own framing was
+  "ranking information, not calibrated amplitude". If the trunk is to carry architecture, this
+  is the claim it carries, and the successor should decide whether that is enough of a claim
+  to justify one.
+
+Do not start from a model. Stage 1D and 1E were both decided by a ridge regression on frozen
+embeddings; nothing in either result says a larger model is the missing ingredient.
 
 ## 7. Traps worth knowing
 
@@ -247,7 +336,24 @@ Stage 1 is now definable. The protocol is frozen in `config/stage1_protocol.json
 * **The Stage 0 apparatus figures are not evidence.** `Delta+ ~ +0.356`, `Delta- ~ +0.032`
   are EXPLORATORY and barred from every protocol choice. Stage 1 must use seeds that did not
   produce them.
+* **Stage 1 is internal replication, not prospective pre-registration.** `n_permutations`
+  (200) and the partition seed list were declared *after* the frozen config was found to omit
+  them; they are hashed in `outputs/stage1/stage1_run_parameters.json` but they did not
+  precede the numbers. Say so when the result is cited.
+* **Never call a low-mode cell "imputed".** The pre-imputation mask does not exist in this
+  deposit. The classifier is `log2 LFQ <= 21.0` and the word is `low_mode`. Any inference of
+  the form "this observation was imputed" is unsupported, including inside Stage 1E.
+* **Selecting on "clean" cells selects on target spread.** Stage 1E's decisive result: the
+  all-6-cells-above-low-mode subset is *exactly* the group with balanced low-mode counts, and
+  that group has a much smaller target sd (2.638 vs 6.883). Any future subsetting on
+  measurement quality must report the resulting target dispersion, or it will read as a
+  measurement effect when it is a dispersion effect.
+* **Permutation p-values never reach 0.** `p = (b + 1) / (m + 1)`; with 200 draws the floor is
+  0.00498 (0.00995 after the Bonferroni across the two contrasts).
+* **Do not re-add a pooled-concatenation endpoint.** `tests/test_stage1_evaluation.py` asserts
+  none exists, because a pooled ρ inverted the sign of `Delta+` relative to the within-fold
+  average.
 * **MMseqs2 is not available here** (no win-64 build; WSL cannot reach localhost). If it
-  becomes available, re-running the same alignments is a 4-second job and U6 would close.
+  becomes available, re-running the same alignments is a ~4-second job.
 
 

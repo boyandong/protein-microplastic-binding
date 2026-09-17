@@ -1,0 +1,328 @@
+{
+ "stage": "MORINGA-STAGE1E-BALANCED-DECOMPOSITION",
+ "purpose": "isolate the protein-selection effect from the fold-assignment effect: Stage 1E rebuilt folds per subset, this holds them fixed",
+ "selection_rule": "d == 0 / d != 0, measurement quality only",
+ "folds": "full bovine-only partition, seed 20240917",
+ "protocol_unchanged": true,
+ "results": {
+  "balanced_d_eq_0": {
+   "contrast": "delta_plus_amine",
+   "protocol_alpha": 1.0,
+   "n_predictions": 139,
+   "fold_sizes": {
+    "0": 27,
+    "1": 26,
+    "2": 29,
+    "3": 30,
+    "4": 27
+   },
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_train": 112,
+     "n_test": 27,
+     "n_train_components": 4,
+     "rho": 0.0927960927960928,
+     "rmse": 2.3303341958396886,
+     "rmse_mean_baseline": 1.9793413405587097
+    },
+    {
+     "fold": 1,
+     "n_train": 113,
+     "n_test": 26,
+     "n_train_components": 4,
+     "rho": 0.465982905982906,
+     "rmse": 2.616925127751863,
+     "rmse_mean_baseline": 3.3530597302303025
+    },
+    {
+     "fold": 2,
+     "n_train": 110,
+     "n_test": 29,
+     "n_train_components": 4,
+     "rho": 0.06206896551724138,
+     "rmse": 2.807586916445276,
+     "rmse_mean_baseline": 2.575006074960864
+    },
+    {
+     "fold": 3,
+     "n_train": 109,
+     "n_test": 30,
+     "n_train_components": 4,
+     "rho": 0.3121245828698554,
+     "rmse": 2.5463677414216916,
+     "rmse_mean_baseline": 2.4659630673705966
+    },
+    {
+     "fold": 4,
+     "n_train": 112,
+     "n_test": 27,
+     "n_train_components": 4,
+     "rho": -0.0115995115995116,
+     "rmse": 2.8356137395402006,
+     "rmse_mean_baseline": 2.576698569210347
+    }
+   ],
+   "per_fold_rho": [
+    0.0927960927960928,
+    0.465982905982906,
+    0.06206896551724138,
+    0.3121245828698554,
+    -0.0115995115995116
+   ],
+   "predeclared_weighted_aggregate": 0.18324892614358926,
+   "aggregate_definition": "sum_k n_k * rho_k / sum_k n_k over folds with a defined rho",
+   "unweighted_mean_rho": 0.18427460711331684,
+   "rho_spread": 0.19835220552975172,
+   "permutation_null": {
+    "n_permutations": 200,
+    "mean": 0.005280233719611608,
+    "sd": 0.08917981943018766,
+    "percentile_95": 0.14626033412778874,
+    "max": 0.37770669117873445,
+    "min": -0.25339140136508914,
+    "n_null_at_or_above_observed": 6,
+    "empirical_p_ge": 0.03,
+    "resolution_limit": "1/200"
+   },
+   "observed_exceeds_null_95th": true,
+   "rmse": {
+    "mean_rmse": 2.6273655441997437,
+    "mean_rmse_mean_baseline": 2.590013756466164,
+    "beats_mean_baseline": false
+   },
+   "direction_stability": {
+    "n_folds": 5,
+    "positive_folds": 4,
+    "all_folds_positive": false,
+    "majority_positive": true,
+    "spread": 0.19835220552975172,
+    "largest_fold_share_of_total": 0.5057483646635664,
+    "carried_by_one_fold": false
+   },
+   "n_proteins": 139,
+   "fold_sizes_on_reference_folds": {
+    "0": 27,
+    "1": 26,
+    "2": 29,
+    "3": 30,
+    "4": 27
+   },
+   "target_sd": 2.6379,
+   "target_mean_abs": 1.9269
+  },
+  "imbalanced_d_ne_0": {
+   "contrast": "delta_plus_amine",
+   "protocol_alpha": 1.0,
+   "n_predictions": 61,
+   "fold_sizes": {
+    "0": 13,
+    "1": 14,
+    "2": 11,
+    "3": 10,
+    "4": 13
+   },
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_train": 48,
+     "n_test": 13,
+     "n_train_components": 4,
+     "rho": 0.8956043956043956,
+     "rmse": 3.9340681943029887,
+     "rmse_mean_baseline": 7.297912625550155
+    },
+    {
+     "fold": 1,
+     "n_train": 47,
+     "n_test": 14,
+     "n_train_components": 4,
+     "rho": 0.2879120879120879,
+     "rmse": 5.592503800122027,
+     "rmse_mean_baseline": 5.084678230481651
+    },
+    {
+     "fold": 2,
+     "n_train": 50,
+     "n_test": 11,
+     "n_train_components": 4,
+     "rho": 0.17272727272727273,
+     "rmse": 6.033085623968019,
+     "rmse_mean_baseline": 6.402034416714795
+    },
+    {
+     "fold": 3,
+     "n_train": 51,
+     "n_test": 10,
+     "n_train_components": 4,
+     "rho": 0.5757575757575758,
+     "rmse": 3.626029762073067,
+     "rmse_mean_baseline": 6.923908761415042
+    },
+    {
+     "fold": 4,
+     "n_train": 48,
+     "n_test": 13,
+     "n_train_components": 4,
+     "rho": 0.3901098901098901,
+     "rmse": 7.215778338392007,
+     "rmse_mean_baseline": 6.469234569705279
+    }
+   ],
+   "per_fold_rho": [
+    0.8956043956043956,
+    0.2879120879120879,
+    0.17272727272727273,
+    0.5757575757575758,
+    0.3901098901098901
+   ],
+   "predeclared_weighted_aggregate": 0.46561689676443774,
+   "aggregate_definition": "sum_k n_k * rho_k / sum_k n_k over folds with a defined rho",
+   "unweighted_mean_rho": 0.4644222444222444,
+   "rho_spread": 0.28287705870591145,
+   "permutation_null": {
+    "n_permutations": 200,
+    "mean": 0.0011720328851476391,
+    "sd": 0.1240814770548172,
+    "percentile_95": 0.21282960209189705,
+    "max": 0.31433102416708975,
+    "min": -0.37808475677328135,
+    "n_null_at_or_above_observed": 0,
+    "empirical_p_ge": 0.0,
+    "resolution_limit": "1/200"
+   },
+   "observed_exceeds_null_95th": true,
+   "rmse": {
+    "mean_rmse": 5.280293143771622,
+    "mean_rmse_mean_baseline": 6.435553720773385,
+    "beats_mean_baseline": false
+   },
+   "direction_stability": {
+    "n_folds": 5,
+    "positive_folds": 5,
+    "all_folds_positive": true,
+    "majority_positive": true,
+    "spread": 0.28287705870591145,
+    "largest_fold_share_of_total": 0.3856854000258128,
+    "carried_by_one_fold": false
+   },
+   "n_proteins": 61,
+   "fold_sizes_on_reference_folds": {
+    "0": 13,
+    "1": 14,
+    "2": 11,
+    "3": 10,
+    "4": 13
+   },
+   "target_sd": 6.8825,
+   "target_mean_abs": 6.3562
+  },
+  "all_bovine": {
+   "contrast": "delta_plus_amine",
+   "protocol_alpha": 1.0,
+   "n_predictions": 200,
+   "fold_sizes": {
+    "0": 40,
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40
+   },
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.526641651031895,
+     "rmse": 3.6893090572935163,
+     "rmse_mean_baseline": 4.469229747223337
+    },
+    {
+     "fold": 1,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.5855534709193245,
+     "rmse": 3.9681112937586236,
+     "rmse_mean_baseline": 4.588642193486483
+    },
+    {
+     "fold": 2,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.4076923076923077,
+     "rmse": 4.047155975035109,
+     "rmse_mean_baseline": 4.0292987234780115
+    },
+    {
+     "fold": 3,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.6461538461538462,
+     "rmse": 3.3936887598124073,
+     "rmse_mean_baseline": 4.397538526199676
+    },
+    {
+     "fold": 4,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.3917448405253283,
+     "rmse": 4.027401838661991,
+     "rmse_mean_baseline": 4.342086096827241
+    }
+   ],
+   "per_fold_rho": [
+    0.526641651031895,
+    0.5855534709193245,
+    0.4076923076923077,
+    0.6461538461538462,
+    0.3917448405253283
+   ],
+   "predeclared_weighted_aggregate": 0.5115572232645402,
+   "aggregate_definition": "sum_k n_k * rho_k / sum_k n_k over folds with a defined rho",
+   "unweighted_mean_rho": 0.5115572232645403,
+   "rho_spread": 0.11063697761794783,
+   "permutation_null": {
+    "n_permutations": 200,
+    "mean": 0.0007362101313320823,
+    "sd": 0.07142898352828193,
+    "percentile_95": 0.12526454033771092,
+    "max": 0.19429643527204507,
+    "min": -0.1679924953095685,
+    "n_null_at_or_above_observed": 0,
+    "empirical_p_ge": 0.0,
+    "resolution_limit": "1/200"
+   },
+   "observed_exceeds_null_95th": true,
+   "rmse": {
+    "mean_rmse": 3.8251333849123297,
+    "mean_rmse_mean_baseline": 4.36535905744295,
+    "beats_mean_baseline": false
+   },
+   "direction_stability": {
+    "n_folds": 5,
+    "positive_folds": 5,
+    "all_folds_positive": true,
+    "majority_positive": true,
+    "spread": 0.11063697761794783,
+    "largest_fold_share_of_total": 0.25262231350399766,
+    "carried_by_one_fold": false
+   },
+   "n_proteins": 200,
+   "fold_sizes_on_reference_folds": {
+    "0": 40,
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40
+   },
+   "target_sd": 4.428,
+   "target_mean_abs": 3.2779
+  }
+ },
+ "elapsed_seconds": 1.1
+}
