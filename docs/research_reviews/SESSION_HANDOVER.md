@@ -1,25 +1,41 @@
 # Session handover — Stage 0 trunk verification, then Stage 0.5 protocol freeze
 
 ```
-session retired   MORINGA-STAGE0.5-20260917-PROTOCOL-FREEZE
-next session      MORINGA-FIX-S1-<date>-ALIGNMENT-AND-SPLIT
+session retired   MORINGA-STAGE0.6-20260917-HOMOLOGY-FIREWALL-REPLACEMENT
+next session      MORINGA-STAGE1-<date>-PS-SURFACE-RESPONSE
 written           2026-09-17
 ```
 
-Read `docs/STAGE0_5_PROTOCOL_FREEZE.md` first, then `docs/STAGE0_VERIFICATION.md`. This file
-records only what a successor must know that those documents do not: what changed, what is
-contaminated, what must be re-verified, and what to do first.
+Read `docs/STAGE0_6_HOMOLOGY_FIREWALL.md` first, then `docs/STAGE0_5_PROTOCOL_FREEZE.md`
+and `docs/STAGE0_VERIFICATION.md`. This file records only what a successor must know that
+those documents do not: what changed, what is contaminated, what must be re-verified, and
+what to do first.
 
 ## 0. The one thing that matters
 
-**Stage 1 is not frozen, because the split's homology control does not hold.** Finding S1:
-the declared threshold is 30% identity and a cross-fold pair was measured at **89% identity
-over 79% coverage**. A Stage 1 result on this split would be reported as transfer to unseen
-proteins while some held-out proteins have near-identical training homologues — the exact
-claim the branch exists to test. Do not run Stage 1 until this is fixed.
+**The homology firewall is fixed and verified. Stage 1 may now be defined.**
 
-`config/stage1_protocol.json` was written and deliberately **deleted**. It must not exist
-while S1 stands, and `tools/stage1_protocol.py` refuses to write it.
+Finding S1 — the split advertised a 30% homology control while admitting an 89%-identical
+pair across folds — is **resolved**. The self-written prefilter and Smith–Waterman were
+replaced with `parasail` (exact SIMD Smith–Waterman) and a **short-normalised** similarity
+`S_short = N_identical / min(len)`, thresholded at a pre-fixed **0.30**, with clusters as
+**connected components** of the similarity graph.
+
+```
+max cross-fold S_short = 0.2530  <  0.30      Gate S PASS
+components spanning folds = 0
+regression controls       = 5/5 passed (including F1MLW7 vs F1MLW8)
+```
+
+`config/stage1_protocol.json` is now **frozen and committed** (sha256
+`24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6`), bound explicitly to
+`psbinder.homology_firewall` v`stage0.6`. It has **not been executed**. The Δ⁺ ≈ +0.356
+development signal has not been re-tested on the separated split — that is Stage 1's
+question, and the only thing standing between here and an answer.
+
+`datasplits.sequence_clusters` is retained for historical dataset compatibility and is
+**barred from Stage 1**; its defects are documented in source and pinned by tests asserting
+the current defective behaviour.
 
 ## 1. Verified state
 
@@ -73,8 +89,23 @@ Stage 0.5 (commit `16b5cb3`), 432 tests passing:
 * `src/psbinder/datasplits.py` — `_cached_local_align` memoisation; `_length_guard_allows`
   extracted and made order-symmetric; both S1 defects documented in place.
 * `tools/stage1_protocol.py` (new) — identity policy, label-blind feasibility audit,
-  protocol definition, and the homology guard that refuses to freeze a bad split.
+  protocol definition, and the freeze gate.
 * `tools/calibrate_sequence_prefilter.py` (new) — S1's measurements.
+
+Stage 0.6 (the homology firewall replacement), 457 tests passing:
+
+* `src/psbinder/homology_firewall.py` (new) — exact pairwise similarity via parasail,
+  the similarity graph, connected components, fold assignment, the hard verification, and
+  five regression controls.
+* `tools/stage0_6_firewall.py` (new) — the runnable verification over the 271 proteins.
+* `src/psbinder/datasplits.py` — the legacy path is documented as defective and barred from
+  Stage 1; `_cached_local_align` memoisation kept.
+* `tools/stage1_protocol.py` — binds Stage 1 to `homology_firewall` v`stage0.6` and refuses
+  to freeze unless the firewall passes with no failed control and no spanning component.
+* `pyproject.toml` — `homology = ["parasail>=1.3.4"]`.
+* `config/stage1_protocol.json` — **written and frozen** (previously withheld).
+* `tests/test_homology_firewall.py` (new) — 25 tests, including the S1 pair as a control.
+* `docs/STAGE0_6_HOMOLOGY_FIREWALL.md` — the report.
 
 Also added and committed:
 
@@ -137,17 +168,22 @@ as a hang, and do not tune a timeout to a single observation.
 
 ## 4. Repository state
 
-`HEAD` = `16b5cb3`, working tree clean. Three commits carry this work:
+Four commits carry this work; the tree is clean at the head of the Stage 0.6 commit.
 
 | commit | content |
 |---|---|
 | `c81b997` | Stage 0 apparatus verification |
 | `1b6eb93` | every gate re-run against that commit; identical results |
 | `16b5cb3` | Stage 0.5 protocol freeze and the S1 defect |
+| *(Stage 0.6)* | homology firewall replacement, and the Stage 1 config frozen |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
 modified. `docs/STAGE0_VERIFICATION.md` §Provenance records the comparison.
+
+**One dependency is new.** `parasail>=1.3.4` is required by `psbinder.homology_firewall` and
+declared in the `homology` extra. It is installed in the suite interpreter (`D:\Anaconda3`).
+Without it the firewall module cannot import and Stage 1 cannot run.
 
 ## 5. Decisions resolved, and what now blocks
 
@@ -166,39 +202,43 @@ tested. Do not reopen them:
    are eligible; every exclusion is recorded with its reason.
 5. **Sign orientation** — frozen in `registered_contrast_delta` and asserted on all 840 rows.
 
-**What blocks instead: finding S1**, the homology defect described in §0. It is a new blocker
-raised by Stage 0.5's own audit, and it supersedes the old list.
+**Finding S1 is resolved by Stage 0.6** (§0). **Nothing blocks Stage 1.**
 
 ## 6. First concrete actions for the successor
 
-1. **Fix finding S1.** The prerequisite is a faster alignment: `local_align` is a pure-Python
-   Smith–Waterman costing ~65 ms on a median protein pair and ~17 s on the longest, which is
-   why the calibrated prefilter cannot be shipped. Target well under 1 ms per median pair
-   (vectorised or banded DP, or an external implementation). Then lower `KMER_PREFILTER` to
-   0.02, apply the coverage criterion to the *aligned window* rather than raw lengths, and
-   update the two tests in `tests/test_calibration_and_data.py` that currently pin the
-   defective behaviour.
-2. Re-run `python tools/stage1_protocol.py` and confirm the measured cross-fold identity falls
-   below the declared threshold **before** freezing anything. The tool enforces this.
-3. Re-run `python tools/stage0_verify.py --gates E,D` and confirm D still passes.
-4. Only then is Stage 1 definable. Its protocol is already written in
-   `tools/stage1_protocol.py`; freezing it is a side effect of a clean audit run.
-5. Do not revisit the Stage 0.5 protocol decisions — they are settled and tested.
+Stage 1 is now definable. The protocol is frozen in `config/stage1_protocol.json`.
+
+1. Re-run `python tools/stage0_6_firewall.py` (4 seconds) and confirm
+   `max_cross_fold_S_short < 0.30` and 5/5 controls. Do not trust this document — trust a
+   fresh run.
+2. Re-run `python tools/stage0_verify.py --gates E,D` and confirm the gates still pass.
+3. Read `config/stage1_protocol.json` and confirm it matches what is intended. It is frozen;
+   changing it invalidates the pre-registration and must be an explicit decision.
+4. Run Stage 1 against that config. The primary endpoint is the within-fold Spearman rho
+   with the pre-declared test-size-weighted aggregation; the null is a label permutation; the
+   mean baseline is scored on RMSE. Report every per-fold value.
+5. Report the result regardless of direction. A null on Δ⁻ is as informative as a signal on
+   Δ⁺, and if Δ⁺ ≈ +0.356 disappears on the separated split that is a valuable finding: the
+   original signal would have been largely close-sequence transfer.
 
 ## 7. Traps worth knowing
 
 * **Never kill a process by name.** `docs/PROCESS_HYGIENE.md` is a permanent rule. Another
   project on this machine runs `tools/run_stage0_v1.py` with live seeds; `*stage0*` would
   match it. Print the command line and path first.
-* **`python` ≠ `py -3`.** `py -3` resolves to `D:\python\python.exe`, which has no pytest and
-  no scipy.
-* **`local_align` is the bottleneck for every sequence-scale analysis.** It has a memoisation
-  wrapper (`datasplits._cached_local_align`) added in Stage 0.5, but the underlying routine is
-  still pure Python.
+* **`python` ≠ `py -3`.** `py -3` resolves to `D:\python\python.exe`, which has no pytest,
+  no scipy and no parasail.
+* **`parasail` is required for Stage 1** and lives in the `homology` extra
+  (`pip install -e ".[homology]"`). It is installed in the suite interpreter.
+* **`local_align` is still the slow pure-Python aligner** and is still used by
+  `datasplits.sequence_clusters`. Do not use that path for Stage 1.
+* **Do not read `pairwise_alignments.csv.gz` as JSON** — it is gzipped CSV, 36,585 rows.
 * **Runtimes are load-dependent.** Gate `S` has been observed at 513 s and 2317 s with
-  identical results, because three other projects train on this machine. A long runtime is not
-  a hang.
-* **The Stage 0 apparatus figures are not evidence.** `Delta+ ~ +0.356`, `Delta- ~ +0.032` are
-  EXPLORATORY and barred from every protocol choice. Stage 1 must use seeds that did not
+  identical results. A long runtime is not a hang.
+* **The Stage 0 apparatus figures are not evidence.** `Delta+ ~ +0.356`, `Delta- ~ +0.032`
+  are EXPLORATORY and barred from every protocol choice. Stage 1 must use seeds that did not
   produce them.
+* **MMseqs2 is not available here** (no win-64 build; WSL cannot reach localhost). If it
+  becomes available, re-running the same alignments is a 4-second job and U6 would close.
+
 

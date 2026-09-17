@@ -1,0 +1,159 @@
+{
+ "stage": "MORINGA-STAGE1-PS-SURFACE-RESPONSE",
+ "status": "FROZEN — not executed. No Stage 1 performance experiment has been run.",
+ "hypothesis": "A frozen pretrained protein representation predicts, for a protein whose sequence cluster was never seen in training, the PS100-serum surface-response contrast of the corona endpoint better than a label-permutation null.",
+ "dataset": {
+  "source": "data/raw/ps_corona_brouwer_2024/12989_2024_563_MOESM2_ESM.xlsx",
+  "endpoint": "corona_enrichment",
+  "estimand": "surface_response_contrast",
+  "treatment_slice": "serum",
+  "material": "polystyrene",
+  "particle_states": [
+   "100_N",
+   "100_+",
+   "100_-"
+  ],
+  "excluded_states": [
+   "1000_N"
+  ],
+  "excluded_states_reason": "1000_N is a size change, not a charge change, and is outside the registered Stage 1 endpoint. It is identifiable and was computed during apparatus verification, but it is not part of this hypothesis.",
+  "matrix_caveat": "the published matrix contains unrecoverable Perseus downshift-normal imputation. A positive result concerns THIS PROCESSED SIGNAL and is not a claim of precise biological abundance change",
+  "primary_imputation_policy": "use the published processed matrix in full; do NOT filter on any abundance or low-mode threshold",
+  "n_eligible_groups": 271,
+  "n_groups_in_source": 280,
+  "excluded_groups": {
+   "included_single_sequence": 271,
+   "excluded_no_resolvable_sequence": 3,
+   "excluded_multi_accession_distinct_sequences": 6
+  }
+ },
+ "labels": {
+  "definition": "Delta = mean(log2 LFQ | modified state) - mean(log2 LFQ | neutral)",
+  "frozen_in": "psbinder.pscorona.registered_contrast_delta",
+  "contrasts": {
+   "delta_plus_amine": {
+    "state_a": "100_N",
+    "state_b": "100_+"
+   },
+   "delta_minus_carboxyl": {
+    "state_a": "100_N",
+    "state_b": "100_-"
+   }
+  },
+  "sign_meaning": "Delta > 0 means relatively more abundant in the modified corona"
+ },
+ "protein_group_policy": {
+  "policy": "psbinder.pscorona_identity",
+  "primary_eligibility": "only groups resolving to exactly one sequence identity",
+  "representative_accession_by_position": false,
+  "outcome_based_exclusion": false,
+  "excluded_groups": "recorded with accessions and reasons in outputs/stage1/identity_report.json"
+ },
+ "representation": {
+  "backend": "esm",
+  "checkpoint": "facebook/esm2_t12_35M_UR50D",
+  "pooling": "mean",
+  "frozen": true,
+  "dimension": 480,
+  "no_finetuning": true
+ },
+ "head": {
+  "model": "ridge regression, closed form, unpenalised intercept",
+  "alpha": 1.0,
+  "tuning": "none — alpha is fixed, not selected",
+  "no_mlp": true,
+  "no_mechanistic_features": true
+ },
+ "split": {
+  "unit": "connected component of the short-normalised similarity graph",
+  "implementation": "psbinder.homology_firewall",
+  "implementation_version": "stage0.6",
+  "aligner": "parasail sw_stats_striped_16 (exact Smith-Waterman)",
+  "similarity": "S_short = N_identical / min(len(a), len(b))",
+  "threshold": 0.3,
+  "threshold_pre_fixed": true,
+  "threshold_name": "30% short-normalised sequence-identity firewall",
+  "threshold_is_not": "a claim that no remote homologues exist; it is an operational homology-control threshold",
+  "hard_invariant": "max cross-fold S_short < 0.30, verified after the split is built",
+  "supersedes": "datasplits.sequence_clusters, whose 3-mer prefilter and length guard were calibrated on peptides and admitted an 89%-identical pair across folds (finding S1)",
+  "legacy_path_must_not_be_used": "datasplits.sequence_clusters is retained for historical dataset compatibility but Stage 1 MUST NOT bind to it. Stage 1's split is psbinder.homology_firewall plus connected components, and the legacy function carries no homology guarantee",
+  "seeds": "generated deterministically from the frozen seed list below",
+  "held_out_never_split": true,
+  "each_proteins_contrasts_share_a_fold": true,
+  "n_components": 229,
+  "component_size_distribution": {
+   "1": 200,
+   "2": 21,
+   "3": 5,
+   "4": 2,
+   "6": 1
+  },
+  "fold_sizes": {
+   "0": 54,
+   "1": 54,
+   "2": 54,
+   "3": 54,
+   "4": 55
+  },
+  "max_cross_fold_s_short": 0.253,
+  "n_violations": 0,
+  "components_spanning_folds": 0,
+  "firewall_verification": "outputs/stage1/firewall_verification.json",
+  "regression_controls": "5/5 passed",
+  "legacy_audit_homology_defect": true,
+  "legacy_audit_note": "the retained clustering audit reports a homology defect because datasplits.sequence_clusters is not the Stage 1 split path; it is kept as the record of finding S1"
+ },
+ "evaluation": {
+  "primary_metric": "within-fold Spearman rho between held-out predictions and targets",
+  "primary_metric_definition": "rho_k = spearman(y_test_k, yhat_test_k), one value per fold",
+  "primary_summary": "test-size-weighted mean of the per-fold rho values",
+  "primary_summary_formula": "sum_k n_k * rho_k / sum_k n_k",
+  "must_also_report": [
+   "every per-fold rho_k individually",
+   "the per-fold spread of rho_k",
+   "the RMSE against the per-fold training-mean baseline"
+  ],
+  "forbidden_as_primary": [
+   "concatenated out-of-fold Spearman, which lets between-fold level differences dominate the ranking",
+   "any post-hoc re-ranking or fold-standardisation introduced after seeing results"
+  ],
+  "mean_baseline_uses": "RMSE only; its Spearman is undefined because it does not rank",
+  "null_control": "label permutation, recomputed with the identical fold structure",
+  "success_criteria": [
+   "the aggregated fold statistic exceeds the 95th percentile of the pre-fixed permutation null",
+   "the direction of rho_k is stable across folds, and the result is not carried by a single fold",
+   "the effect survives the pre-declared homology split chosen by the audit"
+  ],
+  "not_a_success_criterion": "p < 0.05 alone. It bounds against random ordering; it is not biological significance."
+ },
+ "explicitly_not_in_protocol": [
+  "mechanistic expert features",
+  "material or environment descriptors",
+  "analog retrieval",
+  "any architecture other than the fixed ridge head",
+  "hyper-parameter search of any kind",
+  "any threshold chosen after seeing a result"
+ ],
+ "result_peeking_record": {
+  "status": "EXPLORATORY / DEVELOPMENT OBSERVATION — NOT Stage 1 evidence",
+  "what_was_observed": "During apparatus verification (Stage 0) the frozen ridge head was run once on the three contrasts to confirm the pipeline produces numbers. Those figures were seen: Delta+ (amine) fold-standardised rank correlation approximately +0.356, Delta- (carboxyl) approximately +0.032, on the seed 20240917 fold partition.",
+  "why_it_matters": "the numbers are known, so Stage 1 cannot be presented as a fully blind confirmatory experiment. It is an internal replication and robustness test.",
+  "prohibited_uses": [
+   "choosing a success threshold",
+   "choosing the split identity threshold",
+   "choosing alpha or any head hyper-parameter",
+   "choosing the number of repeats or seeds",
+   "dropping or keeping a contrast on the basis of these values",
+   "describing either number as Stage 1 evidence"
+  ],
+  "permitted_use": "a prior that Delta+ may carry signal and Delta- may not, which is a hypothesis to test, not a result to report",
+  "mitigation": "Stage 1 uses a repeated grouped-CV protocol over seeds that were not used to produce the observed numbers, with the evaluation statistics fixed above"
+ },
+ "evidence": {
+  "identity_report": "outputs/stage1/identity_report.json",
+  "split_feasibility": "outputs/stage1/split_feasibility.json",
+  "firewall_verification": "outputs/stage1/firewall_verification.json",
+  "pairwise_alignments": "outputs/stage1/pairwise_alignments.json",
+  "stage0_report": "outputs/stage0/report.json"
+ }
+}

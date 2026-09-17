@@ -7,7 +7,21 @@ name = "moringa-ps-binder"
 version = "0.2.0"
 description = "Retrieval-first protein x plastic surface x environment adsorption-potential system"
 requires-python = ">=3.10"
+# The default path stays dependency-free on purpose.
 dependencies = []
+
+[project.optional-dependencies]
+# Stage 1's homology firewall needs an exact pairwise aligner, and it must not be a
+# self-written one: `datasplits.sequence_clusters` used a hand-written Smith-Waterman plus a
+# 3-mer prefilter, both calibrated on peptides, and admitted an 89%-identical protein pair
+# across a fold boundary (finding S1). parasail is a mature BSD C library of
+# SIMD-accelerated exact Smith-Waterman, with a Windows wheel.
+#
+# MMseqs2 was the first choice and is unavailable here: no conda-forge win-64 build, Unix-only
+# binaries, and the machine's WSL distribution cannot reach localhost so it cannot execute.
+# See docs/STAGE0_6_HOMOLOGY_FIREWALL.md.
+homology = ["parasail>=1.3.4"]
+test = ["pytest", "scipy"]
 
 [project.scripts]
 psbinder = "psbinder.cli:main"

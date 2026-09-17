@@ -110,9 +110,30 @@ PROTOCOL = {
         "no_mechanistic_features": True,
     },
     "split": {
-        "unit": "sequence cluster at the audited identity threshold",
-        "threshold": "SEE split_feasibility.json — chosen by the label-blind audit",
-        "coverage_criterion": 0.5,
+        "unit": "connected component of the short-normalised similarity graph",
+        "implementation": "psbinder.homology_firewall",
+        "implementation_version": "stage0.6",
+        "aligner": "parasail sw_stats_striped_16 (exact Smith-Waterman)",
+        "similarity": "S_short = N_identical / min(len(a), len(b))",
+        "threshold": 0.30,
+        "threshold_pre_fixed": True,
+        "threshold_name": "30% short-normalised sequence-identity firewall",
+        "threshold_is_not": (
+            "a claim that no remote homologues exist; it is an operational homology-control "
+            "threshold"
+        ),
+        "hard_invariant": "max cross-fold S_short < 0.30, verified after the split is built",
+        "supersedes": (
+            "datasplits.sequence_clusters, whose 3-mer prefilter and length guard were "
+            "calibrated on peptides and admitted an 89%-identical pair across folds "
+            "(finding S1)"
+        ),
+        "legacy_path_must_not_be_used": (
+            "datasplits.sequence_clusters is retained for historical dataset compatibility but "
+            "Stage 1 MUST NOT bind to it. Stage 1's split is "
+            "psbinder.homology_firewall plus connected components, and the legacy function "
+            "carries no homology guarantee"
+        ),
         "seeds": "generated deterministically from the frozen seed list below",
         "held_out_never_split": True,
         "each_proteins_contrasts_share_a_fold": True,
@@ -596,9 +617,40 @@ def main() -> int:
     for group in report.excluded():
         print(f"    {group.group_id[:44]:<46} {group.reason[:70]}")
 
-    # --- 2. split feasibility, label-blind -------------------------------
+    # --- 2a. the homology firewall, if Stage 0.6 has run ------------------
+    # Since Stage 0.6 the split is no longer produced by `sequence_clusters` (finding S1).
+    # It is the connected-component partition of the short-normalised similarity graph, and
+    # the firewall verification is the authority on whether the split may be frozen. The
+    # legacy clustering audit below is retained because it documents the defect and because
+    # it is evidence about why the replacement exists.
+    firewall_path = OUT / "firewall_verification.json"
+    firewall = None
+    if firewall_path.is_file():
+        firewall = json.loads(firewall_path.read_text(encoding="utf-8"))
+        print()
+        print("homology firewall (Stage 0.6 — the current split path)")
+        print("=" * 66)
+        print(f"  firewall            : {firewall['firewall']}")
+        print(f"  aligner             : {firewall['aligner']['library']} "
+              f"{firewall['aligner']['version']} ({firewall['aligner']['method']}), exact")
+        print(f"  components          : {firewall['graph']['n_components']}")
+        print(f"  component sizes     : {firewall['graph']['component_size_distribution']}")
+        print(f"  fold sizes          : {firewall['fold_sizes']}")
+        print(f"  max cross-fold S_short : {firewall['verification']['max_cross_fold_s_short']}")
+        print(f"  violations          : {firewall['verification']['n_violations']}")
+        print(f"  regression controls : "
+              f"{len(firewall['regression_controls']) - firewall['regression_controls_failed']}"
+              f"/{len(firewall['regression_controls'])} passed")
+        print(f"  components spanning folds : {firewall['components_spanning_folds']}")
+        print(f"  VERDICT             : "
+              f"{'PASS' if firewall['verification']['passes'] else 'FAIL'}")
+        print()
+        print("  the legacy clustering audit follows, retained as the record of finding S1")
+        print()
+
+    # --- 2b. legacy split feasibility, label-blind -----------------------
     print()
-    print("split feasibility audit (sequences only; no contrast label is read)")
+    print("legacy split feasibility audit (sequences only; no contrast label is read)")
     print("=" * 66)
     audits = [audit_threshold(t, 0.5, eligible, args.folds, headers=group_headers)
               for t in thresholds]
@@ -674,30 +726,68 @@ def main() -> int:
 
     # --- 3. freeze the protocol -----------------------------------------
     if not args.audit_only:
+        # The firewall is the authority when it has run. The legacy audit's verdict is
+        # reported for the record but no longer gates the freeze, because the split it
+        # describes is not the split Stage 1 uses.
+        if firewall is None:
+            print()
+            print("REFUSING to freeze Stage 1: no homology firewall verification found. Run "
+                  "`python tools/stage0_6_firewall.py` first — the legacy clustering path "
+                  "carries no homology guarantee (finding S1).")
+            return 1
+        if not firewall["verification"]["passes"]:
+            print()
+            print("REFUSING to freeze Stage 1: the homology firewall does not hold. "
+                  f"max cross-fold S_short = "
+                  f"{firewall['verification']['max_cross_fold_s_short']} against a threshold of "
+                  f"{firewall['threshold']}, with "
+                  f"{firewall['verification']['n_violations']} violation(s).")
+            return 1
+        if firewall["regression_controls_failed"]:
+            print()
+            print(f"REFUSING to freeze Stage 1: {firewall['regression_controls_failed']} firewall "
+                  "regression control(s) failed, so the firewall cannot be trusted on real data.")
+            return 1
+        if firewall["components_spanning_folds"]:
+            print()
+            print("REFUSING to freeze Stage 1: "
+                  f"{firewall['components_spanning_folds']} component(s) span more than one fold.")
+            return 1
         if chosen is None:
             print()
             print("REFUSING to freeze a protocol: no viable threshold. Fix the split before "
                   "Stage 1 can be defined.")
             return 1
-        if homology_defect:
-            print()
-            print("REFUSING to freeze Stage 1 on this split. The declared homology control does "
-                  "not hold, so any held-out result would be reported as transfer to unseen "
-                  "proteins while some held-out proteins have near-identical training homologues. "
-                  "Fix finding S1 and re-run this audit.")
-            return 1
         protocol = json.loads(json.dumps(PROTOCOL))
-        protocol["split"]["threshold"] = chosen
-        protocol["split"]["threshold_chosen_by"] = (
-            "label-blind feasibility audit, tools/stage1_protocol.py"
+        protocol["split"]["n_components"] = firewall["graph"]["n_components"]
+        protocol["split"]["component_size_distribution"] = \
+            firewall["graph"]["component_size_distribution"]
+        protocol["split"]["fold_sizes"] = firewall["fold_sizes"]
+        protocol["split"]["max_cross_fold_s_short"] = \
+            firewall["verification"]["max_cross_fold_s_short"]
+        protocol["split"]["n_violations"] = firewall["verification"]["n_violations"]
+        protocol["split"]["components_spanning_folds"] = firewall["components_spanning_folds"]
+        protocol["split"]["firewall_verification"] = "outputs/stage1/firewall_verification.json"
+        protocol["split"]["regression_controls"] = (
+            f"{len(firewall['regression_controls']) - firewall['regression_controls_failed']}"
+            f"/{len(firewall['regression_controls'])} passed"
         )
-        protocol["split"]["threshold_reason"] = why
+        # The legacy audit's verdict is recorded, not hidden: it is the evidence for why the
+        # replacement exists.
+        protocol["split"]["legacy_audit_homology_defect"] = homology_defect
+        protocol["split"]["legacy_audit_note"] = (
+            "the retained clustering audit reports a homology defect because "
+            "datasplits.sequence_clusters is not the Stage 1 split path; it is kept as the "
+            "record of finding S1"
+        )
         protocol["dataset"]["n_eligible_groups"] = len(eligible)
         protocol["dataset"]["n_groups_in_source"] = len(report.groups)
         protocol["dataset"]["excluded_groups"] = counts
         protocol["evidence"] = {
             "identity_report": "outputs/stage1/identity_report.json",
             "split_feasibility": "outputs/stage1/split_feasibility.json",
+            "firewall_verification": "outputs/stage1/firewall_verification.json",
+            "pairwise_alignments": "outputs/stage1/pairwise_alignments.csv.gz",
             "stage0_report": "outputs/stage0/report.json",
         }
         CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
