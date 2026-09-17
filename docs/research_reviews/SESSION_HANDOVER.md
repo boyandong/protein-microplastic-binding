@@ -307,7 +307,7 @@ Nine commits carry this work; the tree is clean at the Stage 1F-A commit.
 | `3d4b7c1` | Stage 1D — the amine signal is not a species artefact |
 | `586c914` | Stage 1E — within-bovine low-mode sensitivity; verdict D |
 | `f7c70e5` | Stage 1E correction — C0 is a subset of the balanced group |
-| *(Stage 1F-A)* | baseline ladder B1/B2/B4 verified, B3 recovered and blocked, Stage 1F protocol frozen |
+| `4d5fa66` | Stage 1F-A — baseline ladder B1/B2/B4 verified, B3 recovered and blocked, protocol frozen |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
