@@ -76,6 +76,51 @@ def same_endpoint(left: str, right: str) -> bool:
     return canonical_endpoint(left) == canonical_endpoint(right)
 
 
+# The endpoint is one axis of a label's meaning; the estimand is the other. Two records
+# that agree on the physical endpoint but not on which quantity of it was measured are
+# not interchangeable evidence: an absolute corona abundance under one surface does not
+# predict the sign and size of that protein's own change under another surface.
+#
+# So the strict analog gate requires BOTH. Left as an endpoint-only comparison, the gate
+# would have accepted absolute-level corona records as analogs of a surface-response
+# contrast the moment both were labelled ``corona_enrichment`` — the exact silent pooling
+# the two-axis ontology exists to prevent.
+CANONICAL_ESTIMAND = {
+    # An absent axis means the historical default. Every record written before the
+    # estimand existed measured a level, so mapping "" to absolute_level is a
+    # statement about the old data, not a permissive fallback.
+    "": "absolute_level",
+    "absolute_level": "absolute_level",
+    "level": "absolute_level",
+    "abundance": "absolute_level",
+    "surface_response_contrast": "surface_response_contrast",
+    "response_contrast": "surface_response_contrast",
+    "contrast": "surface_response_contrast",
+}
+
+
+def canonical_estimand(name: str | None) -> str:
+    """Map either spelling of the estimand axis onto one canonical label."""
+    return CANONICAL_ESTIMAND.get((name or "").strip().lower(), (name or "").strip().lower())
+
+
+def same_estimand(left: str | None, right: str | None) -> bool:
+    """True only when both names denote the same quantity of the endpoint."""
+    return canonical_estimand(left) == canonical_estimand(right)
+
+
+def same_target(left_endpoint: str, left_estimand: str | None,
+                right_endpoint: str, right_estimand: str | None) -> bool:
+    """The strict analog criterion: same physical endpoint **and** same estimand.
+
+    This is the function the strict layer must call. ``same_endpoint`` alone is a
+    necessary but not sufficient condition and must not be used to admit a case.
+    """
+    return same_endpoint(left_endpoint, right_endpoint) and same_estimand(
+        left_estimand, right_estimand
+    )
+
+
 def endpoint_aliases(name: str) -> tuple[str, ...]:
     """Every vocabulary name denoting the canonical endpoint of ``name``."""
     target = canonical_endpoint(name)
@@ -137,6 +182,11 @@ class AnalogCase:
     s_surface: float
     s_environment: float
     endpoint_match: bool
+    #: True only when the endpoint AND the estimand both match. This — not
+    #: ``endpoint_match`` — is what admits a case to the strict layer. A record can
+    #: share the physical endpoint and still measure a different quantity; pooling
+    #: those would compare a level with a change.
+    target_match: bool
     quality: float
     layer: str = "strict"           # strict predicts; transfer is supporting evidence only
     material_similarity: float = 1.0
@@ -179,6 +229,7 @@ class AnalogCase:
             "S_surface": round(self.s_surface, 4),
             "S_environment": round(self.s_environment, 4),
             "endpoint_match": self.endpoint_match,
+            "target_match": self.target_match,
             "evidence_quality": round(self.quality, 3),
             "citation": self.citation,
             "surface": self.surface_description,
@@ -767,7 +818,8 @@ class AnalogExpert:
 
     def assess(self, query_sequence: str, query_surface, query_environment,
                query_endpoint: str, identity_lookup=None,
-               top_k: int = 5, query_id: str = "") -> AnalogAssessment:
+               top_k: int = 5, query_id: str = "",
+               query_estimand: str = "absolute_level") -> AnalogAssessment:
         """Return an analog-based assessment, or an explicit unavailability.
 
         ``query_id`` is the identifier of the observation being predicted. Its own
@@ -775,6 +827,11 @@ class AnalogExpert:
         in the bank would retrieve itself, the kernel would be ~1.0, and the "analog"
         prediction would simply be its own label — the most direct form of leakage
         this whole component is meant to avoid.
+
+        ``query_estimand`` is the second axis of the target's meaning, and the strict
+        gate requires it to match as well as the endpoint. A bank of absolute corona
+        levels must not answer a question about how those levels *change*, even though
+        both are corona measurements of the same endpoint.
         """
         if self.bank.size == 0:
             return AnalogAssessment(
@@ -816,7 +873,13 @@ class AnalogExpert:
                 sample.polymer, sample.functional_group, sample.surface_form,
                 allow_unspecified_group=self.config.allow_unspecified_group,
             )
+            # Both axes are computed and reported, so a case refused for measuring the
+            # wrong quantity is distinguishable in the record from one refused for the
+            # wrong phenomenon. Only `target_match` admits a case.
             endpoint_match = same_endpoint(sample.endpoint, query_endpoint)
+            target_match = same_target(
+                sample.endpoint, sample.estimand, query_endpoint, query_estimand
+            )
             s_environment = environment_similarity(query_conditions, sample.conditions)
             quality = _sample_quality(sample)
 
@@ -845,7 +908,7 @@ class AnalogExpert:
                 * self.config.weight_environment * s_environment
                 * quality
             )
-            if self.config.require_same_endpoint and not endpoint_match:
+            if self.config.require_same_endpoint and not target_match:
                 weight = 0.0
             if layer == "transfer":
                 weight *= self.config.transfer_weight
@@ -860,13 +923,14 @@ class AnalogExpert:
             candidates.append(AnalogCase(
                 sample_id=sample.sample_id, label=sample.label, weight=weight,
                 s_protein=s_protein, s_surface=s_surface, s_environment=s_environment,
-                endpoint_match=endpoint_match, quality=quality,
+                endpoint_match=endpoint_match, target_match=target_match, quality=quality,
                 layer=layer, material_similarity=material_score,
                 citation=sample.source,
                 surface_description=f"{sample.polymer}/{sample.functional_group}/{sample.surface_form}",
                 conditions=dict(sample.conditions),
                 target=target,
                 detail={
+                    "estimand": sample.estimand,
                     "identity": identity.as_dict() if identity is not None else None,
                     "protein_comparable": identity is not None,
                     "bank": "sample",
@@ -924,10 +988,19 @@ class AnalogExpert:
                 weight *= self.config.transfer_weight
             if weight <= self.config.min_kernel:
                 continue
+            # Published observations record an absolute level under stated conditions.
+            # The observation schema has no estimand axis, so the absolute-level
+            # default is applied explicitly rather than left implicit: a contrast query
+            # must not be answered from these, and a future contrast observation would
+            # need the axis added here.
+            observation_estimand = "absolute_level"
             candidates.append(AnalogCase(
                 sample_id=observation.observation_id, label=target.value, weight=weight,
                 s_protein=s_protein, s_surface=s_surface, s_environment=s_environment,
-                endpoint_match=same_endpoint(target.kind, query_endpoint), quality=quality,
+                endpoint_match=same_endpoint(target.kind, query_endpoint),
+                target_match=same_target(target.kind, observation_estimand,
+                                         query_endpoint, query_estimand),
+                quality=quality,
                 layer=layer, material_similarity=material_score,
                 citation=observation.citation,
                 surface_description=f"{observation.polymer}/{observation.functional_group}/"

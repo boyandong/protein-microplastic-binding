@@ -96,10 +96,68 @@ def _kmer_jaccard(first: frozenset[str], second: frozenset[str]) -> float:
 
 
 # A local alignment is only attempted when the k-mer composition is at least this
-# similar. Two sequences whose 3-mer Jaccard is near zero cannot reach 70%
-# identity, so skipping them turns an O(n^2) all-pairs alignment into a bounded
-# comparison against plausible candidates.
+# similar. Two sequences whose 3-mer Jaccard is near zero cannot reach 70% identity, so
+# skipping them turns an O(n^2) all-pairs alignment into a bounded comparison against
+# plausible candidates.
+#
+# KNOWN DEFECT, NOT YET FIXED — finding S1. Calibration over the 271 PS-corona proteins
+# (`tools/calibrate_sequence_prefilter.py`) shows this value is far more aggressive at
+# whole-protein scale than at peptide scale: it retains 0.42% of the pairs that pass the
+# length guard, and it admits only 63 of ~15,000 length-eligible pairs. The bound it
+# implements is real — similar sequences cannot have disjoint 3-mer sets — but far too
+# weak to justify 0.20, so the threshold mostly measures how much 3-mer vocabulary two
+# proteins share by chance. A pair measured at 49% local identity has a Jaccard of 0.33,
+# which is above 0.20 and survives; the concern is the pairs below it that were never
+# aligned, and one such pair (89% identity) was found sitting across a fold boundary.
+#
+# Lowering it to 0.02 would retain 90% of pairs, but that is ~13,000 alignments, and
+# `protein_retrieval.local_align` is a pure-Python Smith-Waterman costing ~65 ms on a
+# median protein pair and ~17 s on the longest, so the splitter does not finish at that
+# setting. The corrected value is therefore NOT shipped: trading a measured defect for an
+# unmeasured one would be worse. The prerequisite is a faster alignment implementation.
 KMER_PREFILTER = 0.20
+
+#: Coverage required of a local alignment before it counts as a match.
+MIN_ALIGNMENT_COVERAGE = 0.5
+
+
+#: Local alignment is the expensive step — tens of milliseconds on a protein pair, seconds
+#: on the longest ones — and greedy clustering re-aligns the same pair against successive
+#: representatives. The result is a pure function of the two sequences, so it is memoised
+#: for the process lifetime. This speeds up the current settings and is a prerequisite for
+#: ever lowering `KMER_PREFILTER`.
+_ALIGNMENT_CACHE: dict[tuple[str, str], dict] = {}
+
+
+def _cached_local_align(first: str, second: str) -> dict:
+    """`local_align` on an order-insensitive key."""
+    left, right = sorted((first, second))
+    cached = _ALIGNMENT_CACHE.get((left, right))
+    if cached is None:
+        from .protein_retrieval import local_align
+
+        cached = local_align(first, second)
+        _ALIGNMENT_CACHE[(left, right)] = cached
+    return cached
+
+
+def _length_guard_allows(first: str, second: str) -> bool:
+    """Whether two sequences can possibly reach the identity threshold.
+
+    Expressed in terms of the *shorter* sequence so it cannot depend on visit order; the
+    previous form compared against whichever sequence happened to be visited first.
+
+    KNOWN DEFECT, NOT YET FIXED — finding S1. The bound is sound but incomplete: it
+    rejects a 139-residue protein against a 233-residue one, and the PS-corona set contains
+    exactly that pair at 89% identity over 79% coverage. A fragment can legitimately cover
+    half of a longer protein at high identity, so adjudicating fragment-to-full homologs
+    needs the coverage criterion applied to the aligned window, which requires an alignment
+    first — the very cost that makes it unaffordable at present.
+    """
+    shorter, longer = sorted((len(first), len(second)))
+    if shorter == 0:
+        return False
+    return longer - shorter <= max(4, MIN_ALIGNMENT_COVERAGE * shorter)
 
 
 def sequence_clusters(
@@ -126,7 +184,7 @@ def sequence_clusters(
     *labels* are positional (``cluster_00007``); only membership is a claim, and
     membership is now order-stable.
     """
-    from .protein_retrieval import local_align
+    from .protein_retrieval import local_align  # noqa: F401  (kept for callers of this module)
 
     samples = sorted(samples, key=lambda item: item.sample_id)
     representatives: list[tuple[str, str, frozenset[str]]] = []
@@ -138,16 +196,15 @@ def sequence_clusters(
             continue
         kmers = _kmer_set(sequence)
         placed = False
-        length_limit = max(4, 0.5 * len(sequence))
         for cluster_id, representative, representative_kmers in representatives:
-            if abs(len(representative) - len(sequence)) > length_limit:
+            if not _length_guard_allows(representative, sequence):
                 continue
             if _kmer_jaccard(kmers, representative_kmers) < KMER_PREFILTER:
                 continue
-            alignment = local_align(sequence, representative)
+            alignment = _cached_local_align(sequence, representative)
             coverage = alignment["coverage"]
             identity = alignment["identity"]
-            if coverage >= 0.5 and identity >= identity_threshold:
+            if coverage >= MIN_ALIGNMENT_COVERAGE and identity >= identity_threshold:
                 assignment[sample.sample_id] = cluster_id
                 placed = True
                 break

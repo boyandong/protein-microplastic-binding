@@ -1,0 +1,31 @@
+{
+ "n_eligible": 271,
+ "pairs_surviving_length_guard": 14972,
+ "pairs_rejected_by_length": 21613,
+ "jaccard": {
+  "min": 0.0,
+  "median": 0.041448024095191424,
+  "p90": 0.07050511881916323,
+  "max": 0.9757709251101322
+ },
+ "share_above_prefilter": {
+  "0.2": 0.0042078546620358,
+  "0.1": 0.025380710659898477,
+  "0.05": 0.3250066791343842,
+  "0.02": 0.9037536735239113,
+  "0.01": 0.9757547421854128,
+  "0.0": 1.0
+ },
+ "known_cross_fold_pair": {
+  "test_protein": "F1MLW7",
+  "train_protein": "F1MLW8",
+  "lengths": [
+   139,
+   233
+  ],
+  "jaccard": 0.3320754716981132,
+  "survives_prefilter_0_20": true,
+  "measured_identity": 0.8943
+ },
+ "statement": "the prefilter is compared against the Jaccard distribution of all pairs that pass the length guard. The known 89%-identity cross-fold pair is located in that distribution to show the mechanism, not to estimate a threshold from a single case"
+}

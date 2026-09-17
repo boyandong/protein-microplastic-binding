@@ -71,7 +71,38 @@ TIER_RULES: dict[str, dict[str, bool]] = {
     },
 }
 
-ENDPOINTS = ("binding", "adsorption_amount", "corona_abundance", "aggregation", "removal", "affinity")
+#: Registry vocabulary for the physical endpoint a record measures.
+#:
+#: ``corona_enrichment`` is the canonical name and ``corona_abundance`` is retained as
+#: the legacy spelling of the same phenomenon, so both are accepted for construction.
+#: They are *not* interchangeable with the estimand axis: a surface-response contrast is
+#: still a ``corona_enrichment`` record, and only ``estimand`` separates it from an
+#: absolute level. ``analog.canonical_endpoint`` maps both spellings onto
+#: ``corona_enrichment``.
+ENDPOINTS = ("binding", "adsorption_amount", "corona_enrichment", "corona_abundance",
+             "aggregation", "removal", "affinity")
+
+#: The *estimand* is the second axis of a label's meaning: which quantity of the
+#: endpoint a record measures. Physical phenomenon and statistical question are not
+#: the same thing, and conflating them licenses two opposite errors.
+#:
+#: ``absolute_level``
+#:     the endpoint's level for one entity under one condition — the default, and
+#:     what every existing record means.
+#: ``surface_response_contrast``
+#:     a within-entity difference between two surface states of the *same* endpoint,
+#:     ``Y(entity, state_a) - Y(entity, state_b)``. The Brouwer PS-corona task is
+#:     this: its endpoint is corona abundance and its estimand is how that abundance
+#:     *changes* when the PS surface state changes.
+#:
+#: Two records with the same endpoint but different estimands are not interchangeable
+#: evidence. An absolute abundance of a protein under one surface does not predict the
+#: *sign and size of its own change* under another surface, and vice versa. Treating
+#: ``surface_response_contrast`` as an alias of the endpoint would silently pool them;
+#: declaring it a separate endpoint would claim a different physical phenomenon. Both
+#: are wrong, so it is a separate axis.
+ESTIMANDS = ("absolute_level", "surface_response_contrast")
+
 TARGET_TYPES = ("binary", "ordinal", "regression", "ranking")
 SPLIT_NAMES = ("train", "validation", "test", "external", "unassigned")
 
@@ -87,6 +118,11 @@ class DatasetSample:
     sequence: str
     label: float | None = None
     label_text: str = ""
+    #: Which quantity of the endpoint this record measures. Distinct from
+    #: ``target_type``, which says what *form* the label takes (binary, ordinal,
+    #: regression, ranking). A contrast is a regression-shaped measurement of a
+    #: response estimand; both axes are needed and neither implies the other.
+    estimand: str = "absolute_level"
     target_type: str = "binary"
     polymer: str = ""
     functional_group: str = ""
@@ -106,6 +142,12 @@ class DatasetSample:
             raise ValueError(f"unknown evidence tier '{self.tier}'")
         if self.endpoint not in ENDPOINTS:
             raise ValueError(f"unknown endpoint '{self.endpoint}'")
+        if self.estimand not in ESTIMANDS:
+            raise ValueError(
+                f"unknown estimand '{self.estimand}'; expected one of {ESTIMANDS}. "
+                "The estimand is a required axis, not an optional annotation: a contrast "
+                "must not be silently registered as an absolute level"
+            )
         if self.target_type not in TARGET_TYPES:
             raise ValueError(f"unknown target type '{self.target_type}'")
         if not self.source:
@@ -140,6 +182,7 @@ class DatasetSample:
             "tier": self.tier,
             "tier_description": self.rules["description"],
             "endpoint": self.endpoint,
+            "estimand": self.estimand,
             "entity_type": self.entity_type,
             "sequence": self.sequence,
             "label": self.label,

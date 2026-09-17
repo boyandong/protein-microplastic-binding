@@ -9,6 +9,7 @@ across treatments must not be trained on the affected contrasts.
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -22,10 +23,11 @@ from psbinder.pscorona import (  # noqa: E402
     TREATMENTS,
     VALLEY_HIGH,
     VALLEY_LOW,
-    _imputation_probability,
+    _low_mode_probability,
     assert_identifiable,
     dataset_card,
     parse_state,
+    registered_contrast_delta,
     validate_card,
 )
 
@@ -101,43 +103,160 @@ class TestColumnParsing:
         assert parse_state("C: Reverse", "serum") is None
 
 
-class TestImputationIsSuspectedNotAsserted:
-    def test_a_low_value_is_almost_certainly_from_the_imputation_mode(self):
-        assert _imputation_probability(17.0) == 1.0
-        assert _imputation_probability(VALLEY_LOW) == 1.0
+class TestImputationStateIsUnknown:
+    """The pre-imputation mask was never published, so no cell state is assertable.
 
-    def test_a_high_value_is_almost_certainly_measured(self):
-        assert _imputation_probability(30.0) == 0.0
-        assert _imputation_probability(VALLEY_HIGH) == 0.0
+    The low-mode indicator survives only as a sensitivity diagnostic. These tests exist
+    to keep it from silently regaining the status of a fact about a cell.
+    """
+
+    def test_a_low_value_sits_in_the_suspected_low_mode(self):
+        assert _low_mode_probability(17.0) == 1.0
+        assert _low_mode_probability(VALLEY_LOW) == 1.0
+
+    def test_a_high_value_sits_clear_of_the_low_mode(self):
+        assert _low_mode_probability(30.0) == 0.0
+        assert _low_mode_probability(VALLEY_HIGH) == 0.0
 
     def test_a_value_inside_the_valley_gets_partial_credit(self):
-        """Without a pre-imputation mask a valley cell cannot be assigned either way."""
         midpoint = (VALLEY_LOW + VALLEY_HIGH) / 2
-        probability = _imputation_probability(midpoint)
-        assert 0.0 < probability < 1.0
-        assert probability == pytest.approx(0.5, abs=0.05)
+        indicator = _low_mode_probability(midpoint)
+        assert 0.0 < indicator < 1.0
+        assert indicator == pytest.approx(0.5, abs=0.05)
 
-    def test_the_probability_is_monotone_in_the_value(self):
+    def test_the_indicator_is_monotone_in_the_value(self):
         values = [VALLEY_LOW - 1, VALLEY_LOW, 21.5, 22.0, 22.5, VALLEY_HIGH, VALLEY_HIGH + 1]
-        probabilities = [_imputation_probability(value) for value in values]
-        assert probabilities == sorted(probabilities, reverse=True)
+        indicators = [_low_mode_probability(value) for value in values]
+        assert indicators == sorted(indicators, reverse=True)
 
-    def test_the_card_declares_suspected_and_gives_the_reason(self):
+    def test_the_retired_name_is_not_a_probability_of_imputation(self):
+        """The old name must not come back and must not be documented as a probability."""
+        from psbinder import pscorona
+
+        assert pscorona._low_mode_probability.__doc__ is not None
+        assert "not an imputation probability" in pscorona._low_mode_probability.__doc__
+
+    def test_the_card_declares_the_state_unknown_and_gives_the_reason(self):
         card = dataset_card()
-        assert card["imputation"]["status"] == "suspected"
-        assert "no pre-imputation mask" in card["imputation"]["not_proven_because"]
-        assert card["imputation"]["valley_log2"] == [VALLEY_LOW, VALLEY_HIGH]
+        assert card["imputation"]["status"] == "unknown"
+        assert card["imputation"]["cell_level_imputation_state"] == "unknown"
+        assert "no pre-imputation mask" in card["imputation"]["reason"]
+        assert card["imputation"]["low_mode_indicator_log2"] == [VALLEY_LOW, VALLEY_HIGH]
+
+    def test_the_card_forbids_using_the_indicator_to_filter_the_primary_analysis(self):
+        card = dataset_card()
+        assert "MUST NOT filter the primary" in card["imputation"]["low_mode_indicator_use"]
+        assert "is_imputed" in card["imputation"]["forbidden_fields"]
+
+    def test_the_card_records_that_the_published_matrix_is_pre_imputed(self):
+        card = dataset_card()
+        assert "unrecoverable imputation" in card["imputation"]["published_matrix_caveat"]
+        assert "not a claim of precise" in card["imputation"]["published_matrix_caveat"]
+
+
+class TestContrastSign:
+    """The sign of the registered label, pinned with hand-built values.
+
+    Correlation cannot detect a sign error: a global flip changes the sign of rho and
+    nothing else, so a reversed label produces a perfectly plausible number. The only
+    defence is an arithmetic assertion on values whose answer is known by hand.
+    """
+
+    def test_a_more_abundant_modified_state_gives_a_positive_delta(self):
+        delta = registered_contrast_delta(neutral=[10.0, 10.0, 10.0],
+                                          modified=[12.0, 12.0, 12.0])
+        assert delta > 0.0
+        assert delta == pytest.approx(2.0)
+
+    def test_a_less_abundant_modified_state_gives_a_negative_delta(self):
+        delta = registered_contrast_delta(neutral=[12.0], modified=[10.0])
+        assert delta == pytest.approx(-2.0)
+
+    def test_an_unchanged_state_gives_exactly_zero(self):
+        assert registered_contrast_delta(neutral=[10.0, 11.0], modified=[10.0, 11.0]) == 0.0
+
+    def test_it_is_the_log_fold_change_of_the_geometric_means(self):
+        """The inputs are log2 LFQ values, and the delta is the log2 fold-change.
+
+        ``Delta = mean(log2 A) - mean(log2 B) = log2(GM(A)) - log2(GM(B))``, where the
+        geometric means are taken over the *linear* intensities. So with log2 inputs of
+        [12, 14] against [8, 10], the answer is 13 - 9 = 4. Writing ``log2(ratio)`` of
+        the raw numbers instead compares a log-space difference with a linear-space
+        logarithm; that mistake is why this test exists.
+        """
+        delta = registered_contrast_delta(neutral=[8.0, 10.0], modified=[12.0, 14.0])
+
+        def mean_of_logs(values):
+            return sum(values) / len(values)
+
+        assert delta == pytest.approx(4.0)
+        assert delta == pytest.approx(mean_of_logs([12.0, 14.0]) - mean_of_logs([8.0, 10.0]))
+        # ... and the same number is the log2 ratio of the geometric mean intensities.
+        linear = lambda logged: 2.0 ** logged            # noqa: E731
+        gm_neutral = math.prod(linear(v) for v in (8.0, 10.0)) ** 0.5
+        gm_modified = math.prod(linear(v) for v in (12.0, 14.0)) ** 0.5
+        assert delta == pytest.approx(math.log2(gm_modified / gm_neutral))
+
+    def test_average_of_logs_equals_log_of_geometric_mean(self):
+        values = [3.0, 12.0, 27.0, 100.0, 0.5]
+        mean_of_logs = sum(math.log2(value) for value in values) / len(values)
+        gm = math.prod(values) ** (1.0 / len(values))
+        assert mean_of_logs == pytest.approx(math.log2(gm))
+
+    def test_the_transformation_is_a_perfect_anticorrelation_with_the_flip(self):
+        """A global flip is invisible to rho except for its sign, which is why the
+        arithmetic test above is the only thing that can catch it."""
+        import numpy as np
+
+        rng = np.random.default_rng(0)
+        values = rng.normal(size=40)
+        flipped = -values
+        assert float(np.corrcoef(values, flipped)[0, 1]) == pytest.approx(-1.0)
+
+    @requires_source
+    def test_the_loader_matches_the_registered_orientation(self):
+        """build_contrasts takes (state_a, state_b) and returns mean(a) - mean(b).
+
+        The registered label is ``mean(modified) - mean(neutral)``, and the loader is
+        called with the neutral state as ``state_a`` and the modified state as
+        ``state_b``. So the loader's ``delta`` must equal the **negation** of the
+        registered delta, and its ``registered_delta`` field must equal the registered
+        delta itself. Asserting the relation rather than the sign keeps the orientation
+        explicit: if the call order is ever swapped, this fails instead of silently
+        flipping every label.
+        """
+        from psbinder.pscorona import build_contrasts
+
+        dataset = build_contrasts(SOURCE, "serum", "100_N", "100_+")
+        for contrast in dataset.contrasts[:20]:
+            assert contrast.delta == pytest.approx(contrast.mean_a - contrast.mean_b)
+            registered = registered_contrast_delta(
+                neutral=[contrast.mean_a], modified=[contrast.mean_b]
+            )
+            assert registered == pytest.approx(-contrast.delta)
+            assert contrast.registered_delta == pytest.approx(registered)
 
 
 class TestCard:
     def test_the_card_validates(self):
         assert validate_card(dataset_card()) == []
 
-    def test_the_endpoint_is_a_response_not_an_abundance(self):
+    def test_the_endpoint_is_the_phenomenon_and_the_estimand_is_the_question(self):
+        """Two axes. The endpoint stays corona abundance; the contrast is the estimand.
+
+        Collapsing either way is wrong: a separate endpoint would claim a different
+        physical phenomenon, and an alias would let absolute-level corona records be
+        retrieved as analogs of a contrast.
+        """
         card = dataset_card()
-        assert card["endpoint"] == "corona_surface_response"
-        assert card["supersedes_endpoint_label"] == "corona_enrichment"
-        assert "absolute corona abundance" in card["not_an_endpoint_for"]
+        assert card["endpoint"] == "corona_enrichment"
+        assert card["estimand"] == "surface_response_contrast"
+        assert "absolute corona abundance under one surface state" in card["not_an_estimand_for"]
+        assert "supersedes_endpoint_label" not in card
+
+    def test_the_card_records_the_contrast_definition(self):
+        card = dataset_card()
+        assert "mean(log2 LFQ)" in card["contrast_definition"]
 
     def test_the_card_forbids_the_empty_design_cell(self):
         card = dataset_card()
@@ -162,7 +281,23 @@ class TestCard:
     def test_validation_catches_a_definite_imputation_flag(self):
         card = dataset_card()
         card["imputation"]["status"] = "imputed"
-        assert any("suspected" in problem for problem in validate_card(card))
+        assert any("unknown" in problem for problem in validate_card(card))
+
+    def test_validation_catches_a_stray_is_imputed_field(self):
+        card = dataset_card()
+        card["imputation"]["is_imputed"] = True
+        assert any("is_imputed" in problem for problem in validate_card(card))
+
+    def test_validation_catches_a_demoted_endpoint(self):
+        """The contrast must not be registered as its own physical endpoint."""
+        card = dataset_card()
+        card["endpoint"] = "corona_surface_response"
+        assert any("corona_enrichment" in problem for problem in validate_card(card))
+
+    def test_validation_catches_a_missing_estimand(self):
+        card = dataset_card()
+        card["estimand"] = "absolute_level"
+        assert any("surface_response_contrast" in problem for problem in validate_card(card))
 
     def test_validation_catches_a_missing_forbidden_use(self):
         card = dataset_card()
@@ -188,16 +323,27 @@ class TestContrasts:
         for contrast in dataset.contrasts:
             assert contrast.delta == pytest.approx(contrast.mean_a - contrast.mean_b, abs=1e-9)
 
-    def test_reliability_is_a_probability(self):
+    def test_the_low_mode_weight_is_a_weight_and_not_a_probability(self):
+        """It lives in [0, 1] as a weight, and it is not a claim about any cell."""
         dataset = self._build("100_N", "100_+")
         for contrast in dataset.contrasts:
-            assert 0.0 <= contrast.reliability <= 1.0
+            assert 0.0 <= contrast.low_mode_weight <= 1.0
+            assert contrast.as_dict()["imputation_state"] == "unknown"
+            assert "is_imputed" not in contrast.as_dict()
 
-    def test_high_confidence_requires_all_six_replicates_measured(self):
+    def test_the_abundance_flag_requires_all_six_replicates_above_the_low_mode(self):
+        """This flag marks high-abundance contrasts, not verified measurements.
+
+        The name says what it is. It is a sensitivity selector, and the test asserts the
+        weaker claim it actually supports: six replicates clear of the suspected low mode.
+        """
         dataset = self._build("100_N", "100_+")
         for contrast in dataset.contrasts:
-            expected = contrast.n_measured_a == 3 and contrast.n_measured_b == 3
-            assert contrast.high_confidence is expected
+            expected = (contrast.n_above_low_mode_a == 3
+                        and contrast.n_above_low_mode_b == 3)
+            assert contrast.all_replicates_above_low_mode is expected
+            assert not hasattr(contrast, "high_confidence")
+            assert not hasattr(contrast, "reliability")
 
     def test_the_digested_slice_is_refused(self):
         """Its imputation share is systematically higher, so it is not a training slice."""

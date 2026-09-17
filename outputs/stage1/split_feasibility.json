@@ -1,0 +1,112 @@
+{
+ "stage": "MORINGA-STAGE1-PS-SURFACE-RESPONSE",
+ "label_blind": true,
+ "statement": "no contrast label, prediction or performance figure was loaded or computed by this audit; only sequences, accession lists and fasta headers were read",
+ "coverage_criterion": 0.5,
+ "folds": 5,
+ "identity_thresholds_audited": [
+  0.7
+ ],
+ "audits": [
+  {
+   "identity_threshold": 0.7,
+   "coverage_criterion": 0.5,
+   "n_sequences": 0,
+   "n_clusters": 245,
+   "cluster_size_distribution": {
+    "1": 222,
+    "2": 21,
+    "3": 1,
+    "4": 1
+   },
+   "fold_sizes": [
+    55,
+    54,
+    54,
+    54,
+    54
+   ],
+   "species_distribution": {
+    "Bos taurus": 201,
+    "Sus scrofa": 70
+   },
+   "nearest_train_test_identity": {
+    "identity": 0.8943,
+    "coverage": 0.7914,
+    "test_protein": "F1MLW7",
+    "train_protein": "F1MLW8",
+    "per_fold_max": [
+     {
+      "fold": 0,
+      "max_identity": 0.8943,
+      "coverage_at_max": 0.7914,
+      "test_protein": "F1MLW7",
+      "train_protein": "F1MLW8"
+     },
+     {
+      "fold": 1,
+      "max_identity": 0.5847,
+      "coverage_at_max": 0.5492,
+      "test_protein": "I3LCF8",
+      "train_protein": "I3LHI7"
+     },
+     {
+      "fold": 2,
+      "max_identity": 0.0,
+      "coverage_at_max": 0.0,
+      "test_protein": "",
+      "train_protein": ""
+     },
+     {
+      "fold": 3,
+      "max_identity": 0.0,
+      "coverage_at_max": 0.0,
+      "test_protein": "",
+      "train_protein": ""
+     },
+     {
+      "fold": 4,
+      "max_identity": 0.0,
+      "coverage_at_max": 0.0,
+      "test_protein": "",
+      "train_protein": ""
+     }
+    ],
+    "alignments_performed": 120,
+    "alignment_budget": 120,
+    "search_width_per_protein": 2,
+    "kmer_prefilter": 0.05,
+    "exhaustive": false,
+    "statement": "an upper bound from the most k-mer-similar candidates per test protein, not an exhaustive maximum: local_align is too slow at protein scale for all cross-fold pairs. Adequate for detecting a threshold violation, not for reporting the true nearest-neighbour identity"
+   },
+   "clustering_evidence": {
+    "split_threshold": 0.7,
+    "coverage_criterion": 0.5,
+    "kmer_prefilter": 0.2,
+    "alignments_considered": 52,
+    "skipped_by_kmer_prefilter": 12965,
+    "alignments_merged_into_a_cluster": 26,
+    "largest_identity_not_merged": {
+     "identity": 0.6404,
+     "coverage": 0.6349
+    },
+    "max_identity_among_considered": 1.0,
+    "statement": "identities measured inside the splitter's own candidate comparisons. A pair whose 3-mer Jaccard is below the splitter's bound is never aligned, so this is the identity distribution over pairs the splitter considered, not over all pairs"
+   },
+   "usable": true,
+   "threshold_violated": true,
+   "measured_cross_fold_identity": 0.8943,
+   "reason": "every fold holds at least 54 proteins and there are 245 units for 5 folds. DEFECT: a cross-fold pair was measured at 0.8943 identity, which is above the declared 0.70 control, so the split does not deliver the homology separation it claims"
+  }
+ ],
+ "chosen_threshold": 0.7,
+ "chosen_threshold_reason": "70% is the strictest audited threshold whose folds are all viable: every fold holds at least 54 proteins and there are 245 units for 5 folds. DEFECT: a cross-fold pair was measured at 0.8943 identity, which is above the declared 0.70 control, so the split does not deliver the homology separation it claims. Chosen for strictness, not for any measured outcome.",
+ "homology_defect": true,
+ "homology_defect_detail": "measured cross-fold identity 0.8943 exceeds the declared 0.70 control; the split does not deliver the homology separation it claims",
+ "n_eligible_groups": 271,
+ "identity_counts": {
+  "included_single_sequence": 271,
+  "excluded_no_resolvable_sequence": 3,
+  "excluded_multi_accession_distinct_sequences": 6
+ }
+}

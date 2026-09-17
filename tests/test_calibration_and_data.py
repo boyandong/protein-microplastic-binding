@@ -319,6 +319,54 @@ class SplitTests(unittest.TestCase):
         _CLUSTER_CACHE.clear()
         self.assertEqual(direct, cached)
 
+    def test_the_length_guard_is_symmetric(self):
+        """It must not depend on which sequence is visited first.
+
+        The guard compares against the shorter sequence, so argument order cannot change
+        the decision. This is a regression test: an earlier form compared against whichever
+        sequence happened to be visited first.
+        """
+        from psbinder.datasplits import _length_guard_allows
+
+        for left, right in ((100, 199), (139, 233), (100, 300), (50, 50), (20, 400)):
+            with self.subTest(left=left, right=right):
+                self.assertEqual(_length_guard_allows("A" * left, "A" * right),
+                                 _length_guard_allows("A" * right, "A" * left))
+
+    def test_the_length_guard_rejects_what_cannot_reach_half_coverage(self):
+        from psbinder.datasplits import _length_guard_allows
+
+        self.assertFalse(_length_guard_allows("A" * 100, "A" * 500))
+        self.assertFalse(_length_guard_allows("A" * 100, "A" * 300))
+        self.assertFalse(_length_guard_allows("", "A" * 100))
+
+    def test_the_length_guard_documents_a_known_false_rejection(self):
+        """A fragment of a longer protein is currently rejected — finding S1.
+
+        The PS-corona set contains a pair at 89% identity over 79% coverage whose lengths
+        are 139 and 233. The shipped guard rejects that pair before alignment, so the two
+        proteins can land in different folds. This test asserts the *current* behaviour so
+        the defect cannot be forgotten or silently changed; when the alignment cost makes
+        the correct bound affordable, this test must be updated to expect True and the
+        audit re-run.
+        """
+        from psbinder.datasplits import _length_guard_allows
+
+        self.assertFalse(_length_guard_allows("A" * 139, "A" * 233),
+                         "the guard now accepts this pair: update the test and re-run "
+                         "tools/stage1_protocol.py before trusting the split")
+
+    def test_the_prefilter_threshold_is_pinned_with_its_known_limitation(self):
+        """0.20 is retained only because the alignment cost is prohibitive — finding S1.
+
+        Calibration showed it admits 63 of ~15,000 length-eligible pairs on the real protein
+        set. Lowering it to 0.02 needs a faster `local_align`; until then it is pinned here
+        so the defect is visible rather than assumed away.
+        """
+        from psbinder.datasplits import KMER_PREFILTER
+
+        self.assertEqual(KMER_PREFILTER, 0.20)
+
     def test_bad_fractions_are_rejected(self):
         with self.assertRaises(ValueError):
             assign_splits(self._samples(10), fractions={"train": 0.5, "test": 0.2})

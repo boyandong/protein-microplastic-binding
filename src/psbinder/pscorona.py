@@ -47,6 +47,7 @@ domain-specific interaction is not automatically transferable to human plasma.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -85,16 +86,49 @@ SPECIES = ("Bos taurus", "Sus scrofa")
 BIOFLUID = "fetal bovine serum, with porcine-origin digestive components"
 
 
-def _imputation_probability(value: float) -> float:
-    """Probability that one cell's value came from the imputation distribution.
+def registered_contrast_delta(neutral, modified) -> float:
+    """The frozen definition of the task's label.
+
+        Delta = mean(log2 LFQ | modified surface state) - mean(log2 LFQ | neutral)
+
+    Positive means the protein is **relatively more abundant** in the corona of the
+    modified (amine or carboxyl) surface than of the neutral one; negative means less.
+    In log2 space it is the log fold-change of the geometric means:
+
+        Delta = log2( GM(LFQ_modified) / GM(LFQ_neutral) )
+
+    The orientation is stated here, in one place, because a sign error is invisible to
+    every downstream statistic: rank correlation is invariant to a global flip up to the
+    sign of rho, so a reversed label produces a perfectly plausible number. Only an
+    arithmetic assertion on hand-built values can catch it, which is why the tests call
+    this function directly with known inputs rather than checking a correlation.
+
+    Note that :func:`build_contrasts` keeps its own ``mean(state_a) - mean(state_b)``
+    orientation on purpose and exposes the registered orientation separately as
+    ``registered_delta``. Callers must pass the modified state as ``state_b``.
+    """
+    neutral_values = np.asarray(list(neutral), dtype=float)
+    modified_values = np.asarray(list(modified), dtype=float)
+    if neutral_values.size == 0 or modified_values.size == 0:
+        raise ValueError("a contrast needs at least one value on each side")
+    return float(modified_values.mean() - neutral_values.mean())
+
+
+def _low_mode_probability(value: float) -> float:
+    """How far into the suspected low-abundance mode a cell sits, in [0, 1].
 
     The source states that missing values were imputed from a normal distribution with a
-    downshift of 3.0 after log2 transformation, and the pooled histogram shows the
-    resulting low mode separated from the abundance mode by a valley. **That is evidence,
-    not proof**: without the pre-imputation mask no cell can be shown to have been imputed.
+    downshift of 3.0 after log2 transformation, and the pooled histogram shows a low mode
+    separated from the abundance mode by a valley.
 
-    So this returns a degree of belief that is 1 below the valley, 0 above it, and linear
-    in between. Callers must treat the result as ``suspected``, never as ``is_imputed``.
+    **This is not an imputation probability and must not be read as one.** The
+    pre-imputation mask was never published, so no individual cell can be shown either to
+    have been imputed or to have been measured. What this function reports is only
+    proximity to a region of the pooled distribution where imputed values are expected to
+    concentrate — and a genuinely low-abundance measured protein also lands there.
+
+    It is retained as a **sensitivity diagnostic**. It must not filter the primary
+    analysis, and it must never be stored as a per-cell flag such as ``is_imputed``.
     """
     if value <= VALLEY_LOW:
         return 1.0
@@ -103,12 +137,21 @@ def _imputation_probability(value: float) -> float:
     return (VALLEY_HIGH - value) / (VALLEY_HIGH - VALLEY_LOW)
 
 
+#: Backwards-compatible alias for the retired name. Emitting a DeprecationWarning on every
+#: call would be noise; the name is documented as withdrawn here and in the card, and the
+#: tests assert the new one.
+_imputation_probability = _low_mode_probability
+
+
 @dataclass
 class CoronaContrast:
     """One protein's measured response to a surface-state change.
 
-    ``reliability`` is the probability that both condition means rest on measured cells
-    rather than on suspected imputed ones. It is not a quality score for the biology.
+    ``low_mode_weight`` is ``sqrt(mean(w_a) * mean(w_b))`` where ``w`` comes from
+    :func:`_low_mode_probability`. It is an **abundance-floor proximity weight** for
+    sensitivity analysis: a contrast whose values sit deep in the suspected low mode
+    scores low. It is *not* a probability that the measurements are real, *not* a
+    measurement-quality score, and *not* a licence to call any cell imputed.
     """
 
     protein_id: str
@@ -116,20 +159,32 @@ class CoronaContrast:
     state_a: str
     state_b: str
     treatment: str
+    #: ``mean(state_a) - mean(state_b)``, the loader's own orientation.
     delta: float
+    #: The registered label orientation, ``mean(modified) - mean(neutral)``, i.e.
+    #: ``Y(state_b) - Y(state_a)``. Recorded so a consumer never has to infer the
+    #: orientation from the argument order it happened to pass.
+    registered_delta: float
     mean_a: float
     mean_b: float
-    reliability: float
+    low_mode_weight: float
     variance_a: float
     variance_b: float
-    n_measured_a: int
-    n_measured_b: int
+    n_above_low_mode_a: int
+    n_above_low_mode_b: int
     species: str = ""
 
     @property
-    def high_confidence(self) -> bool:
-        """True only when every replicate on both sides is outside the valley."""
-        return self.n_measured_a == 3 and self.n_measured_b == 3
+    def all_replicates_above_low_mode(self) -> bool:
+        """True only when all six contributing replicates sit above the low-mode valley.
+
+        This says the contrast is built from high-abundance cells. It does **not** say
+        those cells were measured rather than imputed, because no cell's imputation state
+        is known, and it does **not** make the contrast more trustworthy biologically —
+        it selects for abundance. Use it for sensitivity analysis, never to define the
+        primary analysis set.
+        """
+        return self.n_above_low_mode_a == 3 and self.n_above_low_mode_b == 3
 
     def as_dict(self) -> dict:
         return {
@@ -139,14 +194,17 @@ class CoronaContrast:
             "state_b": self.state_b,
             "treatment": self.treatment,
             "delta_log2": round(self.delta, 4),
+            "registered_delta_log2": round(self.registered_delta, 4),
+            "registered_orientation": f"mean({self.state_b}) - mean({self.state_a})",
             "mean_a": round(self.mean_a, 3),
             "mean_b": round(self.mean_b, 3),
-            "reliability": round(self.reliability, 3),
+            "low_mode_weight": round(self.low_mode_weight, 3),
             "variance_a": round(self.variance_a, 4),
             "variance_b": round(self.variance_b, 4),
-            "n_measured_a": self.n_measured_a,
-            "n_measured_b": self.n_measured_b,
-            "high_confidence": self.high_confidence,
+            "n_above_low_mode_a": self.n_above_low_mode_a,
+            "n_above_low_mode_b": self.n_above_low_mode_b,
+            "all_replicates_above_low_mode": self.all_replicates_above_low_mode,
+            "imputation_state": "unknown",
         }
 
 
@@ -266,10 +324,12 @@ def build_contrasts(path: str | Path, treatment: str = "serum",
         if any(value is None for value in values_a + values_b):
             continue
 
-        # Partial credit: a replicate below the valley is treated as suspected imputed, one
-        # above as measured, and one inside the valley contributes a fractional weight.
-        weights_a = [1.0 - _imputation_probability(float(value)) for value in values_a]
-        weights_b = [1.0 - _imputation_probability(float(value)) for value in values_b]
+        # Proximity to the suspected low-abundance mode, retained for sensitivity
+        # analysis only. It is deliberately NOT used to weight or filter `delta`: the
+        # primary estimate is the plain difference of condition means, so a cell whose
+        # imputation state is unknown cannot influence whether a contrast is analysed.
+        low_mode_a = [_low_mode_probability(float(value)) for value in values_a]
+        low_mode_b = [_low_mode_probability(float(value)) for value in values_b]
 
         array_a = np.asarray(values_a, dtype=float)
         array_b = np.asarray(values_b, dtype=float)
@@ -278,12 +338,14 @@ def build_contrasts(path: str | Path, treatment: str = "serum",
             fasta_header=fasta,
             state_a=state_a, state_b=state_b, treatment=treatment,
             delta=float(array_a.mean() - array_b.mean()),
+            registered_delta=registered_contrast_delta(neutral=array_a, modified=array_b),
             mean_a=float(array_a.mean()), mean_b=float(array_b.mean()),
-            reliability=float(np.sqrt(np.mean(weights_a) * np.mean(weights_b))),
+            low_mode_weight=float(np.sqrt((1.0 - np.mean(low_mode_a))
+                                          * (1.0 - np.mean(low_mode_b)))),
             variance_a=float(array_a.var(ddof=1)) if array_a.size > 1 else 0.0,
             variance_b=float(array_b.var(ddof=1)) if array_b.size > 1 else 0.0,
-            n_measured_a=sum(1 for weight in weights_a if weight >= 1.0),
-            n_measured_b=sum(1 for weight in weights_b if weight >= 1.0),
+            n_above_low_mode_a=sum(1 for value in low_mode_a if value <= 0.0),
+            n_above_low_mode_b=sum(1 for value in low_mode_b if value <= 0.0),
             species=_species_of(fasta),
         ))
     workbook.close()
@@ -294,13 +356,15 @@ def build_contrasts(path: str | Path, treatment: str = "serum",
         notes=[
             "delta is a within-protein contrast, so the protein's own abundance baseline, its "
             "species baseline and the assay baseline cancel to first order",
-            "the endpoint is a surface-state RESPONSE, not a binding affinity and not an "
-            "absolute corona abundance",
+            "the ENDPOINT is corona abundance and the ESTIMAND is a surface-state response "
+            "contrast; the two are separate axes, so absolute-level corona records are not "
+            "analogs of this task",
             "amine and carboxyl modification changes surface chemistry as well as electrostatics, "
             "so this must not be reported as a charge effect",
-            f"reliability is derived from the log2 valley {VALLEY_LOW}-{VALLEY_HIGH}; cells below "
-            "it are SUSPECTED imputed, which is evidence and not proof, because the source "
-            "published no pre-imputation mask",
+            "the published matrix contains unrecoverable Perseus downshift-normal imputation: "
+            "no cell's imputation state is known, so `low_mode_weight` and "
+            "`all_replicates_above_low_mode` are sensitivity diagnostics only and must never "
+            "filter the primary analysis",
         ],
     )
 
@@ -344,16 +408,25 @@ def dataset_card() -> dict:
                     "Part. Fibre Toxicol. 21:4 (2024)",
         "doi": "10.1186/s12989-024-00563-z",
         "dataset_doi": "10.6084/m9.figshare.c.7059092",
-        "endpoint": "corona_surface_response",
-        "supersedes_endpoint_label": "corona_enrichment",
-        "endpoint_definition": (
-            "within-protein change in log2 corona representation when the PS surface state is "
-            "changed, holding the biofluid and the competing protein pool fixed"
+        # Two axes, because the physical phenomenon and the statistical question are not
+        # the same thing. The phenomenon is corona abundance under a PS surface state —
+        # the same endpoint the other corona datasets measure. What this dataset asks is
+        # how that abundance *changes* when the surface state changes.
+        #
+        # Registering it as its own endpoint would claim a different phenomenon;
+        # registering it as an alias of ``corona_enrichment`` would let absolute-level
+        # records be retrieved as analogs of a contrast. Both are wrong, so the estimand
+        # is a second axis and the strict analog gate requires both.
+        "endpoint": "corona_enrichment",
+        "estimand": "surface_response_contrast",
+        "contrast_definition": (
+            "within-protein difference of the corona endpoint between two surface states: "
+            "Delta_i = mean(log2 LFQ)_i,state_a - mean(log2 LFQ)_i,state_b"
         ),
-        "not_an_endpoint_for": [
+        "not_an_estimand_for": [
+            "absolute corona abundance under one surface state",
             "direct adsorption",
             "absolute binding affinity",
-            "absolute corona abundance",
         ],
         "evidence_level": "EXPERIMENTAL_INDIRECT",
         "material": "polystyrene",
@@ -384,17 +457,55 @@ def dataset_card() -> dict:
         ],
         "value_scale": "log2 LFQ intensity",
         "imputation": {
-            "status": "suspected",
-            "basis": "the source states missing values were imputed from a normal distribution "
-                     "with downshift 3.0; the pooled histogram shows a separate low mode",
-            "not_proven_because": "no pre-imputation mask was published",
-            "valley_log2": [VALLEY_LOW, VALLEY_HIGH],
-            "reported_as": "reliability in [0,1] per contrast, never as is_imputed",
+            # The published matrix contains an unrecoverable imputation. The source
+            # states that missing values were replaced from a downshifted normal
+            # distribution (Perseus, downshift 3.0), and the pooled histogram shows the
+            # resulting low mode — but the pre-imputation mask was never published, so
+            # the imputation state of any individual cell is *unknown*.
+            #
+            # This was previously recorded as "suspected", with the low mode treated as
+            # evidence about specific cells and a valley threshold reported as a
+            # per-contrast `reliability`. That is withdrawn: down-shift imputation is
+            # known to distort differential abundance, and a threshold derived from a
+            # pooled histogram cannot license a cell-level claim. The low-mode indicator
+            # survives only as a sensitivity diagnostic, and must never filter the
+            # primary analysis.
+            "status": "unknown",
+            "cell_level_imputation_state": "unknown",
+            "reason": "the source published no pre-imputation mask, so no cell can be shown "
+                      "either to have been imputed or to have been measured",
+            "basis_for_a_suspected_low_mode": (
+                "the source states missing values were imputed from a normal distribution with "
+                "downshift 3.0 after log2 transformation; the pooled histogram shows a separate "
+                "low mode consistent with that"
+            ),
+            "low_mode_indicator_log2": [VALLEY_LOW, VALLEY_HIGH],
+            "low_mode_indicator_use": "sensitivity analysis only; MUST NOT filter the primary "
+                                      "Stage 1 analysis",
+            "published_matrix_caveat": (
+                "the published processed matrix contains unrecoverable imputation, so a positive "
+                "Stage 1 result concerns THIS PROCESSED SIGNAL and is not a claim of precise "
+                "biological abundance change"
+            ),
+            "forbidden_fields": ["is_imputed"],
         },
         "replicates": 3,
         "n_proteins": 280,
         "provenance_record": "data/raw/PROVENANCE_ps_corona_brouwer_2024.md",
     }
+
+
+def _has_key(payload, key: str) -> bool:
+    """True when ``key`` appears as an actual field anywhere in a nested structure.
+
+    Checking the serialised text instead would fire on the ``forbidden_fields`` entry
+    that *names* the forbidden key, which is documentation, not a field.
+    """
+    if isinstance(payload, dict):
+        return key in payload or any(_has_key(value, key) for value in payload.values())
+    if isinstance(payload, (list, tuple)):
+        return any(_has_key(item, key) for item in payload)
+    return False
 
 
 def validate_card(card: dict) -> list[str]:
@@ -416,8 +527,27 @@ def validate_card(card: dict) -> list[str]:
     if "size x charge interaction (1000_+ and 1000_- were never measured)" not in card["not_identifiable"]:
         problems.append("not_identifiable must state why the interaction is absent")
 
-    if card["imputation"]["status"] != "suspected":
-        problems.append("imputation status must be 'suspected', not a definite flag")
-    if card["endpoint"] != "corona_surface_response":
-        problems.append("endpoint must be corona_surface_response, not an abundance endpoint")
+    if card["imputation"]["status"] != "unknown":
+        problems.append(
+            "imputation status must be 'unknown': the pre-imputation mask was never published, "
+            "so no cell's imputation state can be asserted"
+        )
+    # The endpoint must stay the physical phenomenon, and the contrast must be carried by
+    # the estimand axis. Collapsing either way reintroduces the pooling this separation
+    # exists to prevent.
+    if card["endpoint"] != "corona_enrichment":
+        problems.append(
+            "endpoint must be corona_enrichment: a surface response is the same physical "
+            "endpoint measured as a difference, not a different endpoint"
+        )
+    if card["estimand"] != "surface_response_contrast":
+        problems.append(
+            "estimand must be surface_response_contrast, so that absolute-level corona "
+            "records are not admitted as analogs of this task"
+        )
+    if _has_key(card, "is_imputed"):
+        problems.append(
+            "the card declares an is_imputed field; imputation state is unknown at cell "
+            "level and may only be reported as a suspected low-mode indicator"
+        )
     return problems

@@ -1,0 +1,3961 @@
+{
+ "n_groups": 280,
+ "counts": {
+  "included_single_sequence": 271,
+  "excluded_no_resolvable_sequence": 3,
+  "excluded_multi_accession_distinct_sequences": 6
+ },
+ "rules": [
+  "a group is a MaxQuant protein group, not a protein",
+  "contaminant accessions (CON__ prefix) are removed before resolution",
+  "only groups resolving to exactly one sequence identity enter Stage 1",
+  "the representative accession is never chosen by position",
+  "eligibility is decided from accession lists and sequences only, never from an outcome"
+ ],
+ "notes": [
+  "groups excluded here are recorded with their accessions and reasons so a later sensitivity analysis can include them deliberately",
+  "multi-accession groups whose accessions share one identical sequence are excluded from the primary set even though they are unambiguous, so that every included group is a single accession and the rule stays checkable by inspection"
+ ],
+ "included": [
+  {
+   "group_id": "P12763",
+   "accessions": [
+    "P12763"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 359
+  },
+  {
+   "group_id": "P06868",
+   "accessions": [
+    "P06868"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 805
+  },
+  {
+   "group_id": "Q28085",
+   "accessions": [
+    "Q28085"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1236
+  },
+  {
+   "group_id": "Q2UVX4;CON__sp|P12247|CO3_RABIT",
+   "accessions": [
+    "Q2UVX4"
+   ],
+   "contaminant_accessions": [
+    "CON__sp|P12247|CO3_RABIT"
+   ],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1661
+  },
+  {
+   "group_id": "P17697",
+   "accessions": [
+    "P17697"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 439
+  },
+  {
+   "group_id": "P01888",
+   "accessions": [
+    "P01888"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 118
+  },
+  {
+   "group_id": "P81187",
+   "accessions": [
+    "P81187"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 761
+  },
+  {
+   "group_id": "A0A452DHZ3",
+   "accessions": [
+    "A0A452DHZ3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 389
+  },
+  {
+   "group_id": "A0A3Q1NJR8",
+   "accessions": [
+    "A0A3Q1NJR8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 530
+  },
+  {
+   "group_id": "P63103",
+   "accessions": [
+    "P63103"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 245
+  },
+  {
+   "group_id": "F1MYN5",
+   "accessions": [
+    "F1MYN5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 703
+  },
+  {
+   "group_id": "P34955",
+   "accessions": [
+    "P34955"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 416
+  },
+  {
+   "group_id": "F1MVK1",
+   "accessions": [
+    "F1MVK1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1735
+  },
+  {
+   "group_id": "G3N0S9",
+   "accessions": [
+    "G3N0S9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 192
+  },
+  {
+   "group_id": "P60712",
+   "accessions": [
+    "P60712"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 375
+  },
+  {
+   "group_id": "P00735",
+   "accessions": [
+    "P00735"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 625
+  },
+  {
+   "group_id": "F1N0I3",
+   "accessions": [
+    "F1N0I3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 2121
+  },
+  {
+   "group_id": "A0A3Q1MGB8",
+   "accessions": [
+    "A0A3Q1MGB8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 347
+  },
+  {
+   "group_id": "Q2KJF1",
+   "accessions": [
+    "Q2KJF1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 503
+  },
+  {
+   "group_id": "F1N169",
+   "accessions": [
+    "F1N169"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 2647
+  },
+  {
+   "group_id": "F6QND5",
+   "accessions": [
+    "F6QND5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 863
+  },
+  {
+   "group_id": "F1MMD7",
+   "accessions": [
+    "F1MMD7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 916
+  },
+  {
+   "group_id": "A0A3Q1M2A8",
+   "accessions": [
+    "A0A3Q1M2A8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 581
+  },
+  {
+   "group_id": "Q7SIH1",
+   "accessions": [
+    "Q7SIH1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1510
+  },
+  {
+   "group_id": "Q58D62",
+   "accessions": [
+    "Q58D62"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 387
+  },
+  {
+   "group_id": "P56652",
+   "accessions": [
+    "P56652"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 891
+  },
+  {
+   "group_id": "Q3SZV7",
+   "accessions": [
+    "Q3SZV7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 459
+  },
+  {
+   "group_id": "F1N1I6",
+   "accessions": [
+    "F1N1I6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 846
+  },
+  {
+   "group_id": "A6QNW7",
+   "accessions": [
+    "A6QNW7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 451
+  },
+  {
+   "group_id": "F1SFA7",
+   "accessions": [
+    "F1SFA7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 1365
+  },
+  {
+   "group_id": "P02081",
+   "accessions": [
+    "P02081"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 145
+  },
+  {
+   "group_id": "Q6URK6",
+   "accessions": [
+    "Q6URK6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 783
+  },
+  {
+   "group_id": "F1MY85",
+   "accessions": [
+    "F1MY85"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1677
+  },
+  {
+   "group_id": "F1MX87",
+   "accessions": [
+    "F1MX87"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 589
+  },
+  {
+   "group_id": "P01017",
+   "accessions": [
+    "P01017"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 476
+  },
+  {
+   "group_id": "Q0VCM5",
+   "accessions": [
+    "Q0VCM5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 906
+  },
+  {
+   "group_id": "Q9TTE1",
+   "accessions": [
+    "Q9TTE1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 411
+  },
+  {
+   "group_id": "Q3MHN2",
+   "accessions": [
+    "Q3MHN2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 548
+  },
+  {
+   "group_id": "Q5E9F5",
+   "accessions": [
+    "Q5E9F5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 199
+  },
+  {
+   "group_id": "P13384",
+   "accessions": [
+    "P13384"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 317
+  },
+  {
+   "group_id": "F1MBC5",
+   "accessions": [
+    "F1MBC5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 447
+  },
+  {
+   "group_id": "P01966",
+   "accessions": [
+    "P01966"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 142
+  },
+  {
+   "group_id": "Q2KJC7",
+   "accessions": [
+    "Q2KJC7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 779
+  },
+  {
+   "group_id": "Q5E9F7",
+   "accessions": [
+    "Q5E9F7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 166
+  },
+  {
+   "group_id": "Q95121",
+   "accessions": [
+    "Q95121"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 416
+  },
+  {
+   "group_id": "F6R4P6",
+   "accessions": [
+    "F6R4P6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 566
+  },
+  {
+   "group_id": "F1N045",
+   "accessions": [
+    "F1N045"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 843
+  },
+  {
+   "group_id": "Q3ZBS7",
+   "accessions": [
+    "Q3ZBS7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 476
+  },
+  {
+   "group_id": "A0A3Q1LSR2",
+   "accessions": [
+    "A0A3Q1LSR2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 601
+  },
+  {
+   "group_id": "G3X6N3",
+   "accessions": [
+    "G3X6N3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 704
+  },
+  {
+   "group_id": "P28800",
+   "accessions": [
+    "P28800"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 492
+  },
+  {
+   "group_id": "E1BCW0",
+   "accessions": [
+    "E1BCW0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 734
+  },
+  {
+   "group_id": "A5D7R6",
+   "accessions": [
+    "A5D7R6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 946
+  },
+  {
+   "group_id": "F1MER7",
+   "accessions": [
+    "F1MER7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 4374
+  },
+  {
+   "group_id": "Q28178",
+   "accessions": [
+    "Q28178"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1170
+  },
+  {
+   "group_id": "A0A287BLD2",
+   "accessions": [
+    "A0A287BLD2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 1348
+  },
+  {
+   "group_id": "Q27975",
+   "accessions": [
+    "Q27975"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 641
+  },
+  {
+   "group_id": "P02676",
+   "accessions": [
+    "P02676"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 468
+  },
+  {
+   "group_id": "P00745",
+   "accessions": [
+    "P00745"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 456
+  },
+  {
+   "group_id": "E1BB91",
+   "accessions": [
+    "E1BB91"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 3132
+  },
+  {
+   "group_id": "P17690",
+   "accessions": [
+    "P17690"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 345
+  },
+  {
+   "group_id": "E1BLA8",
+   "accessions": [
+    "E1BLA8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 405
+  },
+  {
+   "group_id": "A0A3Q1MV91",
+   "accessions": [
+    "A0A3Q1MV91"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 420
+  },
+  {
+   "group_id": "Q2KIS7",
+   "accessions": [
+    "Q2KIS7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 202
+  },
+  {
+   "group_id": "F1N5M2",
+   "accessions": [
+    "F1N5M2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 474
+  },
+  {
+   "group_id": "Q3SWW8",
+   "accessions": [
+    "Q3SWW8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 961
+  },
+  {
+   "group_id": "A0A3S5ZPB5",
+   "accessions": [
+    "A0A3S5ZPB5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 516
+  },
+  {
+   "group_id": "F1MW44",
+   "accessions": [
+    "F1MW44"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 732
+  },
+  {
+   "group_id": "Q3T0A3",
+   "accessions": [
+    "Q3T0A3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 259
+  },
+  {
+   "group_id": "P98140",
+   "accessions": [
+    "P98140"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 612
+  },
+  {
+   "group_id": "Q2HJB6",
+   "accessions": [
+    "Q2HJB6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 451
+  },
+  {
+   "group_id": "G3MYZ3",
+   "accessions": [
+    "G3MYZ3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 604
+  },
+  {
+   "group_id": "A7Z067",
+   "accessions": [
+    "A7Z067"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 964
+  },
+  {
+   "group_id": "Q2KJ63",
+   "accessions": [
+    "Q2KJ63"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 636
+  },
+  {
+   "group_id": "A5D7L1",
+   "accessions": [
+    "A5D7L1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 324
+  },
+  {
+   "group_id": "P07224",
+   "accessions": [
+    "P07224"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 675
+  },
+  {
+   "group_id": "A0A3Q1MBT3",
+   "accessions": [
+    "A0A3Q1MBT3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 138
+  },
+  {
+   "group_id": "F1MKS5",
+   "accessions": [
+    "F1MKS5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 550
+  },
+  {
+   "group_id": "P35445",
+   "accessions": [
+    "P35445"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 756
+  },
+  {
+   "group_id": "O77834",
+   "accessions": [
+    "O77834"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 224
+  },
+  {
+   "group_id": "P22226",
+   "accessions": [
+    "P22226"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 155
+  },
+  {
+   "group_id": "P02465",
+   "accessions": [
+    "P02465"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1364
+  },
+  {
+   "group_id": "A6QP30",
+   "accessions": [
+    "A6QP30"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 548
+  },
+  {
+   "group_id": "A0A3Q1MIW0",
+   "accessions": [
+    "A0A3Q1MIW0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 601
+  },
+  {
+   "group_id": "A0A3S5ZPM3",
+   "accessions": [
+    "A0A3S5ZPM3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 559
+  },
+  {
+   "group_id": "E1B9F6",
+   "accessions": [
+    "E1B9F6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 440
+  },
+  {
+   "group_id": "Q5E9B1",
+   "accessions": [
+    "Q5E9B1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 334
+  },
+  {
+   "group_id": "G5E513;CON__sp|P03988|IGHM_RABIT;CON__sp|P04221|MUCM_RABIT",
+   "accessions": [
+    "G5E513"
+   ],
+   "contaminant_accessions": [
+    "CON__sp|P03988|IGHM_RABIT",
+    "CON__sp|P04221|MUCM_RABIT"
+   ],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 467
+  },
+  {
+   "group_id": "E1BJK2",
+   "accessions": [
+    "E1BJK2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 437
+  },
+  {
+   "group_id": "F1MNV5",
+   "accessions": [
+    "F1MNV5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 436
+  },
+  {
+   "group_id": "Q32KY0",
+   "accessions": [
+    "Q32KY0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 189
+  },
+  {
+   "group_id": "E1BMJ0",
+   "accessions": [
+    "E1BMJ0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 468
+  },
+  {
+   "group_id": "P00743",
+   "accessions": [
+    "P00743"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 492
+  },
+  {
+   "group_id": "F1MB08",
+   "accessions": [
+    "F1MB08"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 434
+  },
+  {
+   "group_id": "E1BI98",
+   "accessions": [
+    "E1BI98"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1027
+  },
+  {
+   "group_id": "E1BH06",
+   "accessions": [
+    "E1BH06"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1749
+  },
+  {
+   "group_id": "Q2HJ57",
+   "accessions": [
+    "Q2HJ57"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 142
+  },
+  {
+   "group_id": "A0A452DIH7",
+   "accessions": [
+    "A0A452DIH7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 444
+  },
+  {
+   "group_id": "F1MJK3",
+   "accessions": [
+    "F1MJK3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1491
+  },
+  {
+   "group_id": "Q3SZB7",
+   "accessions": [
+    "Q3SZB7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 338
+  },
+  {
+   "group_id": "A0A3Q1M3L6",
+   "accessions": [
+    "A0A3Q1M3L6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 425
+  },
+  {
+   "group_id": "A5D984",
+   "accessions": [
+    "A5D984"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 531
+  },
+  {
+   "group_id": "Q9TTJ5",
+   "accessions": [
+    "Q9TTJ5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 299
+  },
+  {
+   "group_id": "P42916",
+   "accessions": [
+    "P42916"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 321
+  },
+  {
+   "group_id": "P82460",
+   "accessions": [
+    "P82460"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 105
+  },
+  {
+   "group_id": "Q2KJ83",
+   "accessions": [
+    "Q2KJ83"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 462
+  },
+  {
+   "group_id": "A0A3Q1MN97",
+   "accessions": [
+    "A0A3Q1MN97"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1066
+  },
+  {
+   "group_id": "E1B805",
+   "accessions": [
+    "E1B805"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1662
+  },
+  {
+   "group_id": "A0A452DJE4",
+   "accessions": [
+    "A0A452DJE4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 340
+  },
+  {
+   "group_id": "F1N1W7",
+   "accessions": [
+    "F1N1W7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 760
+  },
+  {
+   "group_id": "A0A3Q1MLQ7",
+   "accessions": [
+    "A0A3Q1MLQ7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 2550
+  },
+  {
+   "group_id": "A0A3Q1MFR4",
+   "accessions": [
+    "A0A3Q1MFR4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 4542
+  },
+  {
+   "group_id": "Q3ZC30",
+   "accessions": [
+    "Q3ZC30"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 295
+  },
+  {
+   "group_id": "A0A3Q1MBX2",
+   "accessions": [
+    "A0A3Q1MBX2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 307
+  },
+  {
+   "group_id": "A0A286ZXU2",
+   "accessions": [
+    "A0A286ZXU2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 2679
+  },
+  {
+   "group_id": "Q0VCX1",
+   "accessions": [
+    "Q0VCX1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 689
+  },
+  {
+   "group_id": "O02659",
+   "accessions": [
+    "O02659"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 249
+  },
+  {
+   "group_id": "Q27967",
+   "accessions": [
+    "Q27967"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 203
+  },
+  {
+   "group_id": "Q95122",
+   "accessions": [
+    "Q95122"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 373
+  },
+  {
+   "group_id": "G3MZI7",
+   "accessions": [
+    "G3MZI7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1847
+  },
+  {
+   "group_id": "Q2KJB3",
+   "accessions": [
+    "Q2KJB3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 459
+  },
+  {
+   "group_id": "P19858",
+   "accessions": [
+    "P19858"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 332
+  },
+  {
+   "group_id": "Q05718",
+   "accessions": [
+    "Q05718"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 237
+  },
+  {
+   "group_id": "Q04967",
+   "accessions": [
+    "Q04967"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 643
+  },
+  {
+   "group_id": "F1N0X0",
+   "accessions": [
+    "F1N0X0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1197
+  },
+  {
+   "group_id": "A0A3Q1NJ24",
+   "accessions": [
+    "A0A3Q1NJ24"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 406
+  },
+  {
+   "group_id": "A0A3Q1MGI2",
+   "accessions": [
+    "A0A3Q1MGI2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 299
+  },
+  {
+   "group_id": "Q05443",
+   "accessions": [
+    "Q05443"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 342
+  },
+  {
+   "group_id": "A0A287AFA5",
+   "accessions": [
+    "A0A287AFA5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 814
+  },
+  {
+   "group_id": "A6QLL8",
+   "accessions": [
+    "A6QLL8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 364
+  },
+  {
+   "group_id": "P80012",
+   "accessions": [
+    "P80012"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 937
+  },
+  {
+   "group_id": "A0A3Q1LJQ7",
+   "accessions": [
+    "A0A3Q1LJQ7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 471
+  },
+  {
+   "group_id": "P62935",
+   "accessions": [
+    "P62935"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 164
+  },
+  {
+   "group_id": "F1MBS3",
+   "accessions": [
+    "F1MBS3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 659
+  },
+  {
+   "group_id": "P10096",
+   "accessions": [
+    "P10096"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 333
+  },
+  {
+   "group_id": "A0A3Q1MMU4",
+   "accessions": [
+    "A0A3Q1MMU4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 80
+  },
+  {
+   "group_id": "A0A3Q1NEH4",
+   "accessions": [
+    "A0A3Q1NEH4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 312
+  },
+  {
+   "group_id": "Q9GKR3",
+   "accessions": [
+    "Q9GKR3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 739
+  },
+  {
+   "group_id": "P07456",
+   "accessions": [
+    "P07456"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 179
+  },
+  {
+   "group_id": "A0A3Q1NEQ0",
+   "accessions": [
+    "A0A3Q1NEQ0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 684
+  },
+  {
+   "group_id": "A0A3Q1M2P3",
+   "accessions": [
+    "A0A3Q1M2P3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 830
+  },
+  {
+   "group_id": "Q3SZJ4",
+   "accessions": [
+    "Q3SZJ4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 329
+  },
+  {
+   "group_id": "P81644",
+   "accessions": [
+    "P81644"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 100
+  },
+  {
+   "group_id": "F1S4T6",
+   "accessions": [
+    "F1S4T6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 480
+  },
+  {
+   "group_id": "P00690",
+   "accessions": [
+    "P00690"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 511
+  },
+  {
+   "group_id": "Q2KIW4",
+   "accessions": [
+    "Q2KIW4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 440
+  },
+  {
+   "group_id": "F1N3Q7",
+   "accessions": [
+    "F1N3Q7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 455
+  },
+  {
+   "group_id": "F6RMV5",
+   "accessions": [
+    "F6RMV5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 353
+  },
+  {
+   "group_id": "Q3ZBU7",
+   "accessions": [
+    "Q3ZBU7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 444
+  },
+  {
+   "group_id": "F1N102",
+   "accessions": [
+    "F1N102"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 596
+  },
+  {
+   "group_id": "Q58DL9",
+   "accessions": [
+    "Q58DL9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 510
+  },
+  {
+   "group_id": "P02584",
+   "accessions": [
+    "P02584"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 140
+  },
+  {
+   "group_id": "Q28035",
+   "accessions": [
+    "Q28035"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 222
+  },
+  {
+   "group_id": "A0A3Q1NJB1",
+   "accessions": [
+    "A0A3Q1NJB1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1060
+  },
+  {
+   "group_id": "P15497",
+   "accessions": [
+    "P15497"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 265
+  },
+  {
+   "group_id": "P01267",
+   "accessions": [
+    "P01267"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 2769
+  },
+  {
+   "group_id": "F1MYX2",
+   "accessions": [
+    "F1MYX2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 216
+  },
+  {
+   "group_id": "P80109",
+   "accessions": [
+    "P80109"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 839
+  },
+  {
+   "group_id": "Q9TT36",
+   "accessions": [
+    "Q9TT36"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 411
+  },
+  {
+   "group_id": "A0A0A0MP92",
+   "accessions": [
+    "A0A0A0MP92"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 417
+  },
+  {
+   "group_id": "A0A5G2RJR8",
+   "accessions": [
+    "A0A5G2RJR8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 448
+  },
+  {
+   "group_id": "A0A0A0MPA0",
+   "accessions": [
+    "A0A0A0MPA0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 417
+  },
+  {
+   "group_id": "A0A286ZKG9",
+   "accessions": [
+    "A0A286ZKG9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 202
+  },
+  {
+   "group_id": "A0A286ZNV2",
+   "accessions": [
+    "A0A286ZNV2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 588
+  },
+  {
+   "group_id": "A0A286ZW72",
+   "accessions": [
+    "A0A286ZW72"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 211
+  },
+  {
+   "group_id": "A0A287A014",
+   "accessions": [
+    "A0A287A014"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 100
+  },
+  {
+   "group_id": "A0A287AFS2",
+   "accessions": [
+    "A0A287AFS2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 493
+  },
+  {
+   "group_id": "A0A287AK65",
+   "accessions": [
+    "A0A287AK65"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 425
+  },
+  {
+   "group_id": "A0A287APS5",
+   "accessions": [
+    "A0A287APS5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 642
+  },
+  {
+   "group_id": "A0A287AQH8",
+   "accessions": [
+    "A0A287AQH8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 450
+  },
+  {
+   "group_id": "A0A287AX21",
+   "accessions": [
+    "A0A287AX21"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 531
+  },
+  {
+   "group_id": "A0A287AY54",
+   "accessions": [
+    "A0A287AY54"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 256
+  },
+  {
+   "group_id": "A0A287AYH9",
+   "accessions": [
+    "A0A287AYH9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 305
+  },
+  {
+   "group_id": "A0A287BD05",
+   "accessions": [
+    "A0A287BD05"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 304
+  },
+  {
+   "group_id": "A0A287BD64",
+   "accessions": [
+    "A0A287BD64"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 265
+  },
+  {
+   "group_id": "A0A287BDF8",
+   "accessions": [
+    "A0A287BDF8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 502
+  },
+  {
+   "group_id": "A0A2C9F385",
+   "accessions": [
+    "A0A2C9F385"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 452
+  },
+  {
+   "group_id": "A0A3Q1LS55",
+   "accessions": [
+    "A0A3Q1LS55"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 187
+  },
+  {
+   "group_id": "A0A3Q1LSX3",
+   "accessions": [
+    "A0A3Q1LSX3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 725
+  },
+  {
+   "group_id": "A0A3Q1M1Z4",
+   "accessions": [
+    "A0A3Q1M1Z4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 128
+  },
+  {
+   "group_id": "A0A3Q1MNN6",
+   "accessions": [
+    "A0A3Q1MNN6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1430
+  },
+  {
+   "group_id": "A0A3Q1N3I9",
+   "accessions": [
+    "A0A3Q1N3I9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 293
+  },
+  {
+   "group_id": "A0A5G2Q9S0",
+   "accessions": [
+    "A0A5G2Q9S0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 404
+  },
+  {
+   "group_id": "A0A5G2QIP4",
+   "accessions": [
+    "A0A5G2QIP4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 306
+  },
+  {
+   "group_id": "A0A5G2QL09",
+   "accessions": [
+    "A0A5G2QL09"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 377
+  },
+  {
+   "group_id": "A0A5G2QRU7",
+   "accessions": [
+    "A0A5G2QRU7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 288
+  },
+  {
+   "group_id": "A0A5G2QSB4",
+   "accessions": [
+    "A0A5G2QSB4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 158
+  },
+  {
+   "group_id": "A0A5G2R5F8",
+   "accessions": [
+    "A0A5G2R5F8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 184
+  },
+  {
+   "group_id": "A0A5G2R865",
+   "accessions": [
+    "A0A5G2R865"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 146
+  },
+  {
+   "group_id": "A0A5G2RAA6",
+   "accessions": [
+    "A0A5G2RAA6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 275
+  },
+  {
+   "group_id": "A0A5G2RCC2",
+   "accessions": [
+    "A0A5G2RCC2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 171
+  },
+  {
+   "group_id": "A4IFA5",
+   "accessions": [
+    "A4IFA5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 673
+  },
+  {
+   "group_id": "A5PJ69",
+   "accessions": [
+    "A5PJ69"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 452
+  },
+  {
+   "group_id": "A5PK77",
+   "accessions": [
+    "A5PK77"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 422
+  },
+  {
+   "group_id": "A5PKC2",
+   "accessions": [
+    "A5PKC2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 401
+  },
+  {
+   "group_id": "A6QPQ2",
+   "accessions": [
+    "A6QPQ2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 418
+  },
+  {
+   "group_id": "A7E3W2",
+   "accessions": [
+    "A7E3W2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 555
+  },
+  {
+   "group_id": "C6L245",
+   "accessions": [
+    "C6L245"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 247
+  },
+  {
+   "group_id": "E1BF81",
+   "accessions": [
+    "E1BF81"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 404
+  },
+  {
+   "group_id": "E1BH94",
+   "accessions": [
+    "E1BH94"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 591
+  },
+  {
+   "group_id": "F1MC45",
+   "accessions": [
+    "F1MC45"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 929
+  },
+  {
+   "group_id": "F1MJQ3",
+   "accessions": [
+    "F1MJQ3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 506
+  },
+  {
+   "group_id": "F1MLW7",
+   "accessions": [
+    "F1MLW7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 139
+  },
+  {
+   "group_id": "F1MLW8",
+   "accessions": [
+    "F1MLW8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 233
+  },
+  {
+   "group_id": "F1MM32",
+   "accessions": [
+    "F1MM32"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 750
+  },
+  {
+   "group_id": "F1MPD1",
+   "accessions": [
+    "F1MPD1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 361
+  },
+  {
+   "group_id": "F1MPE1",
+   "accessions": [
+    "F1MPE1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1304
+  },
+  {
+   "group_id": "F1MPT5",
+   "accessions": [
+    "F1MPT5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 2676
+  },
+  {
+   "group_id": "F1MZ96",
+   "accessions": [
+    "F1MZ96"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 90
+  },
+  {
+   "group_id": "F1N759",
+   "accessions": [
+    "F1N759"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 1117
+  },
+  {
+   "group_id": "F1RU49",
+   "accessions": [
+    "F1RU49"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 875
+  },
+  {
+   "group_id": "F1RW28",
+   "accessions": [
+    "F1RW28"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 275
+  },
+  {
+   "group_id": "F1SEM2",
+   "accessions": [
+    "F1SEM2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 631
+  },
+  {
+   "group_id": "F1SHM0",
+   "accessions": [
+    "F1SHM0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 498
+  },
+  {
+   "group_id": "F1SML4",
+   "accessions": [
+    "F1SML4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 897
+  },
+  {
+   "group_id": "F1SQT3",
+   "accessions": [
+    "F1SQT3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 360
+  },
+  {
+   "group_id": "F1SQW6",
+   "accessions": [
+    "F1SQW6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 272
+  },
+  {
+   "group_id": "F1SUP2",
+   "accessions": [
+    "F1SUP2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 288
+  },
+  {
+   "group_id": "F2Z4Y8",
+   "accessions": [
+    "F2Z4Y8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 158
+  },
+  {
+   "group_id": "F2Z5K9",
+   "accessions": [
+    "F2Z5K9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 123
+  },
+  {
+   "group_id": "F6Q2A5",
+   "accessions": [
+    "F6Q2A5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 296
+  },
+  {
+   "group_id": "G3N2D7",
+   "accessions": [
+    "G3N2D7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 120
+  },
+  {
+   "group_id": "G5E5T5",
+   "accessions": [
+    "G5E5T5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 529
+  },
+  {
+   "group_id": "I2E4T6",
+   "accessions": [
+    "I2E4T6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 118
+  },
+  {
+   "group_id": "I3LCF8",
+   "accessions": [
+    "I3LCF8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 264
+  },
+  {
+   "group_id": "I3LCP8",
+   "accessions": [
+    "I3LCP8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 381
+  },
+  {
+   "group_id": "I3LD13",
+   "accessions": [
+    "I3LD13"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 441
+  },
+  {
+   "group_id": "I3LGD6",
+   "accessions": [
+    "I3LGD6"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 185
+  },
+  {
+   "group_id": "I3LHI7",
+   "accessions": [
+    "I3LHI7"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 268
+  },
+  {
+   "group_id": "I3LJ52",
+   "accessions": [
+    "I3LJ52"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 264
+  },
+  {
+   "group_id": "I3LQ84",
+   "accessions": [
+    "I3LQ84"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 938
+  },
+  {
+   "group_id": "I3LTW0",
+   "accessions": [
+    "I3LTW0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 158
+  },
+  {
+   "group_id": "K7GLN4",
+   "accessions": [
+    "K7GLN4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 272
+  },
+  {
+   "group_id": "K7GNY4",
+   "accessions": [
+    "K7GNY4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 225
+  },
+  {
+   "group_id": "O77742",
+   "accessions": [
+    "O77742"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 422
+  },
+  {
+   "group_id": "P01035",
+   "accessions": [
+    "P01035"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 148
+  },
+  {
+   "group_id": "P01045",
+   "accessions": [
+    "P01045"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 619
+  },
+  {
+   "group_id": "P01846",
+   "accessions": [
+    "P01846"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 105
+  },
+  {
+   "group_id": "P01965",
+   "accessions": [
+    "P01965"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 141
+  },
+  {
+   "group_id": "P02067",
+   "accessions": [
+    "P02067"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 147
+  },
+  {
+   "group_id": "P02070",
+   "accessions": [
+    "P02070"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 145
+  },
+  {
+   "group_id": "P02639",
+   "accessions": [
+    "P02639"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 94
+  },
+  {
+   "group_id": "P04416",
+   "accessions": [
+    "P04416"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 124
+  },
+  {
+   "group_id": "P08419",
+   "accessions": [
+    "P08419"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 269
+  },
+  {
+   "group_id": "P09954",
+   "accessions": [
+    "P09954"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 419
+  },
+  {
+   "group_id": "P09955",
+   "accessions": [
+    "P09955"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 416
+  },
+  {
+   "group_id": "P13605",
+   "accessions": [
+    "P13605"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 376
+  },
+  {
+   "group_id": "P18902",
+   "accessions": [
+    "P18902"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 183
+  },
+  {
+   "group_id": "P19034",
+   "accessions": [
+    "P19034"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 101
+  },
+  {
+   "group_id": "P19879",
+   "accessions": [
+    "P19879"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 299
+  },
+  {
+   "group_id": "P22412",
+   "accessions": [
+    "P22412"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 409
+  },
+  {
+   "group_id": "P26779",
+   "accessions": [
+    "P26779"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 525
+  },
+  {
+   "group_id": "P28839",
+   "accessions": [
+    "P28839"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 519
+  },
+  {
+   "group_id": "P33072",
+   "accessions": [
+    "P33072"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 418
+  },
+  {
+   "group_id": "P50441",
+   "accessions": [
+    "P50441"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 423
+  },
+  {
+   "group_id": "P50448",
+   "accessions": [
+    "P50448"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 468
+  },
+  {
+   "group_id": "P62802",
+   "accessions": [
+    "P62802"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 103
+  },
+  {
+   "group_id": "P62833",
+   "accessions": [
+    "P62833"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 184
+  },
+  {
+   "group_id": "P63053",
+   "accessions": [
+    "P63053"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 128
+  },
+  {
+   "group_id": "P80021",
+   "accessions": [
+    "P80021"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 553
+  },
+  {
+   "group_id": "Q09TE3",
+   "accessions": [
+    "Q09TE3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 611
+  },
+  {
+   "group_id": "Q29036",
+   "accessions": [
+    "Q29036"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 113
+  },
+  {
+   "group_id": "Q29375",
+   "accessions": [
+    "Q29375"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 132
+  },
+  {
+   "group_id": "Q2KIH2",
+   "accessions": [
+    "Q2KIH2"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 254
+  },
+  {
+   "group_id": "Q2KIT0",
+   "accessions": [
+    "Q2KIT0"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 191
+  },
+  {
+   "group_id": "Q35916",
+   "accessions": [
+    "Q35916"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Sus scrofa"
+   ],
+   "sequence_length": 261
+  },
+  {
+   "group_id": "Q3MHN5",
+   "accessions": [
+    "Q3MHN5"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 474
+  },
+  {
+   "group_id": "Q58CQ9",
+   "accessions": [
+    "Q58CQ9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 510
+  },
+  {
+   "group_id": "Q5E946",
+   "accessions": [
+    "Q5E946"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 189
+  },
+  {
+   "group_id": "Q95M17",
+   "accessions": [
+    "Q95M17"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 472
+  },
+  {
+   "group_id": "Q9BGI3",
+   "accessions": [
+    "Q9BGI3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "included_single_sequence",
+   "reason": "a single accession resolving to a single sequence",
+   "n_distinct_sequences": 1,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 199
+  }
+ ],
+ "excluded": [
+  {
+   "group_id": "O46375;A0A5S6GPG9",
+   "accessions": [
+    "O46375",
+    "A0A5S6GPG9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_no_resolvable_sequence",
+   "reason": "1 accession(s) could not be resolved to a sequence: ['A0A5S6GPG9']",
+   "n_distinct_sequences": 0,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "Q3MHL4;A0A5G2Q7X1",
+   "accessions": [
+    "Q3MHL4",
+    "A0A5G2Q7X1"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_no_resolvable_sequence",
+   "reason": "1 accession(s) could not be resolved to a sequence: ['A0A5G2Q7X1']",
+   "n_distinct_sequences": 0,
+   "species_from_header": [
+    "Bos taurus",
+    "Sus scrofa"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "G3X7N4;A0A5G2R4C4",
+   "accessions": [
+    "G3X7N4",
+    "A0A5G2R4C4"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus",
+    "Sus scrofa"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "P81947;F1RYV9",
+   "accessions": [
+    "P81947",
+    "F1RYV9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus",
+    "Sus scrofa"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "A5PJB8;I3LSM8",
+   "accessions": [
+    "A5PJB8",
+    "I3LSM8"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "A7YWG4;A0A287AXF3",
+   "accessions": [
+    "A7YWG4",
+    "A0A287AXF3"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "G3MY71;A0A3Q1MIL5;G3N148",
+   "accessions": [
+    "G3MY71",
+    "A0A3Q1MIL5",
+    "G3N148"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_no_resolvable_sequence",
+   "reason": "2 accession(s) could not be resolved to a sequence: ['G3MY71', 'A0A3Q1MIL5']",
+   "n_distinct_sequences": 0,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "Q08E14;A0A5G2QPG9",
+   "accessions": [
+    "Q08E14",
+    "A0A5G2QPG9"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  },
+  {
+   "group_id": "Q3Y5Z3;Q6PP07",
+   "accessions": [
+    "Q3Y5Z3",
+    "Q6PP07"
+   ],
+   "contaminant_accessions": [],
+   "outcome": "excluded_multi_accession_distinct_sequences",
+   "reason": "2 accessions resolving to 2 distinct sequences, so the group is not one protein sequence",
+   "n_distinct_sequences": 2,
+   "species_from_header": [
+    "Bos taurus"
+   ],
+   "sequence_length": 0
+  }
+ ]
+}

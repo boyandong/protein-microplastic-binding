@@ -688,36 +688,96 @@ def gate_data() -> Gate:
     if problems:
         gate.fail("data-protocol", f"dataset_card() fails its own validation: {problems}")
 
-    # --- 2. registry endpoint vocabulary ---------------------------------
-    from psbinder.registry import ENDPOINTS
-    from psbinder.analog import canonical_endpoint, endpoint_aliases
-    card_endpoint = dataset_card()["endpoint"]
-    reconciles = card_endpoint in ENDPOINTS
+    # --- 2. registry endpoint + estimand vocabulary ----------------------
+    # Two axes since Stage 0.5. The endpoint must be a phenomenon the registry knows;
+    # the estimand must be a quantity the registry knows; and the strict analog gate
+    # must require BOTH, or an absolute-level corona record becomes retrievable as an
+    # analog of a contrast.
+    from psbinder.registry import ENDPOINTS, ESTIMANDS, DatasetSample
+    from psbinder.analog import (
+        canonical_endpoint, endpoint_aliases, same_endpoint, same_estimand, same_target,
+    )
+    card = dataset_card()
+    card_endpoint = card["endpoint"]
+    card_estimand = card["estimand"]
+    endpoint_ok = card_endpoint in ENDPOINTS
+    estimand_ok = card_estimand in ESTIMANDS
+
+    # The card must be constructible as a DatasetSample, which is the real test that
+    # the vocabulary is usable rather than merely spelled correctly.
+    sample_error = ""
     try:
-        canonical = canonical_endpoint(card_endpoint)
-    except Exception as exc:  # noqa: BLE001 - the vocabulary does not know this endpoint
-        canonical = f"RAISED {type(exc).__name__}: {exc}"
-    gate.evidence["endpoint_vocabulary"] = {
-        "declared_by_pscorona_card": card_endpoint,
-        "registry_ENDPOINTS": list(ENDPOINTS),
-        "registry_accepts_it": reconciles,
-        "analog_canonical_endpoint": str(canonical),
-        "analog_aliases": str(endpoint_aliases(card_endpoint)),
+        DatasetSample(
+            sample_id="stage0-vocabulary-probe",
+            tier="EXPERIMENTAL_INDIRECT",
+            endpoint=card_endpoint,
+            estimand=card_estimand,
+            entity_type="protein",
+            sequence="ACDEFGHIKLMNPQRSTVWY",
+            label=0.0,
+            target_type="regression",
+            source="stage0 vocabulary probe",
+        )
+    except Exception as exc:  # noqa: BLE001 - any failure means the pair is unusable
+        sample_error = f"{type(exc).__name__}: {exc}"
+
+    # The strict criterion must separate the two axes.
+    strict_checks = {
+        "same_endpoint_only": same_endpoint("corona_enrichment", "corona_enrichment"),
+        "same_target_contrast_vs_contrast": same_target(
+            "corona_enrichment", "surface_response_contrast",
+            "corona_enrichment", "surface_response_contrast"),
+        "same_target_contrast_vs_level": same_target(
+            "corona_enrichment", "surface_response_contrast",
+            "corona_enrichment", "absolute_level"),
+        "same_target_level_defaults": same_target(
+            "corona_enrichment", "", "corona_enrichment", "absolute_level"),
+        "same_estimand_unknown_name": same_estimand("anything_else", "absolute_level"),
     }
-    if not reconciles:
+    gate.evidence["endpoint_vocabulary"] = {
+        "card_endpoint": card_endpoint,
+        "card_estimand": card_estimand,
+        "registry_ENDPOINTS": list(ENDPOINTS),
+        "registry_ESTIMANDS": list(ESTIMANDS),
+        "endpoint_accepted": endpoint_ok,
+        "estimand_accepted": estimand_ok,
+        "dataset_sample_constructible": not sample_error,
+        "dataset_sample_error": sample_error,
+        "analog_canonical_endpoint": str(canonical_endpoint(card_endpoint)),
+        "analog_aliases": str(endpoint_aliases(card_endpoint)),
+        "strict_gate_checks": strict_checks,
+    }
+    if not endpoint_ok:
         gate.fail("data-protocol",
-                  f"the PS-corona task's registered endpoint '{card_endpoint}' is not in "
-                  f"registry.ENDPOINTS {list(ENDPOINTS)}, so no DatasetSample can carry it and "
-                  "analog.canonical_endpoint() cannot map it. The endpoint is declared in "
-                  "pscorona.dataset_card() and in the provenance record but is not usable by the "
-                  "rest of the repository.")
-        gate.escalate(
-            f"registry.ENDPOINTS and analog.CANONICAL_ENDPOINT do not contain "
-            f"'{card_endpoint}'. Either it is added as a distinct scientific endpoint (meaning "
-            "the analog/evidence machinery must never equate it with corona_enrichment), or it "
-            "is declared an alias of corona_enrichment. Those are different scientific "
-            "statements: the first says a response to a surface perturbation is not an "
-            "abundance, the second says they are comparable enough to share evidence.")
+                  f"the PS-corona task's endpoint '{card_endpoint}' is not in registry.ENDPOINTS "
+                  f"{list(ENDPOINTS)}, so no DatasetSample can carry it")
+    if not estimand_ok:
+        gate.fail("data-protocol",
+                  f"the PS-corona task's estimand '{card_estimand}' is not in registry.ESTIMANDS "
+                  f"{list(ESTIMANDS)}, so the contrast cannot be registered as a distinct estimand")
+    if sample_error:
+        gate.fail("data-protocol",
+                  f"a DatasetSample cannot be built from the card's (endpoint, estimand) pair: "
+                  f"{sample_error}")
+    if strict_checks["same_target_contrast_vs_level"]:
+        gate.fail("data-protocol",
+                  "the strict analog criterion admits an absolute-level corona record as an "
+                  "analog of a surface-response contrast; the estimand axis is not being enforced")
+    if not strict_checks["same_target_level_defaults"]:
+        gate.fail("data-protocol",
+                  "the estimand default no longer maps an absent axis to absolute_level, so "
+                  "pre-existing absolute-level records would stop matching each other")
+    if strict_checks["same_estimand_unknown_name"]:
+        gate.fail("data-protocol",
+                  "an unknown estimand name compares equal to absolute_level, which would let a "
+                  "misspelled or new estimand be silently treated as a level")
+    if strict_checks["same_endpoint_only"] and not strict_checks[
+            "same_target_contrast_vs_level"]:
+        gate.note(
+            f"the endpoint+estimand ontology is enforced: endpoint '{card_endpoint}' with estimand "
+            f"'{card_estimand}' is constructible, and the strict gate admits a contrast only "
+            "against another contrast while still matching legacy absolute-level records "
+            "against each other")
 
     # --- 3. loader vs an independent recomputation -----------------------
     reference = independent_contrast_table()
@@ -730,17 +790,29 @@ def gate_data() -> Gate:
         "n_conditions": len(reference["conditions"]),
     }
 
-    from psbinder.pscorona import _imputation_probability
+    from psbinder.pscorona import _low_mode_probability
     flat = np.asarray(reference["values"], dtype=float)
-    weights = np.asarray([1.0 - _imputation_probability(float(v)) for v in flat])
-    gate.evidence["imputation_model"] = {
+    # `low_mode` is how deep into the suspected low-abundance mode a cell sits, so a
+    # value of 1.0 means "at or below the valley floor". Naming the array after what it
+    # measures, rather than after `1 - x`, is what kept the two counts below from being
+    # transposed in the first version of this block.
+    low_mode = np.asarray([_low_mode_probability(float(v)) for v in flat])
+    gate.evidence["low_mode_indicator"] = {
         "valley_log2": [VALLEY_LOW, VALLEY_HIGH],
-        "values_with_zero_imputation_probability": int((weights >= 1.0).sum()),
-        "values_with_full_imputation_probability": int((weights <= 0.0).sum()),
-        "mean_measured_weight": float(weights.mean()),
-        "fraction_suspected_imputed": float(1.0 - weights.mean()),
-        "audit_documented_fraction": 0.199,
+        "cells_at_or_below_valley_floor": int((low_mode >= 1.0).sum()),
+        "cells_clear_of_the_low_mode": int((low_mode <= 0.0).sum()),
+        "cells_inside_the_valley": int(((low_mode > 0.0) & (low_mode < 1.0)).sum()),
+        "share_at_or_below_valley_floor": round(float((low_mode >= 1.0).mean()), 4),
+        "share_clear_of_the_low_mode": round(float((low_mode <= 0.0).mean()), 4),
+        "mean_low_mode_proximity": round(float(low_mode.mean()), 4),
+        "audit_documented_mode_bin_share": 0.199,
+        "note": (
+            "these are positions in the pooled distribution, not imputation states. No cell's "
+            "imputation state is known, because the source published no pre-imputation mask"
+        ),
     }
+    weights = 1.0 - low_mode
+    flat = flat
     audit = ROOT / "outputs" / "ps_corona_audit.json"
     if audit.is_file():
         payload = json.loads(audit.read_text(encoding="utf-8"))
@@ -782,32 +854,50 @@ def gate_data() -> Gate:
             if abs(contrast.delta - expected_delta) > 1e-9:
                 mismatches.append(f"{spec['state_a']}->{spec['state_b']} {contrast.protein_id}: "
                                   f"delta {contrast.delta} vs independent {expected_delta}")
+            # The registered orientation, asserted against the loader's own field. A
+            # sign flip is invisible to every downstream rank statistic, so it is
+            # checked here arithmetically on all 280 rows of every contrast.
+            from psbinder.pscorona import registered_contrast_delta
+            expected_registered = registered_contrast_delta(
+                neutral=[expected_mean_a], modified=[expected_mean_b])
+            if abs(contrast.registered_delta - expected_registered) > 1e-9:
+                mismatches.append(
+                    f"{spec['state_a']}->{spec['state_b']} {contrast.protein_id}: "
+                    f"registered_delta {contrast.registered_delta} vs independent "
+                    f"{expected_registered}")
+            if abs(contrast.registered_delta + contrast.delta) > 1e-9:
+                mismatches.append(
+                    f"{spec['state_a']}->{spec['state_b']} {contrast.protein_id}: "
+                    f"registered_delta {contrast.registered_delta} is not the negation of "
+                    f"delta {contrast.delta}; the orientation contract is broken")
             rows.append({
                 "protein_id": contrast.protein_id,
                 "species": contrast.species,
                 "state_a": contrast.state_a,
                 "state_b": contrast.state_b,
                 "delta": contrast.delta,
+                "registered_delta": contrast.registered_delta,
                 "mean_a": contrast.mean_a,
                 "mean_b": contrast.mean_b,
-                "reliability": contrast.reliability,
-                "high_confidence": contrast.high_confidence,
-                "n_measured_a": contrast.n_measured_a,
-                "n_measured_b": contrast.n_measured_b,
+                "low_mode_weight": contrast.low_mode_weight,
+                "all_replicates_above_low_mode": contrast.all_replicates_above_low_mode,
+                "n_above_low_mode_a": contrast.n_above_low_mode_a,
+                "n_above_low_mode_b": contrast.n_above_low_mode_b,
                 "independent_delta": expected_delta,
             })
         deltas = np.asarray([row["delta"] for row in rows], dtype=float)
-        reliabilities = np.asarray([row["reliability"] for row in rows], dtype=float)
-        high = sum(1 for row in rows if row["high_confidence"])
+        weights = np.asarray([row["low_mode_weight"] for row in rows], dtype=float)
+        above = sum(1 for row in rows if row["all_replicates_above_low_mode"])
         contrast_records[spec["name"]] = {
             "state_a": spec["state_a"],
             "state_b": spec["state_b"],
             "orientation": f"mean({spec['state_a']}) - mean({spec['state_b']})",
+            "registered_orientation": f"mean({spec['state_b']}) - mean({spec['state_a']})",
             "n_proteins": len(rows),
             "median_delta": float(np.median(deltas)),
             "range": [float(deltas.min()), float(deltas.max())],
-            "median_reliability": float(np.median(reliabilities)),
-            "high_confidence": high,
+            "median_low_mode_weight": float(np.median(weights)),
+            "all_replicates_above_low_mode": above,
             "rows": rows,
         }
 
@@ -826,8 +916,12 @@ def gate_data() -> Gate:
                   f"from the workbook; first: {mismatches[0]}")
 
     # --- 4. the provenance-record table, reproduced ----------------------
-    # The provenance record publishes these figures. If they do not come back,
-    # either the record or the loader is wrong and the published table is unusable.
+    # The provenance record publishes these figures. The numbers are historical and are
+    # reproduced here as-is, including the columns that have since been renamed: showing
+    # that the same arithmetic still comes back is what distinguishes a renaming from a
+    # change of value. "reliability" is now `low_mode_weight` and "high-confidence" is
+    # now `all_replicates_above_low_mode`; the arithmetic behind both is unchanged, and
+    # Stage 0.5 withdrew only the *interpretation* of the first.
     published = {
         "100_N->100_+": {"median": -0.092, "reliability": 0.725, "high": 123},
         "100_N->100_-": {"median": 0.234, "reliability": 0.975, "high": 138},
@@ -842,55 +936,74 @@ def gate_data() -> Gate:
             "median_delta_computed": round(record["median_delta"], 3),
             "median_delta_published": published[key]["median"],
             "median_matches": abs(record["median_delta"] - published[key]["median"]) < 5e-4,
-            "median_reliability_computed": round(record["median_reliability"], 3),
-            "median_reliability_published": published[key]["reliability"],
-            "reliability_matches": abs(record["median_reliability"]
-                                       - published[key]["reliability"]) < 5e-4,
-            "high_confidence_computed": record["high_confidence"],
+            "median_low_mode_weight_computed": round(record["median_low_mode_weight"], 3),
+            "reliability_published": published[key]["reliability"],
+            "low_mode_weight_matches_published_reliability": abs(
+                record["median_low_mode_weight"] - published[key]["reliability"]) < 5e-4,
+            "all_above_low_mode_computed": record["all_replicates_above_low_mode"],
             "high_confidence_published": published[key]["high"],
-            "high_confidence_matches": record["high_confidence"] == published[key]["high"],
+            "abundance_flag_matches_published_high_confidence":
+                record["all_replicates_above_low_mode"] == published[key]["high"],
         }
     gate.evidence["published_table_reproduced"] = reproduced
+    gate.evidence["published_table_note"] = (
+        "the provenance record's column names 'reliability' and 'high-confidence' are now "
+        "'low_mode_weight' and 'all_replicates_above_low_mode'. The values reproduce exactly, "
+        "so this is a renaming plus a withdrawn interpretation, not a change of number"
+    )
     for key, item in reproduced.items():
-        if not (item["median_matches"] and item["reliability_matches"]
-                and item["high_confidence_matches"]):
+        if not (item["median_matches"]
+                and item["low_mode_weight_matches_published_reliability"]
+                and item["abundance_flag_matches_published_high_confidence"]):
             gate.fail("data-protocol",
                       f"the provenance record's published row for {key} does not reproduce from the "
                       f"loader: {item}")
 
     # --- 5. sign convention ---------------------------------------------
-    # The project's hypothesis names the label as Y(target) - Y(neutral).
-    # The loader names it mean(state_a) - mean(state_b) with state_a = neutral,
-    # which is the opposite sign for the two charge contrasts.
+    # The orientation is no longer an escalation: it is frozen in
+    # `pscorona.registered_contrast_delta` and asserted above on every row of every
+    # contrast. What is recorded here is the *evidence that the freeze holds*, plus the
+    # reason it cannot be left to a correlation to detect.
     signs = {}
     for name, record in contrast_records.items():
-        if record["state_b"].endswith("_N") and record["state_b"] != "100_N":
-            continue
-        flipped = np.asarray([-row["delta"] for row in record["rows"]], dtype=float)
+        registered = np.asarray([row["registered_delta"] for row in record["rows"]], dtype=float)
         original = np.asarray([row["delta"] for row in record["rows"]], dtype=float)
-        correlation = float(np.corrcoef(original, flipped)[0, 1])
         signs[name] = {
             "loader_orientation": record["orientation"],
-            "hypothesis_orientation": f"mean({record['state_b']}) - mean({record['state_a']})",
-            "rho_between_orientations": round(correlation, 6),
-            "max_abs_difference_of_negatives": float(np.abs(original + flipped).max()),
+            "registered_orientation": record["registered_orientation"],
+            "max_abs_registered_plus_loader": float(np.abs(registered + original).max()),
+            "rho_between_orientations": round(float(np.corrcoef(original, -original)[0, 1]), 6),
         }
     gate.evidence["sign_convention"] = {
-        "loader": "delta = mean(state_a) - mean(state_b); callers pass state_a = neutral",
-        "hypothesis_as_registered": "Delta_target = Y(target) - Y(neutral)",
+        "frozen_in": "pscorona.registered_contrast_delta",
+        "registered_definition": "Delta = mean(log2 LFQ | modified) - mean(log2 LFQ | neutral)",
+        "loader_field": "CoronaContrast.registered_delta",
         "per_contrast": signs,
-        "identical_localisation": "a rank statistic is invariant to a global sign flip, so the "
-                                  "orientation does not change rho; it changes the sign of rho and "
-                                  "the meaning of a positive prediction",
+        "why_arithmetic_not_correlation": (
+            "a rank statistic is invariant to a global sign flip up to the sign of rho, so a "
+            "reversed label yields a perfectly plausible number. The orientation is therefore "
+            "asserted arithmetically on hand-built values and on all 280 rows of every contrast, "
+            "not inferred from a correlation"
+        ),
+        "toy_value_assertions": (
+            "tests/test_pscorona.py::TestContrastSign pins neutral=10, modified=12 -> positive, "
+            "and the negation relation against the loader"
+        ),
     }
-    gate.escalate(
-        "SIGN ORIENTATION, must be frozen before Stage 1: build_contrasts(100_N, 100_+) returns "
-        "mean(neutral) - mean(amine), i.e. the negative of the registered hypothesis label "
-        "Delta_plus = Y(amine) - Y(neutral). The same holds for 100_N->100_-. rank correlation "
-        "is sign-blind so Stage 0 cannot detect a mistake here, which is exactly why it must be "
-        "declared in code and tested before Stage 1 rather than left to the caller. Choose one: "
-        "(a) define Delta = Y(target) - Y(neutral) in a Stage 1 label function and assert its "
-        "sign against the loader, or (b) re-register the hypothesis as Y(neutral) - Y(target).")
+    orientation_broken = [
+        key for key, item in signs.items()
+        if item["max_abs_registered_plus_loader"] > 1e-9
+    ]
+    if orientation_broken:
+        gate.fail("data-protocol",
+                  "the registered orientation does not hold for "
+                  f"{orientation_broken}: registered_delta is not the negation of delta")
+    else:
+        gate.note(
+            "the frozen sign convention holds on all "
+            f"{sum(len(record['rows']) for record in contrast_records.values())} contrast rows: "
+            "registered_delta = mean(modified) - mean(neutral) = -delta, and the toy-value "
+            "assertions cover the arithmetic")
 
     # --- 6. identifiability refusals -------------------------------------
     must_allow = {("100_N", "100_+"), ("100_N", "100_-"), ("100_N", "1000_N")}
@@ -921,13 +1034,15 @@ def gate_data() -> Gate:
     except ValueError as exc:
         gate.note(f"the digested+serum slice is refused as required: {str(exc)[:80]}...")
 
-    # --- 3b. the imputation proxy, against the committed audit -----------
+    # --- 3b. the low-mode indicator, against the committed audit ---------
     # Two different statistics are in play and they do not measure the same thing.
     # The audit's `fraction_in_imputation_mode` counts cells in the single dominant
-    # histogram bin. The loader's `_imputation_probability` calls every cell at or
-    # below the valley floor certainly imputed. The delta itself is unaffected
-    # (it is an unweighted mean), but `reliability` and `high_confidence` are
-    # computed from the valley, so the two definitions matter downstream.
+    # histogram bin. The loader's `_low_mode_probability` places every cell at or
+    # below the valley floor in the suspected low mode. Neither asserts that any cell
+    # was imputed: the pre-imputation mask was never published. The delta is unaffected
+    # either way (it is an unweighted mean and no threshold enters it); the two numbers
+    # are recorded so their disagreement stays visible rather than being resolved by
+    # choosing whichever is more convenient.
     hist_low, hist_high = min(flat), max(flat)
     bin_width = (hist_high - hist_low) / 22
     counts = np.zeros(22, dtype=int)
@@ -940,7 +1055,7 @@ def gate_data() -> Gate:
     mode_high = mode_low + bin_width
     in_mode = int(((flat >= mode_low) & (flat < mode_high)).sum())
 
-    suspected_floor = int((weights <= 0.0).sum())
+    at_or_below_valley = int((low_mode >= 1.0).sum())
     per_condition_mode = {}
     per_condition_floor = {}
     condition_values: dict[str, list[float]] = {}
@@ -964,8 +1079,8 @@ def gate_data() -> Gate:
         "audit_documented_share": 0.1994,
         "dominant_mode_bin_reproduces_audit": abs(in_mode / flat.size - 0.1994) < 5e-4,
         "valley_floor_log2": VALLEY_LOW,
-        "cells_at_or_below_valley_floor": suspected_floor,
-        "cells_at_or_below_valley_floor_share": round(suspected_floor / flat.size, 4),
+        "cells_at_or_below_valley_floor": at_or_below_valley,
+        "cells_at_or_below_valley_floor_share": round(at_or_below_valley / flat.size, 4),
         "per_condition_dominant_mode_pct": per_condition_mode,
         "per_condition_valley_floor_pct": per_condition_floor,
         "serum_range_dominant_mode": _range(per_condition_mode, "Ser_"),
@@ -996,31 +1111,35 @@ def gate_data() -> Gate:
         gate.note("the audit's separation claim holds under a fresh read: every digested condition "
                   "is more imputed than every serum condition, under both definitions")
 
-    # The loader's proxy is far more aggressive than the audit's headline figure.
-    # It is conservative for delta, but it drives reliability and high_confidence.
-    floor_share = suspected_floor / flat.size
-    gate.evidence["imputation_proxy_conservatism"] = {
+    # The loader's low-mode indicator is far broader than the audit's headline figure.
+    # Stage 0.5 resolved this by withdrawing the interpretation rather than by picking a
+    # definition: no cell's imputation state is knowable, so neither threshold licenses a
+    # statement about a cell. What remains is a sensitivity diagnostic with a documented
+    # use, and the two numbers are recorded so the gap is not rediscovered as a defect.
+    floor_share = at_or_below_valley / flat.size
+    gate.evidence["imputation_indicator_breadth"] = {
         "valley_floor_share": round(floor_share, 4),
         "mode_bin_share": round(in_mode / flat.size, 4),
         "ratio": round(floor_share / (in_mode / flat.size), 3),
+        "resolution": (
+            "the indicator is a sensitivity diagnostic; the primary Stage 1 analysis uses the "
+            "published processed matrix in full and must not be filtered by either threshold"
+        ),
     }
-    gate.escalate(
-        f"IMPUTATION PROXY is much broader than the audit's headline number. "
-        f"pscorona._imputation_probability() treats every cell at or below the valley floor "
-        f"(log2 <= {VALLEY_LOW}) as certainly imputed — that is {suspected_floor} of {flat.size} "
-        f"cells ({floor_share:.1%}) — while the audit's `fraction_in_imputation_mode` counts only "
-        f"the single dominant histogram bin ({in_mode} cells, {in_mode / flat.size:.1%}), which is "
-        f"the figure quoted in the provenance record and which I reproduce exactly. "
-        f"`reliability` and `high_confidence` are derived from the valley, not the bin, so "
-        f"`high_confidence` is defined by an abundance threshold far above the imputation floor: "
-        f"only {(weights >= 1.0).sum()} of {flat.size} cells ({(weights >= 1.0).mean():.1%}) count as "
-        f"fully measured anywhere in the matrix. Consequence: the high-confidence-only versus "
-        f"full-data comparison that the provenance record registers as the first benchmark would "
-        f"compare a high-abundance protein subset against all proteins, so a difference between "
-        f"them would not be interpretable as 'imputation sensitivity'. The delta itself is "
-        f"unaffected (it is an unweighted mean), so gates D/S/P/B/L are unaffected. Decision "
-        f"needed: is the valley the intended definition of 'measured', or is `high_confidence` "
-        f"meant to mark something closer to the mode-bin definition?")
+    if floor_share > 0.25:
+        gate.warn(
+            f"the low-mode indicator classifies {floor_share:.1%} of cells as sitting at or below "
+            f"the valley ({at_or_below_valley} of {flat.size}), against the audit's "
+            f"{in_mode / flat.size:.1%} headline for a single histogram bin. Any sensitivity "
+            "analysis that subsets on this indicator is selecting on abundance, not on "
+            "measurement quality, and must say so")
+    gate.note(
+        f"the imputation semantics are withdrawn: the card records cell-level state as "
+        f"'unknown', the loader exposes `low_mode_weight` and "
+        f"`all_replicates_above_low_mode` as diagnostics only, and `delta` is computed as an "
+        f"unweighted difference of condition means so no threshold can influence the primary "
+        f"estimate. The indicator spans {floor_share:.1%} of cells ({at_or_below_valley} of "
+        f"{flat.size}) at the valley floor")
 
     # --- 3c. the provenance record's per-condition imputation table ------
     # The pooled headline reproduces exactly. The per-condition breakdown does not
@@ -1056,8 +1175,8 @@ def gate_data() -> Gate:
             "record do not reproduce as a condition-level mean under either the mode-bin or the "
             "valley-floor definition, while the pooled 19.9% headline reproduces exactly")
         gate.escalate(
-            "PROVENANCE PER-CONDITION TABLE does not reproduce. The provenance record "
-            "(data/raw/PROVENANCE_ps_corona_brouwer_2024.md section 5.5) and "
+            "PROVENANCE PER-CONDITION TABLE does not reproduce [RESOLVED by Stage 0.5]. The "
+            "provenance record (data/raw/PROVENANCE_ps_corona_brouwer_2024.md section 5.5) and "
             "outputs/ps_corona_audit.json both publish per-condition imputation shares "
             "(Ser_100_pos 15.7% ... DIG_SER_100 31.4%) and derive from them 'within serum spread "
             "2.5 points' and 'within digested+serum spread 11.1 points'. Recomputed from the same "
@@ -1067,11 +1186,11 @@ def gate_data() -> Gate:
             "19.9% headline reproduces exactly, and the qualitative conclusion survives under both "
             "definitions (every digested condition is more imputed than every serum condition), so "
             "the decision that depends on it - 'only the serum slice is a valid training slice' - "
-            "is not affected. What is affected is the quoted spread, and the provenance record's "
-            "use of '2.5 points' as evidence that charge contrasts within serum are safe. Decision "
-            "needed: regenerate the per-condition table with a recorded definition, or mark the "
-            "published spreads as withdrawn. Reproduce with "
-            "`python tools/reconcile_imputation_stats.py`.")
+            "is not affected. RESOLUTION: Stage 0.5 withdrew the cell-level imputation semantics "
+            "altogether (cell state is 'unknown'), so the per-condition table no longer functions "
+            "as evidence for anything and the published spreads are superseded rather than "
+            "regenerated. Reproduce the discrepancy with "
+            "`python tools/reconcile_imputation_stats.py`. See docs/STAGE0_5_PROTOCOL_FREEZE.md.")
 
     # --- 4. the provenance-record table, reproduced ----------------------
     multi = {pid: entry["fasta_header"]
@@ -1099,11 +1218,14 @@ def gate_data() -> Gate:
         gate.escalate(
             f"{len(multi)} protein groups are multi-accession and {len(split_species)} span both "
             "Bos taurus and Sus scrofa. Resolving a group to a sequence requires choosing one "
-            "accession (usually the first), which silently discards the others, and the "
-            "'species' field then attributes the whole group to one species. This is a label "
-            "semantics decision, not an engineering one: should multi-accession groups be "
-            "(a) resolved to their first accession, (b) resolved to all accessions and expanded "
-            "into several rows, or (c) excluded? Stage 0 uses (a) and labels it as such.")
+            "accession, which discards the others, and the 'species' field then attributes the "
+            "whole group to one species. [RESOLVED by Stage 0.5] The policy is now fixed in "
+            "psbinder.pscorona_identity: Stage 1's primary set keeps only groups resolving to "
+            "exactly one sequence identity, never resolves by position, never consults an "
+            "outcome, and records every excluded group with its accessions and reason. Applied to "
+            "this dataset, 271 of 280 groups are eligible and 9 are excluded (6 multi-accession "
+            "with distinct sequences, 3 with an unresolvable accession). See "
+            "outputs/stage1/identity_report.json and docs/STAGE0_5_PROTOCOL_FREEZE.md.")
 
     # --- 8. what the loader dropped --------------------------------------
     dropped = []
