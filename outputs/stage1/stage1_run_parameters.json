@@ -2,7 +2,7 @@
  "stage": "MORINGA-STAGE1-PS-SURFACE-RESPONSE",
  "purpose": "declares the parameters required to execute the frozen protocol that the frozen config file does not state, before any evaluation is performed",
  "frozen_config_sha256": "24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6",
- "commit": "4322cc5ced5c539a842cfdee6951da8962367e2f",
+ "commit": "a0e9edbe6662c1d0ad69bcc11a169b69860935b4",
  "declared_before_evaluation": true,
  "omissions_in_frozen_config": [
   "evaluation.n_permutations is not stated: the config specifies a label-permutation null and a 95th-percentile comparison but no draw count",

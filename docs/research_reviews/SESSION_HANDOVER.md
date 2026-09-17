@@ -13,29 +13,30 @@ what to do first.
 
 ## 0. The one thing that matters
 
-**The homology firewall is fixed and verified. Stage 1 may now be defined.**
-
-Finding S1 — the split advertised a 30% homology control while admitting an 89%-identical
-pair across folds — is **resolved**. The self-written prefilter and Smith–Waterman were
-replaced with `parasail` (exact SIMD Smith–Waterman) and a **short-normalised** similarity
-`S_short = N_identical / min(len)`, thresholded at a pre-fixed **0.30**, with clusters as
-**connected components** of the similarity graph.
+**Stage 1 has run.** The amine contrast shows signal; the carboxyl contrast is a null. Raw
+results in `docs/STAGE1_RESULTS.md`, machine record in `outputs/stage1/stage1_results.json`.
 
 ```
-max cross-fold S_short = 0.2530  <  0.30      Gate S PASS
-components spanning folds = 0
-regression controls       = 5/5 passed (including F1MLW7 vs F1MLW8)
+config sha256  24761df2…bacfc6   (frozen, unchanged)
+commit         a0e9edb           (tree clean at run time)
+run sha256     176f606e…c57d2a
+apparatus      10/10 preregistered checks PASS -> result VALID
 ```
 
-`config/stage1_protocol.json` is now **frozen and committed** (sha256
-`24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6`), bound explicitly to
-`psbinder.homology_firewall` v`stage0.6`. It has **not been executed**. The Δ⁺ ≈ +0.356
-development signal has not been re-tested on the separated split — that is Stage 1's
-question, and the only thing standing between here and an answer.
+| contrast | pre-declared weighted aggregate | null 95th | empirical p | across 3 partitions |
+|---|---|---|---|---|
+| **amine vs neutral** | **+0.3104** | 0.0840 | **< 0.005** (0/200) | +0.3104, +0.2983, +0.3363 — same sign |
+| **carboxyl vs neutral** | **+0.0037** | 0.1038 | 0.48 (96/200) | +0.0037, −0.0481, −0.0605 — sign flips |
 
-`datasplits.sequence_clusters` is retained for historical dataset compatibility and is
-**barred from Stage 1**; its defects are documented in source and pinned by tests asserting
-the current defective behaviour.
+The two contrasts were evaluated **separately and are never pooled**: the same 271 proteins
+carry both targets, so concatenating rows would give one protein two labels. The amine
+contrast meets all three pre-registered success criteria; the carboxyl contrast meets none of
+the first two. Neither RMSE beats the mean baseline on more than 3 of 5 folds, so no
+predictive-accuracy claim is supported.
+
+**No next step was chosen.** Per instruction the raw results were returned without deciding
+architecture: no mechanistic expert, material descriptor, analog layer, alternative backbone
+or new module was introduced, and the outcome was not used to revise the protocol.
 
 ## 1. Verified state
 
