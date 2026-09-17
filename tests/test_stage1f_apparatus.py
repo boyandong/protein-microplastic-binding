@@ -196,6 +196,47 @@ def test_the_representation_report_declares_no_outcome_was_read():
     assert report["representations"]["B4"]["matches_stage1_artifact"] is True
 
 
+def test_row_index_maps_to_protein_index_for_every_buildable_representation():
+    """Identical ordering across representations is checked, not asserted.
+
+    The report records the outcome of rebuilding each representation against a permuted
+    protein list: row ``i`` of each matrix must be a function of protein ``i`` alone, and
+    the permuted build must equal the original rows under that same permutation. A builder
+    that sorted internally, cached by position, or coupled rows across proteins would fail
+    this while still producing a correctly shaped matrix.
+    """
+    report = json.loads((ROOT / "outputs" / "stage1f" / "representation_report.json")
+                        .read_text(encoding="utf-8"))
+    ordering = report["ordering"]
+    assert ordering["protein_order"] == "sorted(group_id)"
+    assert ordering["n_proteins"] == 271
+    evidence = ordering["row_index_maps_to_protein_index"]
+    assert set(evidence) == {"B1", "B2", "B4"}
+    assert all(evidence.values()), evidence
+
+    checks = {item["check"]: item["passed"] for item in report["checks"]}
+    assert checks["row_index_maps_to_protein_index"] is True
+    assert checks["all_representations_have_the_same_row_count"] is True
+
+
+def test_ordering_check_can_actually_fail():
+    """Guard against a check that is vacuously true.
+
+    The same comparison, run on a representation built with a *different* protein order,
+    must come out false — otherwise the check would pass no matter what the builder did.
+    """
+    proteins, sequences = _proteins_and_sequences()
+    permutation = list(range(len(proteins)))
+    np.random.default_rng(20240917).shuffle(permutation)
+    shuffled = [proteins[i] for i in permutation]
+
+    matrix = R.feature_matrix("B1", sequences, proteins)
+    permuted = R.feature_matrix("B1", sequences, shuffled)
+    assert np.array_equal(permuted, matrix[permutation])
+    # A deliberately wrong pairing must not compare equal.
+    assert not np.array_equal(permuted, matrix)
+
+
 def test_the_b4_fingerprint_in_the_config_is_the_stage1_fingerprint():
     import hashlib
 

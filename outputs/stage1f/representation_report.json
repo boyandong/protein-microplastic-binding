@@ -94,15 +94,21 @@
    "stage1_recorded_fingerprint": "7291b0b8f8b44ddb93b53a0a",
    "matches_stage1_artifact": true,
    "finite": true
-  },
-  "ordering": {
-   "protein_order": "sorted(group_id)",
-   "n_proteins": 271,
-   "first": "A0A0A0MP92",
-   "last": "Q9TTJ5",
-   "b1_signature": "0000961d9d142f982f2412e7",
-   "b1_signature_under_reversal": "c57a71b279fafb4b66f0ddbb"
   }
+ },
+ "ordering": {
+  "protein_order": "sorted(group_id)",
+  "n_proteins": 271,
+  "first": "A0A0A0MP92",
+  "last": "Q9TTJ5",
+  "permutation_seed": 20240917,
+  "row_index_maps_to_protein_index": {
+   "B1": true,
+   "B2": true,
+   "B4": true
+  },
+  "b1_signature": "0000961d9d142f982f2412e7",
+  "b1_signature_under_reversal": "c57a71b279fafb4b66f0ddbb"
  },
  "b3": {
   "state": "BLOCKED",
@@ -181,6 +187,11 @@
    "detail": "{'B1': 271, 'B2': 271, 'B4': 271}"
   },
   {
+   "check": "row_index_maps_to_protein_index",
+   "passed": true,
+   "detail": "{'B1': True, 'B2': True, 'B4': True} under the seed-20240917 protein permutation"
+  },
+  {
    "check": "row_order_is_not_accidentally_symmetric",
    "passed": true,
    "detail": "a reversed protein order changes the matrix"
@@ -197,5 +208,5 @@
   }
  ],
  "apparatus_ok": true,
- "elapsed_seconds": 0.3
+ "elapsed_seconds": 0.5
 }

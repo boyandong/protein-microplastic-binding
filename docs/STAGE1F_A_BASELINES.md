@@ -34,9 +34,21 @@ this stage did.
 ## 2. The population
 
 271 eligible protein groups, `sorted(group_id)`, the same list and the same order the
-Stage 1 run used. Every representation is built on that list, and the order is verified
-rather than assumed: reversing it changes the matrix, so an accidental sort or a silent
-reordering would fail a check.
+Stage 1 run used. Every representation is built on that list, and the ordering is
+**checked rather than asserted**: each representation is rebuilt against a permuted protein
+list (seed 20240917) and the permuted matrix must equal the original rows under that same
+permutation. That is what proves row `i` describes protein `i` — a builder that sorted
+internally, cached by position, or coupled rows across proteins would produce a correctly
+shaped matrix and still fail it. A second check confirms the comparison is not vacuous by
+showing that a reversed protein order changes the signature.
+
+```
+row_index_maps_to_protein_index   B1 true   B2 true   B4 true
+protein_order                     sorted(group_id), 271 proteins (A0A0A0MP92 … Q9TTJ5)
+```
+
+B3 has no matrix, so it has no ordering to check; that is the blocker in §6 and not an
+alignment failure.
 
 `max cross-fold S_short < 0.30` and the 229 components are inherited unchanged from the
 Stage 1 homology firewall. Nothing about the split was redefined.

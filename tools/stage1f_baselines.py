@@ -188,11 +188,35 @@ def main() -> int:
     # --- ordering agreement ----------------------------------------------
     print()
     print("ordering")
+    ordering_report: dict = {}
     if len(matrices) >= 2:
         rows = {key: matrix.shape[0] for key, matrix in matrices.items()}
         same_rows = len(set(rows.values())) == 1
         checks.append(check("all_representations_have_the_same_row_count", same_rows,
                             str(rows)))
+
+        # Row i must describe protein i, not merely be one of 271 rows. Building each
+        # representation against a permuted protein list and confirming the rows permute
+        # by exactly that permutation is what proves it: a builder that sorted, cached by
+        # index or coupled rows across proteins would fail here even though its shape is
+        # right.
+        permutation = list(range(len(proteins)))
+        np.random.default_rng(20240917).shuffle(permutation)
+        shuffled_proteins = [proteins[i] for i in permutation]
+        order_evidence: dict[str, bool] = {}
+        for key, label, builder_key in (("B1", "AAC20", "B1"), ("B2", "Classic29", "B2")):
+            if key not in matrices:
+                continue
+            permuted = R.feature_matrix(builder_key, sequences, shuffled_proteins)
+            order_evidence[key] = bool(np.array_equal(permuted, matrices[key][permutation]))
+        if frozen_esm is not None:
+            permuted_esm = load_frozen_esm(shuffled_proteins, sequences)
+            order_evidence["B4"] = bool(np.array_equal(permuted_esm, frozen_esm[permutation]))
+
+        checks.append(check(
+            "row_index_maps_to_protein_index",
+            all(order_evidence.values()) and len(order_evidence) == len(matrices),
+            f"{order_evidence} under the seed-20240917 protein permutation"))
 
         # Row order is only meaningful together with the protein order, and the protein
         # order is the single list every builder was handed. Re-derive a signature from
@@ -203,11 +227,13 @@ def main() -> int:
         checks.append(check("row_order_is_not_accidentally_symmetric",
                             signature != reversed_signature,
                             "a reversed protein order changes the matrix"))
-        report["ordering"] = {
+        ordering_report = {
             "protein_order": "sorted(group_id)",
             "n_proteins": len(proteins),
             "first": proteins[0],
             "last": proteins[-1],
+            "permutation_seed": 20240917,
+            "row_index_maps_to_protein_index": order_evidence,
             "b1_signature": signature,
             "b1_signature_under_reversal": reversed_signature,
         }
@@ -268,6 +294,7 @@ def main() -> int:
         "performance_run": False,
         "outcome_read": False,
         "representations": report,
+        "ordering": ordering_report,
         "b3": b3_status,
         "checks": checks,
         "apparatus_ok": all(item["passed"] for item in checks),
