@@ -1,62 +1,92 @@
-# Session handover — Stage 0 trunk verification
+# Session handover — Stage 0 trunk verification, then Stage 0.5 protocol freeze
 
 ```
-session retired   MORINGA-STAGE0-20260917-TRUNK-VERIFICATION
-next session      MORINGA-STAGE1-20260918-PS-SURFACE-RESPONSE
+session retired   MORINGA-STAGE0.5-20260917-PROTOCOL-FREEZE
+next session      MORINGA-FIX-S1-<date>-ALIGNMENT-AND-SPLIT
 written           2026-09-17
 ```
 
-Read `docs/STAGE0_VERIFICATION.md` first. It holds the gate-by-gate result, the evidence
-behind each verdict, and the four escalations that need a decision. This file records only
-what a successor must know that is not in that document: what changed, what is contaminated,
-what must be re-verified rather than trusted, and what to do first.
+Read `docs/STAGE0_5_PROTOCOL_FREEZE.md` first, then `docs/STAGE0_VERIFICATION.md`. This file
+records only what a successor must know that those documents do not: what changed, what is
+contaminated, what must be re-verified, and what to do first.
+
+## 0. The one thing that matters
+
+**Stage 1 is not frozen, because the split's homology control does not hold.** Finding S1:
+the declared threshold is 30% identity and a cross-fold pair was measured at **89% identity
+over 79% coverage**. A Stage 1 result on this split would be reported as transfer to unseen
+proteins while some held-out proteins have near-identical training homologues — the exact
+claim the branch exists to test. Do not run Stage 1 until this is fixed.
+
+`config/stage1_protocol.json` was written and deliberately **deleted**. It must not exist
+while S1 stands, and `tools/stage1_protocol.py` refuses to write it.
 
 ## 1. Verified state
 
-Six of seven gates PASS and one FAILs. The machine-readable record is
+**All seven gates PASS after Stage 0.5**, which fixed the endpoint-vocabulary defect that
+made gate D fail. 432 tests pass. The machine-readable record is
 `outputs/stage0/report.json`; the raw console is `outputs/stage0/run_console.txt`.
 
 | gate | status | one-line |
 |---|---|---|
 | E environment | PASS | `python` (`D:\Anaconda3`, 3.11.13) runs everything; `D:\moringa-venv` runs the encoder only |
-| T test suite | PASS | pytest executes 375/375; `unittest discover` executes 186 |
-| D data + labels | FAIL | every number reproduces; the registered endpoint is unusable (D1) |
-| S split | PASS | 280 proteins → 253 sequence units; order-independent; no unit straddles a fold |
+| T test suite | PASS | pytest executes 432/432; `unittest discover` executes a subset |
+| D data + labels | **PASS** | 840 contrast rows reproduce twice; endpoint+estimand ontology enforced; sign frozen |
+| S split | PASS | 280 proteins → 253 units; order-independent; no unit straddles a fold |
 | P representation | PASS | 280 × 480, finite, bit-reproducible from a cold cache |
 | B baseline | PASS | bit-identical reruns; folds an exact partition; control correctly undefined |
 | L controls | PASS | permutation null matches theory; leakage positive control ρ = 1.000 |
 
-The one FAIL is a **vocabulary defect, not a wrong label**, and it blocks dataset
-registration rather than measurement. Every Stage 0 measurement passed.
+**The gates are green and the project is still blocked.** The gate suite verifies the
+apparatus; it does not verify that the split delivers the homology separation it declares.
+Stage 0.5's own audit found that it does not (§0). Green gates plus a blocking scientific
+defect is the correct state to hand over.
+
+One caveat on gate S: it certifies that clustering is deterministic and that no sequence
+*unit* straddles a fold. It does not certify that the units were computed with the right
+sensitivity. That is finding S1, and it is why S's PASS must not be read as "the split is
+sound".
 
 ## 2. What changed in this session
 
-Three files under version control, all verified by the full suite (375 passed):
+Stage 0 (commit `c81b997`), 375 tests passing then:
 
 * `src/psbinder/datasplits.py` — `sequence_clusters` is now order independent. It was a
   genuine reproducibility defect: greedy clustering followed caller order, so the same
   dataset produced different folds depending on arrival order. The memoised path sorted
-  internally for its cache key, which hid the bug. Membership is now a function of the
-  sample set. Cluster *labels* are positional and carry no meaning.
+  internally for its cache key, which hid the bug.
 * `src/psbinder/esm_worker.py` — `DEFAULT_HF_HOME` and the generated worker path were
   relative to the working directory. Run from a subdirectory they resolve to an empty
-  store and the encoder silently re-downloads a second checkpoint copy. Both are now
-  anchored to the repository root.
-* `tests/test_calibration_and_data.py` — two regression tests for the clustering fix.
+  store and the encoder silently re-downloads a second checkpoint copy.
 
-New, untracked:
+Stage 0.5 (commit `16b5cb3`), 432 tests passing:
+
+* `src/psbinder/pscorona_identity.py` (new) — the protein-group identity policy.
+* `src/psbinder/stage1_evaluation.py` (new) — within-fold ρ, pre-declared aggregation,
+  permutation null, RMSE baseline, fold-stability reporting.
+* `src/psbinder/registry.py` — `ESTIMANDS`, the `estimand` field, canonical
+  `corona_enrichment`.
+* `src/psbinder/analog.py` — `same_target` requires endpoint **and** estimand;
+  `AnalogCase.target_match` is what admits a case.
+* `src/psbinder/pscorona.py` — two-axis card, withdrawn imputation semantics,
+  `registered_contrast_delta`, `low_mode_weight`, `all_replicates_above_low_mode`.
+* `src/psbinder/datasplits.py` — `_cached_local_align` memoisation; `_length_guard_allows`
+  extracted and made order-symmetric; both S1 defects documented in place.
+* `tools/stage1_protocol.py` (new) — identity policy, label-blind feasibility audit,
+  protocol definition, and the homology guard that refuses to freeze a bad split.
+* `tools/calibrate_sequence_prefilter.py` (new) — S1's measurements.
+
+Also added and committed:
 
 * `tools/stage0_verify.py` — the gate harness. Runs are ~25 min (`S` dominates).
 * `tools/stage0_stats.py` — prints the apparatus figures from `oof_predictions.json`.
-* `tools/reconcile_imputation_stats.py` — reproduces escalation D3.
-* `docs/STAGE0_VERIFICATION.md` — the report.
-* `outputs/stage0/` — `report.json`, `run_console.txt`, `contrasts.json`,
-  `resolved_sequences.json`, `oof_predictions.json`, `embedding_fingerprint.json`,
-  `test_suite.txt`, plus two `_audit_rerun.txt` / `_env_probe.py` scratch files.
+* `tools/reconcile_imputation_stats.py` — reproduces the withdrawn imputation finding.
+* `docs/STAGE0_VERIFICATION.md`, `docs/STAGE0_5_PROTOCOL_FREEZE.md`,
+  `docs/PROCESS_HYGIENE.md` — the reports and the permanent process rule.
+* `outputs/stage0/`, `outputs/stage1/` — the evidence artifacts.
 
-`README.md` has **not** yet been corrected: it still documents `unittest discover` (which
-runs 50.4% of the suite while reporting `OK`) and still claims "94 offline tests". Fixing
-it is backlog, not blocking.
+`README.md` **has** been corrected to document pytest instead of `unittest discover`, with
+the current test count.
 
 `tools/audit_ps_corona.py` was examined and then **reverted to its committed state**. An
 early hypothesis that it mismapped cell indices was wrong; its pooled and per-condition
@@ -107,57 +137,68 @@ as a hang, and do not tune a timeout to a single observation.
 
 ## 4. Repository state
 
-`HEAD` = `c81b997`. Every gate was run twice and both runs agree exactly — same outcomes,
-same pscorona workbook checksum, same embedding fingerprint, same permutation figures.
-The second run executed against that commit with **no source file modified**; only a `.md`
-provenance record and the harness's generated `_env_probe.py` differed. The evidence in
-`outputs/stage0/` is therefore commit-pinned, and `docs/STAGE0_VERIFICATION.md` §Provenance
-records the comparison.
+`HEAD` = `16b5cb3`, working tree clean. Three commits carry this work:
 
-## 5. Decisions a successor must not make alone
+| commit | content |
+|---|---|
+| `c81b997` | Stage 0 apparatus verification |
+| `1b6eb93` | every gate re-run against that commit; identical results |
+| `16b5cb3` | Stage 0.5 protocol freeze and the S1 defect |
 
-All four are stated in full in `docs/STAGE0_VERIFICATION.md`. In short:
+The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
+checksums, embedding fingerprint and permutation figures, the second time with no source file
+modified. `docs/STAGE0_VERIFICATION.md` §Provenance records the comparison.
 
-1. **D1 (blocking)** — `corona_surface_response` is not in `registry.ENDPOINTS`, so no
-   `DatasetSample` can carry the endpoint and the task cannot be registered. Distinct
-   endpoint, or alias of `corona_enrichment`? Different scientific statements.
-2. **D2** — the loader's `reliability` treats 45.8% of cells as certainly imputed against
-   the audit's 19.9% headline. Is the valley the intended definition of "measured"?
-3. **D3** — none of the 8 per-condition imputation shares in the provenance record
-   reproduces as a condition-level mean. Regenerate the table, or withdraw the spreads.
-4. **D4** — 11 protein groups are multi-accession and 3 span two species. Stage 0 takes the
-   first non-contaminant accession; that is a label-semantics choice.
-5. **Sign orientation** — `build_contrasts(100_N, 100_+)` returns
-   `mean(neutral) − mean(amine)`, the negative of the registered Stage 1 label
-   `Δ+ = Y(amine) − Y(neutral)`. Rank correlation is sign blind, so Stage 0 cannot detect a
-   mistake here. **Freeze the orientation in code with a test before Stage 1.**
+## 5. Decisions resolved, and what now blocks
+
+All four decisions raised by Stage 0 were **settled by Stage 0.5** and are implemented and
+tested. Do not reopen them:
+
+1. **D1** — neither a distinct endpoint nor an alias. Two axes: `endpoint =
+   corona_enrichment`, `estimand = surface_response_contrast`, and the strict analog gate
+   requires both.
+2. **D2** — the question was dissolved rather than answered. Cell-level imputation state is
+   `unknown`; the low-mode indicator is a sensitivity diagnostic and must never filter the
+   primary analysis.
+3. **D3** — the per-condition table is superseded, not regenerated, because the semantics it
+   was evidence for were withdrawn.
+4. **D4** — multi-accession groups are excluded from Stage 1's primary set. 271 of 280 groups
+   are eligible; every exclusion is recorded with its reason.
+5. **Sign orientation** — frozen in `registered_contrast_delta` and asserted on all 840 rows.
+
+**What blocks instead: finding S1**, the homology defect described in §0. It is a new blocker
+raised by Stage 0.5's own audit, and it supersedes the old list.
 
 ## 6. First concrete actions for the successor
 
-1. Re-run `python tools/stage0_verify.py --gates E,D` and confirm D still reports the same
-   single FAIL. Do not trust this document — trust a fresh run.
-2. Get a decision on D1, then implement it and re-run gate D to green.
-3. Freeze the Stage 1 configuration in a committed file: the two charge contrasts only,
-   the fold-standardized ρ as the primary endpoint, the sequence-cluster split at identity
-   0.70, seed 20240917, `alpha = 1.0`, and the permutation null. Include the sign
-   convention as an assertion against `build_contrasts`.
-4. Fix `README.md`'s test command to pytest and its stale test count. Cheap, and it is the
-   command a new session will copy.
-5. Only then run Stage 1 — and fix the meaningful-effect threshold **before** looking at
-   the result.
+1. **Fix finding S1.** The prerequisite is a faster alignment: `local_align` is a pure-Python
+   Smith–Waterman costing ~65 ms on a median protein pair and ~17 s on the longest, which is
+   why the calibrated prefilter cannot be shipped. Target well under 1 ms per median pair
+   (vectorised or banded DP, or an external implementation). Then lower `KMER_PREFILTER` to
+   0.02, apply the coverage criterion to the *aligned window* rather than raw lengths, and
+   update the two tests in `tests/test_calibration_and_data.py` that currently pin the
+   defective behaviour.
+2. Re-run `python tools/stage1_protocol.py` and confirm the measured cross-fold identity falls
+   below the declared threshold **before** freezing anything. The tool enforces this.
+3. Re-run `python tools/stage0_verify.py --gates E,D` and confirm D still passes.
+4. Only then is Stage 1 definable. Its protocol is already written in
+   `tools/stage1_protocol.py`; freezing it is a side effect of a clean audit run.
+5. Do not revisit the Stage 0.5 protocol decisions — they are settled and tested.
 
 ## 7. Traps worth knowing
 
-* **`python` ≠ `py -3`.** `py -3` resolves to `D:\python\python.exe`, which has no pytest
-  and no scipy. Everything fails at import through it.
-* **Rank correlation on pooled held-out predictions is invalid across folds with different
-  scales.** For `Δ+` the naive and fold-standardized statistics have *opposite signs*
-  (−0.087 against +0.356, per-fold all positive). Stage 1 must use the fold-standardized
-  definition; the harness self-tests it in four cases and asserts the fold-constant control
-  scores `undefined`.
-* **The train-mean control is a real check, not decoration.** It is the reason the index
-  permutation above was caught. Keep it.
-* **36 of 280 UniProt accessions are inactive.** They are recovered from UniParc. A plain
-  UniProt stream lookup silently returns 244 of 280 — do not "simplify" the resolution.
-* **Stage 0 apparatus figures are not a Stage 1 result.** `docs/STAGE0_VERIFICATION.md`
-  §"Apparatus figures" explains why they are reported and what they do not show.
+* **Never kill a process by name.** `docs/PROCESS_HYGIENE.md` is a permanent rule. Another
+  project on this machine runs `tools/run_stage0_v1.py` with live seeds; `*stage0*` would
+  match it. Print the command line and path first.
+* **`python` ≠ `py -3`.** `py -3` resolves to `D:\python\python.exe`, which has no pytest and
+  no scipy.
+* **`local_align` is the bottleneck for every sequence-scale analysis.** It has a memoisation
+  wrapper (`datasplits._cached_local_align`) added in Stage 0.5, but the underlying routine is
+  still pure Python.
+* **Runtimes are load-dependent.** Gate `S` has been observed at 513 s and 2317 s with
+  identical results, because three other projects train on this machine. A long runtime is not
+  a hang.
+* **The Stage 0 apparatus figures are not evidence.** `Delta+ ~ +0.356`, `Delta- ~ +0.032` are
+  EXPLORATORY and barred from every protocol choice. Stage 1 must use seeds that did not
+  produce them.
+
