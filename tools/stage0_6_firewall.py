@@ -51,9 +51,12 @@ def main() -> int:
     import parasail
 
     from psbinder.homology_firewall import (
-        FIREWALL_NAME, FIREWALL_THRESHOLD, assign_folds_by_component, build_graph,
-        regression_controls, verify_firewall,
+        ALIGNMENT_PARAMETERS, FIREWALL_NAME, FIREWALL_THRESHOLD,
+        assign_folds_by_component, build_graph, regression_controls, verify_firewall,
     )
+
+    alignment_parameters = dict(ALIGNMENT_PARAMETERS)
+    alignment_parameters["version"] = parasail.__version__
 
     threshold = args.threshold if args.threshold is not None else FIREWALL_THRESHOLD
     OUT.mkdir(parents=True, exist_ok=True)
@@ -156,6 +159,7 @@ def main() -> int:
             "exact": True,
             "identity_source": "parasail result.matches, not an estimate",
             "scoring": {"match": 1, "mismatch": -1, "gap": 1},
+            "parameters_as_executed": alignment_parameters,
         },
         "mmseqs2_blocker": (
             "MMseqs2 was the first choice and is unavailable on this Windows environment: it has "

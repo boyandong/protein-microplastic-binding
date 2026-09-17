@@ -1,0 +1,80 @@
+{
+ "config_sha256": "24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6",
+ "commit": "4322cc5ced5c539a842cfdee6951da8962367e2f",
+ "tree_dirty": true,
+ "firewall": {
+  "library": "parasail",
+  "version": "1.3.4",
+  "method": "sw_stats_striped_16",
+  "exact": true,
+  "identity_source": "parasail result.matches, not an estimate",
+  "scoring": {
+   "match": 1,
+   "mismatch": -1,
+   "gap": 1
+  },
+  "parameters_as_executed": {
+   "library": "parasail",
+   "variant": "sw_stats_striped_16",
+   "algorithm": "Smith-Waterman, local alignment",
+   "substitution_matrix": "n/a — built at call time, see matrix_construction",
+   "matrix_construction": "matrix_create('ARNDCQEGHILKMFPSTWYV', match=1, mismatch=-1)",
+   "match": 1,
+   "mismatch": -1,
+   "gap_open": 1,
+   "gap_extend": 1,
+   "gap_model": "linear (gap_open == gap_extend)",
+   "identity_source": "result.matches, an exact count for this scoring scheme",
+   "length_source": "result.length, alignment columns",
+   "version": "1.3.4"
+  }
+ },
+ "checks": [
+  {
+   "check": "config_sha256_matches_frozen_value",
+   "passed": true,
+   "detail": "24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6 (expected 24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6)"
+  },
+  {
+   "check": "split_implementation",
+   "passed": true,
+   "detail": "psbinder.homology_firewall stage0.6"
+  },
+  {
+   "check": "run_parameters_declared_and_hashed",
+   "passed": true,
+   "detail": "stage1_run_parameters.json sha256 e5fcd60c75c401387c77a42185f840bfcc214268dc496fcb454f36a48776dc4f"
+  },
+  {
+   "check": "max_cross_fold_s_short_below_threshold",
+   "passed": true,
+   "detail": "0.253 < 0.3"
+  },
+  {
+   "check": "firewall_has_no_violation",
+   "passed": true,
+   "detail": "0 violations"
+  },
+  {
+   "check": "firewall_controls_all_passed",
+   "passed": true,
+   "detail": "5/5 passed"
+  },
+  {
+   "check": "no_component_spans_a_fold",
+   "passed": true,
+   "detail": "0 spanning"
+  },
+  {
+   "check": "alignment_provenance_recorded",
+   "passed": true,
+   "detail": "{\"library\": \"parasail\", \"variant\": \"sw_stats_striped_16\", \"algorithm\": \"Smith-Waterman, local alignment\", \"substitution_"
+  },
+  {
+   "check": "legacy_sequence_clusters_not_used",
+   "passed": true,
+   "detail": "Stage 1 re-derives folds from the recorded exact alignments and psbinder.homology_firewall only; datasplits.sequence_clusters is not imported by this tool"
+  }
+ ],
+ "apparatus_ok": true
+}

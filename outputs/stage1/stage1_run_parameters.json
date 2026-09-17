@@ -1,0 +1,31 @@
+{
+ "stage": "MORINGA-STAGE1-PS-SURFACE-RESPONSE",
+ "purpose": "declares the parameters required to execute the frozen protocol that the frozen config file does not state, before any evaluation is performed",
+ "frozen_config_sha256": "24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6",
+ "commit": "4322cc5ced5c539a842cfdee6951da8962367e2f",
+ "declared_before_evaluation": true,
+ "omissions_in_frozen_config": [
+  "evaluation.n_permutations is not stated: the config specifies a label-permutation null and a 95th-percentile comparison but no draw count",
+  "split.seeds is prose ('generated deterministically from the frozen seed list below') with no list given"
+ ],
+ "declared_parameters": {
+  "n_permutations": 200,
+  "permutation_seed": 20240917,
+  "partition_seeds": [
+   20240917,
+   20240918,
+   20240919
+  ],
+  "n_permutations_rationale": "200 draws give a smallest measurable empirical p-value of 1/200 and estimate the 95th percentile to about ±0.02 in rho. Chosen for null resolution before any measurement existed, so it cannot be a result-dependent choice.",
+  "partition_seeds_rationale": "taken verbatim from the Stage 0 gate configuration (tools/stage0_verify.py CONFIG['split_seeds']), which fixes them and checks that three seeds produce populated, non-degenerate splits. The firewall partition they index is new: no measurement has been seen on it.",
+  "contrasts": [
+   "delta_plus_amine",
+   "delta_minus_carboxyl"
+  ],
+  "contrasts_note": "evaluated separately, never pooled: the same 271 proteins carry both targets, so concatenated rows would give one protein two different labels",
+  "alpha": 1.0,
+  "alpha_source": "frozen config, head.alpha",
+  "folds": 5,
+  "label_orientation": "registered_delta = mean(modified) - mean(neutral)"
+ }
+}

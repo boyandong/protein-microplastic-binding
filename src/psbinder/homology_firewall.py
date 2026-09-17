@@ -59,10 +59,36 @@ FIREWALL_THRESHOLD = 0.30
 #: The name used in every report. See the module docstring on why this wording matters.
 FIREWALL_NAME = "30% short-normalised sequence-identity firewall"
 
-#: Substitution matrix for the alignment. Match +1, mismatch -1, gap -1 keeps the score
+#: Substitution matrix for the alignment. Match +1, mismatch -1 keeps the score
 #: interpretable, though `matches` and `length` are read directly rather than derived.
 _ALPHABET = "ARNDCQEGHILKMFPSTWYV"
 _MATCH, _MISMATCH, _GAP = 1, -1, 1
+
+#: The exact alignment configuration, recorded because the similarity values are only
+#: reproducible if every parameter is stated. `parasail.sw_stats_striped_16` takes
+#: ``(s1, s2, open, extend, matrix)``, so the two gap arguments are separate: this uses a
+#: **linear** gap model with open == extend == 1, equivalent to the single-gap form
+#: ``sw_striped_16`` and chosen only because the stats API reports ``matches`` and
+#: ``length`` directly.
+#:
+#: Note what is *not* asserted here: `S_short` depends on this scoring scheme through the
+#: alignment it produces. A different matrix would align differently and the firewall would
+#: need re-deriving. This is why the parameters are pinned in a named constant rather than
+#: inline at the call site.
+ALIGNMENT_PARAMETERS = {
+    "library": "parasail",
+    "variant": "sw_stats_striped_16",
+    "algorithm": "Smith-Waterman, local alignment",
+    "substitution_matrix": "n/a — built at call time, see matrix_construction",
+    "matrix_construction": f"matrix_create({_ALPHABET!r}, match={_MATCH}, mismatch={_MISMATCH})",
+    "match": _MATCH,
+    "mismatch": _MISMATCH,
+    "gap_open": _GAP,
+    "gap_extend": _GAP,
+    "gap_model": "linear (gap_open == gap_extend)",
+    "identity_source": "result.matches, an exact count for this scoring scheme",
+    "length_source": "result.length, alignment columns",
+}
 
 
 @dataclass
