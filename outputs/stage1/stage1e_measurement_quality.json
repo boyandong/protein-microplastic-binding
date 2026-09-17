@@ -52,12 +52,114 @@
    "mean_delta": 1.2974,
    "mean_abs_delta": 6.3562,
    "sd_delta": 6.8825
+  },
+  "all_proteins": {
+   "n": 200,
+   "mean_delta": 0.2333,
+   "mean_abs_delta": 3.2779,
+   "sd_delta": 4.428
   }
  },
  "all_six_above_low_mode": {
   "n": 124,
   "equals_the_balanced_group": false,
-  "note": "this is the C0 sensitivity subset"
+  "is_subset_of_the_balanced_group": true,
+  "n_in_balanced_but_not_clean": 15,
+  "balanced_but_not_clean_patterns": {
+   "N3/3_A3/3": 14,
+   "N2/3_A2/3": 1
+  },
+  "note": "this is the C0 sensitivity subset. all-six-above implies d == 0 but NOT the converse, so C0 is a subset of the balanced group and is described as such, never as identical to it."
+ },
+ "group_composition": {
+  "N0/3_A0/3": {
+   "all_six_above_low_mode": true,
+   "d_is_zero": true,
+   "n": 124,
+   "mean_delta": -0.2562,
+   "mean_abs_delta": 2.1097,
+   "sd_delta": 2.788
+  },
+  "N0/3_A1/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 4,
+   "mean_delta": -5.9116,
+   "mean_abs_delta": 5.9116,
+   "sd_delta": 3.8066
+  },
+  "N0/3_A2/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 5,
+   "mean_delta": -8.7271,
+   "mean_abs_delta": 8.7271,
+   "sd_delta": 1.3747
+  },
+  "N0/3_A3/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 11,
+   "mean_delta": -7.7697,
+   "mean_abs_delta": 7.7697,
+   "sd_delta": 1.4788
+  },
+  "N1/3_A0/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 7,
+   "mean_delta": 3.4147,
+   "mean_abs_delta": 3.4147,
+   "sd_delta": 1.9321
+  },
+  "N2/3_A0/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 4,
+   "mean_delta": 6.7009,
+   "mean_abs_delta": 6.7009,
+   "sd_delta": 0.6802
+  },
+  "N2/3_A2/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": true,
+   "n": 1,
+   "mean_delta": null,
+   "mean_abs_delta": null,
+   "sd_delta": null
+  },
+  "N2/3_A3/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 1,
+   "mean_delta": null,
+   "mean_abs_delta": null,
+   "sd_delta": null
+  },
+  "N3/3_A0/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 27,
+   "mean_delta": 6.7312,
+   "mean_abs_delta": 6.7312,
+   "sd_delta": 2.6008
+  },
+  "N3/3_A2/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": false,
+   "n": 2,
+   "mean_delta": 0.4917,
+   "mean_abs_delta": 0.4917,
+   "sd_delta": 0.3151
+  },
+  "N3/3_A3/3": {
+   "all_six_above_low_mode": false,
+   "d_is_zero": true,
+   "n": 14,
+   "mean_delta": -0.0545,
+   "mean_abs_delta": 0.4418,
+   "sd_delta": 0.5275
+  }
  },
  "low_mode_patterns": {
   "N0/3_A0/3": 124,

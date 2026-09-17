@@ -162,8 +162,36 @@ def audit_measurement_quality(proteins: list[str],
     m_a = np.asarray([v["m_amine"] for v in complete.values()], dtype=float)
     d = np.asarray([v["d"] for v in complete.values()], dtype=float)
     delta = np.asarray([v["delta"] for v in complete.values()], dtype=float)
+    order = list(complete)
     balanced = d == 0
     imbalanced = ~balanced
+
+    clean_ids = {p for p, v in complete.items() if v["all_six_above_low_mode"]}
+    balanced_ids = {p for p, v in complete.items() if v["d"] == 0.0}
+
+    def target_stats(mask: np.ndarray) -> dict:
+        sel = delta[mask]
+        if sel.size < 2:
+            return {"n": int(sel.size), "mean_delta": None,
+                    "mean_abs_delta": None, "sd_delta": None}
+        return {
+            "n": int(sel.size),
+            "mean_delta": round(float(sel.mean()), 4),
+            "mean_abs_delta": round(float(np.abs(sel).mean()), 4),
+            "sd_delta": round(float(sel.std(ddof=1)), 4),
+        }
+
+    # The composition is what decides how C0 may be described. all-six-above implies d == 0,
+    # but not the converse: a protein whose three neutral and three amine cells are *all*
+    # low-mode also has d == 0. So C0 is a subset of the balanced group, and is strictly
+    # smaller whenever some protein is fully low-mode on both sides.
+    group_composition = {}
+    for pattern, n in sorted(Counter(v["pattern"] for v in complete.values()).items()):
+        mask = np.asarray([complete[p]["pattern"] == pattern for p in order], dtype=bool)
+        group_composition[pattern] = {"all_six_above_low_mode": pattern == "N0/3_A0/3",
+                                      "d_is_zero": pattern in ("N0/3_A0/3", "N2/3_A2/3",
+                                                               "N3/3_A3/3"),
+                                      **target_stats(mask)}
 
     return {
         "classifier": "low_mode: value at or below pscorona.VALLEY_LOW",
@@ -213,14 +241,25 @@ def audit_measurement_quality(proteins: list[str],
                 "mean_abs_delta": round(float(np.abs(delta[imbalanced]).mean()), 4),
                 "sd_delta": round(float(delta[imbalanced].std(ddof=1)), 4),
             },
+            "all_proteins": {
+                "n": int(delta.size),
+                "mean_delta": round(float(delta.mean()), 4),
+                "mean_abs_delta": round(float(np.abs(delta).mean()), 4),
+                "sd_delta": round(float(delta.std(ddof=1)), 4),
+            },
         },
         "all_six_above_low_mode": {
-            "n": int(sum(1 for v in complete.values() if v["all_six_above_low_mode"])),
-            "equals_the_balanced_group": bool(
-                sum(1 for v in complete.values() if v["all_six_above_low_mode"])
-                == int(balanced.sum())),
-            "note": "this is the C0 sensitivity subset",
+            "n": len(clean_ids),
+            "equals_the_balanced_group": clean_ids == balanced_ids,
+            "is_subset_of_the_balanced_group": clean_ids <= balanced_ids,
+            "n_in_balanced_but_not_clean": len(balanced_ids - clean_ids),
+            "balanced_but_not_clean_patterns": dict(Counter(
+                complete[p]["pattern"] for p in sorted(balanced_ids - clean_ids))),
+            "note": ("this is the C0 sensitivity subset. all-six-above implies d == 0 but NOT "
+                     "the converse, so C0 is a subset of the balanced group and is described as "
+                     "such, never as identical to it."),
         },
+        "group_composition": group_composition,
         "low_mode_patterns": {k: v for k, v in sorted(Counter(
             v["pattern"] for v in complete.values()).items())},
         "per_protein": per_protein,
@@ -338,10 +377,13 @@ def random_subset_control(bovine: list[str], n0: int, matrix_by_protein: dict,
     mean is like for like.
     """
     rng = np.random.default_rng(seed)
-    primary, means, n_components = [], [], []
+    primary, means, n_components, spreads = [], [], [], []
     for _ in range(n_subsets):
         chosen = rng.choice(len(bovine), size=n0, replace=False)
         subset = [bovine[i] for i in sorted(chosen)]
+        # Recorded so the mechanism behind C0's position is measured, not inferred: a random
+        # draw of this size keeps the full set's target spread, C0 does not.
+        spreads.append(float(np.std([targets_map[p] for p in subset], ddof=1)))
         result = evaluate_subset(subset, matrix_by_protein, targets_map, edges, all_pairs,
                                  n_permutations=0, permutation_seed=0,
                                  partition_seeds=partition_seeds)
@@ -375,6 +417,12 @@ def random_subset_control(bovine: list[str], n0: int, matrix_by_protein: dict,
         ),
         "primary_partition_distribution": summary(primary),
         "three_partition_mean_distribution": summary(means),
+        "target_spread_distribution": summary(spreads),
+        "target_spread_values": [float(v) for v in spreads],
+        "target_spread_note": (
+            "sd of the target across each random subset. Recorded to test whether C0's low "
+            "position is a target-dispersion effect: C0's own sd is far below this distribution."
+        ),
         "components": {
             "mean": float(np.mean(n_components)) if n_components else None,
             "min": int(min(n_components)) if n_components else None,
@@ -476,6 +524,40 @@ def classify(c0_result: dict, control: dict, audit: dict) -> dict:
                             <= c0_mean).mean() * 100.0)
     unusually_low = percentile is not None and percentile <= 5.0
 
+    subset = audit["all_six_above_low_mode"]
+    clean_n = subset["n"]
+    balanced_n = clean_n + subset["n_in_balanced_but_not_clean"]
+    by_balance = audit["target_by_balance"]
+    clean_sd = audit["group_composition"].get("N0/3_A0/3", {}).get("sd_delta")
+    spreading = (
+        f"Target spread (sd of delta): clean {clean_sd}, "
+        f"balanced {by_balance['balanced_d_eq_0']['sd_delta']}, "
+        f"imbalanced {by_balance['imbalanced_d_ne_0']['sd_delta']}, "
+        f"all {by_balance['all_proteins']['n']} {by_balance['all_proteins']['sd_delta']}."
+    )
+    spread_values = control.get("target_spread_values") or []
+    clean_sd_percentile = None
+    if spread_values and clean_sd is not None:
+        clean_sd_percentile = float(
+            (np.asarray(spread_values, dtype=float) <= clean_sd).mean() * 100.0)
+        spreading += (
+            f" The {len(spread_values)} same-size random subsets have a target sd of "
+            f"{control['target_spread_distribution']['mean']:.4f} on average "
+            f"({control['target_spread_distribution']['percentile_5']:.4f} at the 5th "
+            f"percentile), so C0 sits at the {clean_sd_percentile:.1f}th percentile on target "
+            f"spread as well."
+        )
+    composition = (
+        f"C0 holds {clean_n} proteins and the balanced group holds {balanced_n}. "
+        f"all-six-above implies d == 0 but not the converse, so C0 is "
+        f"{'a strict subset of' if subset['is_subset_of_the_balanced_group'] and not subset['equals_the_balanced_group'] else 'identical to' if subset['equals_the_balanced_group'] else 'NOT a subset of'} "
+        f"the balanced group; the {subset['n_in_balanced_but_not_clean']} extra balanced "
+        f"proteins are balanced because both states are equally low-mode "
+        f"({subset['balanced_but_not_clean_patterns']}). {spreading}"
+    ) if subset["is_subset_of_the_balanced_group"] else (
+        f"C0 holds {clean_n} proteins and the balanced group holds {balanced_n}. {spreading}"
+    )
+
     detail = {
         "clean_aggregate_primary_partition": rho,
         "clean_aggregate_three_partition_mean": c0_mean,
@@ -490,8 +572,18 @@ def classify(c0_result: dict, control: dict, audit: dict) -> dict:
         "random_subsets_keep_signal": random_keeps,
         "clean_percentile_in_random_distribution": percentile,
         "clean_subset_unusually_low_versus_random": unusually_low,
-        "clean_subset_equals_the_balanced_group": audit["all_six_above_low_mode"][
-            "equals_the_balanced_group"],
+        "clean_subset_equals_the_balanced_group": subset["equals_the_balanced_group"],
+        "clean_subset_is_subset_of_the_balanced_group": subset[
+            "is_subset_of_the_balanced_group"],
+        "clean_n": clean_n,
+        "balanced_n": balanced_n,
+        "clean_target_sd": clean_sd,
+        "balanced_target_sd": by_balance["balanced_d_eq_0"]["sd_delta"],
+        "imbalanced_target_sd": by_balance["imbalanced_d_ne_0"]["sd_delta"],
+        "all_target_sd": by_balance["all_proteins"]["sd_delta"],
+        "clean_target_sd_percentile_in_random_distribution": clean_sd_percentile,
+        "random_subset_target_sd_mean": control["target_spread_distribution"]["mean"],
+        "composition": composition,
     }
 
     if unusually_low:
@@ -503,11 +595,10 @@ def classify(c0_result: dict, control: dict, audit: dict) -> dict:
                 "reading nor B's collapse describes it; and same-size random subsets also "
                 "retain signal, so C's power-loss condition fails as well. Instead the clean "
                 "subset sits in the bottom 5% of same-size random draws. The cause is "
-                "structural: requiring all six relevant cells above the low mode is equivalent "
-                "to requiring m_amine == m_neutral, so C0 is exactly the balanced group, and "
-                "the target's large values live almost entirely in the imbalanced proteins. C0 "
-                "is therefore not a clean control for the Stage 1D result; it is a different "
-                "population with a much narrower target, which is why it scores lower."
+                "structural: " + composition + " So requiring cells to sit above the low mode "
+                "also selects a narrower target than the full set's, and the imbalanced "
+                "proteins carry nearly the whole range. C0 is therefore not a clean control for "
+                "the Stage 1D result; it is a narrower population, which is why it scores lower."
             ),
             "detail": detail}
     if collapsed and random_keeps:
@@ -587,8 +678,12 @@ def main() -> int:
           f"range [{d['min']:+.3f}, {d['max']:+.3f}]")
     print(f"      positive {d['n_positive']}   negative {d['n_negative']}   zero {d['n_zero']}")
     print(f"  all six cells above the low mode : {audit['all_six_above_low_mode']['n']}")
+    subset = audit["all_six_above_low_mode"]
     print("      equals the balanced group (d == 0) : "
-          f"{audit['all_six_above_low_mode']['equals_the_balanced_group']}")
+          f"{subset['equals_the_balanced_group']}   "
+          f"is a subset of it : {subset['is_subset_of_the_balanced_group']}   "
+          f"balanced but not clean : {subset['n_in_balanced_but_not_clean']} "
+          f"{subset['balanced_but_not_clean_patterns']}")
     tb = audit["target_by_balance"]
     print("  target structure by balance:")
     for label, key in (("d == 0 (balanced)", "balanced_d_eq_0"),
@@ -656,6 +751,12 @@ def main() -> int:
     if primary["mean"] is not None:
         print(f"  primary partition    : mean {primary['mean']:.4f}  "
               f"50th {primary['percentile_50']:.4f}")
+    spread = control["target_spread_distribution"]
+    if spread["mean"] is not None:
+        print(f"  target sd of a random subset : mean {spread['mean']:.4f}  "
+              f"5th {spread['percentile_5']:.4f}  95th {spread['percentile_95']:.4f}")
+        print(f"  C0's own target sd           : "
+              f"{audit['group_composition'].get('N0/3_A0/3', {}).get('sd_delta')}")
     print()
 
     # --- 3b. complement, as a mechanism check ---------------------------
@@ -739,9 +840,9 @@ def main() -> int:
         "random_subset_control": control,
         "complement_subset": {
             "name": "low-mode-imbalanced subset (d != 0)",
-            "purpose": ("mechanism check: C0 is exactly the balanced group, so the complement "
-                        "shows whether C0's shortfall is a measurement-quality effect or a "
-                        "selection effect"),
+            "purpose": ("mechanism check: C0 (all six relevant cells above the low mode) is a "
+                        "subset of the balanced group, so the complement (d != 0) shows whether "
+                        "C0's shortfall is a measurement-quality effect or a selection effect"),
             "selection_rule": "measurement quality only; no label or prediction was read",
             "n": len(complement),
             "result": complement_result,

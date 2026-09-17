@@ -36,9 +36,17 @@ The decisive decomposition, folds held fixed to the full bovine-only partition:
 | imbalanced (d ≠ 0) | 61 | 6.883 | **+0.4656** | 0.2128 |
 | all bovine | 200 | 4.428 | **+0.5116** | 0.1253 |
 
-Performance scales with the target's spread. C0 is **exactly** the balanced group, so
-"removing low-mode observations" silently selects on target dispersion rather than on
-measurement quality — that is why no mandate category (A/B/C) fits and the verdict is **D**.
+Performance tracks the target's spread, and the selection is not innocent: C0 is a **strict
+subset** of the balanced group (124 of 139 — all-six-above implies `d = 0` but not the
+converse), and both have a far narrower target than the whole set (sd 2.788 and 2.638 against
+4.428). All 200 same-size random subsets have a target sd of 3.96 or more, so C0 sits at the
+0.0th percentile on dispersion as well as on ρ. "Removing the low-mode cells" therefore selects
+on the target's spread rather than on measurement quality — which is why no mandate category
+(A/B/C) fits and the verdict is **D**.
+
+**An earlier version of that report said C0 *is* the balanced group.** It is not, and the
+contradiction is recorded in `docs/STAGE1E_LOW_MODE_SENSITIVITY.md` §6 rather than quietly
+fixed. The tool's narrative is now generated from the computed composition.
 
 Raw results: `docs/STAGE1_RESULTS.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`,
 `docs/STAGE1E_LOW_MODE_SENSITIVITY.md`.

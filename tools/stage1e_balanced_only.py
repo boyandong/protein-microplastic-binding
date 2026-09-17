@@ -1,9 +1,10 @@
 """Decompose the Stage 1D bovine-only result by low-mode balance.
 
-Stage 1E found that the clean subset is exactly the balanced group (m_amine == m_neutral) and
-that it scores at the 0th percentile of same-size random draws, while the imbalanced
-complement scores higher still. That suggests the target's large values sit in the imbalanced
-proteins. This asks the direct question:
+Stage 1E found that the all-cells-above-low-mode subset (C0) is a strict subset of the balanced
+group (m_amine == m_neutral) — 124 of 139, the other 15 being balanced because both states are
+equally low-mode — and that C0 scores at the 0th percentile of same-size random draws, while
+the imbalanced complement scores higher still. That suggests the target's large values sit in
+the imbalanced proteins. This asks the direct question:
 
     what is the frozen amine statistic restricted to the balanced proteins, on the *same*
     folds the full bovine-only set used?
