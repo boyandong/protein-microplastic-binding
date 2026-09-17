@@ -1,0 +1,831 @@
+{
+ "stage": "STAGE-1F-B3-PUBLISHED-LITERATURE-REPRESENTATION",
+ "status": "SPECIFICATION RECOVERED AND VALIDATED — REPRESENTATION NOT BUILDABLE HERE",
+ "external_source": {
+  "citation": "Ouassil N, Pinals RL, Del Bonis-O'Donnell JT, Wang JW, Landry MP. Supervised learning model predicts protein adsorption to carbon nanotubes. Science Advances 8(1):eabm0898, 2022.",
+  "doi": "10.1126/sciadv.abm0898",
+  "pmid": "34995109",
+  "pmcid": "PMC8741178",
+  "code": "https://github.com/NicholasOuassil/swnt-protein-corona-ML",
+  "code_archive": "https://codeload.github.com/NicholasOuassil/swnt-protein-corona-ML/zip/refs/heads/main",
+  "code_zenodo": "10.5281/zenodo.5640140",
+  "data_zenodo": "10.5281/zenodo.5641450",
+  "feature_table": "Table S1, 'Protein property list', 91 rows",
+  "full_text_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8741178/fullTextXML",
+  "supplementary": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8741178/supplementaryFiles",
+  "preprint_note": "the bioRxiv preprint (10.1101/2021.06.19.449132) claims 89 features; the published version, Table S1 and the released data all say 91. The published 91 is used."
+ },
+ "n_features": 91,
+ "feature_names_in_release_column_order": [
+  "frac_aa_A",
+  "frac_aa_C",
+  "frac_aa_D",
+  "frac_aa_E",
+  "frac_aa_F",
+  "frac_aa_G",
+  "frac_aa_H",
+  "frac_aa_I",
+  "frac_aa_K",
+  "frac_aa_L",
+  "frac_aa_M",
+  "frac_aa_N",
+  "frac_aa_P",
+  "frac_aa_Q",
+  "frac_aa_R",
+  "frac_aa_S",
+  "frac_aa_T",
+  "frac_aa_V",
+  "frac_aa_W",
+  "frac_aa_Y",
+  "molecular_weight",
+  "aromaticity",
+  "instability_index",
+  "flexibility_mean",
+  "flexibility_std",
+  "flexibility_var",
+  "flexibility_max",
+  "flexibility_min",
+  "flexibility_median",
+  "isoelectric_point",
+  "secondary_structure_fraction_helix",
+  "secondary_structure_fraction_turn",
+  "secondary_structure_fraction_sheet",
+  "secondary_structure_fraction_disordered",
+  "gravy",
+  "length",
+  "fraction_exposed",
+  "fraction_buried",
+  "fraction_exposed_nonpolar_total",
+  "fraction_exposed_nonpolar_exposed",
+  "fraction_exposed_polar_total",
+  "fraction_exposed_polar_exposed",
+  "rsa_mean",
+  "rsa_median",
+  "rsa_std",
+  "asa_sum",
+  "fraction_total_exposed_A",
+  "fraction_total_exposed_C",
+  "fraction_total_exposed_D",
+  "fraction_total_exposed_E",
+  "fraction_total_exposed_F",
+  "fraction_total_exposed_G",
+  "fraction_total_exposed_H",
+  "fraction_total_exposed_I",
+  "fraction_total_exposed_K",
+  "fraction_total_exposed_L",
+  "fraction_total_exposed_M",
+  "fraction_total_exposed_N",
+  "fraction_total_exposed_P",
+  "fraction_total_exposed_Q",
+  "fraction_total_exposed_R",
+  "fraction_total_exposed_S",
+  "fraction_total_exposed_T",
+  "fraction_total_exposed_V",
+  "fraction_total_exposed_W",
+  "fraction_total_exposed_Y",
+  "fraction_exposed_exposed_A",
+  "fraction_exposed_exposed_C",
+  "fraction_exposed_exposed_D",
+  "fraction_exposed_exposed_E",
+  "fraction_exposed_exposed_F",
+  "fraction_exposed_exposed_G",
+  "fraction_exposed_exposed_H",
+  "fraction_exposed_exposed_I",
+  "fraction_exposed_exposed_K",
+  "fraction_exposed_exposed_L",
+  "fraction_exposed_exposed_M",
+  "fraction_exposed_exposed_N",
+  "fraction_exposed_exposed_P",
+  "fraction_exposed_exposed_Q",
+  "fraction_exposed_exposed_R",
+  "fraction_exposed_exposed_S",
+  "fraction_exposed_exposed_T",
+  "fraction_exposed_exposed_V",
+  "fraction_exposed_exposed_W",
+  "fraction_exposed_exposed_Y",
+  "nsp_secondary_structure_coil",
+  "nsp_secondary_structure_sheet",
+  "nsp_secondary_structure_helix",
+  "nsp_disordered",
+  "asa_sum_normalized"
+ ],
+ "grouping": {
+  "composition": {
+   "count": 20,
+   "names": [
+    "frac_aa_A",
+    "frac_aa_C",
+    "frac_aa_D",
+    "frac_aa_E",
+    "frac_aa_F",
+    "frac_aa_G",
+    "frac_aa_H",
+    "frac_aa_I",
+    "frac_aa_K",
+    "frac_aa_L",
+    "frac_aa_M",
+    "frac_aa_N",
+    "frac_aa_P",
+    "frac_aa_Q",
+    "frac_aa_R",
+    "frac_aa_S",
+    "frac_aa_T",
+    "frac_aa_V",
+    "frac_aa_W",
+    "frac_aa_Y"
+   ],
+   "definition": "count(residue) / full sequence length"
+  },
+  "biopython_scalars": {
+   "count": 15,
+   "names": [
+    "molecular_weight",
+    "aromaticity",
+    "instability_index",
+    "flexibility_mean",
+    "flexibility_std",
+    "flexibility_var",
+    "flexibility_max",
+    "flexibility_min",
+    "flexibility_median",
+    "isoelectric_point",
+    "secondary_structure_fraction_helix",
+    "secondary_structure_fraction_turn",
+    "secondary_structure_fraction_sheet",
+    "secondary_structure_fraction_disordered",
+    "gravy"
+   ],
+   "definition": "Bio.SeqUtils.ProtParam.ProteinAnalysis"
+  },
+  "metadata": {
+   "count": 1,
+   "names": [
+    "length"
+   ],
+   "definition": "sequence length, divided by the release cohort maximum"
+  },
+  "netsurfp_2_0": {
+   "count": 55,
+   "names": [
+    "fraction_exposed",
+    "fraction_buried",
+    "fraction_exposed_nonpolar_total",
+    "fraction_exposed_nonpolar_exposed",
+    "fraction_exposed_polar_total",
+    "fraction_exposed_polar_exposed",
+    "rsa_mean",
+    "rsa_median",
+    "rsa_std",
+    "asa_sum",
+    "fraction_total_exposed_A",
+    "fraction_total_exposed_C",
+    "fraction_total_exposed_D",
+    "fraction_total_exposed_E",
+    "fraction_total_exposed_F",
+    "fraction_total_exposed_G",
+    "fraction_total_exposed_H",
+    "fraction_total_exposed_I",
+    "fraction_total_exposed_K",
+    "fraction_total_exposed_L",
+    "fraction_total_exposed_M",
+    "fraction_total_exposed_N",
+    "fraction_total_exposed_P",
+    "fraction_total_exposed_Q",
+    "fraction_total_exposed_R",
+    "fraction_total_exposed_S",
+    "fraction_total_exposed_T",
+    "fraction_total_exposed_V",
+    "fraction_total_exposed_W",
+    "fraction_total_exposed_Y",
+    "fraction_exposed_exposed_A",
+    "fraction_exposed_exposed_C",
+    "fraction_exposed_exposed_D",
+    "fraction_exposed_exposed_E",
+    "fraction_exposed_exposed_F",
+    "fraction_exposed_exposed_G",
+    "fraction_exposed_exposed_H",
+    "fraction_exposed_exposed_I",
+    "fraction_exposed_exposed_K",
+    "fraction_exposed_exposed_L",
+    "fraction_exposed_exposed_M",
+    "fraction_exposed_exposed_N",
+    "fraction_exposed_exposed_P",
+    "fraction_exposed_exposed_Q",
+    "fraction_exposed_exposed_R",
+    "fraction_exposed_exposed_S",
+    "fraction_exposed_exposed_T",
+    "fraction_exposed_exposed_V",
+    "fraction_exposed_exposed_W",
+    "fraction_exposed_exposed_Y",
+    "nsp_secondary_structure_coil",
+    "nsp_secondary_structure_sheet",
+    "nsp_secondary_structure_helix",
+    "nsp_disordered",
+    "asa_sum_normalized"
+   ],
+   "definition": "NetSurfP-2.0 predictions; exposure is RSA > 0.25; see netsurfp_definitions"
+  }
+ },
+ "paper_secondary_structure_sets": {
+  "secondary_structure_fraction_helix": "VIYFWL",
+  "secondary_structure_fraction_turn": "NPGS",
+  "secondary_structure_fraction_sheet": "EMAL"
+ },
+ "paper_secondary_structure_sets_are_not_current_biopython": true,
+ "release_cohort_divisors": {
+  "length": 4563.0,
+  "molecular_weight": 515598.2103
+ },
+ "netsurfp_definitions": {
+  "exposure_call": "a residue is exposed iff NetSurfP-2.0 RSA > 0.25",
+  "nonpolar_set": "A,F,G,I,L,M,P,V,W",
+  "fraction_exposed": "exposed residues / total residues",
+  "fraction_buried": "1 - fraction_exposed",
+  "fraction_exposed_nonpolar_total": "nonpolar exposed / total residues",
+  "fraction_exposed_nonpolar_exposed": "nonpolar exposed / exposed residues",
+  "fraction_exposed_polar_total": "(total - nonpolar exposed) / total residues",
+  "fraction_exposed_polar_exposed": "(exposed - nonpolar exposed) / exposed residues",
+  "rsa_mean_median_std": "statistics of the per-residue RSA, rounded to 3 dp",
+  "asa_sum": "sum of per-residue ASA, rounded to 3 dp",
+  "fraction_total_exposed_X": "exposed residues of type X / total residues",
+  "fraction_exposed_exposed_X": "exposed residues of type X / exposed residues",
+  "nsp_secondary_structure_coil_sheet_helix": "fraction of residues whose NetSurfP q3 state is C / E / H, rounded to 3 dp",
+  "nsp_disordered": "residues with disorder probability >= 0.5 / total residues",
+  "asa_sum_normalized": "asa_sum / mass",
+  "source": "author file uniprot_netsurfp_scraping.py::netsurfp_2_data_processing",
+  "netsurfp_file_columns": [
+   "entry",
+   "fraction_exposed",
+   "fraction_buried",
+   "fraction_exposed_nonpolar_total",
+   "fraction_exposed_nonpolar_exposed",
+   "fraction_exposed_polar_total",
+   "fraction_exposed_polar_exposed",
+   "rsa_mean",
+   "rsa_median",
+   "rsa_std",
+   "asa_sum",
+   "fraction_total_exposed_A",
+   "fraction_total_exposed_C",
+   "fraction_total_exposed_D",
+   "fraction_total_exposed_E",
+   "fraction_total_exposed_F",
+   "fraction_total_exposed_G",
+   "fraction_total_exposed_H",
+   "fraction_total_exposed_I",
+   "fraction_total_exposed_K",
+   "fraction_total_exposed_L",
+   "fraction_total_exposed_M",
+   "fraction_total_exposed_N",
+   "fraction_total_exposed_P",
+   "fraction_total_exposed_Q",
+   "fraction_total_exposed_R",
+   "fraction_total_exposed_S",
+   "fraction_total_exposed_T",
+   "fraction_total_exposed_V",
+   "fraction_total_exposed_W",
+   "fraction_total_exposed_Y",
+   "fraction_exposed_exposed_A",
+   "fraction_exposed_exposed_C",
+   "fraction_exposed_exposed_D",
+   "fraction_exposed_exposed_E",
+   "fraction_exposed_exposed_F",
+   "fraction_exposed_exposed_G",
+   "fraction_exposed_exposed_H",
+   "fraction_exposed_exposed_I",
+   "fraction_exposed_exposed_K",
+   "fraction_exposed_exposed_L",
+   "fraction_exposed_exposed_M",
+   "fraction_exposed_exposed_N",
+   "fraction_exposed_exposed_P",
+   "fraction_exposed_exposed_Q",
+   "fraction_exposed_exposed_R",
+   "fraction_exposed_exposed_S",
+   "fraction_exposed_exposed_T",
+   "fraction_exposed_exposed_V",
+   "fraction_exposed_exposed_W",
+   "fraction_exposed_exposed_Y",
+   "nsp_secondary_structure_coil",
+   "nsp_secondary_structure_sheet",
+   "nsp_secondary_structure_helix",
+   "nsp_disordered"
+  ]
+ },
+ "post_anova_subset": {
+  "n_features": 38,
+  "names_published": false,
+  "why_not_used": "the 38 were selected by ANOVA against the authors' own SWCNT labels; a label-selected subset is not a label-independent baseline and must not be this project's primary B3",
+  "note": "the paper states 38; the selected names are not printed in the paper or its supplements"
+ },
+ "blockers": [
+  {
+   "id": "B3-BLOCK-1",
+   "what": "55 of the 91 features require NetSurfP-2.0 predictions per residue",
+   "why_it_blocks": "the release ships NetSurfP values only for its own 174 human plasma/CSF proteins; this project's 271 proteins have zero identifier overlap with them, so the values must be computed",
+   "why_it_cannot_be_done_here": "the standalone NetSurfP-2.0 download is Linux-only and is released only through an academic licence form whose download link is emailed; accepting that licence is not the agent's act",
+   "evidence": "https://services.healthtech.dtu.dk/cgi-bin/sw_request?software=netsurfp&version=2.0&packageversion=2.0&platform=Linux",
+   "forbidden_workaround": "substituting NetSurfP-3.0 or another predictor, or dropping the NetSurfP block, would produce a different representation wearing the same name"
+  },
+  {
+   "id": "B3-BLOCK-2",
+   "what": "2 of the 91 features are divided by the maximum over the release cohort",
+   "why_it_blocks": "length and molecular_weight are released as raw/max over the authors' 174 proteins; the divisor is a property of their cohort, not of the protein",
+   "options": [
+    "keep the release's divisor, so the feature means the same thing as in the paper",
+    "use this project's own maximum, which makes the feature depend on which proteins are in the set",
+    "use the training-fold maximum, which is fold-dependent and keeps the definition leak-free"
+   ],
+   "decision": "PI — the three options are not equivalent and none is implied by the publication"
+  }
+ ],
+ "validation": {
+  "n_released_rows": 174,
+  "n_released_feature_columns": 91,
+  "n_fasta_sequences": 164,
+  "n_rows_matched_by_composition": 172,
+  "n_features_reproduced_exactly": 36,
+  "features_reproduced_exactly": [
+   "aromaticity",
+   "flexibility_max",
+   "flexibility_mean",
+   "flexibility_median",
+   "flexibility_min",
+   "flexibility_std",
+   "flexibility_var",
+   "frac_aa_A",
+   "frac_aa_C",
+   "frac_aa_D",
+   "frac_aa_E",
+   "frac_aa_F",
+   "frac_aa_G",
+   "frac_aa_H",
+   "frac_aa_I",
+   "frac_aa_K",
+   "frac_aa_L",
+   "frac_aa_M",
+   "frac_aa_N",
+   "frac_aa_P",
+   "frac_aa_Q",
+   "frac_aa_R",
+   "frac_aa_S",
+   "frac_aa_T",
+   "frac_aa_V",
+   "frac_aa_W",
+   "frac_aa_Y",
+   "gravy",
+   "instability_index",
+   "isoelectric_point",
+   "length",
+   "molecular_weight",
+   "secondary_structure_fraction_disordered",
+   "secondary_structure_fraction_helix",
+   "secondary_structure_fraction_sheet",
+   "secondary_structure_fraction_turn"
+  ],
+  "n_features_not_recomputable_here": 55,
+  "features_not_recomputable_here": [
+   "asa_sum",
+   "asa_sum_normalized",
+   "fraction_buried",
+   "fraction_exposed",
+   "fraction_exposed_exposed_A",
+   "fraction_exposed_exposed_C",
+   "fraction_exposed_exposed_D",
+   "fraction_exposed_exposed_E",
+   "fraction_exposed_exposed_F",
+   "fraction_exposed_exposed_G",
+   "fraction_exposed_exposed_H",
+   "fraction_exposed_exposed_I",
+   "fraction_exposed_exposed_K",
+   "fraction_exposed_exposed_L",
+   "fraction_exposed_exposed_M",
+   "fraction_exposed_exposed_N",
+   "fraction_exposed_exposed_P",
+   "fraction_exposed_exposed_Q",
+   "fraction_exposed_exposed_R",
+   "fraction_exposed_exposed_S",
+   "fraction_exposed_exposed_T",
+   "fraction_exposed_exposed_V",
+   "fraction_exposed_exposed_W",
+   "fraction_exposed_exposed_Y",
+   "fraction_exposed_nonpolar_exposed",
+   "fraction_exposed_nonpolar_total",
+   "fraction_exposed_polar_exposed",
+   "fraction_exposed_polar_total",
+   "fraction_total_exposed_A",
+   "fraction_total_exposed_C",
+   "fraction_total_exposed_D",
+   "fraction_total_exposed_E",
+   "fraction_total_exposed_F",
+   "fraction_total_exposed_G",
+   "fraction_total_exposed_H",
+   "fraction_total_exposed_I",
+   "fraction_total_exposed_K",
+   "fraction_total_exposed_L",
+   "fraction_total_exposed_M",
+   "fraction_total_exposed_N",
+   "fraction_total_exposed_P",
+   "fraction_total_exposed_Q",
+   "fraction_total_exposed_R",
+   "fraction_total_exposed_S",
+   "fraction_total_exposed_T",
+   "fraction_total_exposed_V",
+   "fraction_total_exposed_W",
+   "fraction_total_exposed_Y",
+   "nsp_disordered",
+   "nsp_secondary_structure_coil",
+   "nsp_secondary_structure_helix",
+   "nsp_secondary_structure_sheet",
+   "rsa_mean",
+   "rsa_median",
+   "rsa_std"
+  ],
+  "comparisons": {
+   "frac_aa_A": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_C": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 2.7755575615628914e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_D": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_E": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_F": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 6.938893903907228e-18,
+    "reproduced_exactly": true
+   },
+   "frac_aa_G": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_H": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 2.7755575615628914e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_I": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 6.938893903907228e-18,
+    "reproduced_exactly": true
+   },
+   "frac_aa_K": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.163336342344337e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_L": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_M": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 6.938893903907228e-18,
+    "reproduced_exactly": true
+   },
+   "frac_aa_N": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 6.938893903907228e-18,
+    "reproduced_exactly": true
+   },
+   "frac_aa_P": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.163336342344337e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_Q": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 2.7755575615628914e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_R": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.163336342344337e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_S": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_T": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.163336342344337e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_V": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.163336342344337e-17,
+    "reproduced_exactly": true
+   },
+   "frac_aa_W": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.204170427930421e-18,
+    "reproduced_exactly": true
+   },
+   "frac_aa_Y": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 6.938893903907228e-18,
+    "reproduced_exactly": true
+   },
+   "molecular_weight": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 1.0436096431476471e-14,
+    "reproduced_exactly": true,
+    "normalisation": "raw / 515598.2103 (the maximum over the release's own cohort)",
+    "normalisation_is_cohort_relative": true
+   },
+   "aromaticity": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true
+   },
+   "instability_index": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 7.105427357601002e-15,
+    "reproduced_exactly": true
+   },
+   "flexibility_mean": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.440892098500626e-16,
+    "reproduced_exactly": true
+   },
+   "flexibility_std": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 3.469446951953614e-18,
+    "reproduced_exactly": true
+   },
+   "flexibility_var": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 2.168404344971009e-19,
+    "reproduced_exactly": true
+   },
+   "flexibility_max": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.440892098500626e-16,
+    "reproduced_exactly": true
+   },
+   "flexibility_min": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 0.0,
+    "reproduced_exactly": true
+   },
+   "flexibility_median": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.440892098500626e-16,
+    "reproduced_exactly": true
+   },
+   "isoelectric_point": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 8.881784197001252e-16,
+    "reproduced_exactly": true
+   },
+   "secondary_structure_fraction_helix": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 1.1102230246251565e-16,
+    "reproduced_exactly": true
+   },
+   "secondary_structure_fraction_turn": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 1.1102230246251565e-16,
+    "reproduced_exactly": true
+   },
+   "secondary_structure_fraction_sheet": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 1.1102230246251565e-16,
+    "reproduced_exactly": true
+   },
+   "secondary_structure_fraction_disordered": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 2.498001805406602e-16,
+    "reproduced_exactly": true
+   },
+   "gravy": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 4.440892098500626e-16,
+    "reproduced_exactly": true
+   },
+   "length": {
+    "recomputable": true,
+    "n_compared": 172,
+    "max_abs_difference": 5.551115123125783e-17,
+    "reproduced_exactly": true,
+    "normalisation": "raw / 4563.0 (the maximum over the release's own cohort)",
+    "normalisation_is_cohort_relative": true
+   },
+   "fraction_exposed": {
+    "recomputable": false
+   },
+   "fraction_buried": {
+    "recomputable": false
+   },
+   "fraction_exposed_nonpolar_total": {
+    "recomputable": false
+   },
+   "fraction_exposed_nonpolar_exposed": {
+    "recomputable": false
+   },
+   "fraction_exposed_polar_total": {
+    "recomputable": false
+   },
+   "fraction_exposed_polar_exposed": {
+    "recomputable": false
+   },
+   "rsa_mean": {
+    "recomputable": false
+   },
+   "rsa_median": {
+    "recomputable": false
+   },
+   "rsa_std": {
+    "recomputable": false
+   },
+   "asa_sum": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_A": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_C": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_D": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_E": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_F": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_G": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_H": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_I": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_K": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_L": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_M": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_N": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_P": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_Q": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_R": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_S": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_T": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_V": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_W": {
+    "recomputable": false
+   },
+   "fraction_total_exposed_Y": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_A": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_C": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_D": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_E": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_F": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_G": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_H": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_I": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_K": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_L": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_M": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_N": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_P": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_Q": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_R": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_S": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_T": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_V": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_W": {
+    "recomputable": false
+   },
+   "fraction_exposed_exposed_Y": {
+    "recomputable": false
+   },
+   "nsp_secondary_structure_coil": {
+    "recomputable": false
+   },
+   "nsp_secondary_structure_sheet": {
+    "recomputable": false
+   },
+   "nsp_secondary_structure_helix": {
+    "recomputable": false
+   },
+   "nsp_disordered": {
+    "recomputable": false
+   },
+   "asa_sum_normalized": {
+    "recomputable": false
+   }
+  }
+ }
+}

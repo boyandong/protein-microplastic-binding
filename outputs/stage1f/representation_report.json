@@ -1,0 +1,201 @@
+{
+ "stage": "MORINGA-STAGE1F-A-BASELINE-RECONSTRUCTION",
+ "purpose": "build and verify the representation ladder for the frozen probe; no predictive performance is computed and no outcome is read",
+ "performance_run": false,
+ "outcome_read": false,
+ "representations": {
+  "B1": {
+   "name": "AAC20",
+   "definition": "count(residue) / full sequence length",
+   "feature_names": [
+    "aac_A",
+    "aac_C",
+    "aac_D",
+    "aac_E",
+    "aac_F",
+    "aac_G",
+    "aac_H",
+    "aac_I",
+    "aac_K",
+    "aac_L",
+    "aac_M",
+    "aac_N",
+    "aac_P",
+    "aac_Q",
+    "aac_R",
+    "aac_S",
+    "aac_T",
+    "aac_V",
+    "aac_W",
+    "aac_Y"
+   ],
+   "n_features": 20,
+   "shape": [
+    271,
+    20
+   ],
+   "fingerprint_sha256_24": "0000961d9d142f982f2412e7",
+   "finite": true,
+   "deterministic_rerun_identical": true
+  },
+  "B2": {
+   "name": "Classic29",
+   "definition": "AAC20 + 9 whole-protein descriptors from BioPython ProteinAnalysis",
+   "feature_names": [
+    "aac_A",
+    "aac_C",
+    "aac_D",
+    "aac_E",
+    "aac_F",
+    "aac_G",
+    "aac_H",
+    "aac_I",
+    "aac_K",
+    "aac_L",
+    "aac_M",
+    "aac_N",
+    "aac_P",
+    "aac_Q",
+    "aac_R",
+    "aac_S",
+    "aac_T",
+    "aac_V",
+    "aac_W",
+    "aac_Y",
+    "sequence_length",
+    "molecular_weight",
+    "aromaticity",
+    "instability_index",
+    "isoelectric_point",
+    "gravy",
+    "helix_fraction",
+    "sheet_fraction",
+    "turn_fraction"
+   ],
+   "n_features": 29,
+   "shape": [
+    271,
+    29
+   ],
+   "fingerprint_sha256_24": "dc8646e0df3d610786fa1ef0",
+   "finite": true,
+   "deterministic_rerun_identical": true
+  },
+  "B4": {
+   "name": "FrozenESM480",
+   "definition": "facebook/esm2_t12_35M_UR50D, mean pooling over residues, last hidden state, as frozen by the Stage 1 protocol",
+   "model": "facebook/esm2_t12_35M_UR50D",
+   "pooling": "mean",
+   "shape": [
+    271,
+    480
+   ],
+   "fingerprint_sha256_24": "7291b0b8f8b44ddb93b53a0a",
+   "stage1_recorded_fingerprint": "7291b0b8f8b44ddb93b53a0a",
+   "matches_stage1_artifact": true,
+   "finite": true
+  },
+  "ordering": {
+   "protein_order": "sorted(group_id)",
+   "n_proteins": 271,
+   "first": "A0A0A0MP92",
+   "last": "Q9TTJ5",
+   "b1_signature": "0000961d9d142f982f2412e7",
+   "b1_signature_under_reversal": "c57a71b279fafb4b66f0ddbb"
+  }
+ },
+ "b3": {
+  "state": "BLOCKED",
+  "reason": "55 of the 91 published features require NetSurfP-2.0 per-residue predictions, obtainable only through a Linux-only academic licence download; the release ships values only for its own 174 human proteins",
+  "features_specification_recovered": 91,
+  "features_reproduced_exactly_against_the_release": 36,
+  "features_not_recomputable_here": 55,
+  "specification": "config\\stage1f_b3_specification.json",
+  "decision_owner": "PI",
+  "no_substitute_built": true
+ },
+ "checks": [
+  {
+   "check": "n_eligible_proteins_is_271",
+   "passed": true,
+   "detail": "271"
+  },
+  {
+   "check": "protein_order_is_sorted_group_id",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B1_shape",
+   "passed": true,
+   "detail": "(271, 20)"
+  },
+  {
+   "check": "B1_finite",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B1_deterministic_rerun",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B2_shape",
+   "passed": true,
+   "detail": "(271, 29)"
+  },
+  {
+   "check": "B2_finite",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "B2_deterministic_rerun",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "ambiguous_residue_handling_recorded",
+   "passed": true,
+   "detail": "3 sequence(s) masked: {'P00745': 1, 'P33072': 1, 'Q29375': 1}"
+  },
+  {
+   "check": "b4_shape",
+   "passed": true,
+   "detail": "(271, 480)"
+  },
+  {
+   "check": "b4_finite",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "b4_matches_stage1_fingerprint",
+   "passed": true,
+   "detail": "7291b0b8f8b44ddb93b53a0a vs 7291b0b8f8b44ddb93b53a0a"
+  },
+  {
+   "check": "all_representations_have_the_same_row_count",
+   "passed": true,
+   "detail": "{'B1': 271, 'B2': 271, 'B4': 271}"
+  },
+  {
+   "check": "row_order_is_not_accidentally_symmetric",
+   "passed": true,
+   "detail": "a reversed protein order changes the matrix"
+  },
+  {
+   "check": "b3_specification_present_and_validated",
+   "passed": true,
+   "detail": "91 features specified"
+  },
+  {
+   "check": "tool_reads_no_outcome",
+   "passed": true,
+   "detail": "[]"
+  }
+ ],
+ "apparatus_ok": true,
+ "elapsed_seconds": 0.3
+}

@@ -1,0 +1,249 @@
+{
+ "stage": "MORINGA-STAGE1F-B-MATURE-BASELINE-COMPARISON",
+ "status": "FROZEN — Stage 1F-A apparatus built and verified. No Stage 1F predictive performance experiment has been run.",
+ "purpose": "ask whether the frozen ESM-2 representation predicts the published processed amine-vs-neutral corona-response ranking better than mature, label-independent protein descriptor baselines, on the same proteins, the same folds, the same targets and the same probe",
+ "forbidden_in_this_stage": [
+  "reading Delta_amine or Delta_carboxyl to choose, weight, drop or transform a feature",
+  "representation-specific models or per-feature hyper-parameter search",
+  "an alpha other than 1.0",
+  "outcome-driven feature selection, including ANOVA and univariate screening",
+  "any new mechanistic, material, environment or analog feature",
+  "a new backbone, a new pooling, or ESM fine-tuning",
+  "a carboxyl rescue",
+  "changing the homology split, the endpoint or the estimand",
+  "reporting a case-level result before the ladder here is accepted"
+ ],
+ "inherits": {
+  "endpoint": "corona_enrichment",
+  "estimand": "surface_response_contrast",
+  "contrast": "delta_plus_amine",
+  "contrast_definition": "Delta = mean(log2 LFQ | 100_+) - mean(log2 LFQ | 100_N)",
+  "contrast_frozen_in": "psbinder.pscorona.registered_contrast_delta",
+  "stage1_protocol": "config/stage1_protocol.json",
+  "stage1_protocol_sha256": "24761df2160ebdd1aa57ba12aa490365ca4c36278a5320c21e8b281aa3bacfc6",
+  "protein_group_policy": "psbinder.pscorona_identity",
+  "matrix_caveat": "the published matrix contains unrecoverable Perseus downshift-normal imputation; every result concerns THIS PROCESSED SIGNAL and is not a claim of precise biological abundance change"
+ },
+ "population": {
+  "n_proteins": 271,
+  "eligibility": "outputs/stage1/identity_report.json, included groups with a resolved sequence",
+  "protein_order": "sorted(group_id)",
+  "protein_order_note": "identical for every representation; verified in outputs/stage1f/representation_report.json",
+  "fold_assignment": "outputs/stage1/ identity_report + homology_firewall components; identical to Stage 1"
+ },
+ "split": {
+  "unit": "connected component of the short-normalised similarity graph",
+  "implementation": "psbinder.homology_firewall",
+  "implementation_version": "stage0.6",
+  "threshold": 0.3,
+  "threshold_name": "30% short-normalised sequence-identity firewall",
+  "n_components": 229,
+  "primary_partition_seed": 20240917,
+  "stability_partition_seeds": [20240918, 20240919],
+  "folds": 5,
+  "hard_invariant": "max cross-fold S_short < 0.30",
+  "reuse": "the existing component definitions are reused verbatim; the legacy datasplits.sequence_clusters path is not used"
+ },
+ "representations": {
+  "B0": {
+   "name": "Null",
+   "role": "not a representation: the training-mean baseline for RMSE and the label-permutation null for rank statistics",
+   "implementation": "tools/stage1_run.py evaluate_contrast / permutation_null, unchanged from Stage 1"
+  },
+  "B1": {
+   "name": "AAC20",
+   "module": "psbinder.representations",
+   "builder": "psbinder.representations.aac20",
+   "n_features": 20,
+   "feature_order": "ACDEFGHIKLMNPQRSTVWY",
+   "definition": "count(a) / sequence_length, the full length including any ambiguous residue",
+   "shape": [271, 20],
+   "fingerprint_sha256_24": "0000961d9d142f982f2412e7",
+   "label_blind": true
+  },
+  "B2": {
+   "name": "Classic29",
+   "module": "psbinder.representations",
+   "builder": "psbinder.representations.classic29",
+   "n_features": 29,
+   "definition": "the 20 AAC20 features plus 9 whole-protein descriptors",
+   "feature_names": [
+    "aac_A", "aac_C", "aac_D", "aac_E", "aac_F", "aac_G", "aac_H", "aac_I", "aac_K",
+    "aac_L", "aac_M", "aac_N", "aac_P", "aac_Q", "aac_R", "aac_S", "aac_T", "aac_V",
+    "aac_W", "aac_Y",
+    "sequence_length", "molecular_weight", "aromaticity", "instability_index",
+    "isoelectric_point", "gravy", "helix_fraction", "sheet_fraction", "turn_fraction"
+   ],
+   "descriptor_source": {
+    "library": "BioPython",
+    "version": "1.88",
+    "module": "Bio.SeqUtils.ProtParam.ProteinAnalysis",
+    "definitions": {
+     "sequence_length": "len(sequence), the unmasked length",
+     "molecular_weight": "ProteinAnalysis.molecular_weight()",
+     "aromaticity": "ProteinAnalysis.aromaticity()",
+     "instability_index": "ProteinAnalysis.instability_index(), Guruprasad et al. 1990",
+     "isoelectric_point": "ProteinAnalysis.isoelectric_point()",
+     "gravy": "ProteinAnalysis.gravy(), Kyte-Doolittle",
+     "helix_fraction": "secondary_structure_fraction()[0]",
+     "sheet_fraction": "secondary_structure_fraction()[2]",
+     "turn_fraction": "secondary_structure_fraction()[1]"
+    },
+    "tuple_order_note": "BioPython returns (helix, turn, sheet); the three are unpacked by name and a test pins the mapping, because before 1.82 the order was documented but not used"
+   },
+   "ambiguous_residue_rule": {
+    "rule": "non-standard residues are removed before the descriptors are computed; sequence_length keeps the real length",
+    "why": "BioPython's mass, DIWV and pKa tables have no entry for X, B, Z or U and raise; treating an unknown residue as absent from the scale sums is the standard convention and neither invents an identity nor drops the protein",
+    "affected": {"P00745": 1, "P33072": 1, "Q29375": 1},
+    "n_affected_of_271": 3,
+    "label_blind": true
+   },
+   "shape": [271, 29],
+   "fingerprint_sha256_24": "dc8646e0df3d610786fa1ef0",
+   "label_blind": true,
+   "forbidden_and_absent": [
+    "charge score", "W/F/Y score", "hydrophobic patch", "cysteine special score",
+    "mechanistic prior", "pH-specific custom charge", "hand-crafted adsorption feature"
+   ]
+  },
+  "B3": {
+   "name": "LiteratureDescriptors",
+   "source": "Ouassil et al., Science Advances 2022, doi 10.1126/sciadv.abm0898",
+   "n_features": 91,
+   "n_features_after_anova": 38,
+   "primary_representation": "the full 91, label-independent",
+   "explicitly_not_used": "the 38-feature ANOVA subset, which was selected against the authors' own SWCNT labels",
+   "specification": "config/stage1f_b3_specification.json",
+   "status": "BLOCKED — NOT BUILDABLE IN THIS ENVIRONMENT",
+   "blockers": [
+    {
+     "id": "B3-BLOCK-1",
+     "what": "55 of the 91 features require NetSurfP-2.0 per-residue predictions",
+     "evidence_for_the_definition": "the published Definitions and the author code were recovered exactly; 36 of the 91 features were reproduced against the authors' own released values at floating-point equality over 172 proteins",
+     "why_it_blocks": "the release carries NetSurfP values only for its own 174 human plasma/CSF proteins; this project's 271 proteins have zero identifier overlap with them, so the 55 must be computed, and the standalone NetSurfP-2.0 package is Linux-only and released only through an academic licence form whose download link is emailed",
+     "not_worked_around": "no substitute predictor, no truncated variant and no re-derived approximation has been built"
+    },
+    {
+     "id": "B3-BLOCK-2",
+     "what": "2 of the 91 features are divided by the maximum over the release's own cohort",
+     "detail": "length = raw_length / 4563 and molecular_weight = raw_molecular_weight / 515598.2103, both recovered by validation and both properties of the authors' 174 proteins",
+     "options": [
+      "keep the release's divisor, so the feature means what it means in the paper",
+      "use this project's own maximum, which makes the feature depend on set membership",
+      "use the training-fold maximum, which is fold-dependent and leak-free"
+     ],
+     "decision": "PI"
+    }
+   ],
+   "decision_required_from_pi": [
+    "request NetSurfP-2.0 under an academic licence and run it on the 271 sequences, then complete B3 exactly as published",
+    "or replace B3 with a different published descriptor set that is fully computable here, which is a change of baseline and needs its own provenance record",
+    "or drop B3 and report the primary comparison as B4 against B2 with B3 absent, which weakens the claim that can be made and must be stated as such"
+   ]
+  },
+  "B4": {
+   "name": "FrozenESM480",
+   "model": "facebook/esm2_t12_35M_UR50D",
+   "pooling": "mean",
+   "dimension": 480,
+   "frozen": true,
+   "reuse": "the Stage 1 embedding pipeline and cache, unchanged",
+   "shape": [271, 480],
+   "fingerprint_sha256_24": "7291b0b8f8b44ddb93b53a0a",
+   "stage1_recorded_fingerprint": "7291b0b8f8b44ddb93b53a0a",
+   "matches_stage1_artifact": true,
+   "forbidden": ["re-choosing a layer", "changing the pooling", "fine-tuning", "a projector", "an MLP"]
+  }
+ },
+ "probe": {
+  "definition": "representation -> StandardScaler(train fold only) -> Ridge(alpha = 1.0) -> prediction",
+  "module": "psbinder.fold_preprocessing",
+  "alpha": 1.0,
+  "alpha_tuning": "none — alpha is fixed, not selected",
+  "scaling": {
+   "fit_on": "the training fold only",
+   "applied_to": "the training fold and the held-out fold, using the training statistics",
+   "zero_variance_rule": "a feature whose training-fold population standard deviation is exactly zero is dropped, identically from the training and the held-out matrix",
+   "zero_variance_rule_is_not_a_choice": "for this head, dropping is provably equivalent to keeping the column as a constant zero; a test asserts the equivalence numerically",
+   "population_sd": "ddof = 0, matching sklearn StandardScaler"
+  },
+  "head": {
+   "model": "ridge regression, closed form, unpenalised intercept",
+   "equals_stage1_head": "yes, when the scaler is the identity; a test pins this"
+  }
+ },
+ "evaluation": {
+  "primary_metric": "within-fold Spearman rho between held-out predictions and targets",
+  "primary_summary": "test-size-weighted mean of the per-fold rho values",
+  "primary_summary_formula": "sum_k n_k * rho_k / sum_k n_k",
+  "must_also_report": ["every per-fold rho_k", "the per-fold spread", "RMSE against the training-mean baseline"],
+  "forbidden_as_primary": [
+   "concatenated out-of-fold Spearman",
+   "fold-standardised pooled Spearman",
+   "any change of primary metric after seeing a result"
+  ],
+  "mean_baseline_uses": "RMSE only; a constant predictor's Spearman stays undefined",
+  "null_control": "label permutation with the identical fold structure, as in Stage 1"
+ },
+ "primary_comparison": {
+  "arms": ["B4 ESM480", "B3 LiteratureDescriptors"],
+  "quantity": "D = weighted_rho_ESM - weighted_rho_literature",
+  "design": "paired",
+  "paired_because": "both arms are evaluated on the same proteins, the same folds and the same held-out targets; only the feature matrix differs",
+  "bootstrap": {
+   "module": "psbinder.component_bootstrap",
+   "unit": "homology component, resampled within each held-out fold",
+   "unit_rationale": "proteins in one component are held out together by construction, so their errors are not independent; resampling proteins would narrow the interval for a reason unrelated to the data",
+   "n_draws": 5000,
+   "algorithm": [
+    "for each held-out fold, resample that fold's components with replacement, keeping the fold's component count fixed",
+    "take the resampled components' member proteins with their held-out targets and both arms' predictions, preserving the pairing exactly",
+    "recompute each fold's rank correlation for both arms on the same resampled rows",
+    "aggregate with the pre-declared test-size weighting using the resampled sizes",
+    "record D and each arm's aggregate"
+   ],
+   "output": "percentile 95% interval for D, plus one for each arm",
+   "not_a_hypothesis_test": "no p-value is produced and the interval is not presented as a coverage guarantee",
+   "skipped_draws": "a draw that loses every fold to an undefined rank correlation is counted and reported, never silently dropped"
+  },
+  "secondary_arms": {
+   "note": "B1 and B2 are reported alongside, through the identical probe, and are what the interpretation ladder is read against",
+   "ladder": [
+    "AAC20 comparable to ESM -> global amino-acid composition may explain most of the usable signal",
+    "AAC20 weaker, Classic29 comparable to ESM -> simple whole-protein physicochemical properties may be sufficient",
+    "Classic29 weaker, literature descriptors comparable to ESM -> classical surface/structure-aware descriptors may be sufficient",
+    "literature descriptors clearly weaker under the paired bootstrap -> the pretrained representation contributes information beyond established classical descriptors"
+   ],
+   "no_fifth_explanation": "if the outcome does not fit the ladder, no additional explanation is invented and no new model is added"
+  }
+ },
+ "decision_rules": {
+  "A_esm_specific_information_supported": {
+   "condition": "on the primary partition the 95% interval for D lies entirely above zero, and D > 0 on both stability partitions",
+   "statement": "ESM representation contains transferable information beyond the mature literature descriptor baseline"
+  },
+  "B_no_evidence_of_advantage": {
+   "condition": "the interval for D contains zero and the two arms perform similarly",
+   "statement": "Current data do not support an ESM-specific advantage beyond mature protein descriptors.",
+   "forbidden_wording": "the ESM representation failed"
+  },
+  "C_literature_baseline_better": {
+   "condition": "the interval for D lies entirely below zero",
+   "statement": "the mature literature descriptor baseline is better on this branch",
+   "action": "the ESM representation is downgraded on this branch; it is not rescued"
+  }
+ },
+ "not_run_in_stage_1f_a": [
+  "any predictive performance evaluation",
+  "any use of Delta_amine or Delta_carboxyl",
+  "any feature selection, scaling choice or hyper-parameter choice informed by a result",
+  "the component bootstrap itself (implemented and toy-tested, not executed on real predictions)"
+ ],
+ "evidence": {
+  "representation_report": "outputs/stage1f/representation_report.json",
+  "b3_specification": "config/stage1f_b3_specification.json",
+  "b3_validation": "outputs/stage1f/b3_validation.json",
+  "stage1_protocol": "config/stage1_protocol.json",
+  "stage1_results": "outputs/stage1/stage1_results.json"
+ }
+}

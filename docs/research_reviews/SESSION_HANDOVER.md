@@ -1,19 +1,58 @@
-# Session handover — Stage 0 apparatus → Stage 1 trunk → 1D species → 1E low mode
+# Session handover — apparatus → Stage 1 trunk → 1D species → 1E low mode → 1F-A baselines
 
 ```
-session retired   MORINGA-STAGE1E-20260917-WITHIN-BOVINE-LOW-MODE
-next session      MORINGA-<PHASE>-<date>-<PURPOSE>
+session retired   MORINGA-STAGE1F-A-20260917-BASELINE-RECONSTRUCTION
+next session      MORINGA-STAGE1F-B-<date>-PROBE-COMPARISON  (blocked on the B3 decision)
 written           2026-09-17
 ```
 
-Read `docs/STAGE1E_LOW_MODE_SENSITIVITY.md` first, then `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`
-and `docs/STAGE1_RESULTS.md`. The apparatus documents
+Read `docs/STAGE1F_A_BASELINES.md` first — it is the current state of the project. Then
+`docs/STAGE1E_LOW_MODE_SENSITIVITY.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md` and
+`docs/STAGE1_RESULTS.md` for how the trunk got here. The apparatus documents
 (`docs/STAGE0_6_HOMOLOGY_FIREWALL.md`, `docs/STAGE0_5_PROTOCOL_FREEZE.md`,
 `docs/STAGE0_VERIFICATION.md`) are still the reference for how the instrument was built and
-frozen. This file records only what a successor must know that those documents do not: what
-changed, what is contaminated, what must be re-verified, and what to do first.
+frozen. This file records only what a successor must know that those documents do not.
 
 ## 0. The one thing that matters
+
+**Stage 1F-A built the baseline apparatus and it verifies. Stage 1F-B cannot start until
+one decision is made: what B3 is.**
+
+```
+B1 AAC20      (271, 20)   fingerprint 0000961d9d142f982f2412e7   VERIFIED
+B2 Classic29  (271, 29)   fingerprint dc8646e0df3d610786fa1ef0   VERIFIED
+B3 Literature 91 features  SPECIFICATION RECOVERED, 36/91 VALIDATED EXACTLY,
+                           REPRESENTATION NOT BUILDABLE HERE  -> BLOCKED
+B4 ESM480     (271, 480)  fingerprint 7291b0b8f8b44ddb93b53a0a   MATCHES STAGE 1
+```
+
+**B3 is blocked because 55 of its 91 published features are NetSurfP-2.0 derived.** The
+authors released NetSurfP values only for their own 174 human plasma/CSF proteins, and this
+project's 271 proteins have zero identifier overlap with them. The standalone NetSurfP-2.0
+package is Linux-only and is released only through an academic licence form whose download
+link is emailed — obtaining it means a human accepting a licence agreement. No substitute
+predictor and no truncated 36-feature variant was built, on purpose.
+
+**The decision is one of:**
+
+1. get NetSurfP-2.0 under an academic licence and complete B3 exactly as published;
+2. replace B3 with a different, fully computable published descriptor set (needs its own
+   provenance record);
+3. drop B3 and compare B4 against B2, accepting a weaker claim than the ladder was designed
+   for.
+
+Plus a second, smaller decision: B3's `length` and `molecular_weight` are divided by the
+**maximum over the authors' own cohort** (`/4563` and `/515598.2103`). Keep their constant,
+use this project's maximum, or use the training-fold maximum — the three are not equivalent.
+
+**A finding that matters even if B3 is abandoned.** The paper's secondary-structure columns
+do not reproduce under current BioPython. They reproduce exactly as plain residue fractions
+over the sets the paper's own table prints — helix `VIYFWL`, turn `NPGS`, sheet `EMAL`,
+`disordered = 1 − sum`. BioPython 1.88 uses different sets (`EMALK` / `NPGSD` / `VIYWLT`).
+Anyone re-deriving that block from a modern BioPython call gets a silently different
+feature.
+
+## 0b. How the trunk got here (Stage 1 → 1D → 1E)
 
 **Stage 1E re-scoped the amine result.** The Stage 1D headline (+0.5116 bovine-only) is
 substantially carried by proteins whose low-mode pattern is imbalanced between the two surface
@@ -153,6 +192,25 @@ Stage 1 (commit `a0e9edb`), then Stage 1D (commit `3d4b7c1`), then Stage 1E (the
 * `docs/STAGE1_RESULTS.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`,
   `docs/STAGE1E_LOW_MODE_SENSITIVITY.md` — the three reports.
 
+Stage 1F-A (the current head), 560 tests passing:
+
+* `src/psbinder/representations.py` (new) — B1 AAC20 and B2 Classic29, sequence-in and
+  numbers-out, with the ambiguous-residue rule and the frozen feature order.
+* `src/psbinder/fold_preprocessing.py` (new) — the frozen probe: train-fold-only scaling and
+  the closed-form ridge head, plus the zero-variance drop rule and its equivalence proof.
+* `src/psbinder/component_bootstrap.py` (new) — the paired homology-component bootstrap and
+  the pre-frozen reading of `D`.
+* `tools/stage1f_baselines.py` (new) — builds and verifies the ladder; calls no contrast loader.
+* `tools/stage1f_b3_spec.py` (new) — recovers the published 91-feature specification from the
+  authors' release and validates every feature it can recompute.
+* `config/stage1f_protocol.json`, `config/stage1f_b3_specification.json` (new) — frozen.
+* `tests/test_representations.py` (29), `tests/test_fold_preprocessing.py` (19),
+  `tests/test_component_bootstrap.py` (26), `tests/test_stage1f_apparatus.py` (19).
+* `docs/STAGE1F_A_BASELINES.md` — the report.
+* `pyproject.toml` was **not** changed, but **BioPython 1.88 was installed into the suite
+  interpreter** for B2. Recorded in the Stage 1F config; a test fails if the installed
+  version drifts from the record.
+
 Also added and committed:
 
 * `tools/stage0_verify.py` — the gate harness. Runs are ~25 min (`S` dominates).
@@ -236,7 +294,7 @@ as a hang, and do not tune a timeout to a single observation.
 
 ## 4. Repository state
 
-Eight commits carry this work; the tree is clean at the Stage 1E commit.
+Nine commits carry this work; the tree is clean at the Stage 1F-A commit.
 
 | commit | content |
 |---|---|
@@ -248,6 +306,8 @@ Eight commits carry this work; the tree is clean at the Stage 1E commit.
 | `02fccf5` | Stage 1 executed — amine signal, carboxyl null |
 | `3d4b7c1` | Stage 1D — the amine signal is not a species artefact |
 | `586c914` | Stage 1E — within-bovine low-mode sensitivity; verdict D |
+| `f7c70e5` | Stage 1E correction — C0 is a subset of the balanced group |
+| *(Stage 1F-A)* | baseline ladder B1/B2/B4 verified, B3 recovered and blocked, Stage 1F protocol frozen |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
