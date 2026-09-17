@@ -32,9 +32,10 @@ on concatenated rows would see each protein twice with two different labels.
 | per-fold spread (sd) | 0.2256 |
 | permutation null | mean −0.0012, sd 0.0544, 95th percentile **0.0840**, max 0.1373 (200 draws) |
 | null values ≥ observed | **0 / 200** |
-| empirical p | **0.0**, resolution limit 1/200 = 0.005 |
+| empirical p | **0.00498** = (0+1)/(200+1), the standard finite-permutation correction. **Never report this as p = 0** |
+| Bonferroni across the 2-hypothesis family | **p_adj ≈ 0.00995** — does not change the verdict |
 | exceeds null 95th percentile | **YES** |
-| RMSE vs mean baseline | 3.9844 vs 4.0290 — 3 of 5 folds beat the baseline |
+| RMSE vs mean baseline | 3.9844 vs 4.0290 — **1.1% aggregate improvement, but only 3 of 5 folds beat the baseline** |
 | positive folds | 4 / 5 |
 | carried by one fold | **NO** (largest fold share 0.32 of the total) |
 
@@ -59,9 +60,16 @@ other two the same proteins split favourably.
 | ρ_k direction stable, not carried by a single fold | **met** — 4/5 positive, and 5/5 under two other partitions; no single fold dominates |
 | survives the pre-declared homology split | **met** — this *is* the pre-declared split, max cross-fold S_short 0.253 < 0.30 |
 
-One caveat that is part of the criterion set rather than an objection to it: the empirical
-p-value is at its resolution floor (0/200). The correct statement is **p < 0.005**, not
-p = 0. The 200-draw null is reported in full so the bound is auditable.
+One caveat that is part of the criterion set rather than an objection to it: with 0 of 200
+permutations at or above the observed statistic, the correct finite-permutation estimate is
+**p = (0+1)/(200+1) ≈ 0.00498**, not p = 0. Bonferroni across the two contrasts gives
+**p_adj ≈ 0.00995**, which does not change the verdict. The full 200-draw null is reported so
+the bound is auditable.
+
+**This is internal replication evidence, not prospective preregistration.** The permutation
+count and the partition seed list were declared *after* the frozen config was found to omit
+them and *before* any evaluation — the handling is documented and hashed, but a paper must not
+present it as a clean externally pre-registered confirmation.
 
 ## 2. Carboxyl vs neutral (`delta_minus_carboxyl`) — null
 
@@ -74,7 +82,7 @@ p = 0. The 200-draw null is reported in full so the bound is auditable.
 | per-fold spread (sd) | 0.1515 |
 | permutation null | mean −0.0017, sd 0.0638, 95th percentile **0.1038**, max 0.1684 (200 draws) |
 | null values ≥ observed | **96 / 200** |
-| empirical p | **0.48**, resolution limit 1/200 |
+| empirical p | **0.483** = (96+1)/(200+1) |
 | exceeds null 95th percentile | **NO** |
 | RMSE vs mean baseline | 1.7674 vs 1.6077 — **0 of 5 folds beat the baseline** |
 | positive folds | 4 / 5 |
@@ -181,9 +189,13 @@ single fold.
   biological abundance change.
 * **No claim beyond the firewall.** The correct claim is "generalisation beyond 30%
   short-normalised sequence identity", not "no homologues".
-* **No RMSE skill on either contrast.** The mean baseline is beaten on 3 of 5 folds for
-  amine and 0 of 5 for carboxyl. The primary endpoint is a ranking statistic; the error
-  metric does not support a predictive-accuracy claim.
+* **No RMSE skill on either contrast.** The amine arm improves aggregate RMSE by **1.1%**
+  with only **3 of 5** folds beating the baseline — a very weak and unstable absolute-error
+  improvement. Carboxyl is 0 of 5. The primary endpoint is a ranking statistic, and the error
+  metric does not support an accuracy claim on either contrast.
+* **Ranking information, not calibrated amplitude.** The correct summary is: the amine
+  contrast carries clear **ranking** signal and no convincing **absolute-amplitude** predictive
+  accuracy. These are different claims and must not be conflated.
 * **No comparison between the two contrasts as a contrast.** They were evaluated separately
   by design; the difference between +0.3104 and +0.0037 was not tested and no test of it is
   pre-registered.

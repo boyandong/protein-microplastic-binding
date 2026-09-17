@@ -13,30 +13,38 @@ what to do first.
 
 ## 0. The one thing that matters
 
-**Stage 1 has run.** The amine contrast shows signal; the carboxyl contrast is a null. Raw
-results in `docs/STAGE1_RESULTS.md`, machine record in `outputs/stage1/stage1_results.json`.
+**Stage 1 ran; Stage 1D then tested whether its result is a species artefact. It is not.**
 
 ```
-config sha256  24761df2…bacfc6   (frozen, unchanged)
-commit         a0e9edb           (tree clean at run time)
-run sha256     176f606e…c57d2a
-apparatus      10/10 preregistered checks PASS -> result VALID
+Stage 1   amine      weighted aggregate +0.3104, null 95th 0.0840, p = 0.00498 (p_adj 0.00995)
+Stage 1   carboxyl   weighted aggregate +0.0037, null 95th 0.1038, p = 0.483   -> NULL
+Stage 1D  bovine-only amine +0.5116, null 95th 0.1253, 5/5 folds positive
+          species-only baseline -0.0717          species eta^2 = 0.0003
 ```
 
-| contrast | pre-declared weighted aggregate | null 95th | empirical p | across 3 partitions |
-|---|---|---|---|---|
-| **amine vs neutral** | **+0.3104** | 0.0840 | **< 0.005** (0/200) | +0.3104, +0.2983, +0.3363 — same sign |
-| **carboxyl vs neutral** | **+0.0037** | 0.1038 | 0.48 (96/200) | +0.0037, −0.0481, −0.0605 — sign flips |
+| contrast | verdict |
+|---|---|
+| **amine vs neutral** | **provisional KEEP** — rank signal beyond the 30% firewall, not a species artefact |
+| **carboxyl vs neutral** | **KILL** for the current hypothesis — null, sign flips across partitions, 0/5 RMSE |
 
-The two contrasts were evaluated **separately and are never pooled**: the same 271 proteins
-carry both targets, so concatenating rows would give one protein two labels. The amine
-contrast meets all three pre-registered success criteria; the carboxyl contrast meets none of
-the first two. Neither RMSE beats the mean baseline on more than 3 of 5 folds, so no
-predictive-accuracy claim is supported.
+Raw results: `docs/STAGE1_RESULTS.md` and `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`. Machine
+records: `outputs/stage1/stage1_results.json`, `outputs/stage1/stage1d_results.json`.
 
-**No next step was chosen.** Per instruction the raw results were returned without deciding
-architecture: no mechanistic expert, material descriptor, analog layer, alternative backbone
-or new module was introduced, and the outcome was not used to revise the protocol.
+**What this is: ranking information, not calibrated amplitude.** Amine improves aggregate RMSE
+by only 1.1% with 3/5 folds beating the baseline; bovine-only by 12.4% with 4/5. No accuracy
+claim is supported on either contrast.
+
+**Still live, in priority order:**
+
+1. **Within-bovine imputation confound.** Stage 1D removed the *species-linked* part of the
+   processed-data concern; it did **not** remove the within-bovine part. Bovine proteins are
+   still 21.2% low-mode in serum-only, with 10 of 200 fully in the low mode.
+2. **Calibrated magnitude.** Untested and parked.
+3. Everything else — material/LESA, mechanism, analog, human transfer, generic corona — parked.
+
+**No next step has been chosen.** Stage 1D was a diagnostic; no architecture, backbone,
+mechanistic feature, material descriptor or analog layer was introduced, and no carboxyl rescue
+was attempted.
 
 ## 1. Verified state
 

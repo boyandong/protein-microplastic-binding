@@ -1,0 +1,526 @@
+{
+ "stage": "MORINGA-STAGE1D-SPECIES-SHORTCUT-DIAGNOSTIC",
+ "purpose": "distinguish H_A (protein-specific surface response) from H_B (species shortcut)",
+ "protocol_unchanged": {
+  "esm_checkpoint": "facebook/esm2_t12_35M_UR50D",
+  "head": "ridge, closed form",
+  "alpha": 1.0,
+  "contrast": "delta_plus_amine, definition unchanged",
+  "homology_threshold": 0.3,
+  "metric": "within-fold Spearman rho, test-size-weighted aggregate",
+  "permutation": "200 draws, seed 20240917",
+  "partition_seeds": [
+   20240917,
+   20240918,
+   20240919
+  ]
+ },
+ "results": {
+  "audit": {
+   "low_mode_valley_log2": [
+    21.0,
+    23.25
+   ],
+   "low_mode_definition": "a cell is counted in the suspected low mode when its log2 LFQ value is at or below VALLEY_LOW. This is a position in the pooled distribution, NOT an imputation state: the source published no pre-imputation mask, so no cell's imputation state is known",
+   "n_eligible": 271,
+   "species_counts": {
+    "Bos taurus": 200,
+    "Sus scrofa": 71
+   },
+   "per_species": {
+    "Bos taurus": {
+     "n": 200,
+     "conditions": {
+      "Ser_100": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.2467,
+       "mean": 25.847,
+       "median": 26.924,
+       "min": 17.225,
+       "max": 36.031
+      },
+      "Ser_100_pos": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.1633,
+       "mean": 26.08,
+       "median": 26.45,
+       "min": 17.177,
+       "max": 35.617
+      },
+      "Ser_100_neg": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.2567,
+       "mean": 25.675,
+       "median": 26.844,
+       "min": 17.334,
+       "max": 36.458
+      },
+      "Ser_1000": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.1833,
+       "mean": 26.138,
+       "median": 27.109,
+       "min": 17.738,
+       "max": 34.37
+      },
+      "DIG_SER_100": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.6617,
+       "mean": 21.91,
+       "median": 19.726,
+       "min": 15.982,
+       "max": 32.619
+      },
+      "DIG_SER_100_pos": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.5233,
+       "mean": 22.96,
+       "median": 20.77,
+       "min": 17.221,
+       "max": 33.765
+      },
+      "DIG_SER_100_neg": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.59,
+       "mean": 22.779,
+       "median": 20.116,
+       "min": 16.951,
+       "max": 33.153
+      },
+      "DIG_SER_1000": {
+       "n_cells": 600,
+       "low_mode_fraction": 0.5967,
+       "mean": 22.678,
+       "median": 19.978,
+       "min": 17.136,
+       "max": 34.13
+      }
+     },
+     "serum_only": {
+      "n_cells": 2400,
+      "low_mode_fraction": 0.2125,
+      "mean": 25.935,
+      "median": 26.85
+     },
+     "digested_only": {
+      "n_cells": 2400,
+      "low_mode_fraction": 0.5929,
+      "mean": 22.582,
+      "median": 20.053
+     }
+    },
+    "Sus scrofa": {
+     "n": 71,
+     "conditions": {
+      "Ser_100": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.8545,
+       "mean": 20.103,
+       "median": 19.316,
+       "min": 17.165,
+       "max": 30.311
+      },
+      "Ser_100_pos": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.7559,
+       "mean": 20.498,
+       "median": 19.575,
+       "min": 17.422,
+       "max": 27.925
+      },
+      "Ser_100_neg": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.8498,
+       "mean": 20.077,
+       "median": 19.276,
+       "min": 17.151,
+       "max": 29.688
+      },
+      "Ser_1000": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.7465,
+       "mean": 20.776,
+       "median": 19.628,
+       "min": 16.879,
+       "max": 27.875
+      },
+      "DIG_SER_100": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.4836,
+       "mean": 23.695,
+       "median": 23.475,
+       "min": 16.942,
+       "max": 37.863
+      },
+      "DIG_SER_100_pos": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.1878,
+       "mean": 26.188,
+       "median": 26.733,
+       "min": 17.389,
+       "max": 36.828
+      },
+      "DIG_SER_100_neg": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.6056,
+       "mean": 22.577,
+       "median": 20.137,
+       "min": 17.164,
+       "max": 37.953
+      },
+      "DIG_SER_1000": {
+       "n_cells": 213,
+       "low_mode_fraction": 0.4131,
+       "mean": 24.088,
+       "median": 25.453,
+       "min": 17.301,
+       "max": 35.804
+      }
+     },
+     "serum_only": {
+      "n_cells": 852,
+      "low_mode_fraction": 0.8016,
+      "mean": 20.364,
+      "median": 19.454
+     },
+     "digested_only": {
+      "n_cells": 852,
+      "low_mode_fraction": 0.4225,
+      "mean": 24.137,
+      "median": 25.26
+     }
+    }
+   },
+   "provenance_caution": "the serum-coated condition's biological protein source is FETAL BOVINE SERUM. Porcine pepsin and pancreatin belong to the gastrointestinal digestion protocol, and the bovine+porcine database exists to identify peptides from both. A Sus scrofa accession therefore does NOT by itself mean a porcine protein was present in serum",
+   "serum_only_by_species": {
+    "Sus scrofa": {
+     "n_proteins": 71,
+     "mean_low_mode_fraction_per_protein": 0.8016,
+     "median_low_mode_fraction_per_protein": 1.0,
+     "n_proteins_fully_in_low_mode": 38,
+     "n_proteins_clear_of_low_mode": 3,
+     "mean_serum_log2": 20.364
+    },
+    "Bos taurus": {
+     "n_proteins": 200,
+     "mean_low_mode_fraction_per_protein": 0.2125,
+     "median_low_mode_fraction_per_protein": 0.0,
+     "n_proteins_fully_in_low_mode": 10,
+     "n_proteins_clear_of_low_mode": 116,
+     "mean_serum_log2": 25.935
+    }
+   }
+  },
+  "mixed_species_reference": {
+   "contrast": "delta_plus_amine",
+   "protocol_alpha": 1.0,
+   "n_predictions": 271,
+   "fold_sizes": {
+    "0": 54,
+    "1": 54,
+    "2": 54,
+    "3": 54,
+    "4": 55
+   },
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_train": 217,
+     "n_test": 54,
+     "n_train_components": 4,
+     "rho": 0.4922813036020583,
+     "rmse": 3.5722936641950374,
+     "rmse_mean_baseline": 4.125221163038177
+    },
+    {
+     "fold": 1,
+     "n_train": 217,
+     "n_test": 54,
+     "n_train_components": 4,
+     "rho": -0.06826758147512864,
+     "rmse": 4.329348827110339,
+     "rmse_mean_baseline": 3.7506362486464204
+    },
+    {
+     "fold": 2,
+     "n_train": 217,
+     "n_test": 54,
+     "n_train_components": 4,
+     "rho": 0.3113016962073566,
+     "rmse": 3.6567328689822034,
+     "rmse_mean_baseline": 3.6575379720570154
+    },
+    {
+     "fold": 3,
+     "n_train": 217,
+     "n_test": 54,
+     "n_train_components": 4,
+     "rho": 0.471240708976558,
+     "rmse": 3.472264791237888,
+     "rmse_mean_baseline": 3.772753157462967
+    },
+    {
+     "fold": 4,
+     "n_train": 216,
+     "n_test": 55,
+     "n_train_components": 4,
+     "rho": 0.3448773448773449,
+     "rmse": 4.8914397439168615,
+     "rmse_mean_baseline": 4.8389364733179345
+    }
+   ],
+   "per_fold_rho": [
+    0.4922813036020583,
+    -0.06826758147512864,
+    0.3113016962073566,
+    0.471240708976558,
+    0.3448773448773449
+   ],
+   "predeclared_weighted_aggregate": 0.3104143352141681,
+   "aggregate_definition": "sum_k n_k * rho_k / sum_k n_k over folds with a defined rho",
+   "unweighted_mean_rho": 0.31028669443763784,
+   "rho_spread": 0.22557100639232122,
+   "permutation_null": {
+    "n_permutations": 200,
+    "mean": -0.0012313706333583793,
+    "sd": 0.054383351561230975,
+    "percentile_95": 0.08399023555293136,
+    "max": 0.1372938111885407,
+    "min": -0.14007638373369763,
+    "n_null_at_or_above_observed": 0,
+    "empirical_p_ge": 0.0,
+    "resolution_limit": "1/200"
+   },
+   "observed_exceeds_null_95th": true,
+   "rmse": {
+    "mean_rmse": 3.984415979088466,
+    "mean_rmse_mean_baseline": 4.029017002904503,
+    "beats_mean_baseline": false
+   },
+   "direction_stability": {
+    "n_folds": 5,
+    "positive_folds": 4,
+    "all_folds_positive": false,
+    "majority_positive": true,
+    "spread": 0.22557100639232122,
+    "largest_fold_share_of_total": 0.317307388571248,
+    "carried_by_one_fold": false
+   },
+   "repeat_partition_stability": {
+    "20240918": {
+     "aggregate": 0.2982735220638166,
+     "per_fold_rho": [
+      0.34935064935064936,
+      0.21745759481608537,
+      0.3289879931389365,
+      0.1191919191919192,
+      0.47543358109395845
+     ],
+     "positive_folds": 5
+    },
+    "20240919": {
+     "aggregate": 0.3362588497240033,
+     "per_fold_rho": [
+      0.31414141414141417,
+      0.3359252906422718,
+      0.28027444253859346,
+      0.48191347436630455,
+      0.2694492090718506
+     ],
+     "positive_folds": 5
+    }
+   },
+   "aggregate_across_partitions": {
+    "values": [
+     0.3104143352141681,
+     0.2982735220638166,
+     0.3362588497240033
+    ],
+    "all_same_sign": true
+   },
+   "subset": "mixed_species_reference",
+   "n_proteins": 271,
+   "n_components": 229,
+   "max_cross_fold_s_short": 0.253,
+   "embedding_fingerprint": "7291b0b8f8b44ddb93b53a0a"
+  },
+  "species_only_baseline": {
+   "predictor": "species indicator only (train-fold mean target per species)",
+   "not_a_candidate_model": true,
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_test": 54,
+     "rho": 0.13764407418622904,
+     "rmse": 4.1743545967899145,
+     "rmse_mean_baseline": 4.175686263498253
+    },
+    {
+     "fold": 1,
+     "n_test": 54,
+     "rho": 0.1353254801269411,
+     "rmse": 3.948838531226043,
+     "rmse_mean_baseline": 3.9312310031735906
+    },
+    {
+     "fold": 2,
+     "n_test": 54,
+     "rho": -0.06764467131218566,
+     "rmse": 3.6576503766092463,
+     "rmse_mean_baseline": 3.659371178734349
+    },
+    {
+     "fold": 3,
+     "n_test": 54,
+     "rho": -0.3790913725596527,
+     "rmse": 3.874191640790189,
+     "rmse_mean_baseline": 3.7977295955910053
+    },
+    {
+     "fold": 4,
+     "n_test": 55,
+     "rho": -0.1825922974551421,
+     "rmse": 4.93919023407124,
+     "rmse_mean_baseline": 4.838976863332976
+    }
+   ],
+   "aggregate": -0.07168253430332434,
+   "n_proteins_porcine": 71,
+   "n_proteins_bovine": 200
+  },
+  "bovine_only": {
+   "contrast": "delta_plus_amine",
+   "protocol_alpha": 1.0,
+   "n_predictions": 200,
+   "fold_sizes": {
+    "0": 40,
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40
+   },
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.526641651031895,
+     "rmse": 3.6893090572935163,
+     "rmse_mean_baseline": 4.469229747223337
+    },
+    {
+     "fold": 1,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.5855534709193245,
+     "rmse": 3.9681112937586236,
+     "rmse_mean_baseline": 4.588642193486483
+    },
+    {
+     "fold": 2,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.4076923076923077,
+     "rmse": 4.047155975035109,
+     "rmse_mean_baseline": 4.0292987234780115
+    },
+    {
+     "fold": 3,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.6461538461538462,
+     "rmse": 3.3936887598124073,
+     "rmse_mean_baseline": 4.397538526199676
+    },
+    {
+     "fold": 4,
+     "n_train": 160,
+     "n_test": 40,
+     "n_train_components": 4,
+     "rho": 0.3917448405253283,
+     "rmse": 4.027401838661991,
+     "rmse_mean_baseline": 4.342086096827241
+    }
+   ],
+   "per_fold_rho": [
+    0.526641651031895,
+    0.5855534709193245,
+    0.4076923076923077,
+    0.6461538461538462,
+    0.3917448405253283
+   ],
+   "predeclared_weighted_aggregate": 0.5115572232645402,
+   "aggregate_definition": "sum_k n_k * rho_k / sum_k n_k over folds with a defined rho",
+   "unweighted_mean_rho": 0.5115572232645403,
+   "rho_spread": 0.11063697761794783,
+   "permutation_null": {
+    "n_permutations": 200,
+    "mean": 0.0007362101313320823,
+    "sd": 0.07142898352828193,
+    "percentile_95": 0.12526454033771092,
+    "max": 0.19429643527204507,
+    "min": -0.1679924953095685,
+    "n_null_at_or_above_observed": 0,
+    "empirical_p_ge": 0.0,
+    "resolution_limit": "1/200"
+   },
+   "observed_exceeds_null_95th": true,
+   "rmse": {
+    "mean_rmse": 3.8251333849123297,
+    "mean_rmse_mean_baseline": 4.36535905744295,
+    "beats_mean_baseline": false
+   },
+   "direction_stability": {
+    "n_folds": 5,
+    "positive_folds": 5,
+    "all_folds_positive": true,
+    "majority_positive": true,
+    "spread": 0.11063697761794783,
+    "largest_fold_share_of_total": 0.25262231350399766,
+    "carried_by_one_fold": false
+   },
+   "repeat_partition_stability": {
+    "20240918": {
+     "aggregate": 0.4851782363977486,
+     "per_fold_rho": [
+      0.5566604127579737,
+      0.5979362101313321,
+      0.34108818011257036,
+      0.4123827392120075,
+      0.5178236397748592
+     ],
+     "positive_folds": 5
+    },
+    "20240919": {
+     "aggregate": 0.4441275797373359,
+     "per_fold_rho": [
+      0.49418386491557226,
+      0.5174484052532833,
+      0.2628517823639775,
+      0.599624765478424,
+      0.34652908067542215
+     ],
+     "positive_folds": 5
+    }
+   },
+   "aggregate_across_partitions": {
+    "values": [
+     0.5115572232645402,
+     0.4851782363977486,
+     0.4441275797373359
+    ],
+    "all_same_sign": true
+   },
+   "subset": "bovine_only",
+   "n_proteins": 200,
+   "n_components": 176,
+   "max_cross_fold_s_short": 0.2929,
+   "embedding_fingerprint": "75214bfcc532f5e9678f3dec"
+  }
+ },
+ "elapsed_seconds": 1.2
+}

@@ -1,0 +1,195 @@
+{
+ "low_mode_valley_log2": [
+  21.0,
+  23.25
+ ],
+ "low_mode_definition": "a cell is counted in the suspected low mode when its log2 LFQ value is at or below VALLEY_LOW. This is a position in the pooled distribution, NOT an imputation state: the source published no pre-imputation mask, so no cell's imputation state is known",
+ "n_eligible": 271,
+ "species_counts": {
+  "Bos taurus": 200,
+  "Sus scrofa": 71
+ },
+ "per_species": {
+  "Bos taurus": {
+   "n": 200,
+   "conditions": {
+    "Ser_100": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.2467,
+     "mean": 25.847,
+     "median": 26.924,
+     "min": 17.225,
+     "max": 36.031
+    },
+    "Ser_100_pos": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.1633,
+     "mean": 26.08,
+     "median": 26.45,
+     "min": 17.177,
+     "max": 35.617
+    },
+    "Ser_100_neg": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.2567,
+     "mean": 25.675,
+     "median": 26.844,
+     "min": 17.334,
+     "max": 36.458
+    },
+    "Ser_1000": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.1833,
+     "mean": 26.138,
+     "median": 27.109,
+     "min": 17.738,
+     "max": 34.37
+    },
+    "DIG_SER_100": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.6617,
+     "mean": 21.91,
+     "median": 19.726,
+     "min": 15.982,
+     "max": 32.619
+    },
+    "DIG_SER_100_pos": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.5233,
+     "mean": 22.96,
+     "median": 20.77,
+     "min": 17.221,
+     "max": 33.765
+    },
+    "DIG_SER_100_neg": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.59,
+     "mean": 22.779,
+     "median": 20.116,
+     "min": 16.951,
+     "max": 33.153
+    },
+    "DIG_SER_1000": {
+     "n_cells": 600,
+     "low_mode_fraction": 0.5967,
+     "mean": 22.678,
+     "median": 19.978,
+     "min": 17.136,
+     "max": 34.13
+    }
+   },
+   "serum_only": {
+    "n_cells": 2400,
+    "low_mode_fraction": 0.2125,
+    "mean": 25.935,
+    "median": 26.85
+   },
+   "digested_only": {
+    "n_cells": 2400,
+    "low_mode_fraction": 0.5929,
+    "mean": 22.582,
+    "median": 20.053
+   }
+  },
+  "Sus scrofa": {
+   "n": 71,
+   "conditions": {
+    "Ser_100": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.8545,
+     "mean": 20.103,
+     "median": 19.316,
+     "min": 17.165,
+     "max": 30.311
+    },
+    "Ser_100_pos": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.7559,
+     "mean": 20.498,
+     "median": 19.575,
+     "min": 17.422,
+     "max": 27.925
+    },
+    "Ser_100_neg": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.8498,
+     "mean": 20.077,
+     "median": 19.276,
+     "min": 17.151,
+     "max": 29.688
+    },
+    "Ser_1000": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.7465,
+     "mean": 20.776,
+     "median": 19.628,
+     "min": 16.879,
+     "max": 27.875
+    },
+    "DIG_SER_100": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.4836,
+     "mean": 23.695,
+     "median": 23.475,
+     "min": 16.942,
+     "max": 37.863
+    },
+    "DIG_SER_100_pos": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.1878,
+     "mean": 26.188,
+     "median": 26.733,
+     "min": 17.389,
+     "max": 36.828
+    },
+    "DIG_SER_100_neg": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.6056,
+     "mean": 22.577,
+     "median": 20.137,
+     "min": 17.164,
+     "max": 37.953
+    },
+    "DIG_SER_1000": {
+     "n_cells": 213,
+     "low_mode_fraction": 0.4131,
+     "mean": 24.088,
+     "median": 25.453,
+     "min": 17.301,
+     "max": 35.804
+    }
+   },
+   "serum_only": {
+    "n_cells": 852,
+    "low_mode_fraction": 0.8016,
+    "mean": 20.364,
+    "median": 19.454
+   },
+   "digested_only": {
+    "n_cells": 852,
+    "low_mode_fraction": 0.4225,
+    "mean": 24.137,
+    "median": 25.26
+   }
+  }
+ },
+ "provenance_caution": "the serum-coated condition's biological protein source is FETAL BOVINE SERUM. Porcine pepsin and pancreatin belong to the gastrointestinal digestion protocol, and the bovine+porcine database exists to identify peptides from both. A Sus scrofa accession therefore does NOT by itself mean a porcine protein was present in serum",
+ "serum_only_by_species": {
+  "Sus scrofa": {
+   "n_proteins": 71,
+   "mean_low_mode_fraction_per_protein": 0.8016,
+   "median_low_mode_fraction_per_protein": 1.0,
+   "n_proteins_fully_in_low_mode": 38,
+   "n_proteins_clear_of_low_mode": 3,
+   "mean_serum_log2": 20.364
+  },
+  "Bos taurus": {
+   "n_proteins": 200,
+   "mean_low_mode_fraction_per_protein": 0.2125,
+   "median_low_mode_fraction_per_protein": 0.0,
+   "n_proteins_fully_in_low_mode": 10,
+   "n_proteins_clear_of_low_mode": 116,
+   "mean_serum_log2": 25.935
+  }
+ }
+}
