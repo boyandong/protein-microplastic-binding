@@ -41,8 +41,23 @@ a numbered `submit_response_NN.json`, so the limit's behaviour over time is reco
 **The blocker.** The DTU service answers `HTTP 200` with `Service submission limit reached`
 once a window's allowance is spent, and sends no `Retry-After`. Eight jobs were consumed while
 establishing the transport, so the three real batches have not been accepted yet. The window is
-**longer than an hour**: refusals at 02:30, 02:41, 02:46, 03:01, 03:16 and 03:31 UTC. The first
-submission was 02:12 UTC, so the allowance may free up around 02:12 UTC the next day.
+**longer than 1 h 30 m**: refusals at 02:30, 02:41, 02:46, 03:01, 03:16, 03:31, 03:46 and 04:01
+UTC on 2026-09-21, thirteen attempts in total. The first submission was 02:12 UTC, so the
+allowance may free up around 02:12 UTC the next day. Every refusal is archived as a numbered
+`submit_response_NN.json`, and the payload hash recorded in each one matches the frozen plan,
+so the refusals are the service's and not a malformed request.
+
+**To resume, just run the driver.** Nothing else is needed: `jobs.json` holds zero valid
+submissions, so `--drive` starts clean, and the assembly, verification, ladder report and
+frozen config updates all run themselves once the records land:
+
+```powershell
+python tools/stage1f_b3_submit.py --drive --budget-minutes 1440 `
+    --submit-interval-seconds 900 --poll-interval-seconds 300
+python tools/stage1f_b3_assemble.py          # writes the 271x91 matrix and its report
+python tools/stage1f_baselines.py            # folds B3 into the ladder report automatically
+python -m pytest -q
+```
 
 `tools/stage1f_b3_submit.py` validates the payload locally before every POST and refuses to
 spend a slot on anything the service would reject (empty lines, a header that is not a bare
