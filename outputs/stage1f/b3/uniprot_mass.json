@@ -998,6 +998,1063 @@
    "status": "unresolved"
   }
  },
+ "sequence_check": {
+  "A0A0A0MP92": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A0A0MPA0": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A286ZKG9": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A286ZNV2": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A286ZW72": {
+   "status": "identical",
+   "length": 211
+  },
+  "A0A286ZXU2": {
+   "status": "identical",
+   "length": 2679
+  },
+  "A0A287A014": {
+   "status": "identical",
+   "length": 100
+  },
+  "A0A287AFA5": {
+   "status": "identical",
+   "length": 814
+  },
+  "A0A287AFS2": {
+   "status": "identical",
+   "length": 493
+  },
+  "A0A287AK65": {
+   "status": "identical",
+   "length": 425
+  },
+  "A0A287APS5": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A287AQH8": {
+   "status": "identical",
+   "length": 450
+  },
+  "A0A287AX21": {
+   "status": "identical",
+   "length": 531
+  },
+  "A0A287AY54": {
+   "status": "identical",
+   "length": 256
+  },
+  "A0A287AYH9": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A287BD05": {
+   "status": "identical",
+   "length": 304
+  },
+  "A0A287BD64": {
+   "status": "identical",
+   "length": 265
+  },
+  "A0A287BDF8": {
+   "status": "identical",
+   "length": 502
+  },
+  "A0A287BLD2": {
+   "status": "identical",
+   "length": 1348
+  },
+  "A0A2C9F385": {
+   "status": "identical",
+   "length": 452
+  },
+  "A0A3Q1LJQ7": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1LS55": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1LSR2": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1LSX3": {
+   "status": "identical",
+   "length": 725
+  },
+  "A0A3Q1M1Z4": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1M2A8": {
+   "status": "identical",
+   "length": 581
+  },
+  "A0A3Q1M2P3": {
+   "status": "identical",
+   "length": 830
+  },
+  "A0A3Q1M3L6": {
+   "status": "identical",
+   "length": 425
+  },
+  "A0A3Q1MBT3": {
+   "status": "identical",
+   "length": 138
+  },
+  "A0A3Q1MBX2": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MFR4": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MGB8": {
+   "status": "identical",
+   "length": 347
+  },
+  "A0A3Q1MGI2": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MIW0": {
+   "status": "identical",
+   "length": 601
+  },
+  "A0A3Q1MLQ7": {
+   "status": "identical",
+   "length": 2550
+  },
+  "A0A3Q1MMU4": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MN97": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MNN6": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1MV91": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3Q1N3I9": {
+   "status": "identical",
+   "length": 293
+  },
+  "A0A3Q1NEH4": {
+   "status": "identical",
+   "length": 312
+  },
+  "A0A3Q1NEQ0": {
+   "status": "identical",
+   "length": 684
+  },
+  "A0A3Q1NJ24": {
+   "status": "identical",
+   "length": 406
+  },
+  "A0A3Q1NJB1": {
+   "status": "identical",
+   "length": 1060
+  },
+  "A0A3Q1NJR8": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A3S5ZPB5": {
+   "status": "identical",
+   "length": 516
+  },
+  "A0A3S5ZPM3": {
+   "status": "identical",
+   "length": 559
+  },
+  "A0A452DHZ3": {
+   "status": "identical",
+   "length": 389
+  },
+  "A0A452DIH7": {
+   "status": "identical",
+   "length": 444
+  },
+  "A0A452DJE4": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2Q9S0": {
+   "status": "identical",
+   "length": 404
+  },
+  "A0A5G2QIP4": {
+   "status": "identical",
+   "length": 306
+  },
+  "A0A5G2QL09": {
+   "status": "identical",
+   "length": 377
+  },
+  "A0A5G2QRU7": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2QSB4": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2R5F8": {
+   "status": "identical",
+   "length": 184
+  },
+  "A0A5G2R865": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2RAA6": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2RCC2": {
+   "status": "no_sequence_in_entry"
+  },
+  "A0A5G2RJR8": {
+   "status": "identical",
+   "length": 448
+  },
+  "A4IFA5": {
+   "status": "identical",
+   "length": 673
+  },
+  "A5D7L1": {
+   "status": "identical",
+   "length": 324
+  },
+  "A5D7R6": {
+   "status": "identical",
+   "length": 946
+  },
+  "A5D984": {
+   "status": "identical",
+   "length": 531
+  },
+  "A5PJ69": {
+   "status": "identical",
+   "length": 452
+  },
+  "A5PK77": {
+   "status": "identical",
+   "length": 422
+  },
+  "A5PKC2": {
+   "status": "identical",
+   "length": 401
+  },
+  "A6QLL8": {
+   "status": "identical",
+   "length": 364
+  },
+  "A6QNW7": {
+   "status": "identical",
+   "length": 451
+  },
+  "A6QP30": {
+   "status": "identical",
+   "length": 548
+  },
+  "A6QPQ2": {
+   "status": "identical",
+   "length": 418
+  },
+  "A7E3W2": {
+   "status": "identical",
+   "length": 555
+  },
+  "A7Z067": {
+   "status": "identical",
+   "length": 964
+  },
+  "C6L245": {
+   "status": "identical",
+   "length": 247
+  },
+  "E1B805": {
+   "status": "identical",
+   "length": 1662
+  },
+  "E1B9F6": {
+   "status": "no_sequence_in_entry"
+  },
+  "E1BB91": {
+   "status": "identical",
+   "length": 3132
+  },
+  "E1BCW0": {
+   "status": "identical",
+   "length": 734
+  },
+  "E1BF81": {
+   "status": "identical",
+   "length": 404
+  },
+  "E1BH06": {
+   "status": "identical",
+   "length": 1749
+  },
+  "E1BH94": {
+   "status": "identical",
+   "length": 591
+  },
+  "E1BI98": {
+   "status": "identical",
+   "length": 1027
+  },
+  "E1BJK2": {
+   "status": "identical",
+   "length": 437
+  },
+  "E1BLA8": {
+   "status": "identical",
+   "length": 405
+  },
+  "E1BMJ0": {
+   "status": "identical",
+   "length": 468
+  },
+  "F1MB08": {
+   "status": "identical",
+   "length": 434
+  },
+  "F1MBC5": {
+   "status": "identical",
+   "length": 447
+  },
+  "F1MBS3": {
+   "status": "identical",
+   "length": 659
+  },
+  "F1MC45": {
+   "status": "identical",
+   "length": 929
+  },
+  "F1MER7": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1MJK3": {
+   "status": "identical",
+   "length": 1491
+  },
+  "F1MJQ3": {
+   "status": "identical",
+   "length": 506
+  },
+  "F1MKS5": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1MLW7": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1MLW8": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1MM32": {
+   "status": "identical",
+   "length": 750
+  },
+  "F1MMD7": {
+   "status": "identical",
+   "length": 916
+  },
+  "F1MNV5": {
+   "status": "identical",
+   "length": 436
+  },
+  "F1MPD1": {
+   "status": "identical",
+   "length": 361
+  },
+  "F1MPE1": {
+   "status": "identical",
+   "length": 1304
+  },
+  "F1MPT5": {
+   "status": "identical",
+   "length": 2676
+  },
+  "F1MVK1": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1MW44": {
+   "status": "identical",
+   "length": 732
+  },
+  "F1MX87": {
+   "status": "identical",
+   "length": 589
+  },
+  "F1MY85": {
+   "status": "identical",
+   "length": 1677
+  },
+  "F1MYN5": {
+   "status": "identical",
+   "length": 703
+  },
+  "F1MYX2": {
+   "status": "identical",
+   "length": 216
+  },
+  "F1MZ96": {
+   "status": "identical",
+   "length": 90
+  },
+  "F1N045": {
+   "status": "identical",
+   "length": 843
+  },
+  "F1N0I3": {
+   "status": "identical",
+   "length": 2121
+  },
+  "F1N0X0": {
+   "status": "identical",
+   "length": 1197
+  },
+  "F1N102": {
+   "status": "identical",
+   "length": 596
+  },
+  "F1N169": {
+   "status": "identical",
+   "length": 2647
+  },
+  "F1N1I6": {
+   "status": "identical",
+   "length": 846
+  },
+  "F1N1W7": {
+   "status": "identical",
+   "length": 760
+  },
+  "F1N3Q7": {
+   "status": "identical",
+   "length": 455
+  },
+  "F1N5M2": {
+   "status": "identical",
+   "length": 474
+  },
+  "F1N759": {
+   "status": "identical",
+   "length": 1117
+  },
+  "F1RU49": {
+   "status": "identical",
+   "length": 875
+  },
+  "F1RW28": {
+   "status": "identical",
+   "length": 275
+  },
+  "F1S4T6": {
+   "status": "identical",
+   "length": 480
+  },
+  "F1SEM2": {
+   "status": "identical",
+   "length": 631
+  },
+  "F1SFA7": {
+   "status": "identical",
+   "length": 1365
+  },
+  "F1SHM0": {
+   "status": "no_sequence_in_entry"
+  },
+  "F1SML4": {
+   "status": "identical",
+   "length": 897
+  },
+  "F1SQT3": {
+   "status": "identical",
+   "length": 360
+  },
+  "F1SQW6": {
+   "status": "identical",
+   "length": 272
+  },
+  "F1SUP2": {
+   "status": "identical",
+   "length": 288
+  },
+  "F2Z4Y8": {
+   "status": "identical",
+   "length": 158
+  },
+  "F2Z5K9": {
+   "status": "identical",
+   "length": 123
+  },
+  "F6Q2A5": {
+   "status": "no_sequence_in_entry"
+  },
+  "F6QND5": {
+   "status": "identical",
+   "length": 863
+  },
+  "F6R4P6": {
+   "status": "identical",
+   "length": 566
+  },
+  "F6RMV5": {
+   "status": "identical",
+   "length": 353
+  },
+  "G3MYZ3": {
+   "status": "identical",
+   "length": 604
+  },
+  "G3MZI7": {
+   "status": "identical",
+   "length": 1847
+  },
+  "G3N0S9": {
+   "status": "identical",
+   "length": 192
+  },
+  "G3N2D7": {
+   "status": "identical",
+   "length": 120
+  },
+  "G3X6N3": {
+   "status": "identical",
+   "length": 704
+  },
+  "G5E513": {
+   "status": "identical",
+   "length": 467
+  },
+  "G5E5T5": {
+   "status": "identical",
+   "length": 529
+  },
+  "I2E4T6": {
+   "status": "identical",
+   "length": 118
+  },
+  "I3LCF8": {
+   "status": "identical",
+   "length": 264
+  },
+  "I3LCP8": {
+   "status": "identical",
+   "length": 381
+  },
+  "I3LD13": {
+   "status": "identical",
+   "length": 441
+  },
+  "I3LGD6": {
+   "status": "identical",
+   "length": 185
+  },
+  "I3LHI7": {
+   "status": "no_sequence_in_entry"
+  },
+  "I3LJ52": {
+   "status": "identical",
+   "length": 264
+  },
+  "I3LQ84": {
+   "status": "identical",
+   "length": 938
+  },
+  "I3LTW0": {
+   "status": "no_sequence_in_entry"
+  },
+  "K7GLN4": {
+   "status": "no_sequence_in_entry"
+  },
+  "K7GNY4": {
+   "status": "identical",
+   "length": 225
+  },
+  "O02659": {
+   "status": "identical",
+   "length": 249
+  },
+  "O77742": {
+   "status": "error",
+   "error": "ProxyError"
+  },
+  "O77834": {
+   "status": "identical",
+   "length": 224
+  },
+  "P00690": {
+   "status": "identical",
+   "length": 511
+  },
+  "P00735": {
+   "status": "identical",
+   "length": 625
+  },
+  "P00743": {
+   "status": "identical",
+   "length": 492
+  },
+  "P00745": {
+   "status": "identical",
+   "length": 456
+  },
+  "P01017": {
+   "status": "identical",
+   "length": 476
+  },
+  "P01035": {
+   "status": "identical",
+   "length": 148
+  },
+  "P01045": {
+   "status": "identical",
+   "length": 619
+  },
+  "P01267": {
+   "status": "identical",
+   "length": 2769
+  },
+  "P01846": {
+   "status": "identical",
+   "length": 105
+  },
+  "P01888": {
+   "status": "identical",
+   "length": 118
+  },
+  "P01965": {
+   "status": "identical",
+   "length": 141
+  },
+  "P01966": {
+   "status": "identical",
+   "length": 142
+  },
+  "P02067": {
+   "status": "identical",
+   "length": 147
+  },
+  "P02070": {
+   "status": "identical",
+   "length": 145
+  },
+  "P02081": {
+   "status": "identical",
+   "length": 145
+  },
+  "P02465": {
+   "status": "identical",
+   "length": 1364
+  },
+  "P02584": {
+   "status": "identical",
+   "length": 140
+  },
+  "P02639": {
+   "status": "identical",
+   "length": 94
+  },
+  "P02676": {
+   "status": "identical",
+   "length": 468
+  },
+  "P04416": {
+   "status": "identical",
+   "length": 124
+  },
+  "P06868": {
+   "status": "identical",
+   "length": 805
+  },
+  "P07224": {
+   "status": "identical",
+   "length": 675
+  },
+  "P07456": {
+   "status": "identical",
+   "length": 179
+  },
+  "P08419": {
+   "status": "identical",
+   "length": 269
+  },
+  "P09954": {
+   "status": "identical",
+   "length": 419
+  },
+  "P09955": {
+   "status": "identical",
+   "length": 416
+  },
+  "P10096": {
+   "status": "identical",
+   "length": 333
+  },
+  "P12763": {
+   "status": "identical",
+   "length": 359
+  },
+  "P13384": {
+   "status": "identical",
+   "length": 317
+  },
+  "P13605": {
+   "status": "identical",
+   "length": 376
+  },
+  "P15497": {
+   "status": "identical",
+   "length": 265
+  },
+  "P17690": {
+   "status": "identical",
+   "length": 345
+  },
+  "P17697": {
+   "status": "identical",
+   "length": 439
+  },
+  "P18902": {
+   "status": "identical",
+   "length": 183
+  },
+  "P19034": {
+   "status": "identical",
+   "length": 101
+  },
+  "P19858": {
+   "status": "identical",
+   "length": 332
+  },
+  "P19879": {
+   "status": "identical",
+   "length": 299
+  },
+  "P22226": {
+   "status": "identical",
+   "length": 155
+  },
+  "P22412": {
+   "status": "identical",
+   "length": 409
+  },
+  "P26779": {
+   "status": "identical",
+   "length": 525
+  },
+  "P28800": {
+   "status": "identical",
+   "length": 492
+  },
+  "P28839": {
+   "status": "identical",
+   "length": 519
+  },
+  "P33072": {
+   "status": "identical",
+   "length": 418
+  },
+  "P34955": {
+   "status": "identical",
+   "length": 416
+  },
+  "P35445": {
+   "status": "identical",
+   "length": 756
+  },
+  "P42916": {
+   "status": "identical",
+   "length": 321
+  },
+  "P50441": {
+   "status": "identical",
+   "length": 423
+  },
+  "P50448": {
+   "status": "identical",
+   "length": 468
+  },
+  "P56652": {
+   "status": "identical",
+   "length": 891
+  },
+  "P60712": {
+   "status": "identical",
+   "length": 375
+  },
+  "P62802": {
+   "status": "identical",
+   "length": 103
+  },
+  "P62833": {
+   "status": "identical",
+   "length": 184
+  },
+  "P62935": {
+   "status": "identical",
+   "length": 164
+  },
+  "P63053": {
+   "status": "identical",
+   "length": 128
+  },
+  "P63103": {
+   "status": "identical",
+   "length": 245
+  },
+  "P80012": {
+   "status": "identical",
+   "length": 937
+  },
+  "P80021": {
+   "status": "identical",
+   "length": 553
+  },
+  "P80109": {
+   "status": "identical",
+   "length": 839
+  },
+  "P81187": {
+   "status": "identical",
+   "length": 761
+  },
+  "P81644": {
+   "status": "identical",
+   "length": 100
+  },
+  "P82460": {
+   "status": "identical",
+   "length": 105
+  },
+  "P98140": {
+   "status": "identical",
+   "length": 612
+  },
+  "Q04967": {
+   "status": "identical",
+   "length": 643
+  },
+  "Q05443": {
+   "status": "identical",
+   "length": 342
+  },
+  "Q05718": {
+   "status": "identical",
+   "length": 237
+  },
+  "Q09TE3": {
+   "status": "identical",
+   "length": 611
+  },
+  "Q0VCM5": {
+   "status": "identical",
+   "length": 906
+  },
+  "Q0VCX1": {
+   "status": "identical",
+   "length": 689
+  },
+  "Q27967": {
+   "status": "identical",
+   "length": 203
+  },
+  "Q27975": {
+   "status": "identical",
+   "length": 641
+  },
+  "Q28035": {
+   "status": "identical",
+   "length": 222
+  },
+  "Q28085": {
+   "status": "identical",
+   "length": 1236
+  },
+  "Q28178": {
+   "status": "identical",
+   "length": 1170
+  },
+  "Q29036": {
+   "status": "identical",
+   "length": 113
+  },
+  "Q29375": {
+   "status": "identical",
+   "length": 132
+  },
+  "Q2HJ57": {
+   "status": "identical",
+   "length": 142
+  },
+  "Q2HJB6": {
+   "status": "identical",
+   "length": 451
+  },
+  "Q2KIH2": {
+   "status": "identical",
+   "length": 254
+  },
+  "Q2KIS7": {
+   "status": "identical",
+   "length": 202
+  },
+  "Q2KIT0": {
+   "status": "identical",
+   "length": 191
+  },
+  "Q2KIW4": {
+   "status": "identical",
+   "length": 440
+  },
+  "Q2KJ63": {
+   "status": "identical",
+   "length": 636
+  },
+  "Q2KJ83": {
+   "status": "identical",
+   "length": 462
+  },
+  "Q2KJB3": {
+   "status": "identical",
+   "length": 459
+  },
+  "Q2KJC7": {
+   "status": "identical",
+   "length": 779
+  },
+  "Q2KJF1": {
+   "status": "identical",
+   "length": 503
+  },
+  "Q2UVX4": {
+   "status": "identical",
+   "length": 1661
+  },
+  "Q32KY0": {
+   "status": "identical",
+   "length": 189
+  },
+  "Q35916": {
+   "status": "identical",
+   "length": 261
+  },
+  "Q3MHN2": {
+   "status": "identical",
+   "length": 548
+  },
+  "Q3MHN5": {
+   "status": "identical",
+   "length": 474
+  },
+  "Q3SWW8": {
+   "status": "identical",
+   "length": 961
+  },
+  "Q3SZB7": {
+   "status": "identical",
+   "length": 338
+  },
+  "Q3SZJ4": {
+   "status": "identical",
+   "length": 329
+  },
+  "Q3SZV7": {
+   "status": "identical",
+   "length": 459
+  },
+  "Q3T0A3": {
+   "status": "identical",
+   "length": 259
+  },
+  "Q3ZBS7": {
+   "status": "identical",
+   "length": 476
+  },
+  "Q3ZBU7": {
+   "status": "identical",
+   "length": 444
+  },
+  "Q3ZC30": {
+   "status": "identical",
+   "length": 295
+  },
+  "Q58CQ9": {
+   "status": "identical",
+   "length": 510
+  },
+  "Q58D62": {
+   "status": "identical",
+   "length": 387
+  },
+  "Q58DL9": {
+   "status": "identical",
+   "length": 510
+  },
+  "Q5E946": {
+   "status": "identical",
+   "length": 189
+  },
+  "Q5E9B1": {
+   "status": "identical",
+   "length": 334
+  },
+  "Q5E9F5": {
+   "status": "identical",
+   "length": 199
+  },
+  "Q5E9F7": {
+   "status": "identical",
+   "length": 166
+  },
+  "Q6URK6": {
+   "status": "identical",
+   "length": 783
+  },
+  "Q7SIH1": {
+   "status": "identical",
+   "length": 1510
+  },
+  "Q95121": {
+   "status": "identical",
+   "length": 416
+  },
+  "Q95122": {
+   "status": "identical",
+   "length": 373
+  },
+  "Q95M17": {
+   "status": "identical",
+   "length": 472
+  },
+  "Q9BGI3": {
+   "status": "identical",
+   "length": 199
+  },
+  "Q9GKR3": {
+   "status": "identical",
+   "length": 739
+  },
+  "Q9TT36": {
+   "status": "identical",
+   "length": 411
+  },
+  "Q9TTE1": {
+   "status": "identical",
+   "length": 411
+  },
+  "Q9TTJ5": {
+   "status": "identical",
+   "length": 299
+  }
+ },
+ "sequence_check_summary": {
+  "no_sequence_in_entry": 35,
+  "identical": 235,
+  "error": 1
+ },
+ "sequence_check_note": "the published asa_sum_normalized divides by the mass of a specific sequence; an accession whose current entry carried a different sequence would make that mass wrong for our row",
  "queries": [
   {
    "chunk": "chunk_00",
@@ -1065,6 +2122,15 @@
   {
    "chunk": "chunk_00",
    "requested": 35,
+   "returned": 23,
+   "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
+   "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
+   "fields": "accession,mass",
+   "format": "tsv"
+  },
+  {
+   "chunk": "chunk_00",
+   "requested": 23,
    "returned": 23,
    "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
    "endpoint": "https://rest.uniprot.org/uniprotkb/stream",

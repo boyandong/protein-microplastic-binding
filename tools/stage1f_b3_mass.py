@@ -158,6 +158,46 @@ def recover_demerged(accessions: list[str], sequences: dict[str, str]) -> dict[s
     return recovered
 
 
+def verify_sequences(mapping: dict[str, str], sequences: dict[str, str],
+                     cached: dict[str, dict]) -> dict[str, dict]:
+    """Check that UniProt's current sequence for each accession is the one we predict on.
+
+    The published ``asa_sum_normalized`` is ``asa_sum / Mass`` and Mass belongs to a specific
+    sequence. If UniProt's entry carried a different sequence from the one this project
+    resolves, the published mass would not belong to our row and the feature would be quietly
+    wrong. Nothing else in the pipeline checks this, so it is checked here and recorded per
+    accession rather than summarised.
+    """
+    results: dict[str, dict] = dict(cached)
+    for group_id, accession in sorted(mapping.items()):
+        if accession in results:
+            continue
+        ours = sequences[group_id]
+        try:
+            response = requests.get(
+                "https://rest.uniprot.org/uniprotkb/search",
+                params={"query": f"accession:{accession}", "format": "json", "size": 1,
+                        "fields": "accession,sequence"},
+                headers={"User-Agent": USER_AGENT}, timeout=120)
+            hits = response.json().get("results", []) if response.status_code == 200 else []
+        except Exception as exc:  # noqa: BLE001
+            results[accession] = {"status": "error", "error": f"{type(exc).__name__}"}
+            continue
+        if not hits:
+            results[accession] = {"status": "no_entry"}
+            continue
+        theirs = (hits[0].get("sequence") or {}).get("value", "")
+        if not theirs:
+            results[accession] = {"status": "no_sequence_in_entry"}
+        elif theirs == ours:
+            results[accession] = {"status": "identical", "length": len(ours)}
+        else:
+            results[accession] = {"status": "differs", "ours_length": len(ours),
+                                  "theirs_length": len(theirs)}
+        time.sleep(0.15)
+    return results
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report only, fetch nothing")
@@ -229,6 +269,18 @@ def main() -> int:
             masses[accession] = int(record["mass"])
 
     still = sorted(a for a in accessions if a not in masses)
+
+    resolved_sequences = json.loads((ROOT / "outputs" / "stage0" / "resolved_sequences.json")
+                                    .read_text(encoding="utf-8"))["by_protein_id"]
+    sequence_check = existing.get("sequence_check", {})
+    if not args.check:
+        print("\nverifying every accession's UniProt sequence against ours ...", flush=True)
+        sequence_check = verify_sequences(
+            mapping, {g: resolved_sequences[g] for g in mapping}, sequence_check)
+    statuses: dict[str, int] = {}
+    for record in sequence_check.values():
+        statuses[record["status"]] = statuses.get(record["status"], 0) + 1
+
     payload = {
         "stage": "MORINGA-STAGE1F-A2-UNIPROT-MASS",
         "purpose": ("the UniProt Mass field required by the published asa_sum_normalized "
@@ -253,6 +305,12 @@ def main() -> int:
         "group_id_to_primary_accession": mapping,
         "masses": masses,
         "demerged_recovery": recovered,
+        "sequence_check": sequence_check,
+        "sequence_check_summary": statuses,
+        "sequence_check_note": (
+            "the published asa_sum_normalized divides by the mass of a specific sequence; an "
+            "accession whose current entry carried a different sequence would make that mass "
+            "wrong for our row"),
         "queries": queries,
     }
     MASS_PATH.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
