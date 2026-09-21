@@ -111,14 +111,14 @@
   "b1_signature_under_reversal": "c57a71b279fafb4b66f0ddbb"
  },
  "b3": {
-  "state": "BLOCKED",
-  "reason": "55 of the 91 published features require NetSurfP-2.0 per-residue predictions, obtainable only through a Linux-only academic licence download; the release ships values only for its own 174 human proteins",
+  "state": "NOT READY",
+  "reason": "no assembled B3 matrix yet; the 55 NetSurfP-2.0 features come from the official service and are archived under outputs/stage1f/b3",
+  "decision_owner": "PI",
+  "no_substitute_built": true,
   "features_specification_recovered": 91,
   "features_reproduced_exactly_against_the_release": 36,
   "features_not_recomputable_here": 55,
-  "specification": "config\\stage1f_b3_specification.json",
-  "decision_owner": "PI",
-  "no_substitute_built": true
+  "specification": "config/stage1f_b3_specification.json"
  },
  "checks": [
   {
@@ -199,7 +199,7 @@
   {
    "check": "b3_specification_present_and_validated",
    "passed": true,
-   "detail": "91 features specified"
+   "detail": "91 features specified, 36 reproduced against the authors' release"
   },
   {
    "check": "tool_reads_no_outcome",
@@ -208,5 +208,5 @@
   }
  ],
  "apparatus_ok": true,
- "elapsed_seconds": 0.5
+ "elapsed_seconds": 2.3
 }

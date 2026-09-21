@@ -46,6 +46,37 @@ B3_SPEC = ROOT / "config" / "stage1f_b3_specification.json"
 #: The fingerprint the Stage 1 run recorded for the 271x480 ESM matrix.
 STAGE1_ESM_FINGERPRINT = "7291b0b8f8b44ddb93b53a0a"
 
+#: B3 lives here once the NetSurfP-2.0 output has been assembled.
+B3_DIR = ROOT / "outputs" / "stage1f" / "b3"
+
+
+def LB_FULL_NAMES() -> tuple:
+    from psbinder.literature_b3 import FULL_NAMES
+
+    return FULL_NAMES
+
+
+def load_b3_if_ready() -> np.ndarray | None:
+    """The assembled B3 matrix, but only if its own assembly report accepted it.
+
+    The report is checked rather than the file's existence: a matrix that failed its shape,
+    order or finiteness checks must not be promoted into the ladder by a later run.
+    """
+    matrix_path = B3_DIR / "b3_matrix.npy"
+    report_path = B3_DIR / "b3_assembly_report.json"
+    if not (matrix_path.is_file() and report_path.is_file()):
+        return None
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if not report.get("apparatus_ok"):
+        print("  B3 matrix present but its assembly report did not pass; not using it")
+        return None
+    matrix = np.load(matrix_path)
+    if report.get("fingerprint_sha256_24") != __import__("hashlib").sha256(
+            np.ascontiguousarray(matrix, dtype=np.float64).tobytes()).hexdigest()[:24]:
+        print("  B3 matrix does not match the fingerprint in its report; not using it")
+        return None
+    return matrix
+
 #: Representations this stage can actually build.
 BUILDABLE = ("B1", "B2", "B4")
 
@@ -132,6 +163,36 @@ def main() -> int:
          R.CLASSIC29_NAMES, "AAC20 + 9 whole-protein descriptors from BioPython ProteinAnalysis"),
     ]
 
+    # --- B3, if the service output has been assembled ---------------------
+    b3_status: dict = {}
+    b3_matrix = load_b3_if_ready()
+    if b3_matrix is not None:
+        print()
+        print("B3 — Ouassil-2022 91D literature representation (from the NetSurfP-2.0 service)")
+        matrices["B3"] = b3_matrix
+        builders.append(
+            ("B3", "LiteratureDescriptors", lambda: b3_matrix,
+             LB_FULL_NAMES(),
+             "the published 91 features: 20 composition, 15 BioPython scalars, length, "
+             "and 55 NetSurfP-2.0 features"))
+        b3_status = {
+            "state": "READY",
+            "n_features": int(b3_matrix.shape[1]),
+            "provenance": ("Ouassil-2022 method-faithful 91D literature representation "
+                           "generated with the current official NetSurfP-2.0 service"),
+            "matrix": str((B3_DIR / "b3_matrix.npy").relative_to(ROOT)).replace("\\", "/"),
+            "assembly_report": str((B3_DIR / "b3_assembly_report.json").relative_to(ROOT)
+                                   ).replace("\\", "/"),
+        }
+    else:
+        b3_status = {
+            "state": "NOT READY",
+            "reason": ("no assembled B3 matrix yet; the 55 NetSurfP-2.0 features come from the "
+                       "official service and are archived under outputs/stage1f/b3"),
+            "decision_owner": "PI",
+            "no_substitute_built": True,
+        }
+
     for key, label, build, names, definition in builders:
         print()
         print(f"{key} — {label}")
@@ -212,6 +273,18 @@ def main() -> int:
         if frozen_esm is not None:
             permuted_esm = load_frozen_esm(shuffled_proteins, sequences)
             order_evidence["B4"] = bool(np.array_equal(permuted_esm, frozen_esm[permutation]))
+        if "B3" in matrices:
+            # B3 comes from the assembly rather than a builder, so its row order is checked
+            # against the assembly's own per-row provenance: row i must be the protein the
+            # report says it is. That is a direct check of the recorded mapping, and it is
+            # what makes the raw-to-91D mapping auditable end to end.
+            assembly = json.loads((B3_DIR / "b3_assembly_report.json")
+                                  .read_text(encoding="utf-8"))
+            provenance = assembly.get("provenance", [])
+            aligned = (len(provenance) == len(proteins)
+                       and all(row.get("group_id") == proteins[i]
+                               for i, row in enumerate(provenance)))
+            order_evidence["B3"] = bool(aligned)
 
         checks.append(check(
             "row_index_maps_to_protein_index",
@@ -243,18 +316,6 @@ def main() -> int:
     # --- B3 --------------------------------------------------------------
     print()
     print("B3 — published literature descriptors")
-    b3_status = {
-        "state": "BLOCKED",
-        "reason": ("55 of the 91 published features require NetSurfP-2.0 per-residue "
-                   "predictions, obtainable only through a Linux-only academic licence "
-                   "download; the release ships values only for its own 174 human proteins"),
-        "features_specification_recovered": 91,
-        "features_reproduced_exactly_against_the_release": 36,
-        "features_not_recomputable_here": 55,
-        "specification": str(B3_SPEC.relative_to(ROOT)),
-        "decision_owner": "PI",
-        "no_substitute_built": True,
-    }
     if B3_SPEC.is_file():
         specification = json.loads(B3_SPEC.read_text(encoding="utf-8"))
         validation = specification.get("validation", {})
@@ -263,13 +324,20 @@ def main() -> int:
             "n_features_reproduced_exactly")
         b3_status["features_not_recomputable_here"] = validation.get(
             "n_features_not_recomputable_here")
+        b3_status["specification"] = str(B3_SPEC.relative_to(ROOT)).replace("\\", "/")
         checks.append(check("b3_specification_present_and_validated", True,
-                            f"{specification.get('n_features')} features specified"))
+                            f"{specification.get('n_features')} features specified, "
+                            f"{validation.get('n_features_reproduced_exactly')} reproduced "
+                            "against the authors' release"))
     else:
         checks.append(check("b3_specification_present_and_validated", False,
                             f"{B3_SPEC} missing"))
-    print(f"  BLOCKED — {b3_status['reason']}")
-    print("  a partial or substituted representation is deliberately NOT built")
+    if b3_status["state"] == "READY":
+        print(f"  READY — {b3_status['n_features']} features, "
+              f"{b3_status['provenance']}")
+    else:
+        print(f"  {b3_status['state']} — {b3_status['reason']}")
+        print("  a partial or substituted representation is deliberately NOT built")
 
     # --- forbidden-call guard -------------------------------------------
     # Checked on the syntax tree, not on the text: this file's own docstring says that it
