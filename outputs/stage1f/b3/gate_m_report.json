@@ -466,6 +466,43 @@
   }
  },
  "best_table": "crc_four_decimal",
+ "residual_diagnosis": {
+  "residual_sd": 0.2916428082914272,
+  "residual_max_abs": 0.7312000000092667,
+  "coefficient_by_residue": {
+   "A": 0.0005213189192160849,
+   "C": 0.005211244938713897,
+   "D": 0.001592782003108242,
+   "E": -5.9710814068896294e-05,
+   "F": -0.0006281820698552956,
+   "G": -0.0003860799586467285,
+   "H": 0.004399424535045861,
+   "I": -0.0009653646966175765,
+   "K": 0.0008716559272490834,
+   "L": 0.0008628614287396041,
+   "M": 0.0020031582749091034,
+   "N": 0.0008380099745375738,
+   "P": -0.0004267584184190341,
+   "Q": -0.0011371506303683198,
+   "R": -0.004184084369502946,
+   "S": -0.0021956137180986703,
+   "T": 0.0009124921382828273,
+   "V": -0.0008155308109048878,
+   "W": 0.0019697382157582337,
+   "Y": -0.0016236223523527127
+  },
+  "constant": -0.049181747818839466,
+  "largest_abs_coefficient": {
+   "residue": "C",
+   "value": 0.005211244938713897
+  },
+  "residual_sd_after_count_regression": 0.26976572365220336,
+  "max_abs_after_count_regression": 0.6534720884486732,
+  "length_slope": -0.00012261554876171718,
+  "length_intercept": 0.003611121380735489,
+  "length_r_squared": 0.044158314389772246,
+  "interpretation": "no single residue carries the discrepancy: the largest per-residue coefficient is far too small to be a wrong mass, regressing on all residue counts barely reduces the residual, and length explains almost none of it. The disagreement is small and unstructured with respect to composition, which is what an implementation-level difference looks like rather than a constant that could be corrected"
+ },
  "lp_feasibility": {
   "margin_0.50": 0.5000000000291038,
   "margin_0.45": null,

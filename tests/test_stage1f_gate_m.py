@@ -111,6 +111,22 @@ def test_the_consequence_is_recorded():
     assert "91-feature definition was not modified" in consequence
 
 
+def test_the_constants_discrepancy_is_diagnosed_rather_than_left_vague():
+    """The PI's failure branch asks for the possible formula/constants discrepancy, by name."""
+    diagnosis = gate_m()["residual_diagnosis"]
+    largest = diagnosis["largest_abs_coefficient"]
+    # A wrong residue mass would show up as a coefficient of order 0.01-1 Da; this is far below
+    # that, so the discrepancy is not one bad constant.
+    assert largest["value"] < 0.01, largest
+    assert largest["residue"] in "ACDEFGHIKLMNPQRSTVWY"
+    # Regressing on every residue count must barely help, or a composition term would explain it.
+    assert diagnosis["residual_sd_after_count_regression"] > 0.9 * diagnosis["residual_sd"]
+    # And it must not be a per-residue offset either.
+    assert abs(diagnosis["length_r_squared"]) < 0.2
+    assert len(diagnosis["coefficient_by_residue"]) == 20
+    assert "no single residue" in diagnosis["interpretation"]
+
+
 def test_nothing_wrote_a_reconstructed_mass_into_the_pipeline():
     """No B3 matrix may exist while Gate M has failed and the service output is absent."""
     assert not (ROOT / "outputs" / "stage1f" / "b3" / "b3_matrix.npy").exists()
@@ -173,8 +189,15 @@ def test_drive_makes_exactly_one_attempt_and_stops(monkeypatch, tmp_path):
     assert "one attempt per batch" in status["policy"]
 
 
-def test_drive_submits_the_rest_only_after_the_first_is_accepted(monkeypatch, tmp_path):
+def test_the_submission_phase_submits_in_plan_order(monkeypatch, tmp_path):
+    """batch_02 and batch_03 are attempted only after batch_01 is accepted.
+
+    Tested on ``submit_phase`` rather than ``drive`` so the rule can be checked without
+    entering the polling loop, which needs no network here and would otherwise have to be
+    interrupted.
+    """
     monkeypatch.setattr(S, "SUBMISSIONS", tmp_path)
+    monkeypatch.setattr(S, "save_jobs", lambda jobs: None)
     submitted: list[str] = []
 
     def accept(batch, fasta_path):
@@ -183,19 +206,38 @@ def test_drive_submits_the_rest_only_after_the_first_is_accepted(monkeypatch, tm
                 "submitted_utc": "2026-09-21T00:00:00Z"}
 
     monkeypatch.setattr(S, "submit_batch", accept)
-    monkeypatch.setattr(S, "save_jobs", lambda jobs: None)
-    # Stop the run at the polling stage so the test does not spin.
-    monkeypatch.setattr(S, "poll_once",
-                        lambda jobid, wait_seconds=90: ("<i><!-- jobid: X status: active -->",
-                                                        b"x"))
-    plan = {"batches": [{"batch_id": "batch_01", "fasta_path": "x.fasta"},
-                        {"batch_id": "batch_02", "fasta_path": "x.fasta"}]}
+    batches = [{"batch_id": "batch_01", "fasta_path": "x.fasta"},
+               {"batch_id": "batch_02", "fasta_path": "x.fasta"},
+               {"batch_id": "batch_03", "fasta_path": "x.fasta"}]
+    pending = list(batches)
     jobs = {"submissions": []}
 
-    class Args:
-        poll_interval_seconds = 0
+    code = S.submit_phase(pending, jobs, lambda state, note="": None)
+    assert code is None
+    assert submitted == ["batch_01", "batch_02", "batch_03"]
+    assert pending == []
+    assert len(jobs["submissions"]) == 3
 
-    monkeypatch.setattr(S.time, "sleep", lambda seconds: (_ for _ in ()).throw(KeyboardInterrupt))
-    with pytest.raises(KeyboardInterrupt):
-        S.drive(plan, jobs, Args())
+
+def test_a_refusal_in_the_middle_stops_the_rest(monkeypatch, tmp_path):
+    """If batch_02 is refused after batch_01 was accepted, batch_03 must not be attempted."""
+    monkeypatch.setattr(S, "SUBMISSIONS", tmp_path)
+    monkeypatch.setattr(S, "save_jobs", lambda jobs: None)
+    submitted: list[str] = []
+
+    def accept_then_refuse(batch, fasta_path):
+        submitted.append(batch["batch_id"])
+        if batch["batch_id"] == "batch_02":
+            raise SystemExit("unexpected submission response 200 body='limit reached'")
+        return {"batch_id": batch["batch_id"], "jobid": "J", "submitted_utc": "t"}
+
+    monkeypatch.setattr(S, "submit_batch", accept_then_refuse)
+    pending = [{"batch_id": "batch_01", "fasta_path": "x.fasta"},
+               {"batch_id": "batch_02", "fasta_path": "x.fasta"},
+               {"batch_id": "batch_03", "fasta_path": "x.fasta"}]
+    jobs = {"submissions": []}
+
+    code = S.submit_phase(pending, jobs, lambda state, note="": None)
+    assert code == 3
     assert submitted == ["batch_01", "batch_02"]
+    assert [batch["batch_id"] for batch in pending] == ["batch_02", "batch_03"]

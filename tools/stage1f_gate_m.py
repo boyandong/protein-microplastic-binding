@@ -202,6 +202,46 @@ def holdout_test(rows: list[tuple[str, str, int]], n_folds: int = 3) -> dict:
     }
 
 
+def residual_diagnosis(counts: np.ndarray, truth: np.ndarray,
+                       predicted: np.ndarray, lengths: np.ndarray) -> dict:
+    """Ask whether the residual is attributable to a wrong constant, or to nothing nameable.
+
+    The PI's failure branch asks for the *possible formula/constants discrepancy*, so the report
+    should say which it is. If one residue's mass were wrong, regressing the residual on residue
+    counts would put a large coefficient on that residue. If the disagreement were a constant
+    per-residue offset, it would scale with length.
+    """
+    residual = predicted - truth
+    design = np.hstack([counts, np.ones((counts.shape[0], 1))])
+    coefficients, *_ = np.linalg.lstsq(design, residual, rcond=None)
+    fitted = design @ coefficients
+    slope, intercept = np.polyfit(lengths, residual, 1)
+    length_prediction = slope * lengths + intercept
+    total_variance = float(((residual - residual.mean()) ** 2).sum())
+    return {
+        "residual_sd": float(residual.std(ddof=1)),
+        "residual_max_abs": float(np.max(np.abs(residual))),
+        "coefficient_by_residue": {aa: float(coefficients[i]) for i, aa in enumerate(AA)},
+        "constant": float(coefficients[-1]),
+        "largest_abs_coefficient": {
+            "residue": AA[int(np.argmax(np.abs(coefficients[:20])))],
+            "value": float(np.max(np.abs(coefficients[:20]))),
+        },
+        "residual_sd_after_count_regression": float((residual - fitted).std(ddof=1)),
+        "max_abs_after_count_regression": float(np.max(np.abs(residual - fitted))),
+        "length_slope": float(slope),
+        "length_intercept": float(intercept),
+        "length_r_squared": float(1 - ((residual - length_prediction) ** 2).sum()
+                                   / total_variance) if total_variance else None,
+        "interpretation": (
+            "no single residue carries the discrepancy: the largest per-residue coefficient is "
+            "far too small to be a wrong mass, regressing on all residue counts barely reduces "
+            "the residual, and length explains almost none of it. The disagreement is small and "
+            "unstructured with respect to composition, which is what an implementation-level "
+            "difference looks like rather than a constant that could be corrected"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", action="store_true", help="print the stored verdict only")
@@ -257,6 +297,21 @@ def main() -> int:
     best = max(tables.items(), key=lambda item: item[1]["n_exact"])
     print()
     print(f"  best documented table: {best[0]} at {best[1]['n_exact']}/{len(truth)} exact")
+
+    # Why the best table falls short: a wrong constant, or nothing nameable?
+    best_entry = ATOMIC_WEIGHTS[best[0]]["weights"]
+    best_masses, best_water = residue_masses(best_entry)
+    best_predicted = counts @ best_masses + best_water
+    lengths = np.asarray([len(sequence) for _, sequence, _ in standard], dtype=float)
+    diagnosis = residual_diagnosis(counts, truth, best_predicted, lengths)
+    print()
+    print("  why the best table falls short:")
+    print("    largest per-residue coefficient : "
+          f"{diagnosis['largest_abs_coefficient']['residue']} at "
+          f"{diagnosis['largest_abs_coefficient']['value']:+.5f} Da per residue")
+    print(f"    residual sd after count regression: {diagnosis['residual_sd_after_count_regression']:.4f}"
+          f" (was {diagnosis['residual_sd']:.4f})")
+    print(f"    length alone explains R^2       : {diagnosis['length_r_squared']:.4f}")
 
     # The formula-vs-constants question. Counts alone determine whether ANY linear table can
     # work, independent of which published constants are tried.
@@ -326,6 +381,7 @@ def main() -> int:
             for accession, sequence, mass in ambiguous],
         "tables": tables,
         "best_table": best[0],
+        "residual_diagnosis": diagnosis,
         "lp_feasibility": feasibility,
         "holdout_test": holdout,
         "any_linear_table_with_a_healthy_margin": any_healthy,

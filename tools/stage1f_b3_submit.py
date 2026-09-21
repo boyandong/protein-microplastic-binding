@@ -335,6 +335,34 @@ def archive_result(batch_id: str, jobid: str) -> dict:
     }
 
 
+def submit_phase(pending: list[dict], jobs: dict, write_status) -> int | None:
+    """One attempt per batch, in plan order. Returns an exit code on refusal, else None.
+
+    Split out from :func:`drive` so the ordering rule — batch_02 and batch_03 are attempted only
+    after batch_01 is accepted — can be tested without entering the polling loop.
+    """
+    for batch in list(pending):
+        fasta_path = ROOT / batch["fasta_path"]
+        print(f"[submit] {batch['batch_id']} (single attempt) ...", flush=True)
+        try:
+            record = submit_batch(batch, fasta_path)
+        except SystemExit as exc:
+            message = str(exc)
+            if "limit" in message.lower() or " 200 " in message:
+                print("  refused: Service submission limit reached. Stopping; no retry is "
+                      "made and the response is archived.", flush=True)
+                write_status("stopped_after_refusal",
+                             "Service submission limit reached on a single attempt")
+                return 3
+            raise
+        jobs["submissions"].append(record)
+        save_jobs(jobs)
+        pending.remove(batch)
+        print(f"  ACCEPTED jobid {record['jobid']} at {record['submitted_utc']}", flush=True)
+        write_status("submitted")
+    return None
+
+
 def drive(plan: dict, jobs: dict, args) -> int:
     """One attempt per batch, then stop. No retry loop.
 
@@ -363,28 +391,13 @@ def drive(plan: dict, jobs: dict, args) -> int:
             "pending_batches": [b["batch_id"] for b in pending],
         }, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    for batch in list(pending):
-        fasta_path = ROOT / batch["fasta_path"]
-        print(f"[submit] {batch['batch_id']} (single attempt) ...", flush=True)
-        try:
-            record = submit_batch(batch, fasta_path)
-        except SystemExit as exc:
-            message = str(exc)
-            if "limit" in message.lower() or " 200 " in message:
-                print("  refused: Service submission limit reached. Stopping; no retry is "
-                      "made and the response is archived.", flush=True)
-                write_status("stopped_after_refusal",
-                             "Service submission limit reached on a single attempt")
-                return 3
-            raise
-        jobs["submissions"].append(record)
-        save_jobs(jobs)
-        pending.remove(batch)
-        print(f"  ACCEPTED jobid {record['jobid']} at {record['submitted_utc']}", flush=True)
-        write_status("submitted")
+    code = submit_phase(pending, jobs, write_status)
+    if code is not None:
+        return code
 
+    print("[poll] all batches accepted; polling until the results are downloaded",
+          flush=True)
     # Everything is accepted; poll to completion. Polling is free of the submission allowance.
-    print("[poll] all batches accepted; polling until the results are downloaded", flush=True)
     while True:
         all_done = True
         for record in jobs["submissions"]:

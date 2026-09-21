@@ -124,6 +124,13 @@ whether the untouched proteins are reproduced is evidence, and the answer is no.
 constants also land 0.0002–0.008 Da away from the published CRC residue masses, in both
 directions, which is the signature of a model that is nearly right rather than exactly right.
 
+**And the discrepancy is not a single bad constant.** Regressing the residual on residue counts
+names the largest per-residue coefficient at only **+0.00521 Da** (cysteine) — an order of
+magnitude too small to be a wrong mass — regressing on all 20 counts reduces the residual sd
+from 0.2916 to only 0.2698, and sequence length explains **R² = 0.044**. The disagreement is
+small and unstructured with respect to composition, which is what an implementation-level
+difference looks like rather than a table entry that could be corrected.
+
 **Consequence, and it is the PI's to reverse:** because no constant table generalises, a
 reconstructed mass cannot be claimed to *be* the historical UniProt mass. Gate M's part C was
 therefore not executed: **no mass was computed for the 23 demerged accessions, nothing was
