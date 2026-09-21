@@ -379,11 +379,22 @@ def drive(plan: dict, jobs: dict, args) -> int:
                 if record.get("result", {}).get("downloaded"):
                     continue
                 html, content = poll_once(record["jobid"], wait_seconds=90)
-                path = write_numbered(attempt_directory(record["batch_id"]),
-                                      "status", ".html", content)
                 state = job_state(html)
-                print(f"[poll] {record['batch_id']} {record['jobid']} {state} ({path.name})",
-                      flush=True)
+                # Archive a page when the state changes, or when the job finishes, but not on
+                # every poll: an overnight run at five-minute intervals would otherwise append
+                # hundreds of identical "active" pages. The state history is what is evidence.
+                changed = record.get("last_polled_state") != state
+                if changed or state != "active":
+                    path = write_numbered(attempt_directory(record["batch_id"]),
+                                          "status", ".html", content)
+                    print(f"[poll] {record['batch_id']} {record['jobid']} {state} "
+                          f"({path.name})", flush=True)
+                else:
+                    print(f"[poll] {record['batch_id']} {record['jobid']} {state}",
+                          flush=True)
+                if record.get("last_polled_state") != state:
+                    record["last_polled_state"] = state
+                    save_jobs(jobs)
                 if state != "active":
                     outcome = archive_result(record["batch_id"], record["jobid"])
                     record["final_state"] = state
