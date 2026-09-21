@@ -1,0 +1,85 @@
+{
+ "service": "NetSurfP-2.0",
+ "service_url": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+ "submissions": [],
+ "known_failed_attempts": [
+  {
+   "attempt": "pilot_10",
+   "jobid": "6AB0927E00030EF0E6D809B2",
+   "submitted_utc": "2026-09-21T02:12:10Z",
+   "transport": "curl -F 'pastefile=<file' (plain form field)",
+   "result": "job created, then failed with 'No input sequences'",
+   "cause": "client-side: the pastefile part was not accepted as a plain field",
+   "sequence_failure": false
+  },
+  {
+   "attempt": "pilot_10",
+   "jobid": "6AB0928E00030F35108FD332",
+   "submitted_utc": "2026-09-21T02:12:5xZ",
+   "transport": "traced re-run of the plain-field form",
+   "result": "job created, then failed with 'No input sequences'",
+   "cause": "same client-side cause",
+   "sequence_failure": false
+  }
+ ],
+ "invalid_attempts": [
+  {
+   "batch_id": "batch_01",
+   "jobid": "6AB092F3000310DC36B4698E",
+   "submitted_utc": "2026-09-21T02:14:09Z",
+   "submitted_fasta_path": "outputs/stage1f/b3/batches/01.fasta",
+   "submitted_fasta_sha256": "255b15799f3cfea1544dadc5db2298dafcf6e84680276c0867174b663ef7ba04",
+   "n_sequences": 91,
+   "total_residues": 62098,
+   "profile_method_expected": "MMseqs (n_sequences >= 10)",
+   "http_status": 302,
+   "location_header": "/cgi-bin/webface2.cgi?jobid=6AB092F3000310DC36B4698E&wait=20",
+   "service": "NetSurfP-2.0",
+   "service_url": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+   "configfile": "/var/www/services/services/NetSurfP-2.0/webface.cf",
+   "transport": "multipart/form-data, pastefile sent as a file part",
+   "client": "tools/stage1f_b3_submit.py",
+   "service_page": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+   "invalidated_reason": "invalid transport: the FASTA was sent as a file part under the field name 'pastefile', so the service read the filename ('01.fasta' etc.) as the sequence; revision 1 FASTA hashes, superseded by revision 2"
+  },
+  {
+   "batch_id": "batch_02",
+   "jobid": "6AB092F5000310E5136D5116",
+   "submitted_utc": "2026-09-21T02:14:11Z",
+   "submitted_fasta_path": "outputs/stage1f/b3/batches/02.fasta",
+   "submitted_fasta_sha256": "f3fcca10d8997cfaa5279dafe66532ba7b63c9c9fa9e5447ea6fee0c799598a6",
+   "n_sequences": 90,
+   "total_residues": 53833,
+   "profile_method_expected": "MMseqs (n_sequences >= 10)",
+   "http_status": 302,
+   "location_header": "/cgi-bin/webface2.cgi?jobid=6AB092F5000310E5136D5116&wait=20",
+   "service": "NetSurfP-2.0",
+   "service_url": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+   "configfile": "/var/www/services/services/NetSurfP-2.0/webface.cf",
+   "transport": "multipart/form-data, pastefile sent as a file part",
+   "client": "tools/stage1f_b3_submit.py",
+   "service_page": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+   "invalidated_reason": "invalid transport: the FASTA was sent as a file part under the field name 'pastefile', so the service read the filename ('01.fasta' etc.) as the sequence; revision 1 FASTA hashes, superseded by revision 2"
+  },
+  {
+   "batch_id": "batch_03",
+   "jobid": "6AB092FD00031104231BF6FD",
+   "submitted_utc": "2026-09-21T02:14:21Z",
+   "submitted_fasta_path": "outputs/stage1f/b3/batches/03.fasta",
+   "submitted_fasta_sha256": "5d145b52dfbf542813c974441d5ca15e57d85ee4f3a1b0a8326f7299a99b39ff",
+   "n_sequences": 90,
+   "total_residues": 40514,
+   "profile_method_expected": "MMseqs (n_sequences >= 10)",
+   "http_status": 302,
+   "location_header": "/cgi-bin/webface2.cgi?jobid=6AB092FD00031104231BF6FD&wait=20",
+   "service": "NetSurfP-2.0",
+   "service_url": "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/",
+   "configfile": "/var/www/services/services/NetSurfP-2.0/webface.cf",
+   "transport": "multipart/form-data, pastefile sent as a file part",
+   "client": "curl (recorded through tools/stage1f_b3_submit.py)",
+   "note": "first attempt returned HTTP 200 with no Location while batches 01 and 02 were in flight; body not captured; the immediate retry returned the normal 302",
+   "evidence_headers": "outputs/stage1f/b3/submissions/batch_03/probe_headers.txt",
+   "invalidated_reason": "invalid transport: the FASTA was sent as a file part under the field name 'pastefile', so the service read the filename ('01.fasta' etc.) as the sequence; revision 1 FASTA hashes, superseded by revision 2"
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- <base target="_blank"> -->
+    <!--titlegoeshere-->
+    <!--descriptiongoeshere-->
+    <!--keywordsgohere-->
+    <!-- <link rel="stylesheet" href="/css/site.css"> -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/healthtech_header.css">
+    <!-- Open Graph Protocol tags. See https://ogp.me/ -->
+    <!--ogtagsgohere-->
+    <!--extraheadgoeshere-->
+</head>
+
+<body onload="on_page_loaded();">
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"
+        integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"
+        integrity="sha256-lSjKY0/srUM9BE3dPm+c4fBo1dky2v27Gdjm2uoZaL0=" crossorigin="anonymous"></script>
+    <script type="text/javascript">jqNetmester = jQuery.noConflict(true);</script>
+    <script src="/js/header.js"></script>
+    <div class="healthtech-header sticky">
+        <div class="header-inner-container-top">
+            <div class="header-inner-container-top-left">
+                <div>
+                    <p class="font-dtu-bold header-department-text">
+                        DTU Health Tech
+                    </p>
+                    <p class="font-dtu header-department-text">
+                        Department of Health Technology
+                    </p>
+                </div>
+            </div>
+            <div class="header-inner-container-top-right">
+                <div id="contact-link-container">
+                    <a class="font-dtu" id="contact-link" href="https://www.healthtech.dtu.dk/about/contact">Contact</a>
+                    <div id="ht-contact-message" class="font-dtu">
+                        <p>This link is for the general contact of the DTU Health Tech institute.</p>
+                        <p> If you need help with the bioinformatics programs, see the "Getting Help" section below the
+                            program.</p>
+                    </div>
+                </div>
+                <div>
+                    <img class="logo" src="/images/header_footer_icons/dtu-logo.png"
+                        alt="Logo of DTU, the Technical University of Denmark">
+                </div>
+            </div>
+        </div>
+        <div class="bottom-soft-border">
+            <div class="header-inner-container-bottom">
+                <div class="font-dtu header-page-selection-button" id="first-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/research"
+                        target="_self">Research</a>
+                </div>
+                <div class="font-dtu header-page-selection-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/education"
+                        target="_self">Education</a>
+                </div>
+                <div class="font-dtu header-page-selection-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/collaboration" target="_self">
+                        Collaboration</a>
+                </div>
+                <div class="font-dtu header-page-selection-button header-active-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/services-and-products"
+                        target="_self">
+                        Services and Products</a>
+                </div>
+                <div class="font-dtu header-page-selection-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/news" target="_self">News</a>
+                </div>
+                <div class="font-dtu header-page-selection-button">
+                    <a class="header-button-text" href="https://www.healthtech.dtu.dk/about" target="_self">About</a>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-soft-border">
+            <div class="navbar font-dtu">
+                <div class="navbar-left-grid">
+                    <div class="auto-y-margin" id="navbar-links-container">
+                        <a class="navbar-link" href="https://www.healthtech.dtu.dk/" target="_self">
+                            DTU HEALTH TECH
+                        </a>
+                        <img class="navbar-arrow" src="/images/header_footer_icons/arrow.png">
+                        <a class="navbar-link" href="https://www.healthtech.dtu.dk/services-and-products"
+                            target="_self">
+                            SERVICES AND PRODUCTS
+                        </a>
+                        <img class="navbar-arrow" src="/images/header_footer_icons/arrow.png">
+                        <a class="navbar-link" href="https://services.healthtech.dtu.dk/" target="_self">
+                            BIOINFORMATIC SERVICES
+                        </a>
+                    </div>
+                </div>
+                <div class="navbar-right-grid auto-y-margin">
+                    <div>
+                        <p id="share-text">SHARE ON </p>
+                    </div>
+                    <div class="auto-y-margin">
+                        <a href="" id="fb-icon-share"><img class="share-icon"
+                                src="/images/header_footer_icons/sharing/fb_icon_share.png"></a>
+                    </div>
+                    <div class="auto-y-margin">
+                        <a href="" id="linkedin-icon-share"><img class="share-icon"
+                                src="/images/header_footer_icons/sharing/linkedin_icon_share.png"></a>
+                    </div>
+                    <div class="auto-y-margin">
+                        <a href="" id="twitter-icon-share"><img class="share-icon"
+                                src="/images/header_footer_icons/sharing/twitter_icon_share.png"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content font-dtu bioinformatics" id="bioinformatics_service_parent_container">
+
+<h3>Ups, could not find that location. You can go to our <a href="https://services.healthtech.dtu.dk/">Main Service Page</a></h3>
+
+        </div>
+        <footer>
+            <div class="footer-content">
+                <div class="footer-content-inner-container">
+                    <div>
+                        <img id="footer-logo" src="/images/header_footer_icons/dtu-logo-white.png">
+                        <p class="font-dtu-bold footer-ht-text">DTU Health Tech</p>
+                        <p class="font-dtu footer-ht-text">Department of Health Technology</p>
+                    </div>
+                    <div>
+                        <div class="footer-colmn-title-container">
+                            <p class="footer-column-title">
+                                ADDRESS & INFO
+                            </p>
+                        </div>
+                        <p id="footer-address">
+                            Department of Health Technology<br>
+                            Ørsteds Plads, Building 345C<br>
+                            DK-2800 Kgs. Lyngby<br>
+                            Denmark
+                        </p>
+                    </div>
+                    <div>
+                        <div class="footer-column-title-container">
+                            <p class="footer-column-title">
+                                SHORTCUTS
+                            </p>
+                        </div>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://www.dtu.dk/english/search">
+                                Phonebook
+                            </a>
+                        </p>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://www.healthtech.dtu.dk/about/contact">
+                                Directions/map
+                            </a>
+                        </p>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://www.dtu.dk/english/research/departments-and-groups">
+                                Departments and centres
+                            </a>
+                        </p>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://www.healthtech.dtu.dk/about/jobs">
+                                Job and career
+                            </a>
+                        </p>
+                    </div>
+                    <div>
+                        <div class="footer-colmn-title-container hidden">
+                            <p class="footer-column-title">
+                                SHORTCUTS
+                            </p>
+                        </div>
+
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://orbit.dtu.dk/en/organisations/department-of-health-technology">
+                                DTU Orbit (Research database)
+                            </a>
+                        </p>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://www.linkedin.com/school/dtu-health-tech/">
+                                DTU Health Tech on LinkedIn
+                            </a>
+                        </p>
+                        <p class="footer-shortcut-link-container">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                                class="footer-arrow">
+                                <path
+                                    d="M10.224 0l-.848.849 4.067 4.067H0v1.2h13.443l-4.067 4.067.848.848 5.516-5.515L10.224 0z">
+                                </path>
+                            </svg>
+                            <a class="footer-shortcut-link" href="https://twitter.com/dtu_healthtech">
+                                DTU Health Tech on X
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+
+</html>
+

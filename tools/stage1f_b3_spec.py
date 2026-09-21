@@ -119,36 +119,15 @@ def feature_columns(frame) -> list[str]:
 
 
 def compute_recomputable(sequence: str) -> dict[str, float]:
-    """Every published feature that depends on nothing but the sequence and the paper's rules."""
-    from collections import Counter
+    """Every published feature computable from the sequence alone.
 
-    from Bio.SeqUtils.ProtParam import ProteinAnalysis
+    Delegates to :mod:`psbinder.literature_b3` rather than reimplementing the rules here, so
+    the reproduction below validates the code that will actually build B3. A private copy
+    could agree with the release while the production module quietly did something else.
+    """
+    from psbinder.literature_b3 import non_netsurfp_features
 
-    counts = Counter(sequence)
-    length = len(sequence)
-    values: dict[str, float] = {
-        f"frac_aa_{aa}": counts.get(aa, 0) / length for aa in "ACDEFGHIKLMNPQRSTVWY"}
-
-    analysis = ProteinAnalysis(sequence)
-    flexibility = analysis.flexibility()
-    values.update({
-        "aromaticity": float(analysis.aromaticity()),
-        "instability_index": float(analysis.instability_index()),
-        "isoelectric_point": float(analysis.isoelectric_point()),
-        "gravy": float(analysis.gravy()),
-        "flexibility_mean": float(np.mean(flexibility)),
-        "flexibility_std": float(np.std(flexibility)),
-        "flexibility_var": float(np.var(flexibility)),
-        "flexibility_max": float(np.max(flexibility)),
-        "flexibility_min": float(np.min(flexibility)),
-        "flexibility_median": float(np.median(flexibility)),
-    })
-    for name, residues in PAPER_SECONDARY_STRUCTURE_SETS.items():
-        values[name] = sum(counts.get(aa, 0) for aa in residues) / length
-    values["secondary_structure_fraction_disordered"] = 1.0 - sum(
-        values[name] for name in PAPER_SECONDARY_STRUCTURE_SETS)
-    values["length_raw"] = float(length)
-    values["molecular_weight_raw"] = float(analysis.molecular_weight())
+    values, _ = non_netsurfp_features(sequence)
     return values
 
 
@@ -198,21 +177,13 @@ def validate(author_repo: Path) -> dict:
             "reproduced_exactly": bool(difference.max() < 1e-9),
         }
 
-    # The two cohort-normalised features, checked against the recovered divisor.
+    # The two cohort-normalised features are now returned by the module already divided, so
+    # they are compared directly; the divisor is recorded alongside the result.
     for column, divisor in RELEASE_COHORT_DIVISORS.items():
-        raw_key = "length_raw" if column == "length" else "molecular_weight_raw"
-        ours = np.asarray([compute_recomputable(fasta[a])[raw_key] / divisor
-                           for _, a in matched])
-        theirs = np.asarray([float(released.iloc[i][column]) for i, _ in matched])
-        difference = np.abs(ours - theirs)
-        comparisons[column] = {
-            "recomputable": True,
-            "n_compared": len(ours),
-            "max_abs_difference": float(difference.max()),
-            "reproduced_exactly": bool(difference.max() < 1e-9),
-            "normalisation": f"raw / {divisor} (the maximum over the release's own cohort)",
-            "normalisation_is_cohort_relative": True,
-        }
+        if column in comparisons and comparisons[column].get("recomputable"):
+            comparisons[column]["normalisation"] = (
+                f"raw / {divisor} (the maximum over the release's own cohort)")
+            comparisons[column]["normalisation_is_cohort_relative"] = True
 
     exact = sorted(k for k, v in comparisons.items() if v.get("reproduced_exactly"))
     not_recomputable = sorted(k for k, v in comparisons.items()
@@ -359,9 +330,15 @@ def main() -> int:
                   % (name, row["max_abs_difference"],
                      "EXACT" if row["reproduced_exactly"] else "DIFFERENT"))
     print()
-    print(f"  {validation['n_features_not_recomputable_here']} features not recomputable here "
-          "(NetSurfP-2.0)")
-    print("  BLOCKED: B3 cannot be built for these proteins; see blockers in the specification")
+    print(f"  {validation['n_features_not_recomputable_here']} features not recomputable from "
+          "a sequence alone (NetSurfP-2.0 per-residue predictions)")
+    if validation["n_features_reproduced_exactly"] == 36:
+        print("  the 36 remaining features reproduce the released values exactly; the "
+              "NetSurfP block is generated from the official service and aggregated by "
+              "psbinder.netsurfp_aggregation")
+    else:
+        print("  WARNING: the reproduction is incomplete, so the specification no longer "
+              "matches the release")
 
     if args.write_spec:
         SPEC_PATH.parent.mkdir(parents=True, exist_ok=True)

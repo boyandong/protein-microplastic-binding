@@ -1,0 +1,11 @@
+{
+ "state": "waiting_for_submission_limit",
+ "note": "",
+ "updated_utc": "2026-09-21T02:41:19Z",
+ "submitted": [],
+ "pending_batches": [
+  "batch_01",
+  "batch_02",
+  "batch_03"
+ ]
+}

@@ -231,6 +231,105 @@ def test_probe_alpha_is_the_frozen_value():
     assert FP.PROBE_ALPHA == 1.0
 
 
+# ---------------------------------------------------------------------------
+# scaling invariance: a fixed positive pre-scaling cannot change the result
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("factor", [2.0, 4563.0, 1.0 / 515598.2103, 1.0e-6, 1.0e6])
+def test_standardised_features_are_invariant_to_a_positive_prescale(factor):
+    """``(c*x - c*mu) / (c*sigma) == (x - mu) / sigma`` for any ``c > 0``.
+
+    This is why the published ``length`` and ``molecular_weight`` divisors — the maxima over
+    the Ouassil release cohort — cannot influence the probe: the train-fold scaler divides a
+    constant straight back out.
+    """
+    matrix, _, train, test = _toy(n=60)
+    scaled = matrix.copy()
+    scaled[:, 0] *= factor
+
+    plain = FP.FoldScaler.fit(matrix[train]).transform(matrix[test])
+    rescaled = FP.FoldScaler.fit(scaled[train]).transform(scaled[test])
+    assert np.allclose(plain, rescaled, rtol=1e-9, atol=1e-12)
+
+
+@pytest.mark.parametrize("factor", [2.0, 4563.0, 1.0 / 515598.2103])
+def test_probe_predictions_are_invariant_to_a_positive_prescale_of_one_feature(factor):
+    matrix, targets, train, test = _toy(n=60)
+    scaled = matrix.copy()
+    scaled[:, 0] *= factor
+
+    plain, _ = FP.scaled_ridge_fit_predict(matrix, train, test, targets)
+    rescaled, _ = FP.scaled_ridge_fit_predict(scaled, train, test, targets)
+    assert np.allclose(plain, rescaled, rtol=1e-8, atol=1e-10)
+
+
+def test_probe_predictions_are_invariant_to_prescalings_of_every_feature():
+    """The release dividers act on two columns at once; both must cancel."""
+    matrix, targets, train, test = _toy(n=60, d=6)
+    factors = np.asarray([4563.0, 515598.2103, 1.0, 1.0, 0.5, 3.0])
+    scaled = matrix * factors
+
+    plain, _ = FP.scaled_ridge_fit_predict(matrix, train, test, targets)
+    rescaled, _ = FP.scaled_ridge_fit_predict(scaled, train, test, targets)
+    assert np.allclose(plain, rescaled, rtol=1e-8, atol=1e-10)
+
+
+def test_the_invariance_holds_for_the_published_divisors_on_a_length_like_column():
+    """A length-like column spanning 80..4542 divided by the release maximum of 4563."""
+    rng = np.random.default_rng(7)
+    lengths = rng.integers(80, 4543, size=80).astype(float)
+    other = rng.normal(size=(80, 3))
+    matrix = np.column_stack([lengths, other])
+
+    divided = matrix.copy()
+    divided[:, 0] = matrix[:, 0] / 4563.0
+
+    train = np.arange(0, 60)
+    test = np.arange(60, 80)
+    targets = rng.normal(size=80)
+
+    plain, _ = FP.scaled_ridge_fit_predict(matrix, train, test, targets)
+    rescaled, _ = FP.scaled_ridge_fit_predict(divided, train, test, targets)
+    assert np.allclose(plain, rescaled, rtol=1e-9, atol=1e-11)
+
+
+def test_the_invariance_holds_for_a_negative_factor_too():
+    """Any non-zero factor is absorbed, not only positive ones.
+
+    A negated column standardises to the negated standardised column, and the ridge penalty
+    depends on the weight squared, so the fitted weight simply flips sign and the predictions
+    are unchanged. This was written as a falsification test first and failed, which is how the
+    symmetry was noticed.
+    """
+    matrix, targets, train, test = _toy(n=60)
+    flipped = matrix.copy()
+    flipped[:, 0] *= -3.0
+
+    plain, _ = FP.scaled_ridge_fit_predict(matrix, train, test, targets)
+    negated, _ = FP.scaled_ridge_fit_predict(flipped, train, test, targets)
+    assert np.allclose(plain, negated, rtol=1e-8, atol=1e-10)
+
+
+def test_the_invariance_test_is_not_vacuous():
+    """Guard against the invariance tests above measuring nothing.
+
+    Permuting a column's values across rows leaves its mean and standard deviation untouched
+    but destroys its relationship with the target, so the predictions must change. Unlike a
+    rescaling — including a negative one, and including an additive shift — this is a
+    transformation the probe cannot absorb, so a failure here would mean the earlier tests
+    were passing for the wrong reason.
+    """
+    matrix, targets, train, test = _toy(n=60)
+    permuted = matrix.copy()
+    rng = np.random.default_rng(3)
+    permuted[:, 0] = matrix[rng.permutation(matrix.shape[0]), 0]
+
+    plain, _ = FP.scaled_ridge_fit_predict(matrix, train, test, targets)
+    shuffled, _ = FP.scaled_ridge_fit_predict(permuted, train, test, targets)
+    assert not np.allclose(plain, shuffled, rtol=1e-6, atol=1e-8)
+
+
 def test_fit_predict_by_fold_reports_sizes_and_predictions():
     matrix, targets, _, _ = _toy(n=50)
     fold_index = np.asarray([i % 5 for i in range(50)])

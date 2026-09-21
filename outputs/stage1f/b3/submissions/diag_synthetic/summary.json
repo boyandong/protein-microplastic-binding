@@ -1,0 +1,58 @@
+{
+  "preds": [
+    {
+      "filename": "0000_synth1/0000_synth1.json",
+      "desc": "synth1",
+      "id": "0000_synth1"
+    },
+    {
+      "filename": "0001_synth2/0001_synth2.json",
+      "desc": "synth2",
+      "id": "0001_synth2"
+    },
+    {
+      "filename": "0002_synth3/0002_synth3.json",
+      "desc": "synth3",
+      "id": "0002_synth3"
+    },
+    {
+      "filename": "0003_synth4/0003_synth4.json",
+      "desc": "synth4",
+      "id": "0003_synth4"
+    },
+    {
+      "filename": "0004_synth5/0004_synth5.json",
+      "desc": "synth5",
+      "id": "0004_synth5"
+    },
+    {
+      "filename": "0005_synth6/0005_synth6.json",
+      "desc": "synth6",
+      "id": "0005_synth6"
+    },
+    {
+      "filename": "0006_synth7/0006_synth7.json",
+      "desc": "synth7",
+      "id": "0006_synth7"
+    },
+    {
+      "filename": "0007_synth8/0007_synth8.json",
+      "desc": "synth8",
+      "id": "0007_synth8"
+    },
+    {
+      "filename": "0008_synth9/0008_synth9.json",
+      "desc": "synth9",
+      "id": "0008_synth9"
+    },
+    {
+      "filename": "0009_synth10/0009_synth10.json",
+      "desc": "synth10",
+      "id": "0009_synth10"
+    }
+  ],
+  "n_seqs": 10,
+  "n_residues": 600,
+  "method": "HHblits",
+  "time": 306.2422835826874
+}

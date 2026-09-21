@@ -1,0 +1,29 @@
+{
+ "submitted_utc": "2026-09-21T02:33:36Z",
+ "http_status": 200,
+ "headers": {
+  "Date": "Mon, 21 Sep 2026 02:33:37 GMT",
+  "Server": "Apache/2",
+  "Cache-Control": "private, max-age=0, must-revalidate",
+  "Vary": "Accept-Encoding",
+  "Content-Encoding": "gzip",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "sameorigin",
+  "Content-Length": "2834",
+  "Keep-Alive": "timeout=5, max=100",
+  "Connection": "Keep-Alive",
+  "Content-Type": "text/html; charset=ISO-8859-1"
+ },
+ "body_head": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n    <!-- <base target=\"_blank\"> -->\n    <!--titlegoeshere-->\n    <!--descriptiongoeshere-->\n    <!--keywordsgohere-->\n    <!-- <link rel=\"stylesheet\" href=\"/css/site.css\"> -->\n    <link rel=\"stylesheet\" href=\"/css/site.css\">\n    <link rel=\"stylesheet\" href=\"/css/healthtech_header.css\">\n    <!-- Open Graph Protocol tags. See https://ogp.me/ -->\n    <!--ogtagsgohere-->\n    <title>Service submission limit reached</title>\n</head>\n\n<body onload=\"on_page_loaded();\">\n    <script src=\"https://code.jquery.com/jquery-3.6.3.min.js\"\n        integrity=\"sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=\" crossorigin=\"anonymous\"></script>\n    <script src=\"https://code.jquery.com/ui/1.13.2/jquery-ui.min.js\"\n        integrity=\"sha256-lSjKY0/srUM9BE3dPm+c4fBo1dky2v27Gdjm2uoZaL0=\" crossorigin=\"anonymous\"></script>\n    <script type=\"text/javascript\">jqNetmester = jQuery.noConflict(true);</script>\n    <!-- DESKTOP OR MOBILE BUNDLE (\\js\\desktop.js.bundle) -->\n    <!--\n    <script type=\"text/javascript\">\n        if (document.documentElement.clientWidth < 761) { jqNetmester('html').addClass(\"range_0\"); } if (jqNetmester('html').hasClass(\"range_0\")) { src = \"https://www.healthtech.dtu.dk/js/mobile.min.js?ver=12.43.0+103175.SHA.1f3b541f78ead81bbb290a2d0b8da00a9c63e962\"; } else { src = \"https://www.healthtech.dtu.dk/js/desktop.min.js?ver=12.43.0+103175.SHA.1f3b541f78ead81bbb290a2d0b8da00a9c63e962\"; } document.write('<' + 'script src=\"' + src + '\"' + ' type=\"text/javascript\"><' + '/script>'); -->\n    </script>\n    <script src=\"/js/header.js\"></script>\n    <div class=\"healthtech-header sticky\">\n        <div class=\"header-inner-container-top\">\n            <div class=\"header-inner-container-top-left\">\n                <div>\n                    <p class=\"font-dtu-bold header-department-text\">\n         ",
+ "submitted_fasta_path": "outputs/stage1f/b3/batches/01.fasta",
+ "submitted_fasta_sha256": "b47c7252635ab511c6ec3ad3abc23f0eb60f8264e7182fc4fcf07d37f77cc4ae",
+ "request": {
+  "url": "https://services.healthtech.dtu.dk/cgi-bin/webface2.cgi",
+  "fields": [
+   "configfile",
+   "uploadfile"
+  ],
+  "configfile": "/var/www/services/services/NetSurfP-2.0/webface.cf",
+  "uploadfile": "01.fasta"
+ }
+}

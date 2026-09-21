@@ -1,0 +1,9 @@
+HTTP/1.1 302 Found
+Date: Mon, 21 Sep 2026 02:15:43 GMT
+Server: Apache/2
+Cache-Control: private, max-age=0, must-revalidate
+Location: /cgi-bin/webface2.cgi?jobid=6AB0934F000312867944EC17&wait=20
+X-Content-Type-Options: nosniff
+X-Frame-Options: sameorigin
+Transfer-Encoding: chunked
+

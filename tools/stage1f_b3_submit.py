@@ -1,0 +1,489 @@
+"""Submit the frozen batches to the official DTU NetSurfP-2.0 web service and archive raw output.
+
+Scope: this tool talks to the service, records what it sent and what came back, and stops.
+It does not aggregate anything and it cannot read an outcome.
+
+The service protocol, established by direct traffic inspection rather than assumption:
+
+1. ``POST /cgi-bin/webface2.cgi`` as ``multipart/form-data`` with
+   ``configfile=/var/www/services/services/NetSurfP-2.0/webface.cf`` and the FASTA in
+   ``pastefile``;
+2. the response is a ``302`` whose ``Location`` carries ``jobid=<ID>&wait=<seconds>``;
+3. ``GET /cgi-bin/webface2.cgi?jobid=<ID>&wait=<N>`` returns a status page — ``Status:
+   active`` while queued, and a result shell once finished;
+4. the machine-readable result is ``GET /services/NetSurfP-2.0/tmp/<ID>/summary.json``,
+   which only exists after the job completes.
+
+One detail was learned the hard way and is recorded here so it is not re-learned: sending
+``pastefile`` as a **plain form field** produces a job that fails with ``No input
+sequences``. Sending it as a **file part with a filename** works. This tool always sends
+the file part.
+
+Append-only discipline
+----------------------
+
+Every artifact is written once and never overwritten. A repeat submission of the same
+batch creates a new timestamped attempt directory; a repeat poll writes a new
+``status_NN.html``. If a file exists with different content the tool raises rather than
+replacing it, because a silently replaced raw export would destroy the only record of what
+the service actually returned.
+
+Usage::
+
+    python tools/stage1f_b3_submit.py --submit
+    python tools/stage1f_b3_submit.py --poll
+    python tools/stage1f_b3_submit.py --poll --job <jobid> --batch <batch_id>
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+B3 = ROOT / "outputs" / "stage1f" / "b3"
+SUBMISSIONS = B3 / "submissions"
+PLAN_PATH = B3 / "batch_plan.json"
+JOBS_PATH = SUBMISSIONS / "jobs.json"
+
+SERVICE = "https://services.healthtech.dtu.dk"
+SUBMIT_URL = f"{SERVICE}/cgi-bin/webface2.cgi"
+CONFIGFILE = "/var/www/services/services/NetSurfP-2.0/webface.cf"
+RESULT_URL = SERVICE + "/services/NetSurfP-2.0/tmp/{jobid}/summary.json"
+USER_AGENT = "Mozilla/5.0 (compatible; moringa-research/1.0; academic use)"
+SERVICE_NAME = "NetSurfP-2.0"
+SERVICE_PAGE = "https://services.healthtech.dtu.dk/services/NetSurfP-2.0/"
+
+#: The record of a first-attempt transport failure, kept as evidence rather than deleted.
+KNOWN_FAILED_ATTEMPTS = [
+    {
+        "attempt": "pilot_10",
+        "jobid": "6AB0927E00030EF0E6D809B2",
+        "submitted_utc": "2026-09-21T02:12:10Z",
+        "transport": "curl -F 'pastefile=<file' (plain form field)",
+        "result": "job created, then failed with 'No input sequences'",
+        "cause": "client-side: the pastefile part was not accepted as a plain field",
+        "sequence_failure": False,
+    },
+    {
+        "attempt": "pilot_10",
+        "jobid": "6AB0928E00030F35108FD332",
+        "submitted_utc": "2026-09-21T02:12:5xZ",
+        "transport": "traced re-run of the plain-field form",
+        "result": "job created, then failed with 'No input sequences'",
+        "cause": "same client-side cause",
+        "sequence_failure": False,
+    },
+]
+
+
+def sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_once(path: Path, payload: bytes) -> bool:
+    """Write only if absent. Never replaces; raises on a conflicting rewrite."""
+    if path.exists():
+        if path.read_bytes() == payload:
+            return False
+        raise RuntimeError(f"{path} exists with different content; refusing to overwrite")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(payload)
+    return True
+
+
+def write_numbered(directory: Path, stem: str, suffix: str, payload: bytes) -> Path:
+    """Append-only write: pick the next free index rather than overwriting."""
+    directory.mkdir(parents=True, exist_ok=True)
+    index = 1
+    while True:
+        candidate = directory / f"{stem}_{index:02d}{suffix}"
+        if not candidate.exists():
+            candidate.write_bytes(payload)
+            return candidate
+        index += 1
+
+
+def load_plan() -> dict:
+    if not PLAN_PATH.is_file():
+        raise SystemExit(f"no frozen batch plan at {PLAN_PATH}; run tools/stage1f_b3_batches.py")
+    return json.loads(PLAN_PATH.read_text(encoding="utf-8"))
+
+
+def load_jobs() -> dict:
+    if JOBS_PATH.is_file():
+        return json.loads(JOBS_PATH.read_text(encoding="utf-8"))
+    return {"service": SERVICE_NAME, "service_url": SERVICE_PAGE, "submissions": [],
+            "known_failed_attempts": KNOWN_FAILED_ATTEMPTS}
+
+
+def save_jobs(jobs: dict) -> None:
+    JOBS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    JOBS_PATH.write_text(json.dumps(jobs, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def attempt_directory(batch_id: str) -> Path:
+    plan = load_plan()
+    return SUBMISSIONS / f"revision_{plan.get('plan_revision', 1)}" / batch_id
+
+
+def submit_batch(batch: dict, fasta_path: Path) -> dict:
+    """POST one batch and return the recorded submission record.
+
+    The FASTA goes in the ``uploadfile`` field, as a file part. That is what a browser sends
+    when a file is chosen, and it is the only transport that works: sending the same content
+    as a plain ``pastefile`` field produced jobs that failed with ``No input sequences``, and
+    sending it as a file part under the name ``pastefile`` made the service read the
+    *filename* as the sequence. Both failures are recorded rather than erased.
+
+    The raw response is persisted **before** it is parsed. A job is created by the POST, so
+    anything that can fail afterwards must not be able to lose the job id: an earlier version
+    of this function parsed first and wrote second, and a write collision destroyed the id of
+    a job that had already been created.
+    """
+    text = fasta_path.read_text(encoding="utf-8")
+    submitted_at = utc_now()
+    files = {"uploadfile": (fasta_path.name, text.encode("utf-8"), "text/plain")}
+    data = {"configfile": CONFIGFILE}
+    response = requests.post(
+        SUBMIT_URL, data=data, files=files,
+        headers={"User-Agent": USER_AGENT}, timeout=300, allow_redirects=False)
+
+    attempt_dir = attempt_directory(batch["batch_id"])
+    attempt_dir.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps({
+        "submitted_utc": submitted_at,
+        "http_status": response.status_code,
+        "headers": dict(response.headers),
+        "body_head": response.text[:2000],
+        "submitted_fasta_path": batch["fasta_path"],
+        "submitted_fasta_sha256": batch["fasta_sha256"],
+        "request": {"url": SUBMIT_URL, "fields": ["configfile", "uploadfile"],
+                    "configfile": CONFIGFILE, "uploadfile": fasta_path.name},
+    }, indent=1, ensure_ascii=False)
+    write_numbered(attempt_dir, "submit_response", ".json", raw.encode("utf-8"))
+
+    location = response.headers.get("Location", "")
+    match = re.search(r"jobid=([0-9A-Fa-f]+)", location)
+    if response.status_code != 302 or not match:
+        raise SystemExit(
+            f"{batch['batch_id']}: unexpected submission response "
+            f"{response.status_code} location={location!r} body={response.text[:300]!r}")
+
+    jobid = match.group(1).upper()
+    write_once(attempt_dir / "submitted_at_utc.txt", (submitted_at + "\n").encode("utf-8"))
+    write_once(attempt_dir / "submitted_fasta_sha256.txt",
+               (batch["fasta_sha256"] + "\n").encode("utf-8"))
+    write_once(attempt_dir / "jobid.txt", (jobid + "\n").encode("utf-8"))
+
+    return {
+        "batch_id": batch["batch_id"],
+        "jobid": jobid,
+        "submitted_utc": submitted_at,
+        "submitted_fasta_path": batch["fasta_path"],
+        "submitted_fasta_sha256": batch["fasta_sha256"],
+        "n_sequences": batch["n_sequences"],
+        "total_residues": batch["total_residues"],
+        "profile_method_expected": batch["profile_method_expected"],
+        "http_status": response.status_code,
+        "location_header": location,
+        "service": SERVICE_NAME,
+        "service_url": SERVICE_PAGE,
+        "configfile": CONFIGFILE,
+        "transport": "multipart/form-data, pastefile sent as a file part",
+        "client": "tools/stage1f_b3_submit.py",
+    }
+
+
+def poll_once(jobid: str, wait_seconds: int = 60) -> tuple[str, bytes]:
+    url = f"{SUBMIT_URL}?jobid={jobid}&wait={wait_seconds}"
+    response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=600)
+    return response.text, response.content
+
+
+def job_state(html: str) -> str:
+    """Read the job state from the status page.
+
+    The page carries a machine-readable marker — ``<!-- jobid: <ID> status: <state> -->`` —
+    which is the only reliable signal: the visible state is wrapped in a ``<span>``, so
+    matching the rendered words fails. That mistake was made once during transport
+    debugging and is why the comment is parsed first.
+    """
+    marker = re.search(r"<!--\s*jobid:\s*([0-9A-Fa-f]+)\s+status:\s*(\w+)\s*-->", html)
+    if marker:
+        return marker.group(2).lower()
+    span = re.search(r'<span\s+name="status">\s*(\w+)\s*</span>', html)
+    if span:
+        return span.group(1).lower()
+    if "<pre id=\"mainProgramOutput\"" in html:
+        return "finished"
+    return "unknown"
+
+
+def fetch_result(jobid: str) -> tuple[int, bytes]:
+    response = requests.get(RESULT_URL.format(jobid=jobid),
+                            headers={"User-Agent": USER_AGENT}, timeout=600)
+    return response.status_code, response.content
+
+
+def archive_result(batch_id: str, jobid: str) -> dict:
+    status, payload = fetch_result(jobid)
+    directory = attempt_directory(batch_id)
+    if status != 200:
+        return {"batch_id": batch_id, "jobid": jobid, "downloaded": False,
+                "http_status": status, "checked_utc": utc_now()}
+    path = directory / "summary.json"
+    write_once(path, payload)
+    digest = sha256_bytes(payload)
+
+    # The per-sequence records are what the aggregation actually consumes, so they are
+    # archived here rather than fetched on demand later: a service that has already cleaned
+    # up the job directory cannot be asked again.
+    record_dir = directory / "records"
+    record_dir.mkdir(parents=True, exist_ok=True)
+    fetched, failed = 0, []
+    summary = json.loads(payload.decode("utf-8"))
+    for entry in summary.get("preds", []):
+        url = (f"{SERVICE}/services/NetSurfP-2.0/tmp/{jobid}/{entry['filename']}")
+        response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=600)
+        if response.status_code != 200:
+            failed.append(entry["id"])
+            continue
+        write_once(record_dir / (entry["id"].replace("/", "_") + ".json"), response.content)
+        fetched += 1
+
+    return {
+        "batch_id": batch_id,
+        "jobid": jobid,
+        "downloaded": True,
+        "raw_export_path": str(path.relative_to(ROOT)).replace("\\", "/"),
+        "raw_export_sha256": digest,
+        "raw_export_bytes": len(payload),
+        "n_sequence_records_archived": fetched,
+        "sequence_records_failed": failed,
+        "n_seqs_reported": summary.get("n_seqs"),
+        "profile_method": summary.get("method"),
+        "downloaded_utc": utc_now(),
+    }
+
+
+def drive(plan: dict, jobs: dict, args) -> int:
+    """Submit what is missing and poll to completion, with generous spacing.
+
+    The service enforces an undocumented submission limit — it answers ``HTTP 200`` with
+    ``Service submission limit reached`` once the allowance for the window is spent — so the
+    driver retries a refused submission only every ``--submit-interval-seconds`` rather than
+    hammering. Polling is separate and cheaper.
+    """
+    deadline = time.time() + args.budget_minutes * 60.0
+    pending = [b for b in plan["batches"]
+               if not any(r["batch_id"] == b["batch_id"] for r in jobs["submissions"])]
+    status_path = SUBMISSIONS / "drive_status.json"
+
+    def write_status(state: str, note: str = "") -> None:
+        status_path.write_text(json.dumps({
+            "state": state,
+            "note": note,
+            "updated_utc": utc_now(),
+            "submitted": [{"batch_id": r["batch_id"], "jobid": r["jobid"],
+                           "submitted_utc": r["submitted_utc"]} for r in jobs["submissions"]],
+            "pending_batches": [b["batch_id"] for b in pending],
+        }, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    while time.time() < deadline:
+        # 1. submit anything missing
+        for batch in list(pending):
+            fasta_path = ROOT / batch["fasta_path"]
+            print(f"[submit] {batch['batch_id']} ...", flush=True)
+            try:
+                record = submit_batch(batch, fasta_path)
+            except SystemExit as exc:
+                message = str(exc)
+                if "limit" in message.lower() or "200" in message:
+                    print(f"  refused (submission limit); will retry later", flush=True)
+                    write_status("waiting_for_submission_limit")
+                    break
+                raise
+            jobs["submissions"].append(record)
+            save_jobs(jobs)
+            pending.remove(batch)
+            print(f"  jobid {record['jobid']} at {record['submitted_utc']}", flush=True)
+            write_status("submitted")
+
+        # 2. poll everything outstanding
+        if not pending:
+            all_done = True
+            for record in jobs["submissions"]:
+                if record.get("result", {}).get("downloaded"):
+                    continue
+                html, content = poll_once(record["jobid"], wait_seconds=90)
+                path = write_numbered(attempt_directory(record["batch_id"]),
+                                      "status", ".html", content)
+                state = job_state(html)
+                print(f"[poll] {record['batch_id']} {record['jobid']} {state} ({path.name})",
+                      flush=True)
+                if state != "active":
+                    outcome = archive_result(record["batch_id"], record["jobid"])
+                    record["final_state"] = state
+                    record["result"] = outcome
+                    save_jobs(jobs)
+                    print(f"  {json.dumps(outcome)}", flush=True)
+                    if not outcome.get("downloaded"):
+                        all_done = False
+                else:
+                    all_done = False
+            if all_done:
+                write_status("complete")
+                print("all batches downloaded", flush=True)
+                return 0
+            write_status("polling")
+            time.sleep(args.poll_interval_seconds)
+        else:
+            time.sleep(args.submit_interval_seconds)
+
+    write_status("budget_exhausted")
+    print("budget exhausted", flush=True)
+    return 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--submit", action="store_true", help="submit every batch in the plan")
+    parser.add_argument("--poll", action="store_true", help="poll and download finished jobs")
+    parser.add_argument("--record-job", action="store_true",
+                        help="record a job submitted outside this tool (single-writer discipline)")
+    parser.add_argument("--mark-invalid", metavar="REASON",
+                        help="move the currently recorded submissions to invalid_attempts")
+    parser.add_argument("--jobid", help="job id for --record-job")
+    parser.add_argument("--submitted-utc", help="submission time for --record-job")
+    parser.add_argument("--headers", help="path to the saved response headers for --record-job")
+    parser.add_argument("--note", default="", help="free-text note for --record-job")
+    parser.add_argument("--job", help="restrict to one jobid")
+    parser.add_argument("--batch", help="restrict to one batch id")
+    parser.add_argument("--drive", action="store_true",
+                        help="submit what is missing and poll to completion, with spacing")
+    parser.add_argument("--budget-minutes", type=float, default=720.0)
+    parser.add_argument("--submit-interval-seconds", type=float, default=420.0)
+    parser.add_argument("--poll-interval-seconds", type=float, default=300.0)
+    args = parser.parse_args()
+
+    if not (args.submit or args.poll or args.record_job or args.mark_invalid or args.drive):
+        parser.error("choose --submit, --poll, --drive, --record-job or --mark-invalid")
+
+    plan = load_plan()
+    jobs = load_jobs()
+    SUBMISSIONS.mkdir(parents=True, exist_ok=True)
+
+    if args.mark_invalid:
+        if not jobs["submissions"]:
+            print("nothing recorded to invalidate")
+            return 0
+        jobs.setdefault("invalid_attempts", [])
+        for record in jobs["submissions"]:
+            record = dict(record)
+            record["invalidated_reason"] = args.mark_invalid
+            jobs["invalid_attempts"].append(record)
+        jobs["submissions"] = []
+        save_jobs(jobs)
+        print(f"moved {len(jobs['invalid_attempts'])} record(s) to invalid_attempts")
+        return 0
+
+    if args.record_job:
+        if not (args.batch and args.jobid and args.headers):
+            parser.error("--record-job needs --batch, --jobid and --headers")
+        batch = next((b for b in plan["batches"] if b["batch_id"] == args.batch), None)
+        if batch is None:
+            raise SystemExit(f"unknown batch {args.batch}")
+        if any(r["jobid"] == args.jobid.upper() for r in jobs["submissions"]):
+            print(f"{args.jobid} is already recorded")
+            return 0
+        headers_path = Path(args.headers)
+        if not headers_path.is_absolute():
+            headers_path = ROOT / headers_path
+        if not headers_path.is_file():
+            raise SystemExit(f"missing headers file {headers_path}")
+        headers_text = headers_path.read_text(encoding="utf-8")
+        match = re.search(r"Location:\s*(\S+)", headers_text)
+        if not match or args.jobid.upper() not in match.group(1).upper():
+            raise SystemExit("the saved headers do not carry this jobid in Location; refusing")
+        jobs["submissions"].append({
+            "batch_id": batch["batch_id"],
+            "jobid": args.jobid.upper(),
+            "submitted_utc": args.submitted_utc,
+            "submitted_fasta_path": batch["fasta_path"],
+            "submitted_fasta_sha256": batch["fasta_sha256"],
+            "n_sequences": batch["n_sequences"],
+            "total_residues": batch["total_residues"],
+            "profile_method_expected": batch["profile_method_expected"],
+            "http_status": 302,
+            "location_header": match.group(1),
+            "service": SERVICE_NAME,
+            "service_url": SERVICE_PAGE,
+            "configfile": CONFIGFILE,
+            "transport": "multipart/form-data, pastefile sent as a file part",
+            "client": "curl (recorded through tools/stage1f_b3_submit.py)",
+            "note": args.note,
+            "evidence_headers": str(headers_path.relative_to(ROOT)).replace("\\", "/"),
+        })
+        save_jobs(jobs)
+        print(f"recorded {args.batch} jobid {args.jobid.upper()}")
+        return 0
+
+    if args.drive:
+        return drive(plan, jobs, args)
+
+    if args.submit:
+        if jobs["submissions"]:
+            print("refusing to submit again: jobs.json already records submissions")
+            for record in jobs["submissions"]:
+                print(f"  {record['batch_id']}  {record['jobid']}  {record['submitted_utc']}")
+            return 1
+        for batch in plan["batches"]:
+            fasta_path = ROOT / batch["fasta_path"].replace("outputs/", "outputs/")
+            if not fasta_path.is_file():
+                raise SystemExit(f"missing batch fasta {fasta_path}")
+            if sha256_bytes(fasta_path.read_bytes()) != batch["fasta_sha256"]:
+                raise SystemExit(f"{fasta_path} does not match the frozen hash; refusing")
+            print(f"submitting {batch['batch_id']}  n={batch['n_sequences']}  "
+                  f"residues={batch['total_residues']} ...", flush=True)
+            record = submit_batch(batch, fasta_path)
+            record["service_page"] = SERVICE_PAGE
+            jobs["submissions"].append(record)
+            save_jobs(jobs)
+            print(f"  jobid {record['jobid']}  at {record['submitted_utc']}", flush=True)
+
+    if args.poll:
+        for record in jobs["submissions"]:
+            if args.job and record["jobid"] != args.job.upper():
+                continue
+            if args.batch and record["batch_id"] != args.batch:
+                continue
+            batch_id, jobid = record["batch_id"], record["jobid"]
+            directory = attempt_directory(batch_id)
+            html, content = poll_once(jobid, args.wait_seconds)
+            path = write_numbered(directory, "status", ".html", content)
+            state = job_state(html)
+            print(f"{batch_id}  {jobid}  state={state}  ({path.name})", flush=True)
+            if state != "active":
+                outcome = archive_result(batch_id, jobid)
+                record["final_state"] = state
+                record["result"] = outcome
+                save_jobs(jobs)
+                print(f"  {json.dumps(outcome)}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
