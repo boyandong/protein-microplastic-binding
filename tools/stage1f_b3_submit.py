@@ -30,9 +30,15 @@ the service actually returned.
 
 Usage::
 
-    python tools/stage1f_b3_submit.py --submit
+    python tools/stage1f_b3_submit.py --drive        # one attempt per batch, then poll
     python tools/stage1f_b3_submit.py --poll
-    python tools/stage1f_b3_submit.py --poll --job <jobid> --batch <batch_id>
+    python tools/stage1f_b3_submit.py --record-job --batch <id> --jobid <ID> --headers <file>
+
+``--drive`` is the PI's Decision 1 protocol and is **not** a retry loop: the service's
+submission limit must not be hammered, so it makes one attempt at ``batch_01`` and only
+continues to ``batch_02`` and ``batch_03`` if that attempt is accepted. A refusal ends the run
+with the response archived. A 24-hour reset is a hypothesis about the service and is never
+treated as a guarantee, so run it when the window is believed to have passed.
 """
 
 from __future__ import annotations
@@ -330,14 +336,18 @@ def archive_result(batch_id: str, jobid: str) -> dict:
 
 
 def drive(plan: dict, jobs: dict, args) -> int:
-    """Submit what is missing and poll to completion, with generous spacing.
+    """One attempt per batch, then stop. No retry loop.
 
-    The service enforces an undocumented submission limit — it answers ``HTTP 200`` with
-    ``Service submission limit reached`` once the allowance for the window is spent — so the
-    driver retries a refused submission only every ``--submit-interval-seconds`` rather than
-    hammering. Polling is separate and cheaper.
+    The PI's Decision 1 replaced the earlier retry driver: the service's limit is not to be
+    hammered, so this makes a **single** attempt at batch_01, and only if that is accepted does
+    it submit batch_02 and batch_03. A refusal ends the run with the response archived; nothing
+    is retried, no batch is shrunk, no other predictor is used, and the B3 definition is
+    untouched. A 24-hour reset is a hypothesis about the service, never a guarantee, so the
+    attempt should be made when the window is believed to have passed rather than on a timer.
+
+    Polling is separate and does not consume the submission allowance, so once the batches are
+    accepted it polls until the results are downloaded.
     """
-    deadline = time.time() + args.budget_minutes * 60.0
     pending = [b for b in plan["batches"]
                if not any(r["batch_id"] == b["batch_id"] for r in jobs["submissions"])]
     status_path = SUBMISSIONS / "drive_status.json"
@@ -347,78 +357,68 @@ def drive(plan: dict, jobs: dict, args) -> int:
             "state": state,
             "note": note,
             "updated_utc": utc_now(),
+            "policy": "one attempt per batch; a refusal stops the run and is archived",
             "submitted": [{"batch_id": r["batch_id"], "jobid": r["jobid"],
                            "submitted_utc": r["submitted_utc"]} for r in jobs["submissions"]],
             "pending_batches": [b["batch_id"] for b in pending],
         }, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    while time.time() < deadline:
-        # 1. submit anything missing
-        for batch in list(pending):
-            fasta_path = ROOT / batch["fasta_path"]
-            print(f"[submit] {batch['batch_id']} ...", flush=True)
-            try:
-                record = submit_batch(batch, fasta_path)
-            except SystemExit as exc:
-                message = str(exc)
-                if "limit" in message.lower() or "200" in message:
-                    print(f"  refused (submission limit); will retry later", flush=True)
-                    write_status("waiting_for_submission_limit")
-                    break
-                raise
-            jobs["submissions"].append(record)
-            save_jobs(jobs)
-            pending.remove(batch)
-            print(f"  jobid {record['jobid']} at {record['submitted_utc']}", flush=True)
-            write_status("submitted")
+    for batch in list(pending):
+        fasta_path = ROOT / batch["fasta_path"]
+        print(f"[submit] {batch['batch_id']} (single attempt) ...", flush=True)
+        try:
+            record = submit_batch(batch, fasta_path)
+        except SystemExit as exc:
+            message = str(exc)
+            if "limit" in message.lower() or " 200 " in message:
+                print("  refused: Service submission limit reached. Stopping; no retry is "
+                      "made and the response is archived.", flush=True)
+                write_status("stopped_after_refusal",
+                             "Service submission limit reached on a single attempt")
+                return 3
+            raise
+        jobs["submissions"].append(record)
+        save_jobs(jobs)
+        pending.remove(batch)
+        print(f"  ACCEPTED jobid {record['jobid']} at {record['submitted_utc']}", flush=True)
+        write_status("submitted")
 
-        # 2. poll everything outstanding
-        if not pending:
-            all_done = True
-            for record in jobs["submissions"]:
-                if record.get("result", {}).get("downloaded"):
-                    continue
-                html, content = poll_once(record["jobid"], wait_seconds=90)
-                state = job_state(html)
-                # Archive a page when the state changes, or when the job finishes, but not on
-                # every poll: an overnight run at five-minute intervals would otherwise append
-                # hundreds of identical "active" pages. The state history is what is evidence.
-                changed = record.get("last_polled_state") != state
-                if changed or state != "active":
-                    path = write_numbered(attempt_directory(record["batch_id"]),
-                                          "status", ".html", content)
-                    print(f"[poll] {record['batch_id']} {record['jobid']} {state} "
-                          f"({path.name})", flush=True)
-                else:
-                    print(f"[poll] {record['batch_id']} {record['jobid']} {state}",
-                          flush=True)
-                if record.get("last_polled_state") != state:
-                    record["last_polled_state"] = state
-                    save_jobs(jobs)
-                if state != "active":
-                    outcome = archive_result(record["batch_id"], record["jobid"])
-                    record["final_state"] = state
-                    record["result"] = outcome
-                    save_jobs(jobs)
-                    print(f"  {json.dumps(outcome)}", flush=True)
-                    if not outcome.get("downloaded"):
-                        all_done = False
-                else:
+    # Everything is accepted; poll to completion. Polling is free of the submission allowance.
+    print("[poll] all batches accepted; polling until the results are downloaded", flush=True)
+    while True:
+        all_done = True
+        for record in jobs["submissions"]:
+            if record.get("result", {}).get("downloaded"):
+                continue
+            html, content = poll_once(record["jobid"], wait_seconds=90)
+            state = job_state(html)
+            changed = record.get("last_polled_state") != state
+            if changed or state != "active":
+                path = write_numbered(attempt_directory(record["batch_id"]),
+                                      "status", ".html", content)
+                print(f"[poll] {record['batch_id']} {record['jobid']} {state} ({path.name})",
+                      flush=True)
+            else:
+                print(f"[poll] {record['batch_id']} {record['jobid']} {state}", flush=True)
+            if changed:
+                record["last_polled_state"] = state
+                save_jobs(jobs)
+            if state != "active":
+                outcome = archive_result(record["batch_id"], record["jobid"])
+                record["final_state"] = state
+                record["result"] = outcome
+                save_jobs(jobs)
+                print(f"  {json.dumps(outcome)}", flush=True)
+                if not outcome.get("downloaded"):
                     all_done = False
-            if all_done:
-                write_status("complete")
-                print("all batches downloaded", flush=True)
-                return 0
-            write_status("polling")
-            time.sleep(args.poll_interval_seconds)
-        else:
-            time.sleep(args.submit_interval_seconds)
-
-    write_status("budget_exhausted")
-    print("budget exhausted", flush=True)
-    return 1
-
-
+            else:
+                all_done = False
+        if all_done:
+            write_status("complete")
+            print("all batches downloaded", flush=True)
+            return 0
+        write_status("polling")
+        time.sleep(args.poll_interval_seconds)
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submit", action="store_true", help="submit every batch in the plan")
@@ -433,10 +433,9 @@ def main() -> int:
     parser.add_argument("--note", default="", help="free-text note for --record-job")
     parser.add_argument("--job", help="restrict to one jobid")
     parser.add_argument("--batch", help="restrict to one batch id")
-    parser.add_argument("--drive", action="store_true",
-                        help="submit what is missing and poll to completion, with spacing")
-    parser.add_argument("--budget-minutes", type=float, default=720.0)
-    parser.add_argument("--submit-interval-seconds", type=float, default=420.0)
+    parser.add_argument("--drive", "--attempt-once", action="store_true", dest="drive",
+                        help="the PI protocol: ONE attempt at batch_01, then batch_02 and "
+                             "batch_03 only if it is accepted; a refusal stops the run")
     parser.add_argument("--poll-interval-seconds", type=float, default=300.0)
     args = parser.parse_args()
 

@@ -25,44 +25,38 @@ B3 Literature (271, 91)   pipeline complete, NO DATA YET          WAITING ON THE
 B4 ESM480     (271, 480)  fingerprint 7291b0b8f8b44ddb93b53a0a   MATCHES STAGE 1
 ```
 
-**A process was started to finish this.** It retries submission every 15 minutes and polls
-every 5, writing its state to `outputs/stage1f/b3/submissions/drive_status.json`. **Do not
-assume it is still running — check that file and the process list.** The command is:
+**A process was started to finish this, and the PI replaced it.** The retry driver is gone.
+`--drive` now implements the PI's Decision 1 and is **not** a loop: it makes **one** attempt at
+`batch_01`, continues to `batch_02` and `batch_03` only if that is accepted, and stops on a
+refusal with the response archived. The service limit is not to be hammered, and a 24-hour reset
+is a hypothesis about the service, never a guarantee — so run it when the window is believed to
+have passed:
 
 ```powershell
-python tools/stage1f_b3_submit.py --drive --budget-minutes 1440 `
-    --submit-interval-seconds 900 --poll-interval-seconds 300
+python tools/stage1f_b3_submit.py --drive      # ONE attempt per batch, then polls
 ```
-
-It is idempotent and resumes from `jobs.json`, so restarting it is always safe; a longer or
-shorter `--budget-minutes` only changes when it gives up. Each refused attempt is archived as
-a numbered `submit_response_NN.json`, so the limit's behaviour over time is recorded.
 
 **The blocker.** The DTU service answers `HTTP 200` with `Service submission limit reached`
-once a window's allowance is spent, and sends no `Retry-After`. Eight jobs were consumed while
-establishing the transport, so the three real batches have not been accepted yet. The window is
-**longer than 1 h 30 m**: refusals at 02:30, 02:41, 02:46, 03:01, 03:16, 03:31, 03:46 and 04:01
-UTC on 2026-09-21, thirteen attempts in total. The first submission was 02:12 UTC, so the
-allowance may free up around 02:12 UTC the next day. Every refusal is archived as a numbered
-`submit_response_NN.json`, and the payload hash recorded in each one matches the frozen plan,
-so the refusals are the service's and not a malformed request.
-
-**To resume, just run the driver.** Nothing else is needed: `jobs.json` holds zero valid
-submissions, so `--drive` starts clean, and the assembly, verification, ladder report and
-frozen config updates all run themselves once the records land:
-
-```powershell
-python tools/stage1f_b3_submit.py --drive --budget-minutes 1440 `
-    --submit-interval-seconds 900 --poll-interval-seconds 300
-python tools/stage1f_b3_assemble.py          # writes the 271x91 matrix and its report
-python tools/stage1f_baselines.py            # folds B3 into the ladder report automatically
-python -m pytest -q
-```
+once a window's allowance is spent, and sends no `Retry-After`. Seventeen attempts were refused
+between 02:30 and 05:01 UTC on 2026-09-21 (2 h 31 m). The first submission was 02:12 UTC, so the
+allowance may free up around 02:12 UTC the next day — hypothesis only. Every refusal is archived
+as a numbered `submit_response_NN.json`, and the payload hash recorded in each one matches the
+frozen plan, so the refusals are the service's and not a malformed request.
 
 `tools/stage1f_b3_submit.py` validates the payload locally before every POST and refuses to
 spend a slot on anything the service would reject (empty lines, a header that is not a bare
-token, a non-amino-acid character, a count mismatch). Submission slots are the scarce
-resource here; do not remove that guard.
+token, a non-amino-acid character, a count mismatch). Submission slots are the scarce resource
+here; do not remove that guard.
+
+**Gate M failed, and that is a finding rather than an unfinished task.** The PI asked whether a
+theoretical whole-sequence mass (residue masses + water, rounded to the nearest dalton)
+reproduces UniProt's published integer mass exactly. It does not: the best published
+atomic-weight table reaches 221/233, and — the decisive test — a table recovered on a disjoint
+split reproduces only 208/233 of the held-out proteins, so no constant table generalises. Run
+`python tools/stage1f_gate_m.py` to reproduce it. **No mass was computed for the 23 demerged
+accessions, nothing was written into the pipeline, `asa_sum_normalized` is unchanged, and the
+91 features were not modified.** Reversing this needs a different justification, not a looser
+tolerance.
 
 **The service protocol, learned the hard way** — do not repeat the two failures:
 
@@ -81,14 +75,14 @@ and cannot be matched literally.
 HHblits". The three real batches are 91/90/90, far above the boundary. Check
 `summary.json["method"]` for each batch when the results arrive and record what it says.
 
-**One open decision for the PI.** `asa_sum_normalized = asa_sum / Mass` needs UniProt's integer
-mass. 248 of 271 accessions have a published value. **23 are demerged entries** — UniProt
-reports `entryType: Inactive` with no sequence and no mass, and UniParc reports
-`hasActiveCrossRef: false` for all 23, so the published value does not exist. Recomputing it is
-not exact: against the 236 known pairs BioPython's molecular weight reproduces 94 exactly, with
-a median offset of −0.64 Da and a worst relative error of 7.7e-3 (the three X-carrying
-sequences). **No value has been invented for the 23.** Options: ratify a documented
-recomputation for those rows, drop the feature, or re-freeze the 91 without it.
+**One open decision for the PI, restated after Gate M failed.** `asa_sum_normalized =
+asa_sum / Mass` needs UniProt's integer mass. 248 of 271 accessions have a published value. The
+remaining **23 are demerged entries** — 20 have no sequence in the entry now under that
+accession, and 3 have a **different** sequence (`A0A286ZKG9` 204 vs our 202, `A0A287AYH9` 293 vs
+305, `I3LHI7` 263 vs 268), carrying molWeights that look legitimate but belong to other
+proteins. All 23 report `hasActiveCrossRef: false` in UniParc. Gate M has now ruled out
+reconstructing the missing values from the sequence, so the choice is between ratifying some
+other rule, re-freezing the feature set, or leaving those rows blocked.
 
 ## 0b. How the trunk got here (Stage 1 → 1D → 1E)
 

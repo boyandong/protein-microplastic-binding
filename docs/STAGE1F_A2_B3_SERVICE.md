@@ -103,7 +103,38 @@ sequences. Recomputing the mass from sequence is **not** faithful — against th
 pairs BioPython's molecular weight reproduces 94 exactly with a median offset of −0.64 Da and
 a worst relative error of 7.7e-3, the worst cases being the three X-carrying sequences.
 
-**No value has been invented for the 23. This is an open PI decision.**
+**No value has been invented for the 23.**
+
+### 3.1 Gate M: the reconstruction was attempted and it FAILS
+
+The PI's Gate M asked whether a theoretical whole-sequence average mass — residue masses plus
+water, rounded to the nearest dalton — reproduces UniProt's published integer mass exactly, with
+no tolerance, on every protein whose frozen sequence equals UniProt's current one. It was
+implemented (`tools/stage1f_gate_m.py`) and it does not. Three independent lines of evidence:
+
+| test | result |
+|---|---|
+| published atomic-weight tables, standard residue formulas | best is CRC four-decimal at **221/233**; IUPAC abridged 204/233; IUPAC five-decimal 94/233 |
+| in-sample LP: does *any* constant table fit? | feasible only at the symmetric margin 0.50, infeasible at 0.45 — a degenerate polytope whose vertices sit on rounding boundaries |
+| **out-of-sample**: recover on a disjoint split, score the rest | **208/233** exact; no fold reproduces its held-out proteins |
+
+The third line is the decisive one. An in-sample fit can always be pushed onto the rounding
+boundary, so "a constant table exists" is not evidence; recovering on one subset and asking
+whether the untouched proteins are reproduced is evidence, and the answer is no. The recovered
+constants also land 0.0002–0.008 Da away from the published CRC residue masses, in both
+directions, which is the signature of a model that is nearly right rather than exactly right.
+
+**Consequence, and it is the PI's to reverse:** because no constant table generalises, a
+reconstructed mass cannot be claimed to *be* the historical UniProt mass. Gate M's part C was
+therefore not executed: **no mass was computed for the 23 demerged accessions, nothing was
+written into the B3 pipeline, `asa_sum_normalized` is unchanged, and the 91-feature definition
+was not modified.** The three X-carrying controls are reported separately and were never scored
+against a standard-20 formula.
+
+The stratification is the PI's own: 233 standard-alphabet controls, 3 containing `X`
+(`P00745`, `P33072`, `Q29375`).
+
+Raw record: `outputs/stage1f/b3/gate_m_report.json`.
 
 **A separate integrity check passed.** Because the divisor belongs to a specific sequence, every
 accession's current UniProt sequence was compared with ours: 271 checked, **236 identical, 0
