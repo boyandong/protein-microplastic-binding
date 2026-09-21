@@ -151,6 +151,35 @@ def recover_demerged(accessions: list[str], sequences: dict[str, str]) -> dict[s
             record["mass"] = mass
             record["mass_from"] = used
             record["status"] = "resolved" if mass is not None else "unresolved"
+
+            if mass is None:
+                # Why no value can be used, stated per accession. An accession whose current
+                # entry carries a *different* sequence is the dangerous case: its mass looks
+                # like a legitimate UniProt mass but belongs to another protein, so taking it
+                # would attach a wrong number to a right-looking feature.
+                current = requests.get(f"https://rest.uniprot.org/uniprotkb/{accession}",
+                                       headers={"User-Agent": USER_AGENT}, timeout=120)
+                if current.status_code == 200:
+                    payload = current.json()
+                    theirs = (payload.get("sequence") or {}).get("value")
+                    if not theirs:
+                        record["current_entry"] = "no_sequence"
+                    elif theirs == sequences[accession]:
+                        record["current_entry"] = "identical_sequence"
+                        record["mass"] = (payload.get("sequence") or {}).get("molWeight")
+                        record["mass_from"] = accession
+                        record["status"] = "resolved" if record["mass"] else "unresolved"
+                    else:
+                        record["current_entry"] = "different_sequence"
+                        record["current_entry_length"] = len(theirs)
+                        record["our_length"] = len(sequences[accession])
+                        record["current_entry_mol_weight"] = (
+                            payload.get("sequence") or {}).get("molWeight")
+                        record["mass_rejected_because"] = (
+                            "the entry now under this accession describes a different "
+                            "sequence, so its mass is not the mass of our sequence")
+                else:
+                    record["current_entry"] = f"http_{current.status_code}"
         except Exception as exc:  # noqa: BLE001
             record.update({"status": "error", "error": f"{type(exc).__name__}: {exc}"})
         recovered[accession] = record
@@ -168,7 +197,11 @@ def verify_sequences(mapping: dict[str, str], sequences: dict[str, str],
     wrong. Nothing else in the pipeline checks this, so it is checked here and recorded per
     accession rather than summarised.
     """
-    results: dict[str, dict] = dict(cached)
+    results: dict[str, dict] = {accession: record for accession, record in cached.items()
+                                if record.get("status") != "error"}
+    retried = len(cached) - len(results)
+    if retried:
+        print(f"  retrying {retried} accession(s) whose earlier check errored", flush=True)
     for group_id, accession in sorted(mapping.items()):
         if accession in results:
             continue
@@ -258,7 +291,9 @@ def main() -> int:
     print(f"\nnot in current UniProtKB: {len(missing)}")
     print("recovering withdrawn accessions through UniParc cross-references ...", flush=True)
     recovered: dict[str, dict] = dict(existing.get("demerged_recovery", {}))
-    to_recover = [a for a in missing if recovered.get(a, {}).get("status") != "resolved"]
+    to_recover = [a for a in missing
+                  if recovered.get(a, {}).get("status") != "resolved"
+                  or "current_entry" not in recovered.get(a, {})]
     if to_recover and not args.check:
         resolved = json.loads((ROOT / "outputs" / "stage0" / "resolved_sequences.json")
                               .read_text(encoding="utf-8"))["by_protein_id"]

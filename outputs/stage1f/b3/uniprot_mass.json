@@ -582,7 +582,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A286ZKG9": {
    "accession": "A0A286ZKG9",
@@ -592,7 +593,12 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "different_sequence",
+   "current_entry_length": 204,
+   "our_length": 202,
+   "current_entry_mol_weight": 22575,
+   "mass_rejected_because": "the entry now under this accession describes a different sequence, so its mass is not the mass of our sequence"
   },
   "A0A286ZNV2": {
    "accession": "A0A286ZNV2",
@@ -604,7 +610,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A287APS5": {
    "accession": "A0A287APS5",
@@ -629,7 +636,12 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "different_sequence",
+   "current_entry_length": 293,
+   "our_length": 305,
+   "current_entry_mol_weight": 33159,
+   "mass_rejected_because": "the entry now under this accession describes a different sequence, so its mass is not the mass of our sequence"
   },
   "A0A3Q1LJQ7": {
    "accession": "A0A3Q1LJQ7",
@@ -651,7 +663,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1LSR2": {
    "accession": "A0A3Q1LSR2",
@@ -673,7 +686,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1MBX2": {
    "accession": "A0A3Q1MBX2",
@@ -683,7 +697,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1MFR4": {
    "accession": "A0A3Q1MFR4",
@@ -693,7 +708,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1MGI2": {
    "accession": "A0A3Q1MGI2",
@@ -715,7 +731,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1MN97": {
    "accession": "A0A3Q1MN97",
@@ -741,7 +758,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1MV91": {
    "accession": "A0A3Q1MV91",
@@ -751,7 +769,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A3Q1NJR8": {
    "accession": "A0A3Q1NJR8",
@@ -761,7 +780,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A452DJE4": {
    "accession": "A0A452DJE4",
@@ -793,7 +813,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A5G2QSB4": {
    "accession": "A0A5G2QSB4",
@@ -861,7 +882,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "A0A5G2RCC2": {
    "accession": "A0A5G2RCC2",
@@ -884,7 +906,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1MER7": {
    "accession": "F1MER7",
@@ -894,7 +917,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1MKS5": {
    "accession": "F1MKS5",
@@ -904,7 +928,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1MLW7": {
    "accession": "F1MLW7",
@@ -914,7 +939,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1MLW8": {
    "accession": "F1MLW8",
@@ -924,7 +950,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1MVK1": {
    "accession": "F1MVK1",
@@ -934,7 +961,8 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F1SHM0": {
    "accession": "F1SHM0",
@@ -946,7 +974,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   },
   "F6Q2A5": {
    "accession": "F6Q2A5",
@@ -970,7 +999,12 @@
    "candidate_live_accessions": [],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "different_sequence",
+   "current_entry_length": 263,
+   "our_length": 268,
+   "current_entry_mol_weight": 27728,
+   "mass_rejected_because": "the entry now under this accession describes a different sequence, so its mass is not the mass of our sequence"
   },
   "I3LTW0": {
    "accession": "I3LTW0",
@@ -995,7 +1029,8 @@
    ],
    "mass": null,
    "mass_from": null,
-   "status": "unresolved"
+   "status": "unresolved",
+   "current_entry": "no_sequence"
   }
  },
  "sequence_check": {
@@ -1576,10 +1611,6 @@
    "status": "identical",
    "length": 249
   },
-  "O77742": {
-   "status": "error",
-   "error": "ProxyError"
-  },
   "O77834": {
    "status": "identical",
    "length": 224
@@ -2047,12 +2078,15 @@
   "Q9TTJ5": {
    "status": "identical",
    "length": 299
+  },
+  "O77742": {
+   "status": "identical",
+   "length": 422
   }
  },
  "sequence_check_summary": {
   "no_sequence_in_entry": 35,
-  "identical": 235,
-  "error": 1
+  "identical": 236
  },
  "sequence_check_note": "the published asa_sum_normalized divides by the mass of a specific sequence; an accession whose current entry carried a different sequence would make that mass wrong for our row",
  "queries": [
@@ -2122,6 +2156,24 @@
   {
    "chunk": "chunk_00",
    "requested": 35,
+   "returned": 23,
+   "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
+   "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
+   "fields": "accession,mass",
+   "format": "tsv"
+  },
+  {
+   "chunk": "chunk_00",
+   "requested": 23,
+   "returned": 23,
+   "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
+   "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
+   "fields": "accession,mass",
+   "format": "tsv"
+  },
+  {
+   "chunk": "chunk_00",
+   "requested": 23,
    "returned": 23,
    "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
    "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
