@@ -1,0 +1,1385 @@
+{
+ "stage": "MORINGA-PM-0",
+ "question": "Is material dependence of a protein-level response identifiable in the data the project already holds, separately from study, environment, batch and missingness?",
+ "conditional_assumption": "P is frozen: facebook/esm2_t12_35M_UR50D, mean pooling, 480 dimensions, treated as a fixed measuring instrument. This audit does not evaluate the protein encoder and no result here may be used to change it.",
+ "not_a_performance_report": "No model was fitted and no prediction was scored. Every number below describes the structure of a published processed matrix, not biology and not performance.",
+ "permutations": 200,
+ "permutation_seed": 20260921,
+ "tensors": [
+  {
+   "name": "ps_corona_brouwer_2024",
+   "endpoint": "corona_enrichment",
+   "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+   "evidence_level": "EXPERIMENTAL_INDIRECT",
+   "kind": "cell",
+   "unit": "log2 LFQ intensity",
+   "citation": "Brouwer H, Porbahaie M, Boeren S, Busch M, Bouwmeester H. Part. Fibre Toxicol. 21:4 (2024), doi:10.1186/s12989-024-00563-z",
+   "source_files": [
+    "data\\raw\\ps_corona_brouwer_2024\\12989_2024_563_MOESM2_ESM.xlsx"
+   ],
+   "n_observations": 3360,
+   "environment_fields_varying": [],
+   "environment_notes": [
+    "environment is one biofluid (fetal bovine serum with porcine-origin digestive components) at one treatment (serum); the digested slice is excluded because its imputation share differs systematically and would confound material with processing",
+    "species are Bos taurus and Sus scrofa; no human protein exists in this dataset"
+   ],
+   "processing_notes": [
+    "the published matrix is the processed one: Perseus downshift-normal imputation was applied before publication and the pre-imputation mask was never released",
+    "every cell is populated after that imputation, so the tensor has no missingness of its own and none of its cells can be shown to be measured rather than imputed",
+    "the imputation state of every cell is 'unknown'; the low-mode indicator is a sensitivity diagnostic and must not filter an analysis"
+   ],
+   "confounds": [
+    "imputation of unknown extent inside a processed matrix that cannot be undone",
+    "the four material states are not a factorial design: PS1000 exists only as the neutral surface, so size x surface-state interaction is not identifiable",
+    "surface functionalisation is a chemistry change, not a charge change",
+    "relative corona abundance within one biofluid, so between-material differences mix binding, competition and detection depth"
+   ],
+   "identity_policy_applied": true,
+   "notes": [
+    "endpoint is corona enrichment measured as a within-biofluid abundance, not adsorption, not affinity and not removal",
+    "the 280 groups are the source's rows; the frozen identity policy marks 271 of them as single-sequence eligible",
+    "this tensor keeps all 280 rows so the audit describes the source; the PM-1 protocol applies the 271-group eligibility list"
+   ],
+   "level": "full",
+   "coverage": {
+    "n_proteins": 280,
+    "n_materials": 4,
+    "n_cells_possible": 1120,
+    "n_cells_observed": 1120,
+    "cell_fraction_observed": 1.0,
+    "per_protein_materials_observed": {
+     "4": 280
+    },
+    "per_material_proteins_observed": {
+     "PS1000_neutral": 280,
+     "PS100_amine": 280,
+     "PS100_carboxyl": 280,
+     "PS100_neutral": 280
+    },
+    "n_proteins_in_all_materials": 280,
+    "n_proteins_in_at_least_two_materials": 280,
+    "n_materials_with_at_least_two_proteins": 4,
+    "crossed": true
+   },
+   "requirements": {
+    "checks": [
+     {
+      "requirement": "multiple_proteins",
+      "pass": true,
+      "detail": "280 protein entities"
+     },
+     {
+      "requirement": "multiple_material_states",
+      "pass": true,
+      "detail": "4 material states"
+     },
+     {
+      "requirement": "proteins_repeated_across_materials",
+      "pass": true,
+      "detail": "280 proteins observed in >= 2 materials (minimum 50)"
+     },
+     {
+      "requirement": "materials_repeated_across_proteins",
+      "pass": true,
+      "detail": "every material state has >= 2 proteins: 280"
+     },
+     {
+      "requirement": "environment_not_aliased_with_material",
+      "pass": true,
+      "detail": "environment fields varying inside this tensor: none"
+     },
+     {
+      "requirement": "single_endpoint",
+      "pass": true,
+      "detail": "endpoint = corona_enrichment"
+     },
+     {
+      "requirement": "protein_identity_resolvable",
+      "pass": true,
+      "detail": "the frozen single-sequence identity policy was applied"
+     },
+     {
+      "requirement": "material_levels_for_generalisation",
+      "pass": true,
+      "detail": "4 material states (minimum 4 for a leave-one-material-out check)"
+     }
+    ],
+    "all_internal_pass": true,
+    "supports_general_pm": true,
+    "supports_pairwise_contrast_only": false
+   },
+   "structure": {
+    "n_observed_cells": 1120,
+    "total_variance": 0.0708,
+    "additive_share_of_total_variance": 0.8116,
+    "material_effect_log2": {
+     "0": 0.0156,
+     "1": 0.0137,
+     "2": -0.0175,
+     "3": -0.0119
+    },
+    "within_protein_variance": 0.0136,
+    "material_main_effect_variance": 0.0002,
+    "material_main_effect_share_of_within_protein_variance": 0.0162,
+    "residual_after_additive": 0.0133,
+    "interaction_share_of_within_protein_variance": 0.9838,
+    "material_main_effect_note": "the share of within-protein variation that is the same for every protein",
+    "permutation_test": null,
+    "permutation_test_note": "no permutation null is reported for this decomposition. Two within-protein permutation nulls were built and then withdrawn: measured on synthetic matrices with a known decomposition they cannot distinguish a shared material effect from a protein-specific one, and a shared effect with no interaction at all reaches the same significant-looking extreme. See the function docstring; the aliasing is re-measured by tools/pm1_head_selftest.py",
+    "replicate_noise": {
+     "n_cells_with_replicates": 1120,
+     "median_cell_sd_log2": 0.0165,
+     "p90_cell_sd_log2": 0.0922,
+     "noise_variance_implied": 0.0003,
+     "signal_variance_after_noise": 0.0131,
+     "signal_to_noise_sd_ratio": 6.9107,
+     "note": "the within-cell spread is a lower bound on measurement noise, so this ratio is an upper bound on how much of the interaction structure is signal"
+    }
+   },
+   "pair_contrasts": [
+    {
+     "material_a": "PS1000_neutral",
+     "material_b": "PS100_amine",
+     "orientation": "PS100_amine - PS1000_neutral",
+     "n_proteins": 280,
+     "mean_log2": -0.0018,
+     "sd_log2": 0.221
+    },
+    {
+     "material_a": "PS1000_neutral",
+     "material_b": "PS100_carboxyl",
+     "orientation": "PS100_carboxyl - PS1000_neutral",
+     "n_proteins": 280,
+     "mean_log2": -0.033,
+     "sd_log2": 0.1309
+    },
+    {
+     "material_a": "PS1000_neutral",
+     "material_b": "PS100_neutral",
+     "orientation": "PS100_neutral - PS1000_neutral",
+     "n_proteins": 280,
+     "mean_log2": -0.0274,
+     "sd_log2": 0.1649
+    },
+    {
+     "material_a": "PS100_amine",
+     "material_b": "PS100_carboxyl",
+     "orientation": "PS100_carboxyl - PS100_amine",
+     "n_proteins": 280,
+     "mean_log2": -0.0312,
+     "sd_log2": 0.2243
+    },
+    {
+     "material_a": "PS100_amine",
+     "material_b": "PS100_neutral",
+     "orientation": "PS100_neutral - PS100_amine",
+     "n_proteins": 280,
+     "mean_log2": -0.0256,
+     "sd_log2": 0.2457
+    },
+    {
+     "material_a": "PS100_carboxyl",
+     "material_b": "PS100_neutral",
+     "orientation": "PS100_neutral - PS100_carboxyl",
+     "n_proteins": 280,
+     "mean_log2": 0.0056,
+     "sd_log2": 0.1014
+    }
+   ],
+   "verdict": {
+    "recommended_role": "KEEP_SECONDARY",
+    "role_reason": "four material states inside one nominal environment with the frozen label definition and the frozen identity policy already applied. It is the project's most validated tensor and it can carry a bounded P x M test, but three of its four states are one polymer family at one size and the design is not factorial, so a result here is about PS surface states and cannot be generalised to microplastics"
+   }
+  },
+  {
+   "name": "pride_pxd061584_material_panel",
+   "endpoint": "corona_enrichment",
+   "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+   "evidence_level": "EXPERIMENTAL_INDIRECT",
+   "kind": "cell",
+   "unit": "log2 LFQ intensity",
+   "citation": "Brouwer H, Busch M, Yang S, et al. J Hazard Mater 2025;495:138908, doi:10.1016/j.jhazmat.2025.138908; data PRIDE PXD061584",
+   "source_files": [
+    "data\\raw\\pride\\PXD061584\\extracted\\proteinGroups.txt"
+   ],
+   "n_observations": 1837,
+   "environment_fields_varying": [],
+   "environment_notes": [
+    "one nominal environment: cell-culture medium containing fetal bovine serum, 2 h at 37 C, head-over-heels shaking, on-bead tryptic digest",
+    "no environmental field varies between materials inside the deposit; pH, ionic strength, temperature, particle concentration and surface area are not reported per sample, so any material difference in them is unobservable",
+    "species are Bos taurus: the corona formed from bovine serum, not human plasma"
+   ],
+   "processing_notes": [
+    "MaxQuant 2.0.3.0 label-free with match-between-runs; zeros are stored as literal 0 and are read here as not-detected, never as a low abundance",
+    "detection depth differs by material (60 proteins for the no-particle control up to 477 for PA), so a cell's absence is a function of the material as well as of the protein",
+    "the three samples per material are replicate incubations carried through separate LC-MS/MS runs"
+   ],
+   "confounds": [
+    "MATERIAL IS CONFOUNDED WITH RUN BATCH: each material owns three consecutive runs and the material blocks are contiguous, so material is perfectly recoverable from run order and no contrast inside this dataset separates the two",
+    "detection depth is material-dependent, so the observed protein set is not the same condition across materials",
+    "particle size and surface chemistry are carried by one nominal material label; PS100 vs PS1000 is a size contrast, every other pair changes at least two things",
+    "particle mass concentration, size distribution and surface area are not reported, so the comparison is between suspensions as prepared, not between equal surfaces",
+    "relative abundances within each sample: competition between serum proteins for the same surface is inside every number"
+   ],
+   "identity_policy_applied": true,
+   "notes": [
+    "identity mode 'single_accession': 231 of 665 clean protein groups name a single accession and are emitted; the rest name two or more accessions and no sequence is deposited, so a group cannot be shown to be one sequence identity and is not emitted in the default mode",
+    "the conservative rule here is weaker than Stage 1's: Stage 1 could compare the accessions' sequences because the PS corona deposit shipped them. This deposit does not, so a multi-accession group is excluded rather than resolved",
+    "this deposit is not the deposit the PS corona work uses: it is a different laboratory, a different fluid and a different instrument"
+   ],
+   "level": "full",
+   "coverage": {
+    "n_proteins": 171,
+    "n_materials": 7,
+    "n_cells_possible": 1197,
+    "n_cells_observed": 705,
+    "cell_fraction_observed": 0.589,
+    "per_protein_materials_observed": {
+     "1": 20,
+     "2": 27,
+     "3": 24,
+     "4": 19,
+     "5": 25,
+     "6": 34,
+     "7": 22
+    },
+    "per_material_proteins_observed": {
+     "PA": 153,
+     "PET": 125,
+     "PLA": 26,
+     "PP": 125,
+     "PS100": 117,
+     "PS1000": 90,
+     "PVC": 69
+    },
+    "n_proteins_in_all_materials": 22,
+    "n_proteins_in_at_least_two_materials": 151,
+    "n_materials_with_at_least_two_proteins": 7,
+    "crossed": true
+   },
+   "requirements": {
+    "checks": [
+     {
+      "requirement": "multiple_proteins",
+      "pass": true,
+      "detail": "171 protein entities"
+     },
+     {
+      "requirement": "multiple_material_states",
+      "pass": true,
+      "detail": "7 material states"
+     },
+     {
+      "requirement": "proteins_repeated_across_materials",
+      "pass": true,
+      "detail": "151 proteins observed in >= 2 materials (minimum 50)"
+     },
+     {
+      "requirement": "materials_repeated_across_proteins",
+      "pass": true,
+      "detail": "every material state has >= 2 proteins: 26"
+     },
+     {
+      "requirement": "environment_not_aliased_with_material",
+      "pass": true,
+      "detail": "environment fields varying inside this tensor: none"
+     },
+     {
+      "requirement": "single_endpoint",
+      "pass": true,
+      "detail": "endpoint = corona_enrichment"
+     },
+     {
+      "requirement": "protein_identity_resolvable",
+      "pass": true,
+      "detail": "the frozen single-sequence identity policy was applied"
+     },
+     {
+      "requirement": "material_levels_for_generalisation",
+      "pass": true,
+      "detail": "7 material states (minimum 4 for a leave-one-material-out check)"
+     }
+    ],
+    "all_internal_pass": true,
+    "supports_general_pm": true,
+    "supports_pairwise_contrast_only": false
+   },
+   "structure": {
+    "n_observed_cells": 705,
+    "total_variance": 6.0405,
+    "additive_share_of_total_variance": 0.8374,
+    "material_effect_log2": {
+     "0": 0.5014,
+     "1": 0.2077,
+     "2": -1.3396,
+     "3": 0.3193,
+     "4": 0.259,
+     "5": 0.1318,
+     "6": -0.0795
+    },
+    "within_protein_variance": 1.083,
+    "material_main_effect_variance": 0.1007,
+    "material_main_effect_share_of_within_protein_variance": 0.093,
+    "residual_after_additive": 0.9823,
+    "interaction_share_of_within_protein_variance": 0.907,
+    "material_main_effect_note": "the share of within-protein variation that is the same for every protein",
+    "permutation_test": null,
+    "permutation_test_note": "no permutation null is reported for this decomposition. Two within-protein permutation nulls were built and then withdrawn: measured on synthetic matrices with a known decomposition they cannot distinguish a shared material effect from a protein-specific one, and a shared effect with no interaction at all reaches the same significant-looking extreme. See the function docstring; the aliasing is re-measured by tools/pm1_head_selftest.py",
+    "replicate_noise": {
+     "n_cells_with_replicates": 611,
+     "median_cell_sd_log2": 0.1805,
+     "p90_cell_sd_log2": 0.4552,
+     "noise_variance_implied": 0.0326,
+     "signal_variance_after_noise": 0.9497,
+     "signal_to_noise_sd_ratio": 5.3977,
+     "note": "the within-cell spread is a lower bound on measurement noise, so this ratio is an upper bound on how much of the interaction structure is signal"
+    }
+   },
+   "pair_contrasts": [
+    {
+     "material_a": "PA",
+     "material_b": "PET",
+     "orientation": "PET - PA",
+     "n_proteins": 121,
+     "mean_log2": -0.2886,
+     "sd_log2": 1.3313
+    },
+    {
+     "material_a": "PA",
+     "material_b": "PP",
+     "orientation": "PP - PA",
+     "n_proteins": 111,
+     "mean_log2": -0.1798,
+     "sd_log2": 1.6486
+    },
+    {
+     "material_a": "PET",
+     "material_b": "PP",
+     "orientation": "PP - PET",
+     "n_proteins": 107,
+     "mean_log2": 0.1589,
+     "sd_log2": 1.1891
+    },
+    {
+     "material_a": "PA",
+     "material_b": "PS100",
+     "orientation": "PS100 - PA",
+     "n_proteins": 106,
+     "mean_log2": -0.3054,
+     "sd_log2": 1.9815
+    },
+    {
+     "material_a": "PET",
+     "material_b": "PS100",
+     "orientation": "PS100 - PET",
+     "n_proteins": 93,
+     "mean_log2": -0.0155,
+     "sd_log2": 1.5934
+    },
+    {
+     "material_a": "PP",
+     "material_b": "PS100",
+     "orientation": "PS100 - PP",
+     "n_proteins": 93,
+     "mean_log2": -0.0185,
+     "sd_log2": 1.5323
+    },
+    {
+     "material_a": "PA",
+     "material_b": "PS1000",
+     "orientation": "PS1000 - PA",
+     "n_proteins": 89,
+     "mean_log2": -0.4214,
+     "sd_log2": 1.8523
+    },
+    {
+     "material_a": "PET",
+     "material_b": "PS1000",
+     "orientation": "PS1000 - PET",
+     "n_proteins": 88,
+     "mean_log2": -0.1136,
+     "sd_log2": 1.2894
+    },
+    {
+     "material_a": "PP",
+     "material_b": "PS1000",
+     "orientation": "PS1000 - PP",
+     "n_proteins": 82,
+     "mean_log2": -0.2142,
+     "sd_log2": 1.4485
+    },
+    {
+     "material_a": "PS100",
+     "material_b": "PS1000",
+     "orientation": "PS1000 - PS100",
+     "n_proteins": 76,
+     "mean_log2": -0.1524,
+     "sd_log2": 1.6306
+    },
+    {
+     "material_a": "PP",
+     "material_b": "PVC",
+     "orientation": "PVC - PP",
+     "n_proteins": 67,
+     "mean_log2": -0.4545,
+     "sd_log2": 1.2849
+    },
+    {
+     "material_a": "PET",
+     "material_b": "PVC",
+     "orientation": "PVC - PET",
+     "n_proteins": 66,
+     "mean_log2": -0.3314,
+     "sd_log2": 1.6456
+    },
+    {
+     "material_a": "PA",
+     "material_b": "PVC",
+     "orientation": "PVC - PA",
+     "n_proteins": 65,
+     "mean_log2": -0.5511,
+     "sd_log2": 1.9927
+    },
+    {
+     "material_a": "PS100",
+     "material_b": "PVC",
+     "orientation": "PVC - PS100",
+     "n_proteins": 63,
+     "mean_log2": -0.4331,
+     "sd_log2": 1.3914
+    },
+    {
+     "material_a": "PS1000",
+     "material_b": "PVC",
+     "orientation": "PVC - PS1000",
+     "n_proteins": 57,
+     "mean_log2": -0.0577,
+     "sd_log2": 1.7949
+    },
+    {
+     "material_a": "PET",
+     "material_b": "PLA",
+     "orientation": "PLA - PET",
+     "n_proteins": 26,
+     "mean_log2": -1.4747,
+     "sd_log2": 2.4268
+    },
+    {
+     "material_a": "PLA",
+     "material_b": "PP",
+     "orientation": "PP - PLA",
+     "n_proteins": 26,
+     "mean_log2": 1.9057,
+     "sd_log2": 2.223
+    },
+    {
+     "material_a": "PLA",
+     "material_b": "PS100",
+     "orientation": "PS100 - PLA",
+     "n_proteins": 26,
+     "mean_log2": 1.7781,
+     "sd_log2": 2.3502
+    },
+    {
+     "material_a": "PA",
+     "material_b": "PLA",
+     "orientation": "PLA - PA",
+     "n_proteins": 25,
+     "mean_log2": -1.4836,
+     "sd_log2": 2.723
+    },
+    {
+     "material_a": "PLA",
+     "material_b": "PVC",
+     "orientation": "PVC - PLA",
+     "n_proteins": 25,
+     "mean_log2": 1.5571,
+     "sd_log2": 1.7789
+    },
+    {
+     "material_a": "PLA",
+     "material_b": "PS1000",
+     "orientation": "PS1000 - PLA",
+     "n_proteins": 23,
+     "mean_log2": 1.3831,
+     "sd_log2": 2.5923
+    }
+   ],
+   "verdict": {
+    "recommended_role": "KEEP_PRIMARY",
+    "role_reason": "the only deposit in the project that crosses seven material states with hundreds of proteins inside one nominal environment and with replicate samples per cell. It is the only candidate whose material axis is wide enough to support leaving a material out. Its material-versus-batch confound is a limitation on what a PASS may claim, not a reason to prefer a dataset that cannot support the question at all"
+   }
+  },
+  {
+   "name": "pla_corona_2025_pair",
+   "endpoint": "corona_enrichment",
+   "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+   "evidence_level": "EXPERIMENTAL_INDIRECT",
+   "kind": "contrast",
+   "unit": "published Difference (log-scale abundance difference vs the shared plasma control)",
+   "citation": "Wu X, Huang L, Zhou L, Fang Y, Tan F. Environ Sci Technol Lett 2025;12(4):413-418, doi:10.1021/acs.estlett.5c00183",
+   "source_files": [
+    "data\\raw\\pla_protein_corona_2025\\ez5c00183_si_002.xlsx",
+    "data\\raw\\pla_protein_corona_2025\\ez5c00183_si_003.xlsx"
+   ],
+   "n_observations": 464,
+   "environment_fields_varying": [],
+   "environment_notes": [
+    "one biofluid, human plasma, shared between the two material states",
+    "the control arm is the same three HP measurements in both files, verified cell by cell, so the two material states are not independent observations"
+   ],
+   "processing_notes": [
+    "the values come from the sheet the source labels 'All_na.omit', i.e. after the source's own missing-value handling; 22 sibling sheets exist, one per imputation method, and the choice among them is a source-side decision, not ours",
+    "the published binary Target = 1 iff Difference > 0 is a threshold on this same continuous quantity and is not carried into the tensor",
+    "no sequences and no per-sample values are used here; the tensor is the source's own published contrast"
+   ],
+   "confounds": [
+    "only two material states, so no material-generalisation check is possible",
+    "photoaging changes chemistry and topography together; the contrast is not a single physical variable",
+    "the two material states were acquired as separate runs, so material state and acquisition are confounded exactly as in the material panel",
+    "the shared control makes the two responses dependent; a difference between them is less precise than a difference of independent quantities"
+   ],
+   "identity_policy_applied": true,
+   "notes": [
+    "the endpoint is corona enrichment relative to a plasma control, not adsorption and not removal",
+    "this tensor is a contrast tensor: it carries no replicate structure of its own, so it cannot bound measurement noise"
+   ],
+   "level": "full",
+   "coverage": {
+    "n_proteins": 244,
+    "n_materials": 2,
+    "n_cells_possible": 488,
+    "n_cells_observed": 464,
+    "cell_fraction_observed": 0.9508,
+    "per_protein_materials_observed": {
+     "1": 24,
+     "2": 220
+    },
+    "per_material_proteins_observed": {
+     "PLA_photoaged_15d_UV254": 224,
+     "PLA_pristine": 240
+    },
+    "n_proteins_in_all_materials": 220,
+    "n_proteins_in_at_least_two_materials": 220,
+    "n_materials_with_at_least_two_proteins": 2,
+    "crossed": true
+   },
+   "requirements": {
+    "checks": [
+     {
+      "requirement": "multiple_proteins",
+      "pass": true,
+      "detail": "244 protein entities"
+     },
+     {
+      "requirement": "multiple_material_states",
+      "pass": true,
+      "detail": "2 material states"
+     },
+     {
+      "requirement": "proteins_repeated_across_materials",
+      "pass": true,
+      "detail": "220 proteins observed in >= 2 materials (minimum 50)"
+     },
+     {
+      "requirement": "materials_repeated_across_proteins",
+      "pass": true,
+      "detail": "every material state has >= 2 proteins: 224"
+     },
+     {
+      "requirement": "environment_not_aliased_with_material",
+      "pass": true,
+      "detail": "environment fields varying inside this tensor: none"
+     },
+     {
+      "requirement": "single_endpoint",
+      "pass": true,
+      "detail": "endpoint = corona_enrichment"
+     },
+     {
+      "requirement": "protein_identity_resolvable",
+      "pass": true,
+      "detail": "the frozen single-sequence identity policy was applied"
+     },
+     {
+      "requirement": "material_levels_for_generalisation",
+      "pass": false,
+      "detail": "2 material states (minimum 4 for a leave-one-material-out check)"
+     }
+    ],
+    "all_internal_pass": true,
+    "supports_general_pm": false,
+    "supports_pairwise_contrast_only": true
+   },
+   "structure": {
+    "n_observed_cells": 464,
+    "total_variance": 11.421,
+    "additive_share_of_total_variance": 0.8654,
+    "material_effect_log2": {
+     "0": 0.0417,
+     "1": -0.0417
+    },
+    "within_protein_variance": 1.5395,
+    "material_main_effect_variance": 0.0016,
+    "material_main_effect_share_of_within_protein_variance": 0.0011,
+    "residual_after_additive": 1.5378,
+    "interaction_share_of_within_protein_variance": 0.9989,
+    "material_main_effect_note": "with two material states the additive fit is saturated, so the shared component is zero and the whole of the within-protein variance is reported as protein-specific residue. That residue is not evidence of an interaction in a two-state tensor: a protein with two values has a difference, and the additive fit has no way to separate a shared difference from a protein-specific one when there is only one contrast per protein",
+    "permutation_test": null,
+    "permutation_test_note": "no permutation null is reported for this decomposition. Two within-protein permutation nulls were built and then withdrawn: measured on synthetic matrices with a known decomposition they cannot distinguish a shared material effect from a protein-specific one, and a shared effect with no interaction at all reaches the same significant-looking extreme. See the function docstring; the aliasing is re-measured by tools/pm1_head_selftest.py",
+    "replicate_noise": {
+     "n_cells_with_replicates": 0,
+     "median_cell_sd_log2": null,
+     "p90_cell_sd_log2": null,
+     "noise_variance_implied": NaN,
+     "signal_variance_after_noise": NaN,
+     "signal_to_noise_sd_ratio": null,
+     "note": "the within-cell spread is a lower bound on measurement noise, so this ratio is an upper bound on how much of the interaction structure is signal"
+    }
+   },
+   "pair_contrasts": [
+    {
+     "material_a": "PLA_photoaged_15d_UV254",
+     "material_b": "PLA_pristine",
+     "orientation": "PLA_pristine - PLA_photoaged_15d_UV254",
+     "n_proteins": 220,
+     "mean_log2": -0.0834,
+     "sd_log2": 2.5527
+    }
+   ],
+   "verdict": {
+    "recommended_role": "TEST_BOUNDED",
+    "role_reason": "two material states and one shared control: enough for a pairwise material-perturbation response, not enough for material generalisation, and the two states were acquired in separate runs"
+   }
+  },
+  {
+   "name": "pride_pxd060795_pla_uv",
+   "endpoint": "corona_enrichment",
+   "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+   "evidence_level": "EXPERIMENTAL_INDIRECT",
+   "kind": "contrast",
+   "unit": "log2 of the ratio of grouped abundances to the plasma control",
+   "citation": "PRIDE PXD060795, Wu X (Dalian University of Technology); no publication DOI in the retrieved record",
+   "source_files": [
+    "data\\raw\\pride\\PXD060795\\Search_result.xlsx"
+   ],
+   "n_observations": 592,
+   "environment_fields_varying": [],
+   "environment_notes": [
+    "human plasma, one control arm shared by the two material states",
+    "sampling frame: the source's Proteome Discoverer export, 9 samples labelled F1-F3 A_PLA, F4-F6 HP, F7-F9 PLA, so the sample identity that a community SDRF leaves ambiguous is resolved by the deposit's own column names"
+   ],
+   "processing_notes": [
+    "the grouped abundances are the source's own group means; the per-sample F1-F9 columns exist in the same file and are not used here",
+    "the ratio is taken by this module from the published grouped means, so the orientation is ours and is stated: surface minus control in log2 space"
+   ],
+   "confounds": [
+    "particle size, incubation time and temperature are not stated in the record",
+    "the material label distinguishes pristine from UV-aged PLA but the ageing protocol is not described in the retrieved metadata",
+    "no sequences shipped: sequences must be joined from UniProt by accession"
+   ],
+   "identity_policy_applied": true,
+   "notes": [
+    "kept separate from pla_corona_2025 on purpose: the two deposits measure the same material axis, and whether they agree is a finding, not a preprocessing step"
+   ],
+   "level": "full",
+   "coverage": {
+    "n_proteins": 313,
+    "n_materials": 2,
+    "n_cells_possible": 626,
+    "n_cells_observed": 592,
+    "cell_fraction_observed": 0.9457,
+    "per_protein_materials_observed": {
+     "1": 34,
+     "2": 279
+    },
+    "per_material_proteins_observed": {
+     "PLA_photoaged_uv_aged": 294,
+     "PLA_pristine": 298
+    },
+    "n_proteins_in_all_materials": 279,
+    "n_proteins_in_at_least_two_materials": 279,
+    "n_materials_with_at_least_two_proteins": 2,
+    "crossed": true
+   },
+   "requirements": {
+    "checks": [
+     {
+      "requirement": "multiple_proteins",
+      "pass": true,
+      "detail": "313 protein entities"
+     },
+     {
+      "requirement": "multiple_material_states",
+      "pass": true,
+      "detail": "2 material states"
+     },
+     {
+      "requirement": "proteins_repeated_across_materials",
+      "pass": true,
+      "detail": "279 proteins observed in >= 2 materials (minimum 50)"
+     },
+     {
+      "requirement": "materials_repeated_across_proteins",
+      "pass": true,
+      "detail": "every material state has >= 2 proteins: 294"
+     },
+     {
+      "requirement": "environment_not_aliased_with_material",
+      "pass": true,
+      "detail": "environment fields varying inside this tensor: none"
+     },
+     {
+      "requirement": "single_endpoint",
+      "pass": true,
+      "detail": "endpoint = corona_enrichment"
+     },
+     {
+      "requirement": "protein_identity_resolvable",
+      "pass": true,
+      "detail": "the frozen single-sequence identity policy was applied"
+     },
+     {
+      "requirement": "material_levels_for_generalisation",
+      "pass": false,
+      "detail": "2 material states (minimum 4 for a leave-one-material-out check)"
+     }
+    ],
+    "all_internal_pass": true,
+    "supports_general_pm": false,
+    "supports_pairwise_contrast_only": true
+   },
+   "structure": {
+    "n_observed_cells": 592,
+    "total_variance": 12.0042,
+    "additive_share_of_total_variance": 0.8785,
+    "material_effect_log2": {
+     "0": 0.0724,
+     "1": -0.0724
+    },
+    "within_protein_variance": 1.4637,
+    "material_main_effect_variance": 0.0049,
+    "material_main_effect_share_of_within_protein_variance": 0.0034,
+    "residual_after_additive": 1.4587,
+    "interaction_share_of_within_protein_variance": 0.9966,
+    "material_main_effect_note": "with two material states the additive fit is saturated, so the shared component is zero and the whole of the within-protein variance is reported as protein-specific residue. That residue is not evidence of an interaction in a two-state tensor: a protein with two values has a difference, and the additive fit has no way to separate a shared difference from a protein-specific one when there is only one contrast per protein",
+    "permutation_test": null,
+    "permutation_test_note": "no permutation null is reported for this decomposition. Two within-protein permutation nulls were built and then withdrawn: measured on synthetic matrices with a known decomposition they cannot distinguish a shared material effect from a protein-specific one, and a shared effect with no interaction at all reaches the same significant-looking extreme. See the function docstring; the aliasing is re-measured by tools/pm1_head_selftest.py",
+    "replicate_noise": {
+     "n_cells_with_replicates": 0,
+     "median_cell_sd_log2": null,
+     "p90_cell_sd_log2": null,
+     "noise_variance_implied": NaN,
+     "signal_variance_after_noise": NaN,
+     "signal_to_noise_sd_ratio": null,
+     "note": "the within-cell spread is a lower bound on measurement noise, so this ratio is an upper bound on how much of the interaction structure is signal"
+    }
+   },
+   "pair_contrasts": [
+    {
+     "material_a": "PLA_photoaged_uv_aged",
+     "material_b": "PLA_pristine",
+     "orientation": "PLA_pristine - PLA_photoaged_uv_aged",
+     "n_proteins": 279,
+     "mean_log2": -0.1449,
+     "sd_log2": 2.4925
+    }
+   ],
+   "verdict": {
+    "recommended_role": "KEEP_SECONDARY",
+    "role_reason": "the independent replication of the PLA ageing axis. Its value is cross-study, not within-study: it is the only place a protein-specific material response can be checked against a second laboratory"
+   }
+  }
+ ],
+ "screening": [
+  {
+   "name": "psbinder",
+   "level": "screening",
+   "endpoint": null,
+   "why_not": "one material (a polystyrene plate) and a binary peptide label. There is no material axis to cross with the peptide axis, so q(P, M) has nothing to vary over: a P x M interaction is not defined in this dataset, whatever its size.",
+   "facts": {
+    "n_peptides": {
+     "positive": 104,
+     "negative": 104
+    },
+    "length_distribution": {
+     "7": 20,
+     "10": 52,
+     "11": 2,
+     "12": 62,
+     "13": 36,
+     "21": 2,
+     "23": 10,
+     "30": 2,
+     "38": 22
+    },
+    "materials": 1,
+    "material_states": 1,
+    "label_provenance": "positives from nine phage-display libraries; negatives are peptides panned against other targets and are negatives by construction, so they are weak negatives",
+    "entity_type": "peptide"
+   },
+   "recommended_role": "AUXILIARY",
+   "role_reason": "usable for peptide representation work and for negative controls of a material-agnostic claim; structurally incapable of a P x M test"
+  },
+  {
+   "name": "bad2_0",
+   "level": "screening",
+   "endpoint": "direct_adsorption",
+   "endpoint_meaning": "adsorbed amount per area on a macroscopic surface: a different physical quantity from a corona composition",
+   "why_not": "the design is a 19 x 112 table that is 9.4% populated, so the protein axis and the surface axis are almost disjoint. It also measures a different physical endpoint from every corona dataset here and one protein (human serum albumin) carries 45% of all cells.",
+   "facts": {
+    "n_records": 860,
+    "n_proteins": 19,
+    "n_surfaces": 112,
+    "n_cells_populated": 199,
+    "n_cells_possible": 2128,
+    "cell_fraction": 0.0935,
+    "proteins_on_at_least_two_surfaces": 12,
+    "surfaces_with_at_least_two_proteins": 50,
+    "largest_protein_share_of_cells": 0.4472,
+    "largest_protein": "human serum albumin",
+    "n_microplastic_like_surfaces": 16,
+    "n_particulate_surfaces": 0,
+    "polystyrene_records": 66,
+    "missing_sequences": true,
+    "study_groups": 61
+   },
+   "recommended_role": "AUXILIARY",
+   "role_reason": "the only large whole-protein *adsorption* table in the project, and a different endpoint from corona. Its correct use is as a source-domain check for an adsorption-side hypothesis, never pooled with corona tensors and never as the main P x M branch: 12 proteins appear on two or more surfaces and one of them is 89 of the 199 cells"
+  },
+  {
+   "name": "pepbd",
+   "level": "screening",
+   "endpoint": "computational_binding_score",
+   "endpoint_meaning": "an in-silico interaction energy: evidence about a mechanism, never a measurement of a material",
+   "why_not": "there is no experiment anywhere in these files and there is no crossed design either. Four panels of 1,100 12-mers share no sequence at all: the peptide sets are per-polymer design outputs, not one library evaluated against four polymers. So the deposit offers neither an experimental label nor the factorial structure a P x M test needs, and the per-polymer score panels cannot be read as one another's replicates.",
+   "facts": {
+    "entity_type": "12-mer peptide",
+    "polymers": [
+     "PE",
+     "PET",
+     "PP",
+     "PS"
+    ],
+    "n_polymers": 4,
+    "per_polymer": {
+     "PE": {
+      "n_rows": 939363,
+      "n_rows_after_token_filter": 939009,
+      "n_distinct_sequences": 900909,
+      "score_mean": -26.622,
+      "score_sd": 11.237
+     },
+     "PP": {
+      "n_rows": 484308,
+      "n_rows_after_token_filter": 484202,
+      "n_distinct_sequences": 424162,
+      "score_mean": -19.91,
+      "score_sd": 10.567
+     },
+     "PS": {
+      "n_rows": 457616,
+      "n_rows_after_token_filter": 457520,
+      "n_distinct_sequences": 405792,
+      "score_mean": -15.747,
+      "score_sd": 9.08
+     },
+     "PET": {
+      "n_rows": 442032,
+      "n_rows_after_token_filter": 441924,
+      "n_distinct_sequences": 381024,
+      "score_mean": -27.982,
+      "score_sd": 14.367
+     }
+    },
+    "edl_panels": {
+     "PE": {
+      "n_rows": 1100,
+      "n_distinct_sequences": 535,
+      "provenance_counts": {
+       "PepBD": 1000,
+       "DL": 100
+      },
+      "columns": [
+       "Sequence",
+       "Score",
+       "Type",
+       "Uncer"
+      ]
+     },
+     "PET": {
+      "n_rows": 1100,
+      "n_distinct_sequences": 1100,
+      "provenance_counts": {
+       "PepBD": 1000,
+       "DL": 100
+      },
+      "columns": [
+       "Sequence",
+       "Score",
+       "Type",
+       "Uncer"
+      ]
+     },
+     "PP": {
+      "n_rows": 1100,
+      "n_distinct_sequences": 586,
+      "provenance_counts": {
+       "PepBD": 1000,
+       "DL": 100
+      },
+      "columns": [
+       "Sequence",
+       "Score",
+       "Type",
+       "Uncer"
+      ]
+     },
+     "PS": {
+      "n_rows": 1100,
+      "n_distinct_sequences": 1100,
+      "provenance_counts": {
+       "PepBD": 1000,
+       "DL": 100
+      },
+      "columns": [
+       "Sequence",
+       "Score",
+       "Type",
+       "Uncer"
+      ]
+     }
+    },
+    "n_panels": 4,
+    "n_sequences_common_to_all_panels": 0,
+    "n_sequences_in_the_union": 3321,
+    "design_evidence": {
+     "test": "the four MD score panels were each sampled at 60,000 sequences and intersected",
+     "result": "zero shared sequences in every one of the six pairs",
+     "interpretation": "the panels are per-polymer design outputs generated independently, so the deposit cannot be rearranged into one peptide x polymer table; the per-polymer score distributions also differ substantially, which is consistent with separate optimisation runs",
+     "cannot_conclude": "why the panels share nothing is not stated in the deposit"
+    },
+    "experimental_measurement_present": false,
+    "score_definition": "Score = dG_MM/GBSA = dE_int + dE_ele + dE_vdW + dG_GB, with the non-polar dG_SA term deliberately excluded"
+   },
+   "recommended_role": "AUXILIARY",
+   "role_reason": "a computational branch of its own, not a material axis. Its scores may never be pooled with corona endpoints, and a result on it may never be reported as evidence about a real material"
+  },
+  {
+   "name": "lesa_meurs_2025",
+   "level": "screening",
+   "endpoint": null,
+   "why_not": "the per-polymer x per-protein quantitative table is not deposited. The retrieved archive holds 24 Thermo .raw files from a concentration series of E8 medium, and the array screen lives in archives that were not retrieved. There is no protein axis, no material axis and no label in what is on disk, so there is nothing to audit.",
+   "facts": {
+    "archive_present": true,
+    "n_entries": 24,
+    "all_entries_are_thermo_raw": true,
+    "n_polymers_in_the_published_screen": 208,
+    "n_proteins_modelled_by_the_authors": 3,
+    "quantitative_table_deposited": false,
+    "pipeline_required": "MATLAB R2017a + Bioinformatics Toolbox + Java 8, or author contact"
+   },
+   "recommended_role": "PARK",
+   "role_reason": "the only deposit that would give a wide material axis with real proteins and a real experiment, and it cannot be used without a reconstruction that would produce our numbers rather than the authors'. Route B (ask the authors) is still the cheap option and is unchanged by anything in this audit"
+  },
+  {
+   "name": "published_observations_registry",
+   "level": "screening",
+   "why_not": "this is the project's registry of published observations, not a dataset: it records what has been read and under which endpoint vocabulary. It carries no per-protein per-material measurements of its own.",
+   "facts": {
+    "n_rows": 2,
+    "endpoints": {
+     "None": 2
+    },
+    "evidence_levels": {
+     "None": 2
+    },
+    "target_kinds": {
+     "binding": 2
+    },
+    "review_status": {
+     "unreviewed": 2
+    }
+   },
+   "recommended_role": "AUXILIARY",
+   "role_reason": "the vocabulary the audit is written against; it must not be mistaken for data"
+  },
+  {
+   "name": "pride_pxd032162_ps_pvc_plasma",
+   "level": "screening",
+   "endpoint": "corona_enrichment",
+   "why_not": "the material axis is real (PS and PVC, human plasma, four timepoints) and the protein axis is real (300 sequences with accessions), but the downloadable quantitation stops at the spectrum level. There is no protein-level abundance table, and the protein rollup lives in a 12 GB Proteome Discoverer .msf that would need the commercial tool to export. Nothing here can be turned into a Y without first writing a PSM-to-protein rollup, which is a new measurement decision, not a preprocessing step.",
+   "facts": {
+    "n_proteins_with_sequences": 300,
+    "materials": [
+     "PS",
+     "PVC"
+    ],
+    "n_materials": 2,
+    "fluid": "human plasma",
+    "timepoints_stated": [
+     5,
+     60,
+     360,
+     1440
+    ],
+    "timepoint_mapping_stated": false,
+    "quantitation": "TMT 10-plex, spectrum level only in the deposit",
+    "protein_level_table_present": false,
+    "quant_spectra_rows": 723193,
+    "sdrf_annotation_conflict": "the community SDRF labels the experiment label-free while the design workbook and the API both say TMT; the SDRF also lists 16 of the 20 implied raw rows"
+   },
+   "recommended_role": "PARK",
+   "role_reason": "the best remaining candidate for a *human-plasma* multi-material panel if the effort of a protein rollup is ever authorised. Until then it is sequences without labels"
+  },
+  {
+   "name": "pride_pxd018160_ps80_plasma",
+   "level": "screening",
+   "endpoint": "corona_enrichment",
+   "why_not": "one material (80 nm polystyrene) and one fluid, with a well-populated protein-level LFQ table. There is no second material state, so the material axis is a constant: a tensor built from it has exactly one column and no interaction to estimate.",
+   "facts": {
+    "n_clean_protein_groups": 1295,
+    "materials": [
+     "PS80"
+    ],
+    "n_materials": 1,
+    "fluid": "human plasma",
+    "conditions": "maternal / fetal / plasma, plus albumin-only and IgG-only coronas",
+    "single_protein_conditions_are_a_different_endpoint": true,
+    "sample_columns": 15,
+    "raw_files": 12
+   },
+   "recommended_role": "AUXILIARY",
+   "role_reason": "a clean single-material human anchor. It can contribute proteins and a plasma baseline but it cannot contribute material variance, so it must not be pooled into a P x M tensor as if it were another column"
+  },
+  {
+   "name": "pride_pxd060795_pla_uv",
+   "level": "tensor",
+   "tensor_loader": "psbinder.pmtask.load_pla_uv_replication_tensor",
+   "recommended_role": "KEEP_SECONDARY",
+   "role_reason": "see the tensor row: two material states, and the only independent replication in the project of a material contrast that another deposit also measured"
+  }
+ ],
+ "structural_checks": {
+  "material_panel_identity_rule": {
+   "single_accession": {
+    "name": "pride_pxd061584_material_panel",
+    "endpoint": "corona_enrichment",
+    "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+    "evidence_level": "EXPERIMENTAL_INDIRECT",
+    "kind": "cell",
+    "unit": "log2 LFQ intensity",
+    "citation": "Brouwer H, Busch M, Yang S, et al. J Hazard Mater 2025;495:138908, doi:10.1016/j.jhazmat.2025.138908; data PRIDE PXD061584",
+    "source_files": [
+     "data\\raw\\pride\\PXD061584\\extracted\\proteinGroups.txt"
+    ],
+    "n_observations": 1837,
+    "environment_fields_varying": [],
+    "environment_notes": [
+     "one nominal environment: cell-culture medium containing fetal bovine serum, 2 h at 37 C, head-over-heels shaking, on-bead tryptic digest",
+     "no environmental field varies between materials inside the deposit; pH, ionic strength, temperature, particle concentration and surface area are not reported per sample, so any material difference in them is unobservable",
+     "species are Bos taurus: the corona formed from bovine serum, not human plasma"
+    ],
+    "processing_notes": [
+     "MaxQuant 2.0.3.0 label-free with match-between-runs; zeros are stored as literal 0 and are read here as not-detected, never as a low abundance",
+     "detection depth differs by material (60 proteins for the no-particle control up to 477 for PA), so a cell's absence is a function of the material as well as of the protein",
+     "the three samples per material are replicate incubations carried through separate LC-MS/MS runs"
+    ],
+    "confounds": [
+     "MATERIAL IS CONFOUNDED WITH RUN BATCH: each material owns three consecutive runs and the material blocks are contiguous, so material is perfectly recoverable from run order and no contrast inside this dataset separates the two",
+     "detection depth is material-dependent, so the observed protein set is not the same condition across materials",
+     "particle size and surface chemistry are carried by one nominal material label; PS100 vs PS1000 is a size contrast, every other pair changes at least two things",
+     "particle mass concentration, size distribution and surface area are not reported, so the comparison is between suspensions as prepared, not between equal surfaces",
+     "relative abundances within each sample: competition between serum proteins for the same surface is inside every number"
+    ],
+    "identity_policy_applied": true,
+    "notes": [
+     "identity mode 'single_accession': 231 of 665 clean protein groups name a single accession and are emitted; the rest name two or more accessions and no sequence is deposited, so a group cannot be shown to be one sequence identity and is not emitted in the default mode",
+     "the conservative rule here is weaker than Stage 1's: Stage 1 could compare the accessions' sequences because the PS corona deposit shipped them. This deposit does not, so a multi-accession group is excluded rather than resolved",
+     "this deposit is not the deposit the PS corona work uses: it is a different laboratory, a different fluid and a different instrument"
+    ],
+    "level": "light",
+    "coverage": {
+     "n_proteins": 171,
+     "n_materials": 7,
+     "n_cells_possible": 1197,
+     "n_cells_observed": 705,
+     "cell_fraction_observed": 0.589,
+     "per_protein_materials_observed": {
+      "1": 20,
+      "2": 27,
+      "3": 24,
+      "4": 19,
+      "5": 25,
+      "6": 34,
+      "7": 22
+     },
+     "per_material_proteins_observed": {
+      "PA": 153,
+      "PET": 125,
+      "PLA": 26,
+      "PP": 125,
+      "PS100": 117,
+      "PS1000": 90,
+      "PVC": 69
+     },
+     "n_proteins_in_all_materials": 22,
+     "n_proteins_in_at_least_two_materials": 151,
+     "n_materials_with_at_least_two_proteins": 7,
+     "crossed": true
+    },
+    "requirements": {
+     "checks": [
+      {
+       "requirement": "multiple_proteins",
+       "pass": true,
+       "detail": "171 protein entities"
+      },
+      {
+       "requirement": "multiple_material_states",
+       "pass": true,
+       "detail": "7 material states"
+      },
+      {
+       "requirement": "proteins_repeated_across_materials",
+       "pass": true,
+       "detail": "151 proteins observed in >= 2 materials (minimum 50)"
+      },
+      {
+       "requirement": "materials_repeated_across_proteins",
+       "pass": true,
+       "detail": "every material state has >= 2 proteins: 26"
+      },
+      {
+       "requirement": "environment_not_aliased_with_material",
+       "pass": true,
+       "detail": "environment fields varying inside this tensor: none"
+      },
+      {
+       "requirement": "single_endpoint",
+       "pass": true,
+       "detail": "endpoint = corona_enrichment"
+      },
+      {
+       "requirement": "protein_identity_resolvable",
+       "pass": true,
+       "detail": "the frozen single-sequence identity policy was applied"
+      },
+      {
+       "requirement": "material_levels_for_generalisation",
+       "pass": true,
+       "detail": "7 material states (minimum 4 for a leave-one-material-out check)"
+      }
+     ],
+     "all_internal_pass": true,
+     "supports_general_pm": true,
+     "supports_pairwise_contrast_only": false
+    }
+   },
+   "all_groups": {
+    "name": "pride_pxd061584_material_panel",
+    "endpoint": "corona_enrichment",
+    "endpoint_meaning": "relative abundance in a particle corona: not adsorption, not affinity, not removal",
+    "evidence_level": "EXPERIMENTAL_INDIRECT",
+    "kind": "cell",
+    "unit": "log2 LFQ intensity",
+    "citation": "Brouwer H, Busch M, Yang S, et al. J Hazard Mater 2025;495:138908, doi:10.1016/j.jhazmat.2025.138908; data PRIDE PXD061584",
+    "source_files": [
+     "data\\raw\\pride\\PXD061584\\extracted\\proteinGroups.txt"
+    ],
+    "n_observations": 6344,
+    "environment_fields_varying": [],
+    "environment_notes": [
+     "one nominal environment: cell-culture medium containing fetal bovine serum, 2 h at 37 C, head-over-heels shaking, on-bead tryptic digest",
+     "no environmental field varies between materials inside the deposit; pH, ionic strength, temperature, particle concentration and surface area are not reported per sample, so any material difference in them is unobservable",
+     "species are Bos taurus: the corona formed from bovine serum, not human plasma"
+    ],
+    "processing_notes": [
+     "MaxQuant 2.0.3.0 label-free with match-between-runs; zeros are stored as literal 0 and are read here as not-detected, never as a low abundance",
+     "detection depth differs by material (60 proteins for the no-particle control up to 477 for PA), so a cell's absence is a function of the material as well as of the protein",
+     "the three samples per material are replicate incubations carried through separate LC-MS/MS runs"
+    ],
+    "confounds": [
+     "MATERIAL IS CONFOUNDED WITH RUN BATCH: each material owns three consecutive runs and the material blocks are contiguous, so material is perfectly recoverable from run order and no contrast inside this dataset separates the two",
+     "detection depth is material-dependent, so the observed protein set is not the same condition across materials",
+     "particle size and surface chemistry are carried by one nominal material label; PS100 vs PS1000 is a size contrast, every other pair changes at least two things",
+     "particle mass concentration, size distribution and surface area are not reported, so the comparison is between suspensions as prepared, not between equal surfaces",
+     "relative abundances within each sample: competition between serum proteins for the same surface is inside every number"
+    ],
+    "identity_policy_applied": true,
+    "notes": [
+     "identity mode 'all': 231 of 665 clean protein groups name a single accession and are emitted; the rest name two or more accessions and no sequence is deposited, so a group cannot be shown to be one sequence identity and is not emitted in the default mode",
+     "the conservative rule here is weaker than Stage 1's: Stage 1 could compare the accessions' sequences because the PS corona deposit shipped them. This deposit does not, so a multi-accession group is excluded rather than resolved",
+     "this deposit is not the deposit the PS corona work uses: it is a different laboratory, a different fluid and a different instrument"
+    ],
+    "level": "light",
+    "coverage": {
+     "n_proteins": 530,
+     "n_materials": 7,
+     "n_cells_possible": 3710,
+     "n_cells_observed": 2384,
+     "cell_fraction_observed": 0.6426,
+     "per_protein_materials_observed": {
+      "1": 57,
+      "2": 57,
+      "3": 61,
+      "4": 58,
+      "5": 78,
+      "6": 125,
+      "7": 94
+     },
+     "per_material_proteins_observed": {
+      "PA": 495,
+      "PET": 422,
+      "PLA": 102,
+      "PP": 405,
+      "PS100": 388,
+      "PS1000": 316,
+      "PVC": 256
+     },
+     "n_proteins_in_all_materials": 94,
+     "n_proteins_in_at_least_two_materials": 473,
+     "n_materials_with_at_least_two_proteins": 7,
+     "crossed": true
+    },
+    "requirements": {
+     "checks": [
+      {
+       "requirement": "multiple_proteins",
+       "pass": true,
+       "detail": "530 protein entities"
+      },
+      {
+       "requirement": "multiple_material_states",
+       "pass": true,
+       "detail": "7 material states"
+      },
+      {
+       "requirement": "proteins_repeated_across_materials",
+       "pass": true,
+       "detail": "473 proteins observed in >= 2 materials (minimum 50)"
+      },
+      {
+       "requirement": "materials_repeated_across_proteins",
+       "pass": true,
+       "detail": "every material state has >= 2 proteins: 102"
+      },
+      {
+       "requirement": "environment_not_aliased_with_material",
+       "pass": true,
+       "detail": "environment fields varying inside this tensor: none"
+      },
+      {
+       "requirement": "single_endpoint",
+       "pass": true,
+       "detail": "endpoint = corona_enrichment"
+      },
+      {
+       "requirement": "protein_identity_resolvable",
+       "pass": true,
+       "detail": "the frozen single-sequence identity policy was applied"
+      },
+      {
+       "requirement": "material_levels_for_generalisation",
+       "pass": true,
+       "detail": "7 material states (minimum 4 for a leave-one-material-out check)"
+      }
+     ],
+     "all_internal_pass": true,
+     "supports_general_pm": true,
+     "supports_pairwise_contrast_only": false
+    }
+   },
+   "note": "the two rows differ only in the identity rule. The primary tensor uses the single-accession rule because the deposit ships no search FASTA: two accessions in one group cannot be shown to be one sequence, so the group cannot be shown to be one protein entity. The cost of that rule is reported here rather than argued away."
+  },
+  "material_panel_material_versus_batch": {
+   "axis_a_levels": {
+    "PA": 3,
+    "PET": 3,
+    "PLA": 3,
+    "PP": 3,
+    "PS100": 3,
+    "PS1000": 3,
+    "PVC": 3
+   },
+   "shared_labels": [],
+   "perfectly_recoverable": true,
+   "best_possible_accuracy": 1.0,
+   "chance_accuracy": 0.1429,
+   "note": "perfectly_recoverable=True means the two axes are the same axis in this deposit: any effect attributed to one is equally attributable to the other"
+  },
+  "ps_corona_state_versus_column_order": {
+   "axis_a_levels": {
+    "PS1000_neutral": 1,
+    "PS100_amine": 1,
+    "PS100_carboxyl": 1,
+    "PS100_neutral": 1
+   },
+   "shared_labels": [],
+   "perfectly_recoverable": true,
+   "best_possible_accuracy": 1.0,
+   "chance_accuracy": 0.25,
+   "note": "each surface state has three replicate columns and the state names are not a measurement sequence, so there is no ordering axis to confound the state with; the check is reported for symmetry with the material panel, not because a confound was suspected"
+  },
+  "sequence_availability": {
+   "n_proteins_in_the_primary_tensor": 171,
+   "n_requested": 171,
+   "n_resolved": 165,
+   "n_missing": 6,
+   "missing_accessions": [
+    "A0A0A0MPA0",
+    "A0A3B0IZF8",
+    "A0A3Q1LJT1",
+    "A0A3Q1MGZ6",
+    "F1MVK1",
+    "F6R4N7"
+   ],
+   "cache_directory": "cache\\http",
+   "note": "the material panel ships accessions and no search FASTA, so the protein representation cannot be built until the sequences are in hand. The unresolved accessions are the ones UniProt's reviewed-and-unreviewed stream does not return for this accession, which is the demerged-entry pattern the Stage 1 provenance record already documents for the PS corona deposit. They are reported, never guessed and never substituted by a homologue.",
+   "ps_corona_stage0_record": {
+    "n_protein_ids": 280,
+    "n_resolved": 280,
+    "n_unresolved": 0,
+    "source": "outputs\\stage0\\resolved_sequences.json",
+    "note": "reused, not recomputed: Stage 0 resolved all 280 PS corona groups"
+   },
+   "n_proteins_in_ps_corona_tensor": 280
+  }
+ },
+ "cross_dataset": {
+  "pla_replication": {
+   "n_shared_proteins": 244,
+   "pearson_r": 0.9434,
+   "spearman_rho": 0.9378,
+   "direction_agreement": 236,
+   "direction_agreement_fraction": 0.9672,
+   "local_sd": 2.6121,
+   "remote_sd": 2.5789,
+   "verdict": "DESCRIPTIVE ONLY",
+   "note": "both deposits compare pristine with aged PLA in human plasma, so agreement measures the reproducibility of a material response across studies. It says nothing about an unseen protein's response to an unseen material, and the two deposits share neither an instrument nor a sample-preparation protocol"
+  }
+ },
+ "decision": {
+  "verdict": "PM0-A",
+  "summary": "SUFFICIENT FOR A BOUNDED P x M TEST. One deposit crosses seven material states with replicate samples and hundreds of proteins in one nominal environment, which is enough to compare an additive account against an interaction account on protein-held-out folds. It is sufficient *with a stated limitation*: material is perfectly recoverable from run order in that deposit, so a positive result licenses a claim about a protein-specific material-panel response, not about a material effect purified of batch.",
+  "evidence_for": {
+   "pride_pxd061584_material_panel": {
+    "n_materials": 7,
+    "n_proteins": 171,
+    "n_proteins_in_at_least_two_materials": 151,
+    "supports_general_pm": true
+   },
+   "ps_corona_brouwer_2024": {
+    "n_materials": 4,
+    "n_proteins": 280,
+    "supports_pairwise_contrast_only": false
+   }
+  },
+  "does_not_permit": [
+   "any statement that a material effect has been measured free of study, batch or environment",
+   "any pooling of direct adsorption, corona enrichment and computational scores into one endpoint",
+   "any claim about an unseen material from a dataset with fewer than four material states",
+   "any use of the protein encoder as a variable: P is frozen for this session"
+  ]
+ }
+}

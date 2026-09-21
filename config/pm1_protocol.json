@@ -1,0 +1,234 @@
+{
+ "stage": "MORINGA-PM-1-PROTEIN-X-MATERIAL-INTERACTION",
+ "status": "FROZEN — NOT EXECUTED. No PM-1 performance number exists or may be produced before the PI has reviewed the PM-0 audit and this design.",
+ "predecessor": {
+  "artifact": "outputs/pm0/pm0_report.json",
+  "human_readable": "outputs/pm0/pm0_report.md",
+  "verdict": "PM0-A",
+  "what_it_established": "one dataset crosses seven material states with replicate samples and hundreds of proteins inside one nominal environment, so the additive-versus-interaction comparison is identifiable on protein-held-out folds",
+  "what_it_did_not_establish": "nothing about performance, and nothing about whether the interaction transfers to an unseen protein"
+ },
+ "conditional_assumption": {
+  "statement": "Conditional on the frozen ESM protein representation being adequate...",
+  "representation": {
+   "backend": "esm",
+   "checkpoint": "facebook/esm2_t12_35M_UR50D",
+   "pooling": "mean",
+   "dimension": 480,
+   "frozen": true,
+   "no_finetuning": true,
+   "role": "a fixed measuring instrument, not an object of study"
+  },
+  "validated_by": "the parallel Gate P session",
+  "consequence_if_gate_p_fails": "a PM-1 PASS is retained as exploratory only and may not be promoted to a reliable conclusion about P x M. A PM-1 FAIL is then not attributable to the protein encoder, and this session must not respond by changing it."
+ },
+ "question": {
+  "not_this": "can a model predict a corona endpoint accurately",
+  "this": "does the material's effect on an outcome depend on protein identity, and is that dependence predictable for a protein the model has never seen",
+  "decomposition": "Y(P, M | E fixed) = g(P) + h(M) + q(P, M)",
+  "primary_comparison": "interaction versus additive, never interaction versus null"
+ },
+ "dataset": {
+  "name": "pride_pxd061584_material_panel",
+  "source": "data/raw/pride/PXD061584/extracted/proteinGroups.txt",
+  "provenance_record": "data/raw/pride/VERIFICATION_REPORT.md",
+  "citation": "Brouwer H, Busch M, Yang S, et al. J Hazard Mater 2025;495:138908; data PRIDE PXD061584",
+  "endpoint": "corona_enrichment",
+  "estimand": "within-protein material response, pooled across materials",
+  "unit": "log2 MaxQuant LFQ intensity, uncorrected",
+  "evidence_level": "EXPERIMENTAL_INDIRECT",
+  "loaders": {
+   "tensor": "psbinder.pmtask.load_material_panel_tensor",
+   "separability": "psbinder.pmtask.additive_fit",
+   "material_representation": "psbinder.pmtask.MATERIAL_PANEL_PATTERN"
+  },
+  "identity_rule": {
+   "rule": "a group enters only when its 'Protein IDs' names exactly one accession",
+   "why_weaker_than_stage1": "Stage 1 could compare the accessions' sequences because the PS corona deposit shipped them. This deposit ships no search FASTA, so two accessions in one group cannot be shown to be one sequence",
+   "cost": "231 of 665 clean groups are single-accession; 171 of those appear in a non-control sample",
+   "not_a_performance_choice": "the rule was fixed in the PM-0 audit before any outcome was modelled"
+  },
+  "material_states": ["PVC", "PP", "PA", "PET", "PLA", "PS100", "PS1000"],
+  "excluded_arms": {
+   "control_no_particle": "it is the medium, not a material state; its detection depth (60-119 proteins) is far below the particle samples (208-477), so including it would make every contrast a contrast of detection depth"
+  },
+  "sequence_availability": {
+   "n_proteins": 171,
+   "n_resolved_from_uniprot": 165,
+   "n_unresolved": 6,
+   "unresolved_accessions": ["A0A0A0MPA0", "A0A3B0IZF8", "A0A3Q1LJT1", "A0A3Q1MGZ6", "F1MVK1", "F6R4N7"],
+   "rule": "an unresolved protein is excluded from every fold. It is never assigned a sequence, never substituted by a homologue, and never imputed. A resolution check is a preflight condition of the run."
+  }
+ },
+ "models": {
+ "convention": {
+  "matrix": "Y[p, m] = mean over replicates of log2 LFQ for protein p on material m, NaN when no replicate was detected",
+  "protein_centring": "s[p] = Y[p, m] - mean_m_observed(Y[p, m]); this removes the protein main effect exactly and makes the design matrix for the material coefficients linearly independent of it, so no unpenalised intercept is needed",
+  "material_coding": "full one-hot with 7 columns plus a ridge penalty epsilon = 1e-6 used only as a conditioning device. Measured on synthetic input, epsilon changes no prediction by more than 1e-6, and permuting the material columns permutes the coefficient blocks and changes nothing else",
+  "penalty_selection": {
+   "rule": "each model selects its own ridge penalty by 5-fold cross-validation over the TRAINING proteins only, on the pre-declared grid [1, 10, 100, 1000, 10000]",
+   "implementation": "psbinder.pmtask.select_penalty, psbinder.pmtask.ALPHA_GRID",
+   "inner_fold_grouping": "whole homology components are dealt to the inner folds, so the penalty is never selected on a near-duplicate of a training protein",
+   "tie_rule": "smaller cross-validated error wins; on a tie the larger penalty wins",
+   "why_not_a_fixed_penalty": "measured on synthetic data at this tensor's dimensions with a purely additive truth, a fixed alpha = 1 makes the interaction model lose by about 0.12 MSE on a base of about 0.29, because its parameter count is seven times the additive model's. A fixed penalty would therefore be unable to distinguish 'no interaction exists' from 'the interaction model overfits', which is exactly the failure mode this gate must not have. The measurement is recorded in outputs/pm1_head_selftest/pm1_head_selftest.json under fixed_penalty_would_be_unfair",
+   "why_this_is_not_peeking": "the grid is declared here, before any real outcome is read, and the selection uses training proteins only, within each outer fold. No test protein influences any penalty"
+  },
+  "no_fold_preprocessing_beyond_centring": "the protein centring is a per-protein operation and is fold-independent, so it cannot leak a test protein's material information into training"
+ },
+ "model_0_null": {
+  "form": "yhat = train mean over all observed training cells",
+  "note": "not the primary comparison; reported because a paper needs a floor"
+ },
+ "model_1_material_only": {
+  "form": "yhat[p, m] = mu + hhat[m], with hhat the 7 material means of the training cells after protein centring",
+  "note": "a material effect that is the same for every protein"
+ },
+ "model_2_protein_only": {
+  "form": "yhat[p, m] = c + that_p, with that_p the training-fold ridge fit of the centred score on the frozen 480-d embedding",
+  "note": "a protein effect that is the same for every material"
+ },
+ "model_3_additive": {
+  "form": "yhat[p, m] = mean_m_observed(s_train) + that_p, where that_p = ridge(centred training scores on ESM(P), penalty selected inside the training set)",
+  "note": "the primary baseline. It may only use material information shared across training proteins, because a test protein's material effects are not observed"
+ },
+ "model_4_interaction": {
+  "form": "yhat[p, m] = mean_m_observed(s_train) + betahat[m] . ESM(p), with betahat the stacked 7 x 480 ridge fit on the centred training cells, penalty selected inside the training set",
+  "identity_with_model_3_under_the_null": "if the true beta[m] were equal for all m the two models coincide, so the comparison is nested and the difference isolates q. Checked on synthetic input, not asserted: tools/pm1_head_selftest.py",
+  "why_mean_centring_is_not_a_cheat": "the test protein's own mean is computed from its observed cells on the test materials, exactly as the source defines each protein's level. It is not fitted and carries no material information. The residual scored is therefore the deviation from that protein's own level, which is the same quantity for both models"
+ },
+ "forbidden_in_this_stage": [
+  "any deep interaction network, attention, cross-transformer, MLP, GNN, mixture of experts",
+  "any material descriptor invented after seeing an outcome; the material representation is the seven categorical states",
+  "any mechanistic prior, analog expert, material expert or fusion layer",
+  "any change to the protein representation",
+  "any per-material feature engineering derived from the outcome"
+ ]
+},
+ "split": {
+  "unit": "connected component of the 30% short-normalised sequence-identity graph, computed by psbinder.homology_firewall v stage0.6 over the resolved sequences",
+  "hard_invariant": "max cross-fold S_short < 0.30, verified after the split is built, with the firewall's five regression controls passing",
+  "n_folds": 5,
+  "repeats": 5,
+  "seeds_declared_now": [20260921, 20260922, 20260923, 20260924, 20260925],
+  "all_material_observations_of_a_protein_share_a_fold": true,
+  "evaluation": "only observed cells of the held-out proteins. Absent cells are never imputed, never predicted-and-scored, and never filled with a floor value",
+  "must_also_report": "the subset of proteins detected on all seven material states, as a sensitivity analysis, with its own n and its own target dispersion"
+ },
+ "statistics": {
+  "primary_metric": "paired difference in mean squared error over the same held-out cells: d = MSE_additive - MSE_interaction, per repeat",
+  "primary_summary": "the mean of d across the five repeats",
+  "paired_units": "the held-out cells, paired by (protein, material); per-protein sums of paired squared error are the resampling unit",
+  "uncertainty": "paired bootstrap over homology components, 2000 resamples, seed 20260921, reporting the 2.5th and 97.5th percentiles of the resampled mean difference",
+  "permutation_null": "200 draws, seed 20260921, permuting the material labels across the training cells and recomputing d with the identical folds",
+  "secondary_metrics": [
+   "per-fold Spearman rho between predicted and observed held-out values, reported per fold and as a test-size-weighted mean",
+   "per-protein paired squared-error difference, reported as a distribution and inspected for single-protein dominance",
+   "leave-one-material-out: the same comparison with each material removed from training in turn, to show whether one material carries the result"
+  ],
+  "p_value_floor": "p = (b + 1) / (m + 1); with 200 draws the floor is 0.00498 and it can never reach zero",
+  "not_a_success_criterion": "p < 0.05 alone"
+ },
+ "controls": {
+  "positive_control_injected_interaction": {
+   "construction": "add a material-specific offset drawn from a fixed deterministic pattern, scaled to a pre-declared effect size of 0.5 log2 standard deviation, to the held-out proteins' centred scores",
+   "purpose": "if the interaction model cannot recover an interaction that was injected, the result is an implementation or split problem (category A) and no scientific conclusion may be drawn from the run",
+   "not_evidence": "the injected control never contributes to the reported d"
+  },
+  "negative_control_no_interaction": {
+   "construction": "run the identical comparison on a tensor whose centred scores have been permuted across materials within each protein",
+   "purpose": "the interaction model must not win on data with no interaction by construction"
+  },
+  "leakage_positive_control": {
+   "construction": "give the additive model the test proteins' own material means and confirm it wins",
+   "purpose": "the pipeline can detect a real effect when one is present at the level of the metric"
+  },
+  "material_only_baseline": "model 1 must be reported, because a result that a material-only model already achieves is not an interaction",
+  "identity_sensitivity": "the run must be repeated with identity='all' groups, whose sequences cannot be resolved, and the difference reported as a bound on what the identity rule costs. It is a sensitivity analysis and cannot become the primary result"
+ },
+ "success_criteria": {
+  "PASS_requires_all_of": [
+   "d > 0 with the lower bound of the paired component bootstrap above 0, i.e. the interaction model is better on the same cells",
+   "the direction of d is the same in at least 4 of the 5 repeats",
+   "the observed d exceeds the 95th percentile of the permutation null",
+   "no single protein and no single fold carries the result: removing the largest contributor leaves d > 0",
+   "the positive control is recovered",
+   "the negative control does not show a win"
+  ],
+  "FAIL_if": [
+   "d <= 0, or the bootstrap interval contains 0, or fewer than 4 of 5 repeats agree in direction"
+  ],
+  "INCONCLUSIVE_if": [
+   "the direction is consistent but the bootstrap interval contains 0",
+   "the positive control fails, which is an implementation finding rather than a scientific one"
+  ]
+ },
+ "failure_discipline": {
+  "before_any_conclusion_check_in_order": [
+   "A. implementation problem: positive control not recovered, folds leaking, a model not nested, a metric miscomputed",
+   "B. experimental-design or identifiability problem: detection depth, the material-versus-batch confound, too few proteins complete across materials",
+   "C. hypothesis failure: A and B ruled out by evidence"
+  ],
+  "if_C": "the conclusion is 'the current P x M interaction hypothesis is unsupported under this task'. Then stop.",
+  "forbidden_responses_to_a_failure": [
+   "change the protein encoder",
+   "add attention or a larger interaction network",
+   "add a GNN",
+   "add a mechanistic prior, an analog expert or a material expert",
+   "substitute different material descriptors until the interaction wins",
+   "replace the held-out comparison with an easier one",
+   "report an in-sample or pooled statistic instead"
+  ],
+  "why": "each of those is a new branch with its own hypothesis and needs its own freeze, not a repair of this one"
+ },
+ "claims": {
+  "PASS_permits": [
+   "a protein-specific material response exists in this deposit and is predictable for proteins the model has never seen, across seven material states",
+   "the interaction term q carries information beyond g(P) + h(M) at the level of the frozen representation and the frozen protocol",
+   "the result is a claim about the published processed matrix, under the conditional assumption that P is adequate"
+  ],
+  "PASS_does_not_permit": [
+   "any claim about an unseen material: every material state was in training and there are only seven",
+   "any claim that the effect is a material effect purified of batch: material is perfectly recoverable from run order in this deposit",
+   "any claim of direct adsorption, binding affinity, probability, or removal",
+   "any claim about human plasma: the corona formed from bovine serum",
+   "any claim about general microplastic interaction beyond this seven-state panel and this fluid",
+   "any claim that the representation is what makes it work, or that a different encoder would not"
+  ],
+  "FAIL_permits": [
+   "the statement that under this task, this representation and this design, the interaction did not add transferable information",
+   "a pointer to which of A/B/C the evidence supports, with the evidence"
+  ],
+  "either_way": [
+    "Gate P's verdict is unaffected and unaffected-by: this session may not change the protein representation",
+    "both gates must pass before a P x M x E programme is justified"
+  ]
+ },
+ "execution_constraints": {
+  "no_deep_learning_training": "the frozen protocol is five closed-form ridge fits per fold and needs no accelerator. If any future variant needs training, it must run on a remote server and never on the local machine",
+  "artifacts_expected": [
+   "outputs/pm1/pm1_results.json",
+   "outputs/pm1/pm1_console.txt",
+   "outputs/pm1/fold_assignments.json",
+   "outputs/pm1/permutation_null.json"
+  ],
+  "provenance": "the run must record the config hash, the embedding fingerprint, the resolved-sequence hash and the git commit of the code that produced it"
+ },
+ "explicitly_not_in_protocol": [
+  "material descriptors beyond the seven categorical states",
+  "any environment axis: E is fixed by construction in this deposit and no environmental variable is reported per sample",
+  "analog retrieval or expert fusion",
+  "probability calibration",
+  "anything about aggregation or removal"
+ ],
+ "result_peeking_record": {
+  "status": "NO PERFORMANCE HAS BEEN OBSERVED",
+  "what_was_observed_before_this_freeze": "the PM-0 audit measured the structure of the published matrices: detection counts, coverage, replicate spreads and the additive decomposition. Those are descriptive facts about the data and were fixed in outputs/pm0/pm0_report.json before this protocol was written",
+  "why_it_still_matters": "the audit's replicate-noise comparison shows the protein-specific material structure is far above the measured noise floor, which is a reason to expect the interaction term to have something to fit. This is a prior, not evidence, and it must be stated whenever a PM-1 result is reported",
+  "prohibited_uses": [
+   "choosing alpha",
+   "choosing the fold count, the seeds or the material panel",
+   "choosing the success threshold",
+   "dropping a material state on the basis of the audit's pair-contrast counts"
+  ]
+ }
+}

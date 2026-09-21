@@ -322,18 +322,35 @@ Nothing is queued. In order:
 
 ## ADDENDUM — the parallel PM branch, `CONDITIONAL-PROTEIN-MATERIAL-GATE-PM-20260921`
 
-**Gate P's FAIL changes what a PM result would mean, and this is the reason the addendum is
-here rather than in a separate file.** The PM branch ran on the same repository on the same day
-as a *separate* session, under the explicit conditional assumption that the frozen ESM-480
-representation is adequate. **Gate P has now found that it is not.** The consequences, in the
-PM branch's own vocabulary:
+> **PREMISE CORRECTED — read this box before the paragraph below.**
+>
+> This addendum was first written while the fixed-alpha Gate P run stood at FAIL, and it opened
+> by reasoning from "the encoder is inadequate". **That premise is void.** The PI reclassified
+> the fixed-alpha run as **INCONCLUSIVE — PROBE CONFOUNDED (classification B, not C)**, and the
+> probe-fair rerun (Gate P2) also returned **INCONCLUSIVE**. The correct premise is therefore:
+>
+> **the adequacy of the frozen ESM-480 encoder is UNRESOLVED, not refuted.**
+>
+> The addendum's conclusions are unchanged by this and are in fact independent of it: a PM-1
+> PASS is exploratory under *either* premise, because the conditional assumption the branch was
+> built on has **not been confirmed** — which was always the operative condition. A PM-1 FAIL is
+> still not attributable to the encoder. The paragraph below has been corrected in place rather
+> than left stale, and PART A (`§A0`–`§A11`) is authoritative for every Gate P number.
+
+**The PM branch's standing assumption is unconfirmed, and that is why this addendum is here
+rather than in a separate file.** The PM branch ran on the same repository on the same day as a
+*separate* session, under the explicit conditional assumption that the frozen ESM-480
+representation is adequate. **Gate P has not confirmed it:** the fixed-alpha run was
+reclassified INCONCLUSIVE — PROBE CONFOUNDED, and the probe-fair rerun (Gate P2) is also
+INCONCLUSIVE, with the primary partition disagreeing with both stability partitions. The
+consequences, in the PM branch's own vocabulary:
 
 * A PM-1 **PASS** is retained as **exploratory only** and may not be promoted to a reliable
-  P x M conclusion. The conditional assumption the branch was built on did not survive.
+  P x M conclusion, because the conditional assumption it rests on is unresolved.
 * A PM-1 **FAIL** remains informative and is *not* attributable to the protein encoder — which
   is why the PM protocol forbids changing the encoder in response to it.
 * The PM branch's audit measurements (coverage, replicate spread, additive decomposition) are
-  independent of the encoder and stand unchanged.
+  independent of the encoder and stand regardless of how Gate P settles.
 
 **State at handover (this branch, not the trunk):**
 
@@ -395,4 +412,5 @@ defines.
 3. Read `docs/PM0_IDENTIFIABILITY_AUDIT.md` §5 (the withdrawal) before touching any statistic
    about interaction.
 4. Do **not** run PM-1 until the PI has reviewed the audit and `config/pm1_protocol.json`, and
-   read Gate P's FAIL first: it decides how a PASS may be described.
+   read PART A first: Gate P's status decides how a PASS may be described. At handover it is
+   INCONCLUSIVE, so a PASS stays exploratory.

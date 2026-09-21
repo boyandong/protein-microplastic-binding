@@ -1,0 +1,229 @@
+{
+ "tool": "tools/pm1_head_selftest.py",
+ "purpose": "check the frozen PM-1 head's algebra on synthetic input before any real outcome is touched",
+ "reads_real_data": false,
+ "produces_performance_numbers": false,
+ "seed": 20260921,
+ "settings": {
+  "synthetic_scale": {
+   "n_proteins": 120,
+   "n_features": 40,
+   "n_materials": 7
+  },
+  "real_scale_controls": {
+   "n_proteins": 171,
+   "n_features": 480,
+   "n_materials": 7,
+   "cell_fraction": 0.59,
+   "n_informative_features": 8
+  },
+  "n_folds": 5,
+  "alpha_grid": [
+   1.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ]
+ },
+ "checks": [
+  {
+   "name": "nesting",
+   "statement": "the interaction fit reduces to the additive coefficient when its material blocks are tied, and the conditioning penalty changes no prediction",
+   "max_abs_gap_between_mean_interaction_block_and_additive_coefficient": 3.425184457335657e-16,
+   "within_tolerance": true,
+   "interaction_block_spread": 1.2601023003387861,
+   "note": "a positive gap is expected from the epsilon conditioning penalty on the mean block; it is the size of that penalty's effect, not a model difference. The block spread is what the interaction model is allowed to use and the additive model is not",
+   "max_prediction_change_between_epsilons": 8.142962393264952e-08,
+   "pass": true
+  },
+  {
+   "name": "negative_control_additive_truth",
+   "statement": "at the real tensor's dimensions, on an additive truth, the interaction model does not lose systematically once each model selects its own penalty inside the training set",
+   "mean_difference": -0.003541907787182197,
+   "folds_interaction_better": 3,
+   "n_folds": 5,
+   "mse_additive": 1.2164977245726083,
+   "tolerance_fraction_of_additive_mse": 0.05,
+   "pass": true
+  },
+  {
+   "name": "positive_control_injected_interaction",
+   "statement": "an injected material-specific, sequence-dependent response is recovered by the interaction model in every fold, at the real tensor's dimensions",
+   "mean_difference": 1.3832977395161041,
+   "folds_interaction_better": 5,
+   "n_folds": 5,
+   "per_fold": [
+    {
+     "fold": 0,
+     "n_cells": 139,
+     "alpha_additive": 10000.0,
+     "alpha_interaction": 100.0,
+     "mse_additive": 9.728701973186304,
+     "mse_interaction": 7.917257573944402,
+     "difference": 1.8114443992419016
+    },
+    {
+     "fold": 1,
+     "n_cells": 123,
+     "alpha_additive": 10000.0,
+     "alpha_interaction": 10.0,
+     "mse_additive": 6.255326883937301,
+     "mse_interaction": 5.634183646792252,
+     "difference": 0.6211432371450494
+    },
+    {
+     "fold": 2,
+     "n_cells": 137,
+     "alpha_additive": 10000.0,
+     "alpha_interaction": 10.0,
+     "mse_additive": 11.063388411287663,
+     "mse_interaction": 9.48055271394458,
+     "difference": 1.582835697343084
+    },
+    {
+     "fold": 3,
+     "n_cells": 137,
+     "alpha_additive": 1000.0,
+     "alpha_interaction": 100.0,
+     "mse_additive": 10.352720724269606,
+     "mse_interaction": 8.849512644081898,
+     "difference": 1.503208080187708
+    },
+    {
+     "fold": 4,
+     "n_cells": 140,
+     "alpha_additive": 10000.0,
+     "alpha_interaction": 100.0,
+     "mse_additive": 6.763101950761126,
+     "mse_interaction": 5.365244667098348,
+     "difference": 1.3978572836627778
+    }
+   ],
+   "pass": true
+  },
+  {
+   "name": "fixed_penalty_would_be_unfair",
+   "statement": "with a fixed alpha = 1 the interaction model loses on an additive truth at this scale; selecting the penalty inside the training set removes that loss",
+   "fixed_alpha_difference": -0.27491025187196166,
+   "selected_alpha_difference": -0.003541907787182197,
+   "mse_additive": 1.2164977245726083,
+   "fixed_alpha_selected_by_each_model": [
+    {
+     "fold": 0,
+     "additive": 10.0,
+     "interaction": 10000.0
+    },
+    {
+     "fold": 1,
+     "additive": 10000.0,
+     "interaction": 10000.0
+    },
+    {
+     "fold": 2,
+     "additive": 100.0,
+     "interaction": 1000.0
+    },
+    {
+     "fold": 3,
+     "additive": 1.0,
+     "interaction": 10000.0
+    },
+    {
+     "fold": 4,
+     "additive": 1000.0,
+     "interaction": 10000.0
+    }
+   ],
+   "pass": true
+  },
+  {
+   "name": "material_coding_order_independence",
+   "statement": "permuting the material columns permutes the coefficient blocks and changes nothing else, up to the conditioning penalty",
+   "max_abs_gap": 1.6653345369377348e-15,
+   "pass": true
+  },
+  {
+   "name": "centring_is_per_protein",
+   "statement": "a protein's own level is removed before fitting, so shifting it changes nothing for that protein and nothing for any other",
+   "max_change_own_row": 8.881784197001252e-16,
+   "max_change_other_rows": 0.0,
+   "pass": true
+  },
+  {
+   "name": "missingness_is_exclusion",
+   "statement": "a cell that was not observed contributes nothing to the fit and nothing to the score",
+   "n_missing_cells": 278,
+   "fraction_missing": 0.331,
+   "cells_scored": 562,
+   "cells_that_should_be_scored": 562,
+   "fit_changed_by_the_holes": 0.515018159302352,
+   "no_imputed_value_is_finite": true,
+   "pass": true
+  },
+  {
+   "name": "permutation_nulls_are_aliased",
+   "statement": "a within-protein permutation percentile cannot be reported as a test of the interaction: with q identically zero it reaches the same significant-looking extreme as a real interaction does",
+   "measured": {
+    "shared_material_effect_only": {
+     "material_labels_permuted": {
+      "observed": 0.032658440140173335,
+      "null_median": 1.4552370204026304,
+      "percentile": 0.0
+     },
+     "centred_values_permuted": {
+      "observed": 0.032658440140173335,
+      "null_median": 1.4552370204026304,
+      "percentile": 0.0
+     }
+    },
+    "interaction_only": {
+     "material_labels_permuted": {
+      "observed": 28.489446464454325,
+      "null_median": 28.350500308589744,
+      "percentile": 90.0
+     },
+     "centred_values_permuted": {
+      "observed": 28.489446464454325,
+      "null_median": 28.350500308589744,
+      "percentile": 90.0
+     }
+    },
+    "both": {
+     "material_labels_permuted": {
+      "observed": 28.489446464454318,
+      "null_median": 30.146421154653353,
+      "percentile": 0.0
+     },
+     "centred_values_permuted": {
+      "observed": 28.489446464454325,
+      "null_median": 30.146421154653353,
+      "percentile": 0.0
+     }
+    },
+    "neither": {
+     "material_labels_permuted": {
+      "observed": 0.032658440140173335,
+      "null_median": 0.03276447924529906,
+      "percentile": 20.0
+     },
+     "centred_values_permuted": {
+      "observed": 0.032658440140173335,
+      "null_median": 0.03276447924529906,
+      "percentile": 20.0
+     }
+    }
+   },
+   "centred_and_label_permutation_are_the_same_statistic": true,
+   "shared_effect_alone_gives_percentile": 0.0,
+   "shared_effect_alone_looks_significant": true,
+   "interaction_alone_gives_percentile": 90.0,
+   "interaction_alone_does_not_look_significant": true,
+   "note": "the statistic is not uninformative — it does detect that some material structure exists. What it cannot do is attribute that structure to h or to q, which is the only question Gate PM asks",
+   "pass": true
+  }
+ ],
+ "n_pass": 8,
+ "n_checks": 8,
+ "all_pass": true
+}
