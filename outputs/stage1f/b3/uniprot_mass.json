@@ -3,36 +3,28 @@
  "purpose": "the UniProt Mass field required by the published asa_sum_normalized feature: asa_sum_normalized = asa_sum / Mass",
  "field_definition": "UniProt 'Mass': the protein's mass in daltons, an integer",
  "why_not_substituted": "BioPython's molecular weight differs from UniProt's Mass (515598.2103 vs 515605 for the release's largest protein), and the release's 'mass' column is Mass divided by the release cohort maximum; neither is the published divisor",
+ "demerged_recovery_rule": "a withdrawn accession has no mass; UniParc groups identical sequences, so a live cross-referenced accession is accepted only when its sequence is byte-identical to ours",
  "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
  "fields": "accession,mass",
  "n_requested": 271,
- "n_resolved": 236,
- "n_unresolved": 35,
+ "n_resolved": 248,
+ "n_unresolved": 23,
+ "n_resolved_from_demerged_recovery": 12,
  "unresolved_accessions": [
-  "A0A0A0MP92",
   "A0A0A0MPA0",
   "A0A286ZKG9",
   "A0A286ZNV2",
-  "A0A287APS5",
   "A0A287AYH9",
-  "A0A3Q1LJQ7",
   "A0A3Q1LS55",
-  "A0A3Q1LSR2",
   "A0A3Q1M1Z4",
   "A0A3Q1MBX2",
   "A0A3Q1MFR4",
-  "A0A3Q1MGI2",
   "A0A3Q1MMU4",
-  "A0A3Q1MN97",
   "A0A3Q1MNN6",
   "A0A3Q1MV91",
   "A0A3Q1NJR8",
-  "A0A452DJE4",
   "A0A5G2QRU7",
-  "A0A5G2QSB4",
-  "A0A5G2R865",
   "A0A5G2RAA6",
-  "A0A5G2RCC2",
   "E1B9F6",
   "F1MER7",
   "F1MKS5",
@@ -40,9 +32,7 @@
   "F1MLW8",
   "F1MVK1",
   "F1SHM0",
-  "F6Q2A5",
   "I3LHI7",
-  "I3LTW0",
   "K7GLN4"
  ],
  "group_id_to_primary_accession": {
@@ -554,7 +544,459 @@
   "Q9TT36": 46017,
   "Q3ZC30": 34660,
   "Q5E9F5": 22426,
-  "Q9GKR3": 81398
+  "Q9GKR3": 81398,
+  "A0A0A0MP92": 47016,
+  "A0A287APS5": 73461,
+  "A0A3Q1LJQ7": 51321,
+  "A0A3Q1LSR2": 68309,
+  "A0A3Q1MGI2": 34090,
+  "A0A3Q1MN97": 116715,
+  "A0A452DJE4": 37628,
+  "A0A5G2QSB4": 17407,
+  "A0A5G2R865": 15940,
+  "A0A5G2RCC2": 19023,
+  "F6Q2A5": 31621,
+  "I3LTW0": 18120
+ },
+ "demerged_recovery": {
+  "A0A0A0MP92": {
+   "accession": "A0A0A0MP92",
+   "uniparc_id": "UPI0000614195",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "F1MXV8.1",
+    "A0A6P5DPE3"
+   ],
+   "mass": 47016,
+   "mass_from": "A0A6P5DPE3",
+   "status": "resolved"
+  },
+  "A0A0A0MPA0": {
+   "accession": "A0A0A0MPA0",
+   "uniparc_id": "UPI0001D57BE2",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "E1B8H1.2"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A286ZKG9": {
+   "accession": "A0A286ZKG9",
+   "uniparc_id": "UPI000BAD659C",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A286ZNV2": {
+   "accession": "A0A286ZNV2",
+   "uniparc_id": "UPI000BADA5BB",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D1VEQ5.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A287APS5": {
+   "accession": "A0A287APS5",
+   "uniparc_id": "UPI000BAD752F",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4X1VH69",
+    "A0A8D0V1J9.1"
+   ],
+   "mass": 73461,
+   "mass_from": "A0A4X1VH69",
+   "status": "resolved"
+  },
+  "A0A287AYH9": {
+   "accession": "A0A287AYH9",
+   "uniparc_id": "UPI001236B3F2",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D0TJ95.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1LJQ7": {
+   "accession": "A0A3Q1LJQ7",
+   "uniparc_id": "UPI00005BDD2E",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4W2BTD3"
+   ],
+   "mass": 51321,
+   "mass_from": "A0A4W2BTD3",
+   "status": "resolved"
+  },
+  "A0A3Q1LS55": {
+   "accession": "A0A3Q1LS55",
+   "uniparc_id": "UPI000FC4DB61",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1LSR2": {
+   "accession": "A0A3Q1LSR2",
+   "uniparc_id": "UPI000FC4FBEB",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4W2E308"
+   ],
+   "mass": 68309,
+   "mass_from": "A0A4W2E308",
+   "status": "resolved"
+  },
+  "A0A3Q1M1Z4": {
+   "accession": "A0A3Q1M1Z4",
+   "uniparc_id": "UPI000FC45D5C",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1MBX2": {
+   "accession": "A0A3Q1MBX2",
+   "uniparc_id": "UPI000FC45D3D",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1MFR4": {
+   "accession": "A0A3Q1MFR4",
+   "uniparc_id": "UPI002B503224",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1MGI2": {
+   "accession": "A0A3Q1MGI2",
+   "uniparc_id": "UPI000FC475F4",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4W2CJN2"
+   ],
+   "mass": 34090,
+   "mass_from": "A0A4W2CJN2",
+   "status": "resolved"
+  },
+  "A0A3Q1MMU4": {
+   "accession": "A0A3Q1MMU4",
+   "uniparc_id": "UPI000FC4EFDA",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1MN97": {
+   "accession": "A0A3Q1MN97",
+   "uniparc_id": "UPI0000EBE6BB",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4W2BY01",
+    "A0A6P3IFQ6",
+    "A0A8C6FMB7",
+    "A0ABI0P2J8",
+    "A0A6P5AXZ3"
+   ],
+   "mass": 116715,
+   "mass_from": "A0A4W2BY01",
+   "status": "resolved"
+  },
+  "A0A3Q1MNN6": {
+   "accession": "A0A3Q1MNN6",
+   "uniparc_id": "UPI000FC45DD7",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1MV91": {
+   "accession": "A0A3Q1MV91",
+   "uniparc_id": "UPI000FC4660F",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A3Q1NJR8": {
+   "accession": "A0A3Q1NJR8",
+   "uniparc_id": "UPI000FC4C42C",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A452DJE4": {
+   "accession": "A0A452DJE4",
+   "uniparc_id": "UPI000B66E0BB",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4X1V648",
+    "A0A452U800.1",
+    "A0A8C9E908",
+    "A0A4W2GQY7.1",
+    "A0A5G2QX85.1",
+    "A0A212CNJ3",
+    "G1MG89",
+    "A0AAQ5BGI6",
+    "A0A8D1A1H9.1"
+   ],
+   "mass": 37628,
+   "mass_from": "A0A4X1V648",
+   "status": "resolved"
+  },
+  "A0A5G2QRU7": {
+   "accession": "A0A5G2QRU7",
+   "uniparc_id": "UPI0012359BFD",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D1BE12.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A5G2QSB4": {
+   "accession": "A0A5G2QSB4",
+   "uniparc_id": "UPI0001EE4AE0",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8I5TQW3.1",
+    "A0A8C9LS92",
+    "A0A8C8YLK0",
+    "A0A2K6NDZ6",
+    "A0A2K5PZB4",
+    "A0A2K5XTW3",
+    "A0A2K5MEN3",
+    "A0A6D2WTC3.1",
+    "A0A8C5XIA6",
+    "E9PPU1",
+    "A0A2J8MB74.1",
+    "A0A1D5R2H2.1",
+    "A0A2K6N650",
+    "A0A8C6CEA4",
+    "A0A2R9A9I6",
+    "A0A2K5X904",
+    "A0A2I3TL36",
+    "A0A2I2YSU0",
+    "A0A2K6BXE8",
+    "A0A8D1JVL0.1",
+    "A0A2K5J9B2",
+    "A0A8C9E0B0",
+    "A0A2J8V159",
+    "A0A2K5DG19",
+    "A0A8D2KA74",
+    "A0A2R8MV69",
+    "A0A2I3LVN2.1",
+    "A0A2K6H083",
+    "A0A8C3YBH4",
+    "A0A8C0CNH0.1",
+    "A0A2K6SRS0",
+    "A0A4X1UN85"
+   ],
+   "mass": 17407,
+   "mass_from": "A0A8C9LS92",
+   "status": "resolved"
+  },
+  "A0A5G2R865": {
+   "accession": "A0A5G2R865",
+   "uniparc_id": "UPI00114BA16C",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4X1W7C3",
+    "A0A8D0IGI5.1"
+   ],
+   "mass": 15940,
+   "mass_from": "A0A4X1W7C3",
+   "status": "resolved"
+  },
+  "A0A5G2RAA6": {
+   "accession": "A0A5G2RAA6",
+   "uniparc_id": "UPI001234E999",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D1U805.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "A0A5G2RCC2": {
+   "accession": "A0A5G2RCC2",
+   "uniparc_id": "UPI0011496BD2",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4X1U4C3",
+    "A0A8D0LGD6.1"
+   ],
+   "mass": 19023,
+   "mass_from": "A0A4X1U4C3",
+   "status": "resolved"
+  },
+  "E1B9F6": {
+   "accession": "E1B9F6",
+   "uniparc_id": "UPI000FC480ED",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1MER7": {
+   "accession": "F1MER7",
+   "uniparc_id": "UPI000179F666",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1MKS5": {
+   "accession": "F1MKS5",
+   "uniparc_id": "UPI000179F5E2",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1MLW7": {
+   "accession": "F1MLW7",
+   "uniparc_id": "UPI000FC4E4E3",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1MLW8": {
+   "accession": "F1MLW8",
+   "uniparc_id": "UPI0002263FC6",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1MVK1": {
+   "accession": "F1MVK1",
+   "uniparc_id": "UPI000FC49594",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F1SHM0": {
+   "accession": "F1SHM0",
+   "uniparc_id": "UPI000BAD7C05",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A480M8L9.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "F6Q2A5": {
+   "accession": "F6Q2A5",
+   "uniparc_id": "UPI000BAD81D9",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D0TVT9",
+    "A0A287B820.1",
+    "A0A8D1NJG1.1"
+   ],
+   "mass": 31621,
+   "mass_from": "A0A8D0TVT9",
+   "status": "resolved"
+  },
+  "I3LHI7": {
+   "accession": "I3LHI7",
+   "uniparc_id": "UPI00025E0A13",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  },
+  "I3LTW0": {
+   "accession": "I3LTW0",
+   "uniparc_id": "UPI0002106791",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A8D0MYT4.1",
+    "I3LK11"
+   ],
+   "mass": 18120,
+   "mass_from": "I3LK11",
+   "status": "resolved"
+  },
+  "K7GLN4": {
+   "accession": "K7GLN4",
+   "uniparc_id": "UPI0003AEB49D",
+   "has_active_cross_reference": false,
+   "uniparc_sequence_matches_ours": true,
+   "candidate_live_accessions": [
+    "A0A4X1V915.1"
+   ],
+   "mass": null,
+   "mass_from": null,
+   "status": "unresolved"
+  }
  },
  "queries": [
   {
@@ -616,6 +1058,15 @@
    "requested": 31,
    "returned": 31,
    "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_06.tsv",
+   "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
+   "fields": "accession,mass",
+   "format": "tsv"
+  },
+  {
+   "chunk": "chunk_00",
+   "requested": 35,
+   "returned": 23,
+   "raw_path": "outputs/stage1f/b3/uniprot_queries/chunk_00.tsv",
    "endpoint": "https://rest.uniprot.org/uniprotkb/stream",
    "fields": "accession,mass",
    "format": "tsv"

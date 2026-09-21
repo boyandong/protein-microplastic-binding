@@ -99,6 +99,65 @@ def parse_tsv(text: str) -> dict[str, int]:
     return masses
 
 
+def recover_demerged(accessions: list[str], sequences: dict[str, str]) -> dict[str, dict]:
+    """Recover masses for accessions UniProt has withdrawn, via UniParc cross-references.
+
+    A demerged accession has no sequence and no mass in UniProtKB. UniParc groups sequences by
+    identity, so its entry for the same sequence lists the live UniProtKB accessions that
+    carry it. A live accession is accepted **only** when its sequence is byte-identical to
+    ours; the mass is a property of the sequence, and accepting an accession on the strength of
+    its name alone would attach a wrong mass to a right-looking feature.
+
+    The UniParc query uses ``dbid:``, not ``accession:``; the latter finds only accessions that
+    are still live and returns nothing for exactly the entries this function exists to handle.
+    """
+    recovered: dict[str, dict] = {}
+    for accession in accessions:
+        record: dict = {"accession": accession}
+        try:
+            response = requests.get(
+                "https://rest.uniprot.org/uniparc/search",
+                params={"query": f"dbid:{accession}", "format": "json", "size": 1},
+                headers={"User-Agent": USER_AGENT}, timeout=120)
+            entries = response.json().get("results", []) if response.status_code == 200 else []
+            if not entries:
+                record.update({"status": "no_uniparc_entry"})
+                recovered[accession] = record
+                continue
+            entry = entries[0]
+            record["uniparc_id"] = entry.get("uniParcId")
+            record["has_active_cross_reference"] = bool(
+                (entry.get("extraAttributes") or {}).get("hasActiveCrossRef", False))
+            uniparc_sequence = (entry.get("sequence") or {}).get("value", "")
+            record["uniparc_sequence_matches_ours"] = (uniparc_sequence == sequences[accession])
+            candidates = [a for a in (entry.get("uniProtKBAccessions") or [])
+                          if a.split(".")[0] != accession]
+            record["candidate_live_accessions"] = candidates
+
+            mass, used = None, None
+            for candidate in candidates:
+                kb = requests.get("https://rest.uniprot.org/uniprotkb/search",
+                                  params={"query": f"accession:{candidate}", "format": "json",
+                                          "size": 1},
+                                  headers={"User-Agent": USER_AGENT}, timeout=120)
+                hits = kb.json().get("results", []) if kb.status_code == 200 else []
+                if not hits:
+                    continue
+                hit = hits[0]
+                if (hit.get("sequence") or {}).get("value", "") == sequences[accession]:
+                    mass = (hit.get("sequence") or {}).get("molWeight")
+                    used = hit.get("primaryAccession")
+                    break
+            record["mass"] = mass
+            record["mass_from"] = used
+            record["status"] = "resolved" if mass is not None else "unresolved"
+        except Exception as exc:  # noqa: BLE001
+            record.update({"status": "error", "error": f"{type(exc).__name__}: {exc}"})
+        recovered[accession] = record
+        time.sleep(0.2)
+    return recovered
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report only, fetch nothing")
@@ -156,6 +215,20 @@ def main() -> int:
         })
 
     missing = sorted(a for a in accessions if a not in masses)
+    print(f"\nnot in current UniProtKB: {len(missing)}")
+    print("recovering withdrawn accessions through UniParc cross-references ...", flush=True)
+    recovered: dict[str, dict] = dict(existing.get("demerged_recovery", {}))
+    to_recover = [a for a in missing if recovered.get(a, {}).get("status") != "resolved"]
+    if to_recover and not args.check:
+        resolved = json.loads((ROOT / "outputs" / "stage0" / "resolved_sequences.json")
+                              .read_text(encoding="utf-8"))["by_protein_id"]
+        sequences = {mapping[g]: resolved[g] for g in mapping}
+        recovered.update(recover_demerged(to_recover, sequences))
+    for accession, record in recovered.items():
+        if record.get("status") == "resolved" and accession not in masses:
+            masses[accession] = int(record["mass"])
+
+    still = sorted(a for a in accessions if a not in masses)
     payload = {
         "stage": "MORINGA-STAGE1F-A2-UNIPROT-MASS",
         "purpose": ("the UniProt Mass field required by the published asa_sum_normalized "
@@ -165,21 +238,29 @@ def main() -> int:
                                 "(515598.2103 vs 515605 for the release's largest protein), "
                                 "and the release's 'mass' column is Mass divided by the "
                                 "release cohort maximum; neither is the published divisor"),
+        "demerged_recovery_rule": (
+            "a withdrawn accession has no mass; UniParc groups identical sequences, so a live "
+            "cross-referenced accession is accepted only when its sequence is byte-identical "
+            "to ours"),
         "endpoint": ENDPOINT,
         "fields": FIELDS,
         "n_requested": len(accessions),
         "n_resolved": len(masses),
-        "n_unresolved": len(missing),
-        "unresolved_accessions": missing,
+        "n_unresolved": len(still),
+        "n_resolved_from_demerged_recovery": sum(
+            1 for a, r in recovered.items() if r.get("status") == "resolved"),
+        "unresolved_accessions": still,
         "group_id_to_primary_accession": mapping,
         "masses": masses,
+        "demerged_recovery": recovered,
         "queries": queries,
     }
     MASS_PATH.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"\nresolved  : {len(masses)}")
-    print(f"unresolved: {len(missing)}")
-    if missing:
-        print("  " + ", ".join(missing))
+    print(f"\nresolved  : {len(masses)}  (of which {payload['n_resolved_from_demerged_recovery']}"
+          " recovered via UniParc cross-references)")
+    print(f"unresolved: {len(still)}")
+    if still:
+        print("  " + ", ".join(still))
     print(f"wrote {MASS_PATH.relative_to(ROOT)}")
     return 0
 

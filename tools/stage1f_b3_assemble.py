@@ -121,6 +121,14 @@ def main() -> int:
     masses = load_masses()
     group_to_accession = masses["group_id_to_primary_accession"]
     mass_by_accession = masses["masses"]
+    recovered = masses.get("demerged_recovery", {})
+
+    def mass_source(accession: str) -> str:
+        record = recovered.get(accession, {})
+        if record.get("status") == "resolved":
+            return f"uniparc_crossref:{record.get('mass_from')}"
+        return "uniprotkb" if accession in mass_by_accession else "absent"
+
     sequences = json.loads((ROOT / "outputs/stage0/resolved_sequences.json")
                            .read_text(encoding="utf-8"))["by_protein_id"]
 
@@ -166,7 +174,7 @@ def main() -> int:
             "group_id": group_id,
             "primary_accession": accession,
             "uniprot_mass": mass,
-            "mass_source": ("uniprotkb" if accession in mass_by_accession else "absent"),
+            "mass_source": mass_source(accession),
             "netsurfp_id": records[header].get("id"),
             "netsurfp_record": f"{attempt_directory('')}".replace("\\", "/"),
             "n_residues_sequenced": len(sequence),
