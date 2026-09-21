@@ -1,68 +1,169 @@
-# Session handover — Gate P: Protein representation adequacy
+# Session handover — Gate P and Gate P2: Protein representation adequacy
 
 ```
 session retired   PROTEIN-REPRESENTATION-GATE-P-20260921
 next session      MORINGA-<PHASE>-<YYYYMMDD>-<PURPOSE>   (the choice of phase is the PI's)
 written           2026-09-21
-head              902308b (harness + report) then b3ef49f (artifacts)
+head              ed47107 (Gate P2) on a07c3ba (first handover)
 ```
 
-Read `docs/STAGE1F_B_GATE_P.md` first — it is the Gate P report and the reference for every
-number below. Then `docs/STAGE1F_A_BASELINES.md` (the ladder and the probe) and
-`docs/STAGE1F_A2_B3_SERVICE.md` (why B3 is blocked, and the approved mass rule). The Stage 1
-trunk documents (`docs/STAGE1_RESULTS.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md`,
-`docs/STAGE1E_LOW_MODE_SENSITIVITY.md`) are unchanged by this session. This file records only
-what a successor must know that those documents do not.
+Read `docs/STAGE1F_B2_GATE_P2.md` first — it is the governing report. Then
+`docs/STAGE1F_B_GATE_P.md` (**superseded as a verdict; read its header first**), then
+`docs/STAGE1F_A_BASELINES.md` (the ladder and the probe) and `docs/STAGE1F_A2_B3_SERVICE.md`
+(why B3 is blocked, and the approved mass rule). This file records only what a successor must
+know that those documents do not.
 
-## 0. The one thing that matters
+> ## TWO BRANCHES SHARE THIS FILE — read the branch header before the section number
+>
+> This handover was written by the Protein-representation session and then **appended to by a
+> separate, parallel P×M session** whose addendum is at the end. The two branches ran under an
+> information firewall and each is authoritative **only** for its own scope. Section numbers
+> therefore restart at the addendum:
+>
+> | reading about | go to |
+> |---|---|
+> | Protein representation / Gate P / Gate P2 | **PART A** — `§A0` … `§A7` (this file, above the addendum) |
+> | the P×M interaction branch | **PART B** — the `ADDENDUM` at the end of this file |
+>
+> **Neither branch's numbers may be used for the other's decisions.** A reader of PART B must
+> also read the correction in the navigation block immediately below, because PART B's
+> framing depends on a Gate P verdict that the PI has since revised.
 
-**Gate P = FAIL.** Under the frozen probe, the frozen ESM-480 representation is not an
-adequate default Protein encoder: Classic29 (29 sequence-only descriptors) is stably and
-clearly better on all three frozen partitions, and the ESM arm fails to beat a constant
-training-mean predictor on **0 of its 15 held-out folds**.
+> ## CORRECTION AFFECTING PART B — Gate P was NOT a FAIL
+>
+> The P×M addendum below was written while the fixed-alpha Gate P run stood at **FAIL**, and it
+> reasons from the premise "*Gate P has now found that the frozen ESM-480 representation is
+> adequate*" / "*is not adequate*". **That premise no longer holds.** The PI reviewed the
+> fixed-alpha run and reclassified it:
+>
+> ```
+> GATE P = INCONCLUSIVE — PROBE CONFOUNDED
+> classification: B — experimental-design / diagnostic failure
+>                 NOT C — ESM architecture failure
+> ```
+>
+> and then the probe-fair rerun (Gate P2) returned **INCONCLUSIVE** on its own frozen rules.
+>
+> So the correct premise for any P×M reasoning is: **the adequacy of the frozen ESM-480 encoder
+> is UNRESOLVED, not refuted.** PART B's *conclusions* — that a PM-1 PASS would be exploratory,
+> that a PM-1 FAIL is not attributable to the encoder, and that the audit measurements are
+> encoder-independent — remain sound and in fact depend less on Gate P than the text suggests.
+> Only its statement of the premise is stale. **The addendum's own text has been left exactly
+> as its author wrote it**; this note is the correction, placed here rather than inside someone
+> else's section.
+
+## PART A — Protein representation (Gate P / Gate P2): `PROTEIN-REPRESENTATION-GATE-P-20260921`
+
+## A0. The one thing that matters
+
+**Gate P2 = INCONCLUSIVE.** One clause of the frozen PASS rule fails and neither FAIL rule
+fires. Every clause is an inequality against a constant frozen in the mandate, so there is
+nothing to interpret:
 
 ```
-primary partition 20240917, weighted within-fold rho
-  B1 AAC20      +0.3746
-  B2 Classic29  +0.3884
-  B3 Ouassil-91 BLOCKED_EXTERNAL - not run
-  B4 ESM480     +0.1859
-  B4 - B2 = -0.2024   95% percentile CI [-0.3629, -0.0468]
-  B2 - B1 = +0.0138   interval contains zero
+                         20240917(prim)   20240918      20240919
+B1 AAC20                    +0.3773        +0.3696       +0.3982
+B2 Classic29                +0.3952        +0.3777       +0.3754
+B4 ESM480                   +0.2744        +0.3960       +0.3681
+B4 - B2            D = -0.1208,  95% percentile CI [-0.2605, +0.0120]
+
+PASS A nested null  0.2744 > 0.1418    ✅      FAIL-R  primary CI upper < -0.05?  no  ✗
+PASS B folds > 0    4/5                ✅      FAIL-S  aggregate <= null 95th?   no  ✗
+PASS C stability>0  0.3960, 0.3681     ✅
+PASS D CI low > -0.05   -0.2605        ❌   <- the only failing clause
+PASS E stability D  +0.0183, -0.0073   ✅
 ```
 
-**And the qualification that governs how that may be used, which matters as much as the
-verdict.** An unscaled-ridge diagnostic reproduces Stage 1's number for the *same matrix*
-exactly:
+**The primary partition shows ESM 0.12 behind Classic29; both stability partitions do not
+reproduce it** — ESM is the *best* of the three arms on 20240918. That disagreement is why the
+frozen rules return INCONCLUSIVE, and why no wording may convert it into FAIL.
+
+**Two Gate P runs now exist and they answer different questions. Never mix their numbers.**
+
+| | fixed-alpha Gate P | Gate P2 |
+|---|---|---|
+| probe | scaler → ridge(**alpha pinned at 1.0**) | scaler → ridge(alpha **selected** by inner CV) |
+| B4 primary | +0.1859, FAIL recorded | +0.2744, INCONCLUSIVE |
+| B4 folds beating the mean baseline | **0/15** | **13/15** |
+| status | **superseded as a verdict; archived unchanged** | governing |
+
+The PI's review of the first run stands and is quoted at the top of
+`docs/STAGE1F_B_GATE_P.md`:
 
 ```
-                    20240917   20240918   20240919
-B4 ESM480            0.3104     0.2983     0.3363     <- Stage 1's recorded +0.3104
-B2 Classic29         0.3170     0.3145     0.3162
-B1 AAC20             0.3133     0.3412     0.3347
+GATE P = INCONCLUSIVE — PROBE CONFOUNDED
+classification: B — experimental-design / diagnostic failure
+                NOT C — ESM architecture failure
 ```
 
-Unscaled, the three arms are **indistinguishable** (spread 0.007). Scaled with the frozen
-probe, ESM drops 0.12 while B1 and B2 do not move. **The 0.31 → 0.19 shift is a property of
-the probe, not of the representation.** Standardising 480 ESM dimensions before a penalty
-fixed at alpha = 1.0 compresses the high-variance signal directions and inflates the
-near-noise ones; ESM's RMSE going worse than a constant is that signature, and it appears in
-no other arm.
+Its FAIL is **withdrawn as a scientific conclusion**. **Do not write, anywhere, that this work
+shows ESM is inadequate, that ESM is a bad encoder, or that the protein side carries no
+signal.** None of those is supported by either run.
 
-So the accurate sentence is: **the frozen ESM is not adequate as the Protein encoder *under
-this probe***, and the probe is the largest single lever on the answer. Do not report the
-verdict without the diagnostic, and do not report the diagnostic as a rescue — it is not an
-arm, it feeds no verdict and no reported number.
+## A1. ESM's own signal is now established. Its adequacy is not.
 
-**The verdict rests on one interpretive step, disclosed in §6.1 of the report.** The PI's
-FAIL clause needs "ESM weak or unstable" and the PI did not freeze a definition of *weak*.
-This session operationalised it as "fails to beat the training-mean RMSE baseline on every
-fold" — which fires on 0/15. That definition was written *after* the numbers were known. Under
-the stricter reading (*weak* = unstable, or near-zero rank correlation) the correct label is
-**INCONCLUSIVE**. The measurements do not change; only the label does. The PI has not yet
-ruled on this and it is the first open decision.
+This distinction is the easiest thing to lose, so it is stated on its own.
 
-## 0b. B3 = BLOCKED_EXTERNAL, and the service is closed
+**Established.** The frozen ESM480 carries real, transferable, protein-dependent information
+about the published processed amine-response ranking: primary aggregate +0.2744 against a
+nested-pipeline permutation null whose 95th percentile is 0.1418, with **no permutation out of
+200 reaching it** (empirical p at the 0.00498 resolution floor); positive on all five folds of
+both stability partitions; best of the three arms on 20240918.
+
+**Not established.** That it is adequately non-inferior to Classic29. The primary interval
+[−0.2605, +0.0120] reaches below the −0.05 margin.
+
+**Not resolvable by trying further probe variants.** Selecting a probe until the margin clears
+is exactly the selection the discipline forbids. The honest routes are more data, or a
+pre-registered test on partitions that produced neither number. Both are PI decisions.
+
+**A Gate P2 verdict is never a licence to repair the model.** No new backbone, layer, pooling,
+fine-tuning, projection, feature selection, probe variant or alpha-grid change without a PI
+decision and a new freeze.
+
+## A2. Verified state
+
+| item | state |
+|---|---|
+| Gate P2 | **INCONCLUSIVE** (A, B, C, E hold; D fails; no FAIL rule fires) |
+| Gate P (fixed alpha) | **superseded — PROBE CONFOUNDED**, archived unchanged |
+| B1 / B2 / B4 | READY, fingerprint-matched before every run |
+| B3 | **BLOCKED_EXTERNAL**, never submitted, in neither Gate P path |
+| test suite | **718 passed** (`python -m pytest -q`) |
+| commits | `902308b` + `b3ef49f` (Gate P), `a07c3ba` (first handover), `ed47107` (Gate P2) |
+
+```powershell
+python tools/stage1f_gate_p2.py --preflight   # apparatus only (~3 s)
+python tools/stage1f_gate_p2.py               # the frozen run, ~32 min (the nested null dominates)
+python tools/stage1f_gate_p.py                # the archived fixed-alpha run, for reference
+python -m pytest -q
+```
+
+## A3. What is live now, in priority order
+
+1. **The primary/stability disagreement.** Why is ESM 0.12 behind on 20240917 and
+   level-or-ahead on the other two? The frozen rules record it and invent no explanation.
+   Investigating it is a new design and needs its own freeze.
+2. **Whether to freeze the ESM encoder.** Not on this run. But the picture has changed
+   materially since the first run and the PI should weigh that.
+3. **The selected penalisation is not sharply identified.** Most folds chose alpha 100–10,000,
+   but three landed at the grid extremes (B4's fold 4 chose 0.01; B2 on 20240919 chose
+   0.0032). The inner criterion is flat or noisy at this sample size. Reported as an
+   observation — **no clause of either verdict references alpha stability, and it must not be
+   recruited into one.**
+4. **B3**, if the NetSurfP-2.0 service ever recovers: strengthening test only, and it may not
+   change either Gate P protocol or any parameter chosen from them.
+5. **Stage 1E is untouched.** The amine result remains entangled with the published matrix's
+   low-mode / missing-value structure. Nothing here is a claim about biological mechanism.
+
+## A4. Do not let the two runs' numbers drift together
+
+Fixed-alpha B4 = 0.1859 and nested B4 = 0.2744 are measurements of **the same matrix through
+different probes**, not two estimates of one quantity. Likewise the two permutation nulls are
+not comparable: the first used the fixed-alpha pipeline, the second reruns the full nested
+selection including a fresh alpha choice on every draw.
+
+## A5. B3 = BLOCKED_EXTERNAL, and the service is closed
 
 The PI stopped all NetSurfP-2.0 contact: no retry, no batch change, no endpoint change, no
 NetSurfP-3.0, no substitute predictor. **Do not run `tools/stage1f_b3_submit.py --drive`
@@ -88,7 +189,7 @@ molecular weight to ≤1 Da on 25/30. The PI has approved that bounded reconstru
 `mass_source = crc4dp_sequence_reconstruction_approximation` and a three-variant sensitivity
 (nominal / −1 / +1 Da) for any future B3 run. **No mass was written into the pipeline.**
 
-## 0c. A correction to the previous handover's protein-sequence record
+## A6. A correction to the previous handover's protein-sequence record
 
 The previous handover said three accessions (`A0A286ZKG9`, `A0A287AYH9`, `I3LHI7`) carry a
 **different** sequence from ours. A fresh authoritative query in this session found **no such
@@ -105,7 +206,7 @@ the paper's own MaxQuant database. **Six do not** — `A0A3Q1MFR4`, `F1MER7`, `F
 must not have a paper MW attached to them. Record:
 `outputs/stage1f/b3/diag_sequence_uniprot.json` (diagnostic only).
 
-## 1. Verified state
+## A2b. Verified state (superseded list, kept for the record)
 
 | item | state |
 |---|---|
@@ -125,7 +226,7 @@ python tools/stage1f_gate_p.py               # the frozen run (~1 min)
 python -m pytest -q
 ```
 
-## 2. Two defects this session found in its own harness
+## A7. Two defects this session found in its own harness
 
 Both were caught by the preflight **before** any measurement was taken, and both are fixed
 rather than worked around. Recorded because a successor will read the tool.
@@ -140,7 +241,7 @@ rather than worked around. Recorded because a successor will read the tool.
 
 Both are the reason the tool has a `--preflight` mode that runs no experiment. Use it.
 
-## 3. What is live now, in priority order
+## A8. What is live now (superseded list, kept for the record)
 
 1. **The verdict label.** FAIL or INCONCLUSIVE depends on §6.1 of the report's definition of
    *weak*. This is a PI decision and it is the only thing between this session and a settled
@@ -157,7 +258,7 @@ Both are the reason the tool has a `--preflight` mode that runs no experiment. U
    low-mode / missing-value structure. Nothing here changes that, and nothing here is a claim
    about biological adsorption mechanism.
 
-## 4. Repository state
+## A9. Repository state
 
 Two commits carry this session: `902308b` (harness, report, STOP record) and `b3ef49f`
 (Gate-P artifacts, refusal 18). The working tree is otherwise clean **except for a parallel
@@ -179,7 +280,7 @@ boundary: commit by explicit path, never `git add -A`.
 committed: it is the submission driver's working state, last written by the refused attempt 18.
 The refusal itself is archived in `submit_response_18.json`, which is committed.
 
-## 5. Traps worth knowing
+## A10. Traps worth knowing
 
 * **Never kill a process by name.** `docs/PROCESS_HYGIENE.md` is a permanent rule. Another
   project on this machine runs `tools/run_stage0_v1.py` with live seeds; `*stage0*` matches it.
@@ -202,7 +303,7 @@ The refusal itself is archived in `submit_response_18.json`, which is committed.
   diagnostic reads as "ESM is a bad encoder"; the diagnostic without the verdict reads as "the
   probe was wrong". Neither is what was measured.
 
-## 6. First concrete actions for the successor
+## A11. First concrete actions for the successor
 
 Nothing is queued. In order:
 
@@ -214,3 +315,84 @@ Nothing is queued. In order:
 4. Then wait for the PI on items 1–3 of §3. Do not start from a model: the ladder was decided
    by ridge regression on the frozen matrices, and nothing here says a larger model is the
    missing ingredient.
+
+---
+
+## PART B — P×M interaction branch
+
+## ADDENDUM — the parallel PM branch, `CONDITIONAL-PROTEIN-MATERIAL-GATE-PM-20260921`
+
+**Gate P's FAIL changes what a PM result would mean, and this is the reason the addendum is
+here rather than in a separate file.** The PM branch ran on the same repository on the same day
+as a *separate* session, under the explicit conditional assumption that the frozen ESM-480
+representation is adequate. **Gate P has now found that it is not.** The consequences, in the
+PM branch's own vocabulary:
+
+* A PM-1 **PASS** is retained as **exploratory only** and may not be promoted to a reliable
+  P x M conclusion. The conditional assumption the branch was built on did not survive.
+* A PM-1 **FAIL** remains informative and is *not* attributable to the protein encoder — which
+  is why the PM protocol forbids changing the encoder in response to it.
+* The PM branch's audit measurements (coverage, replicate spread, additive decomposition) are
+  independent of the encoder and stand unchanged.
+
+**State at handover (this branch, not the trunk):**
+
+```
+PM-0 verdict  PM0-A — SUFFICIENT FOR A BOUNDED P x M TEST, with a stated limitation
+PM-1 status   FROZEN, NOT EXECUTED — awaiting PI review of PM-0. No performance number exists.
+```
+
+**Primary dataset chosen.** `pride_pxd061584` (the PRIDE deposit of Brouwer et al., *J Hazard
+Mater* 2025;495:138908): seven microplastic material states (PVC, PP, PA, PET, PLA, PS 100 nm,
+PS 1000 nm) in cell-culture medium with fetal bovine serum, three replicate samples per
+material. Under the single-accession identity rule: 171 protein entities × 7 materials, 705 of
+1197 cells observed, 151 proteins on ≥2 materials.
+
+**The limitation PM-1 carries.** Each material owns three consecutive LC-MS/MS runs in that
+deposit, so material is perfectly recoverable from run order. No contrast inside it separates a
+material effect from a batch effect. A PM-1 PASS therefore licenses "a protein-specific
+material-panel response", never "a material effect purified of batch".
+
+**Two withdrawn statistics — do not resurrect them.** The first draft of the PM-0 audit
+reported a permutation null for the additive decomposition. It was wrong twice: permuting labels
+globally across cells destroyed the protein main effect (null ≈200× too large), and the corrected
+within-protein permutation still cannot attribute its result — on synthetic data it fires at the
+0th percentile for a shared material effect with **no interaction at all**. Both functions were
+deleted from `psbinder.pmtask`; the aliasing is re-measured by `tools/pm1_head_selftest.py`
+(check `permutation_nulls_are_aliased`). An in-sample decomposition of a two-way matrix cannot
+separate `h(M)` from `q(P,M)`; the honest test of `q` is the out-of-sample one the PM-1 protocol
+defines.
+
+**New files (PM branch's own scope; committed without touching B3-lane files).**
+
+| path | what it is |
+|---|---|
+| `src/psbinder/pmtask.py` | P×M tensor schema, loaders, decompositions, the frozen PM-1 head |
+| `tools/pm0_audit.py` | the PM-0 audit → `outputs/pm0/pm0_report.{json,md}` |
+| `tools/pm1_head_selftest.py` | synthetic checks on the frozen head; reads no real outcome |
+| `config/pm1_protocol.json` | the frozen PM-1 design |
+| `tests/test_pmtask.py` | 47 tests (suite: 718 passing) |
+| `docs/PM0_IDENTIFIABILITY_AUDIT.md`, `docs/PM1_PROTOCOL.md` | the two reports |
+
+**Two findings that touch the trunk.**
+
+1. **PepBD is not a crossed design.** The four `Data__<polymer>.xlsx` panels (≈400k–900k
+   12-mers each) share **zero** sequences in every sampled pair, and the four `Results__EDL__`
+   panels share nothing at all. They are per-polymer design outputs, not one library evaluated
+   against four polymers, so the deposit cannot be rearranged into a peptide × polymer table.
+   Any trunk text describing PepBD as a factorial structure should be corrected.
+2. **The PLA pristine/aged axis replicates across two deposits.** `pla_corona_2025` and PRIDE
+   `PXD060795` are different laboratories measuring the same contrast in human plasma; on 244
+   shared accessions the protein-specific ageing responses agree at Pearson r = 0.94,
+   Spearman ρ = 0.94 and 96.7% sign agreement. This is the strongest available evidence that a
+   protein-specific material response belongs to the protein rather than to one study. It is
+   **not** Gate PM: neither deposit supports a test on an unseen material.
+
+**First concrete actions for a session picking the PM branch up.**
+
+1. `python tools/pm0_audit.py` (~1 min) — regenerate `outputs/pm0/` and confirm PM0-A.
+2. `python tools/pm1_head_selftest.py` — 8/8 checks must pass; it reads no real outcome.
+3. Read `docs/PM0_IDENTIFIABILITY_AUDIT.md` §5 (the withdrawal) before touching any statistic
+   about interaction.
+4. Do **not** run PM-1 until the PI has reviewed the audit and `config/pm1_protocol.json`, and
+   read Gate P's FAIL first: it decides how a PASS may be described.
