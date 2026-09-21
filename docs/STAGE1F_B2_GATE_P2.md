@@ -1,11 +1,40 @@
 # Stage 1F-B2 — Gate P2: probe-fair adequacy rerun
 
+> ## PI FINAL REVIEW — GATE P IS CLOSED
+>
+> ```
+> FINAL SCIENTIFIC VERDICT:  GATE P = INCONCLUSIVE       CLOSED
+> RESEARCH TREE STATUS:      Protein representation adequacy = UNRESOLVED / PARK
+> ```
+>
+> **Do not run Gate P3. Do not try another probe. Do not change the alpha grid, the scaler,
+> the ESM layer, the pooling or the representation in order to obtain PASS. No further
+> Protein-representation experiments are authorised at this stage.**
+>
+> **The allowed conclusion, in full:**
+>
+> > **"Frozen ESM480 contains real transferable Protein information, but its adequacy
+> > relative to simple classical Protein representations remains unresolved."**
+>
+> **Do NOT write** that ESM is inadequate, that ESM is superior, or that ESM is validated as
+> the optimal P encoder. None of the three is supported.
+>
+> **B3** remains `BLOCKED_EXTERNAL` and is not pursued further on the main line.
+>
+> **The Gate P apparatus and results are archived unchanged.** This document, the fixed-alpha
+> report and both result artifacts stay exactly as they are.
+>
+> **For the parallel P×M branch:** ESM may continue only under its already predeclared
+> conditional assumption — *"Conditional on frozen ESM being an adequate Protein
+> representation…"* — and that **does not retroactively make Gate P PASS**.
+
 ```
 session   PROTEIN-REPRESENTATION-GATE-P-20260921
 scope     whether frozen ESM480 is an adequate Protein encoder when every representation
           receives the same bounded, leakage-safe linear-probe selection procedure
-verdict   Gate P2 = INCONCLUSIVE
+verdict   Gate P2 = INCONCLUSIVE        <- FINAL, and CLOSED by PI review
 rule      PASS clauses A, B, C, E hold; D fails   |   neither FAIL-R nor FAIL-S triggers
+status    Protein representation adequacy = UNRESOLVED / PARK
 ```
 
 ## 0. The verdict, and exactly why it is not PASS
@@ -210,8 +239,12 @@ and FAIL-S, and neither fires. The ladder also states plainly what must be repor
 
 ## 11. Can the current ESM be frozen for P×M work?
 
-**Not on this run.** The frozen rule returns INCONCLUSIVE, and INCONCLUSIVE is not a licence
-to freeze. What the run does establish, and what it does not:
+**Closed by PI review: Gate P is CLOSED at INCONCLUSIVE, and Protein representation adequacy
+is UNRESOLVED / PARK.** No further Protein-representation experiments are authorised. The
+paragraphs below are the measurement record that led there; they are not a queue.
+
+**Allowed conclusion.** "Frozen ESM480 contains real transferable Protein information, but its
+adequacy relative to simple classical Protein representations remains unresolved."
 
 **Established.** The frozen ESM480 carries real, transferable, protein-dependent information
 about the published processed amine-response ranking: primary aggregate +0.2744, above a
@@ -220,28 +253,32 @@ nested-pipeline permutation null whose 95th percentile is 0.1418, with no permut
 is the best of the three arms (0.3960).
 
 **Not established.** That it is adequately *non-inferior* to Classic29. The primary interval
-[−0.2605, +0.0120] reaches below the −0.05 margin, and although both stability partitions
-clear it, a single partition has to carry the adequacy claim and this one does not.
+[−0.2605, +0.0120] reaches below the −0.05 margin, so it crosses both the margin and zero.
 
-**What a decision would need.** Either the primary-partition deficit is real, in which case
-more data or a different primary partition is required; or it is a single-partition artefact,
-in which case the 20240918 result is the counter-evidence and the honest move is a
-pre-registered test on partitions that did not produce either number. Both are PI decisions.
-**No probe variant beyond the two now on record may be introduced to resolve it** — the
-16-arm grid search that would settle it by selection is precisely what the discipline
-forbids.
+**How the parallel P×M branch may proceed.** Only under its already predeclared conditional
+assumption — *"Conditional on frozen ESM being an adequate Protein representation…"*. **This
+does not retroactively make Gate P PASS**, and a P×M result obtained under it inherits that
+conditionality.
+
+**Routes that are now closed.** Resolving the ambiguity by another probe variant, by widening
+or shifting the alpha grid, by a different scaler, or by any change to the ESM layer, pooling
+or representation in order to obtain PASS. That is the selection the discipline forbids, and
+it is explicitly withdrawn from scope.
 
 ## 12. Remaining unknowns
+
+Recorded as unknowns, **not** as a work queue: nothing here is authorised for execution.
 
 1. **Why the primary partition and the stability partitions disagree.** ESM is 0.12 behind on
    20240917 and level-to-ahead on the other two. The frozen rules record this and do not
    explain it; no explanation is invented here.
 2. **Whether the primary deficit is a fold effect.** ESM's primary folds 1 and 4 are its two
-   weak folds (−0.0764, 0.0711); the same fold indices are B2's weak folds too (−0.0135,
-   0.5459 is strong, so not symmetric). Not investigated further, because any follow-up on
-   fold membership is a new design and needs its own freeze.
+   weak folds (−0.0764, 0.0711); B2's fold 1 is weak too (−0.0135) but its fold 4 is strong
+   (0.5459), so the pattern is not symmetric. Not investigated further — any follow-up on fold
+   membership is a new design and needs its own freeze.
 3. **The selected penalisation is not sharply identified** (§3).
-4. **B3 is still unrun**, so the mature surface-aware rung of the ladder is still missing.
+4. **B3 is still unrun**, so the mature surface-aware rung of the ladder is still missing. It
+   remains `BLOCKED_EXTERNAL` and is not pursued on the main line.
 5. **Alpha selection required a selection step that the fixed-alpha protocol did not have.**
    The nested null now covers it, but the two Gate P runs are not directly comparable — they
    answer different questions and neither supersedes the other's numbers.

@@ -29,13 +29,36 @@
 > The probe-fair confirmatory rerun is `docs/STAGE1F_B2_GATE_P2.md`; it selects alpha by a
 > nested inner CV identically for every arm, and it returns **INCONCLUSIVE** on its own frozen
 > rules. The historical unscaled alpha = 1 diagnostic in §7 below remains on record.
+>
+> ## PI FINAL REVIEW — GATE P IS CLOSED
+>
+> ```
+> FINAL SCIENTIFIC VERDICT:  GATE P = INCONCLUSIVE       CLOSED
+> RESEARCH TREE STATUS:      Protein representation adequacy = UNRESOLVED / PARK
+> ```
+>
+> **Do not run Gate P3. Do not try another probe. Do not change the alpha grid, the scaler,
+> the ESM layer, the pooling or the representation in order to obtain PASS. No further
+> Protein-representation experiments are authorised at this stage.** The apparatus and results
+> in this document and in `docs/STAGE1F_B2_GATE_P2.md` are archived unchanged.
+>
+> **Allowed conclusion:** *"Frozen ESM480 contains real transferable Protein information, but
+> its adequacy relative to simple classical Protein representations remains unresolved."*
+> **Do not write** that ESM is inadequate, that ESM is superior, or that ESM is validated as
+> the optimal P encoder.
+>
+> **B3** remains `BLOCKED_EXTERNAL`, not pursued on the main line. The parallel P×M branch may
+> continue with ESM only under its predeclared conditional assumption, which does not
+> retroactively make Gate P PASS.
 
 ```
 session   PROTEIN-REPRESENTATION-GATE-P-20260921
 scope     whether the frozen ESM-2 representation is adequate as the Protein encoder
           for the downstream P x M branch
 verdict   AS RECORDED BY THIS RUN:  Gate P = FAIL  (P-FAIL, PI decision rule 4)
-          PI REVIEW:                Gate P = INCONCLUSIVE — PROBE CONFOUNDED   <- governing
+          PI REVIEW:                Gate P = INCONCLUSIVE — PROBE CONFOUNDED
+          PI FINAL:                 GATE P = INCONCLUSIVE, CLOSED   <- governing
+status    Protein representation adequacy = UNRESOLVED / PARK
 not asked whether ESM is superior to every mature protein representation; B3 Ouassil-91
           is BLOCKED_EXTERNAL and that comparison was not run
 ```

@@ -56,6 +56,34 @@ know that those documents do not.
 
 ## A0. The one thing that matters
 
+> ## GATE P IS CLOSED — PI FINAL REVIEW
+>
+> ```
+> FINAL SCIENTIFIC VERDICT:  GATE P = INCONCLUSIVE       CLOSED
+> RESEARCH TREE STATUS:      Protein representation adequacy = UNRESOLVED / PARK
+> ```
+>
+> **Do not run Gate P3. Do not try another probe. Do not change the alpha grid, the scaler,
+> the ESM layer, the pooling or the representation in order to obtain PASS. No further
+> Protein-representation experiments are authorised at this stage.** Gate P and Gate P2 are
+> archived unchanged; nothing in either is to be re-run, re-tuned or re-opened.
+>
+> **The allowed conclusion, and the only one:**
+>
+> > **"Frozen ESM480 contains real transferable Protein information, but its adequacy
+> > relative to simple classical Protein representations remains unresolved."**
+>
+> **Do NOT write** that ESM is inadequate · that ESM is superior · that ESM is validated as
+> the optimal P encoder. All three are unsupported and each has been explicitly withdrawn.
+>
+> **A successor session must not propose a Protein-representation experiment.** If one is
+> proposed, it is a new scientific branch and requires a fresh PI decision — it is not a
+> continuation of this one.
+>
+> **For PART B (the P×M branch):** ESM may continue only under its already predeclared
+> conditional assumption — *"Conditional on frozen ESM being an adequate Protein
+> representation…"* — which does **not** retroactively make Gate P PASS.
+
 **Gate P2 = INCONCLUSIVE.** One clause of the frozen PASS rule fails and neither FAIL rule
 fires. Every clause is an inequality against a constant frozen in the mandate, so there is
 nothing to interpret:
@@ -141,18 +169,23 @@ python -m pytest -q
 
 ## A3. What is live now, in priority order
 
+**Nothing in the Protein-representation branch.** It is CLOSED at INCONCLUSIVE, the Research
+Tree status is UNRESOLVED / PARK, and no further experiments are authorised. The list below is
+the measurement record of why it is parked; **it is not a work queue and it must not be read
+as one.**
+
 1. **The primary/stability disagreement.** Why is ESM 0.12 behind on 20240917 and
-   level-or-ahead on the other two? The frozen rules record it and invent no explanation.
-   Investigating it is a new design and needs its own freeze.
-2. **Whether to freeze the ESM encoder.** Not on this run. But the picture has changed
-   materially since the first run and the PI should weigh that.
+   level-or-ahead on the other two? **Recorded as an unknown, not as a task.** Investigating it
+   would be a new design requiring a fresh PI decision and its own freeze.
+2. **Whether to freeze the ESM encoder.** Closed: Gate P is CLOSED at INCONCLUSIVE, so it is
+   not frozen on the strength of this work. The P×M branch continues only under its
+   predeclared conditional assumption.
 3. **The selected penalisation is not sharply identified.** Most folds chose alpha 100–10,000,
    but three landed at the grid extremes (B4's fold 4 chose 0.01; B2 on 20240919 chose
-   0.0032). The inner criterion is flat or noisy at this sample size. Reported as an
-   observation — **no clause of either verdict references alpha stability, and it must not be
-   recruited into one.**
-4. **B3**, if the NetSurfP-2.0 service ever recovers: strengthening test only, and it may not
-   change either Gate P protocol or any parameter chosen from them.
+   0.0032). The inner criterion is flat or noisy at this sample size. Recorded as an
+   observation — **no clause of either verdict references alpha stability, it must not be
+   recruited into one, and the grid must not be changed to sharpen it.**
+4. **B3** remains `BLOCKED_EXTERNAL` and **is not pursued further on the main line.**
 5. **Stage 1E is untouched.** The amine result remains entangled with the published matrix's
    low-mode / missing-value structure. Nothing here is a claim about biological mechanism.
 
@@ -176,6 +209,10 @@ NetSurfP features.
 
 If the service ever recovers, B3 may be added as a **strengthening test only** — it may not
 change the Stage 1F-B protocol, its metrics, or any parameter chosen from the Gate P result.
+
+> **Superseded by the PI's final review:** B3 is **not pursued further on the main line**, and
+> no further Protein-representation experiments are authorised. The sentence above is retained
+> as the pre-closure rule it was; it is not an invitation to re-open B3.
 
 **The archival mass route was attempted and closed for a measured cost reason.** Archived
 UniProt releases exist back to 2010, but the per-taxonomy divisions that would make a targeted
@@ -257,6 +294,12 @@ Both are the reason the tool has a `--preflight` mode that runs no experiment. U
 5. **Stage 1E is untouched.** The amine result remains entangled with the published matrix's
    low-mode / missing-value structure. Nothing here changes that, and nothing here is a claim
    about biological adsorption mechanism.
+
+> **All five items above are SUPERSEDED by the PI's final review** (see the block at the top
+> of §A0). Gate P is CLOSED at INCONCLUSIVE, the Research Tree status is UNRESOLVED / PARK,
+> and no further Protein-representation experiments are authorised — including another probe,
+> a changed alpha grid, a different scaler, and any change to the ESM layer, pooling or
+> representation in order to obtain PASS.
 
 ## A9. Repository state
 
