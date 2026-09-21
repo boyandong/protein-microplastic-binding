@@ -139,6 +139,51 @@ def attempt_directory(batch_id: str) -> Path:
     return SUBMISSIONS / f"revision_{plan.get('plan_revision', 1)}" / batch_id
 
 
+def validate_fasta(text: str, expected_sequences: int, expected_residues: int,
+                   allowed: str = "ACDEFGHIKLMNPQRSTVWYX") -> list[str]:
+    """Reject a payload the service would refuse, before a submission slot is spent.
+
+    Submission slots are scarce — the service rate-limits them and answers ``Service
+    submission limit reached`` with no ``Retry-After`` — so a malformed payload must never
+    reach the wire. The service's own example page states the rules enforced here: no empty
+    lines, every record named immediately after ``>`` with nothing in between, and only amino
+    acid input.
+
+    Returns a list of problems; empty means the payload is well formed.
+    """
+    problems: list[str] = []
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+
+    blanks = [index for index, line in enumerate(lines) if line.strip() == ""]
+    if blanks:
+        problems.append(f"{len(blanks)} empty line(s), first at {blanks[0] + 1}")
+
+    headers = [line for line in lines if line.startswith(">")]
+    if len(headers) != expected_sequences:
+        problems.append(f"{len(headers)} records, expected {expected_sequences}")
+    for header in headers:
+        name = header[1:]
+        if not name:
+            problems.append("a record has an empty name")
+        elif name != name.strip() or " " in name or "\t" in name:
+            problems.append(f"record name is not a bare token: {header!r}")
+
+    sequence = "".join(line for line in lines if not line.startswith(">"))
+    if len(sequence) != expected_residues:
+        problems.append(f"{len(sequence)} residues, expected {expected_residues}")
+    unexpected = sorted(set(sequence) - set(allowed))
+    if unexpected:
+        problems.append(f"residues outside the allowed alphabet: {unexpected}")
+
+    long_lines = [line for line in lines
+                  if not line.startswith(">") and len(line) > 60]
+    if long_lines:
+        problems.append(f"{len(long_lines)} sequence line(s) longer than 60 characters")
+    return problems
+
+
 def submit_batch(batch: dict, fasta_path: Path) -> dict:
     """POST one batch and return the recorded submission record.
 
@@ -154,6 +199,11 @@ def submit_batch(batch: dict, fasta_path: Path) -> dict:
     a job that had already been created.
     """
     text = fasta_path.read_text(encoding="utf-8")
+    problems = validate_fasta(text, batch["n_sequences"], batch["total_residues"])
+    if problems:
+        raise SystemExit(
+            f"{batch['batch_id']}: refusing to spend a submission slot on a malformed "
+            f"payload: {'; '.join(problems)}")
     submitted_at = utc_now()
     files = {"uploadfile": (fasta_path.name, text.encode("utf-8"), "text/plain")}
     data = {"configfile": CONFIGFILE}

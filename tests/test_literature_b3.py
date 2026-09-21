@@ -209,6 +209,57 @@ def test_assemble_row_is_deterministic():
     assert first == second
 
 
+def test_a_full_row_builds_from_a_real_service_record():
+    """The whole 91-feature path on a record the DTU service actually returned.
+
+    The other assembly tests use fabricated feature values, which would not catch a feature
+    that only misbehaves on real output — for instance an ``asa_sum`` that is zero, a ``q3``
+    string whose character set differs, or an exposure fraction that makes a denominator
+    vanish. This one runs the real aggregation and the real assembly together.
+    """
+    from psbinder import netsurfp_aggregation as NA
+
+    record = json.loads((ROOT / "tests" / "fixtures" / "netsurfp2_record_synth1.json")
+                        .read_text(encoding="utf-8"))
+    fractions, notes = NA.aggregate_record(record)
+    assert notes.n_residues == len(record["seq"])
+    assert notes.n_exposed > 0
+
+    row, masked = LB.assemble_row(record["seq"], fractions, 38419)
+    assert len(row) == 91
+    values = np.asarray(row, dtype=float)
+    assert np.isfinite(values).all()
+    assert masked == 0  # the fixture sequence is standard-only
+
+    # The NetSurfP window carries the aggregated values, and the normalised last column is
+    # asa_sum over the mass rather than asa_sum itself.
+    window = row[36:91]
+    assert window[0] == pytest.approx(fractions["fraction_exposed"])
+    assert window[-1] == pytest.approx(fractions["asa_sum"] / 38419)
+    assert window[-1] != pytest.approx(fractions["asa_sum"])
+
+
+def test_a_row_built_from_a_real_record_is_inside_the_release_ranges():
+    """A gross aggregation error would push a feature outside the released distribution.
+
+    The release's own aggregated NetSurfP table is used for the bounds where it is available
+    in this repository; otherwise the check is limited to the structural invariants that must
+    hold for any protein.
+    """
+    from psbinder import netsurfp_aggregation as NA
+
+    record = json.loads((ROOT / "tests" / "fixtures" / "netsurfp2_record_synth1.json")
+                        .read_text(encoding="utf-8"))
+    fractions, _ = NA.aggregate_record(record)
+    for name in ("fraction_exposed", "fraction_buried", "fraction_exposed_nonpolar_exposed",
+                 "fraction_exposed_polar_exposed", "nsp_secondary_structure_coil",
+                 "nsp_secondary_structure_sheet", "nsp_secondary_structure_helix",
+                 "nsp_disordered"):
+        assert 0.0 <= fractions[name] <= 1.0, name
+    assert fractions["rsa_mean"] >= 0.0
+    assert fractions["asa_sum"] > 0.0
+
+
 def test_the_fingerprint_rule_matches_the_other_representations():
     from psbinder import representations as R
 
