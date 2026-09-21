@@ -25,15 +25,29 @@ B3 Literature (271, 91)   pipeline complete, NO DATA YET          WAITING ON THE
 B4 ESM480     (271, 480)  fingerprint 7291b0b8f8b44ddb93b53a0a   MATCHES STAGE 1
 ```
 
-**A process was started to finish this.** `python tools/stage1f_b3_submit.py --drive
---budget-minutes 720` retries submission every 7 minutes and polls every 5, writing its state
-to `outputs/stage1f/b3/submissions/drive_status.json`. **Do not assume it is still running —
-check that file and the process list.** If it died, restart the same command: it is idempotent
-and resumes from `jobs.json`.
+**A process was started to finish this.** It retries submission every 15 minutes and polls
+every 5, writing its state to `outputs/stage1f/b3/submissions/drive_status.json`. **Do not
+assume it is still running — check that file and the process list.** The command is:
+
+```powershell
+python tools/stage1f_b3_submit.py --drive --budget-minutes 1440 `
+    --submit-interval-seconds 900 --poll-interval-seconds 300
+```
+
+It is idempotent and resumes from `jobs.json`, so restarting it is always safe; a longer or
+shorter `--budget-minutes` only changes when it gives up. Each refused attempt is archived as
+a numbered `submit_response_NN.json`, so the limit's behaviour over time is recorded.
 
 **The blocker.** The DTU service answers `HTTP 200` with `Service submission limit reached`
-once a window's allowance is spent. Eight jobs were consumed while establishing the transport,
-so the three real batches have not been accepted yet.
+once a window's allowance is spent, and sends no `Retry-After`. Eight jobs were consumed while
+establishing the transport, so the three real batches have not been accepted yet. The window is
+**longer than an hour**: refusals at 02:30, 02:41, 02:46, 03:01, 03:16 and 03:31 UTC. The first
+submission was 02:12 UTC, so the allowance may free up around 02:12 UTC the next day.
+
+`tools/stage1f_b3_submit.py` validates the payload locally before every POST and refuses to
+spend a slot on anything the service would reject (empty lines, a header that is not a bare
+token, a non-amino-acid character, a count mismatch). Submission slots are the scarce
+resource here; do not remove that guard.
 
 **The service protocol, learned the hard way** — do not repeat the two failures:
 
