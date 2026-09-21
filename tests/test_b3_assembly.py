@@ -151,3 +151,45 @@ def test_the_same_check_set_holds_for_every_block_boundary(column):
     plan, matrix = _plan_and_matrix()
     matrix[0, column] = np.nan
     assert _run(plan, matrix, _provenance(271))["no_nan_or_inf"] is False
+
+
+# ---------------------------------------------------------------------------
+# why a row is blocked, in terms the PI can act on
+# ---------------------------------------------------------------------------
+
+
+def test_a_different_sequence_is_named_as_the_dangerous_case():
+    """The molWeight of an accession that now describes another protein looks legitimate."""
+    recovered = {"PX": {"status": "unresolved", "current_entry": "different_sequence",
+                        "current_entry_length": 204, "our_length": 202,
+                        "current_entry_mol_weight": 22575}}
+    reason = A.mass_absence_reason("PX", recovered)
+    assert "different sequence" in reason
+    assert "204" in reason and "202" in reason
+    assert "22575" in reason
+    assert "belongs to another protein" in reason
+
+
+def test_an_entry_with_no_sequence_is_reported_as_such():
+    reason = A.mass_absence_reason("PY", {"PY": {"status": "unresolved",
+                                                 "current_entry": "no_sequence"}})
+    assert "carries no sequence" in reason
+
+
+def test_the_uniparc_case_reports_the_upi_and_the_cross_reference_flag():
+    recovered = {"PZ": {"status": "unresolved", "uniparc_id": "UPI0001D57BE2",
+                        "has_active_cross_reference": False}}
+    reason = A.mass_absence_reason("PZ", recovered)
+    assert "UPI0001D57BE2" in reason
+    assert "hasActiveCrossRef=False" in reason
+
+
+def test_an_unknown_accession_gets_a_plain_but_honest_answer():
+    assert "no published mass was resolved" in A.mass_absence_reason("NOPE", {})
+
+
+def test_the_assembly_names_the_feature_it_could_not_build():
+    """A blocked row must say which feature is blocked, not just that something failed."""
+    source = (ROOT / "tools" / "stage1f_b3_assemble.py").read_text(encoding="utf-8")
+    assert '"blocked_feature"] = "asa_sum_normalized"' in source
+    assert "mass_absence_reason(accession, recovered)" in source

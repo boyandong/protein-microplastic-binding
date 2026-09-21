@@ -109,6 +109,29 @@ def verify(plan: dict, matrix: np.ndarray, provenance: list[dict]) -> list[dict]
     return checks
 
 
+def mass_absence_reason(accession: str, recovered: dict) -> str:
+    """Why this accession has no published mass, in the terms the PI has to decide in.
+
+    A bare "no mass" is not enough to act on. The cases are different, and one of them is
+    dangerous: an accession whose entry now describes a *different* sequence carries a molWeight
+    that looks legitimate and belongs to another protein.
+    """
+    record = recovered.get(accession, {})
+    current = record.get("current_entry")
+    if current == "different_sequence":
+        return (f"the entry now under this accession describes a different sequence "
+                f"({record.get('current_entry_length')} residues against our "
+                f"{record.get('our_length')}), so its molWeight "
+                f"{record.get('current_entry_mol_weight')} belongs to another protein")
+    if current == "no_sequence":
+        return "the entry now under this accession carries no sequence"
+    if record.get("status") == "unresolved":
+        return ("no live UniProtKB entry carries this sequence "
+                f"(UniParc {record.get('uniParcId', record.get('uniparc_id', 'unknown'))}, "
+                f"hasActiveCrossRef={record.get('has_active_cross_reference')})")
+    return "no published mass was resolved for this accession"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report readiness, write nothing")
@@ -155,6 +178,153 @@ def main() -> int:
     failures: list[dict] = []
 
     header_of = plan["protein_id_by_fasta_header"]
+
+    for batch in plan["batches"]:
+        directory = attempt_directory(batch["batch_id"])
+        summary_path = directory / "summary.json"
+        entry = {"batch_id": batch["batch_id"], "summary_present": summary_path.is_file()}
+        if not summary_path.is_file():
+            entry["status"] = "missing_summary"
+            trail.append(entry)
+            continue
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        entry.update({
+            "n_seqs_reported": summary.get("n_seqs"),
+            "n_residues_reported": summary.get("n_residues"),
+            "profile_method": summary.get("method"),
+            "service_seconds": summary.get("time"),
+        })
+        found = 0
+        for pred in summary.get("preds", []):
+            file_path = directory / "records" / (pred["id"].replace("/", "_") + ".json")
+            if not file_path.is_file():
+                continue
+            record = json.loads(file_path.read_text(encoding="utf-8"))
+            desc = str(record.get("desc", ""))
+            if desc not in header_of:
+                raise SystemExit(f"raw record names an unknown header: {desc!r}")
+            records[desc] = record
+            found += 1
+        entry["records_found"] = found
+        entry["status"] = "ok" if found == batch["n_sequences"] else "incomplete"
+        trail.append(entry)
+
+    return records, trail
+
+
+def verify(plan: dict, matrix: np.ndarray, provenance: list[dict]) -> list[dict]:
+    from psbinder.literature_b3 import FULL_NAMES
+
+    checks: list[dict] = []
+
+    def record(name: str, passed: bool, detail: str = "") -> None:
+        print(f"  [{'PASS' if passed else 'FAIL'}] {name}" + (f" — {detail}" if detail else ""))
+        checks.append({"check": name, "passed": bool(passed), "detail": detail})
+
+    spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    expected_names = spec["feature_names_in_release_column_order"]
+
+    record("n_proteins_is_271", matrix.shape[0] == 271, str(matrix.shape))
+    record("n_features_is_91", matrix.shape[1] == 91, str(matrix.shape))
+    record("feature_order_matches_the_frozen_specification",
+           list(FULL_NAMES) == expected_names)
+    record("no_nan_or_inf", bool(np.isfinite(matrix).all()))
+    record("every_protein_has_provenance",
+           len(provenance) == matrix.shape[0], f"{len(provenance)} rows")
+    return checks
+
+
+def mass_absence_reason(accession: str, recovered: dict) -> str:
+    """Why this accession has no published mass, in the terms the PI has to decide in.
+
+    A bare "no mass" is not enough to act on. The cases are different, and one of them is
+    dangerous: an accession whose entry now describes a *different* sequence carries a molWeight
+    that looks legitimate and belongs to another protein.
+    """
+    record = recovered.get(accession, {})
+    current = record.get("current_entry")
+    if current == "different_sequence":
+        return (f"the entry now under this accession describes a different sequence "
+                f"({record.get('current_entry_length')} residues against our "
+                f"{record.get('our_length')}), so its molWeight "
+                f"{record.get('current_entry_mol_weight')} belongs to another protein")
+    if current == "no_sequence":
+        return "the entry now under this accession carries no sequence"
+    if record.get("status") == "unresolved":
+        return ("no live UniProtKB entry carries this sequence "
+                f"(UniParc {record.get('uniParcId', record.get('uniparc_id', 'unknown'))}, "
+                f"hasActiveCrossRef={record.get('has_active_cross_reference')})")
+    return "no published mass was resolved for this accession"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="report readiness, write nothing")
+    args = parser.parse_args()
+
+    from psbinder import netsurfp_aggregation as NA
+    from psbinder.literature_b3 import assemble_row
+
+    plan = load_plan()
+    masses = load_masses()
+    group_to_accession = masses["group_id_to_primary_accession"]
+    mass_by_accession = masses["masses"]
+    recovered = masses.get("demerged_recovery", {})
+
+    def mass_source(accession: str) -> str:
+        record = recovered.get(accession, {})
+        if record.get("status") == "resolved":
+            return f"uniparc_crossref:{record.get('mass_from')}"
+        return "uniprotkb" if accession in mass_by_accession else "absent"
+
+    sequences = json.loads((ROOT / "outputs/stage0/resolved_sequences.json")
+                           .read_text(encoding="utf-8"))["by_protein_id"]
+
+    records, trail = collect_records(plan)
+    print(f"batches             : {len(plan['batches'])}")
+    for entry in trail:
+        print(f"  {entry['batch_id']}: {entry.get('status')} "
+              f"records={entry.get('records_found', 0)} "
+              f"method={entry.get('profile_method')}")
+    print(f"records collected   : {len(records)} of {plan['n_proteins']}")
+
+    missing = [header for header in plan["protein_id_by_fasta_header"] if header not in records]
+    if missing:
+        print(f"\nNOT READY: {len(missing)} protein(s) have no raw record yet")
+        for header in missing[:5]:
+            print(f"  {header} -> {plan['protein_id_by_fasta_header'][header]}")
+        if args.check:
+            return 2
+
+    rows: list[list[float]] = []
+    provenance: list[dict] = []
+    masked_rows: list[dict] = []
+    nonstandard_exposed: list[dict] = []
+    failures: list[dict] = []
+
+    def mass_absence_reason(accession: str) -> str:
+        """Why this accession has no published mass, in the terms the PI has to decide in.
+
+        A bare 'no mass' is not enough to act on. The three cases are different: an accession
+        whose entry now describes a *different* sequence is the dangerous one, because its
+        molWeight looks legitimate and belongs to another protein.
+        """
+        record = recovered.get(accession, {})
+        current = record.get("current_entry")
+        if current == "different_sequence":
+            return (f"the entry now under this accession describes a different sequence "
+                    f"({record.get('current_entry_length')} residues against our "
+                    f"{record.get('our_length')}), so its molWeight "
+                    f"{record.get('current_entry_mol_weight')} belongs to another protein")
+        if current == "no_sequence":
+            return "the entry now under this accession carries no sequence"
+        if record.get("status") == "unresolved":
+            return ("no live UniProtKB entry carries this sequence "
+                    f"(UniParc {record.get('uniparc_id', 'unknown')}, "
+                    f"hasActiveCrossRef={record.get('has_active_cross_reference')})")
+        return "no published mass was resolved for this accession"
+
+    header_of = plan["protein_id_by_fasta_header"]
     for index, header in enumerate(plan["fasta_headers"]):
         group_id = header_of[header]
         sequence = sequences[group_id]
@@ -164,8 +334,14 @@ def main() -> int:
             fractions, notes = NA.aggregate_record(records[header])
             row, n_masked = assemble_row(sequence, fractions, mass)
         except Exception as exc:  # noqa: BLE001
-            failures.append({"index": index, "fasta_header": header, "group_id": group_id,
-                             "error": f"{type(exc).__name__}: {exc}"})
+            failure = {"index": index, "fasta_header": header, "group_id": group_id,
+                       "primary_accession": accession,
+                       "error": f"{type(exc).__name__}: {exc}"}
+            if mass is None:
+                failure["blocked_feature"] = "asa_sum_normalized"
+                failure["why"] = mass_absence_reason(accession, recovered)
+                failure["sequence_length"] = len(sequence)
+            failures.append(failure)
             continue
         rows.append(row)
         provenance.append({
