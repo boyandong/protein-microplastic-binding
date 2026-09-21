@@ -304,6 +304,30 @@ def main() -> int:
     best_predicted = counts @ best_masses + best_water
     lengths = np.asarray([len(sequence) for _, sequence, _ in standard], dtype=float)
     diagnosis = residual_diagnosis(counts, truth, best_predicted, lengths)
+
+    # How big is the mismatch, in the units the feature actually uses? The gate asked for the
+    # mismatch distribution, and its size is a fact the PI needs for whatever decision follows.
+    miss = np.flatnonzero(round_half_away(best_predicted) != truth)
+    absolute = np.abs(best_predicted - truth)
+    relative = absolute / truth
+    mismatch_magnitude = {
+        "table": best[0],
+        "n_mismatched": int(len(miss)),
+        "max_absolute_da": float(absolute.max()),
+        "max_relative": float(relative.max()),
+        "median_relative": float(np.median(relative)),
+        "worst_accessions": [
+            {"accession": standard[i][0], "length": int(lengths[i]),
+             "published": int(truth[i]), "predicted": float(best_predicted[i]),
+             "absolute_da": float(absolute[i]), "relative": float(relative[i])}
+            for i in np.argsort(-absolute)[:5]],
+        "effect_on_the_feature": (
+            "asa_sum_normalized = asa_sum / Mass, so a mass error of d Da changes the feature "
+            f"by d/Mass relative. The largest observed error is {absolute.max():.4f} Da, i.e. "
+            f"{relative.max():.2e} relative, which is far below the spread the feature carries "
+            "across proteins. That is a statement about magnitude only; it does not make the "
+            "reconstruction exact, and the gate's requirement was exactness"),
+    }
     print()
     print("  why the best table falls short:")
     print("    largest per-residue coefficient : "
@@ -382,6 +406,7 @@ def main() -> int:
         "tables": tables,
         "best_table": best[0],
         "residual_diagnosis": diagnosis,
+        "mismatch_magnitude": mismatch_magnitude,
         "lp_feasibility": feasibility,
         "holdout_test": holdout,
         "any_linear_table_with_a_healthy_margin": any_healthy,

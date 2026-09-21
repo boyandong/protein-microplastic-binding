@@ -103,6 +103,22 @@ def test_the_in_sample_feasibility_is_recorded_but_is_not_a_pass():
     assert gate_m()["verdict"] == "FAIL"
 
 
+def test_the_mismatch_magnitude_is_recorded_for_the_decision_that_follows():
+    """The gate asked for the mismatch distribution; its size is a fact the PI needs."""
+    magnitude = gate_m()["mismatch_magnitude"]
+    assert magnitude["table"] == gate_m()["best_table"]
+    assert magnitude["n_mismatched"] > 0
+    assert magnitude["max_absolute_da"] < 1.0
+    assert magnitude["max_relative"] < 1e-4
+    assert magnitude["worst_accessions"]
+    for row in magnitude["worst_accessions"]:
+        assert row["published"] > 0
+        assert row["absolute_da"] > 0
+    # The magnitude record must not be readable as a pass.
+    assert "does not make the reconstruction exact" in magnitude["effect_on_the_feature"]
+    assert gate_m()["verdict"] == "FAIL"
+
+
 def test_the_consequence_is_recorded():
     report = gate_m()
     consequence = report["consequence"]

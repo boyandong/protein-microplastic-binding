@@ -503,6 +503,56 @@
   "length_r_squared": 0.044158314389772246,
   "interpretation": "no single residue carries the discrepancy: the largest per-residue coefficient is far too small to be a wrong mass, regressing on all residue counts barely reduces the residual, and length explains almost none of it. The disagreement is small and unstructured with respect to composition, which is what an implementation-level difference looks like rather than a constant that could be corrected"
  },
+ "mismatch_magnitude": {
+  "table": "crc_four_decimal",
+  "n_mismatched": 12,
+  "max_absolute_da": 0.7312000000092667,
+  "max_relative": 3.547656386142767e-05,
+  "median_relative": 4.291582680582498e-06,
+  "worst_accessions": [
+   {
+    "accession": "F1MPE1",
+    "length": 1304,
+    "published": 146066,
+    "predicted": 146065.2688,
+    "absolute_da": 0.7312000000092667,
+    "relative": 5.005956211639031e-06
+   },
+   {
+    "accession": "E1BB91",
+    "length": 3132,
+    "published": 339467,
+    "predicted": 339466.31080000004,
+    "absolute_da": 0.6891999999643303,
+    "relative": 2.030241525580779e-06
+   },
+   {
+    "accession": "P02465",
+    "length": 1364,
+    "published": 129064,
+    "predicted": 129063.317,
+    "absolute_da": 0.6830000000045402,
+    "relative": 5.291948180782714e-06
+   },
+   {
+    "accession": "G3MZI7",
+    "length": 1847,
+    "published": 184867,
+    "predicted": 184866.32359999997,
+    "absolute_da": 0.6764000000257511,
+    "relative": 3.6588466304194426e-06
+   },
+   {
+    "accession": "Q27975",
+    "length": 641,
+    "published": 70259,
+    "predicted": 70258.38119999999,
+    "absolute_da": 0.618800000011106,
+    "relative": 8.807412573636203e-06
+   }
+  ],
+  "effect_on_the_feature": "asa_sum_normalized = asa_sum / Mass, so a mass error of d Da changes the feature by d/Mass relative. The largest observed error is 0.7312 Da, i.e. 3.55e-05 relative, which is far below the spread the feature carries across proteins. That is a statement about magnitude only; it does not make the reconstruction exact, and the gate's requirement was exactness"
+ },
  "lp_feasibility": {
   "margin_0.50": 0.5000000000291038,
   "margin_0.45": null,
