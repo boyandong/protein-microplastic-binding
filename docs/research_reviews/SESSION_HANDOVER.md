@@ -1,12 +1,12 @@
-# Session handover — apparatus → Stage 1 trunk → 1D species → 1E low mode → 1F-A baselines
+# Session handover — apparatus → Stage 1 → 1D → 1E → 1F-A → 1F-A2 (B3 via the DTU service)
 
 ```
-session retired   MORINGA-STAGE1F-A-20260917-BASELINE-RECONSTRUCTION
-next session      MORINGA-STAGE1F-B-<date>-PROBE-COMPARISON  (blocked on the B3 decision)
-written           2026-09-17
+session retired   MORINGA-STAGE1F-A2-20260921-OUASSIL-91D-COMPLETION
+next session      MORINGA-STAGE1F-B-<date>-PROBE-COMPARISON  (needs B3 ready first)
+written           2026-09-21
 ```
 
-Read `docs/STAGE1F_A_BASELINES.md` first — it is the current state of the project. Then
+Read `docs/STAGE1F_A_BASELINES.md` first — it is the reference for the baseline ladder. Then
 `docs/STAGE1E_LOW_MODE_SENSITIVITY.md`, `docs/STAGE1D_SPECIES_DIAGNOSTIC.md` and
 `docs/STAGE1_RESULTS.md` for how the trunk got here. The apparatus documents
 (`docs/STAGE0_6_HOMOLOGY_FIREWALL.md`, `docs/STAGE0_5_PROTOCOL_FREEZE.md`,
@@ -15,42 +15,51 @@ frozen. This file records only what a successor must know that those documents d
 
 ## 0. The one thing that matters
 
-**Stage 1F-A built the baseline apparatus and it verifies. Stage 1F-B cannot start until
-one decision is made: what B3 is.**
+**Stage 1F-A2 built the whole B3 pipeline. The three NetSurfP-2.0 submissions are the only
+thing outstanding, and they are waiting on an undocumented service rate limit.**
 
 ```
 B1 AAC20      (271, 20)   fingerprint 0000961d9d142f982f2412e7   VERIFIED
 B2 Classic29  (271, 29)   fingerprint dc8646e0df3d610786fa1ef0   VERIFIED
-B3 Literature 91 features  SPECIFICATION RECOVERED, 36/91 VALIDATED EXACTLY,
-                           REPRESENTATION NOT BUILDABLE HERE  -> BLOCKED
+B3 Literature (271, 91)   pipeline complete, NO DATA YET          WAITING ON THE SERVICE
 B4 ESM480     (271, 480)  fingerprint 7291b0b8f8b44ddb93b53a0a   MATCHES STAGE 1
 ```
 
-**B3 is blocked because 55 of its 91 published features are NetSurfP-2.0 derived.** The
-authors released NetSurfP values only for their own 174 human plasma/CSF proteins, and this
-project's 271 proteins have zero identifier overlap with them. The standalone NetSurfP-2.0
-package is Linux-only and is released only through an academic licence form whose download
-link is emailed — obtaining it means a human accepting a licence agreement. No substitute
-predictor and no truncated 36-feature variant was built, on purpose.
+**A process was started to finish this.** `python tools/stage1f_b3_submit.py --drive
+--budget-minutes 720` retries submission every 7 minutes and polls every 5, writing its state
+to `outputs/stage1f/b3/submissions/drive_status.json`. **Do not assume it is still running —
+check that file and the process list.** If it died, restart the same command: it is idempotent
+and resumes from `jobs.json`.
 
-**The decision is one of:**
+**The blocker.** The DTU service answers `HTTP 200` with `Service submission limit reached`
+once a window's allowance is spent. Eight jobs were consumed while establishing the transport,
+so the three real batches have not been accepted yet.
 
-1. get NetSurfP-2.0 under an academic licence and complete B3 exactly as published;
-2. replace B3 with a different, fully computable published descriptor set (needs its own
-   provenance record);
-3. drop B3 and compare B4 against B2, accepting a weaker claim than the ladder was designed
-   for.
+**The service protocol, learned the hard way** — do not repeat the two failures:
 
-Plus a second, smaller decision: B3's `length` and `molecular_weight` are divided by the
-**maximum over the authors' own cohort** (`/4563` and `/515598.2103`). Keep their constant,
-use this project's maximum, or use the training-fold maximum — the three are not equivalent.
+| transport | result |
+|---|---|
+| `pastefile` as a plain form field | job created, then failed: `No input sequences` |
+| `pastefile` as a file part | job ran on the **filename** as the sequence (`seq: "SYNTHFASTA"`) |
+| **`uploadfile` as a file part** | **works** — correct `n_seqs` and per-residue output |
 
-**A finding that matters even if B3 is abandoned.** The paper's secondary-structure columns
-do not reproduce under current BioPython. They reproduce exactly as plain residue fractions
-over the sets the paper's own table prints — helix `VIYFWL`, turn `NPGS`, sheet `EMAL`,
-`disordered = 1 − sum`. BioPython 1.88 uses different sets (`EMALK` / `NPGSD` / `VIYWLT`).
-Anyone re-deriving that block from a modern BioPython call gets a silently different
-feature.
+Results: `/services/NetSurfP-2.0/tmp/<jobid>/summary.json` and
+`.../tmp/<jobid>/<index>_<header>/<index>_<header>.json`. Status lives in the HTML comment
+`<!-- jobid: <ID> status: <state> -->`; the rendered `Status:` text is wrapped in a `<span>`
+and cannot be matched literally.
+
+**10 sequences still use HHblits**, despite the page saying "fewer than 10 sequences uses
+HHblits". The three real batches are 91/90/90, far above the boundary. Check
+`summary.json["method"]` for each batch when the results arrive and record what it says.
+
+**One open decision for the PI.** `asa_sum_normalized = asa_sum / Mass` needs UniProt's integer
+mass. 248 of 271 accessions have a published value. **23 are demerged entries** — UniProt
+reports `entryType: Inactive` with no sequence and no mass, and UniParc reports
+`hasActiveCrossRef: false` for all 23, so the published value does not exist. Recomputing it is
+not exact: against the 236 known pairs BioPython's molecular weight reproduces 94 exactly, with
+a median offset of −0.64 Da and a worst relative error of 7.7e-3 (the three X-carrying
+sequences). **No value has been invented for the 23.** Options: ratify a documented
+recomputation for those rows, drop the feature, or re-freeze the 91 without it.
 
 ## 0b. How the trunk got here (Stage 1 → 1D → 1E)
 
@@ -309,6 +318,7 @@ Nine commits carry this work; the tree is clean at the Stage 1F-A commit.
 | `f7c70e5` | Stage 1E correction — C0 is a subset of the balanced group |
 | `4d5fa66` | Stage 1F-A — baseline ladder B1/B2/B4 verified, B3 recovered and blocked, protocol frozen |
 | `61bc977` | Stage 1F-A — the shared protein ordering is checked, not asserted |
+| `198558a` | Stage 1F-A2 — B3 pipeline built end to end; NetSurfP submission rate-limited |
 
 The Stage 0 evidence is commit-pinned: all gates were run twice with identical outcomes,
 checksums, embedding fingerprint and permutation figures, the second time with no source file
