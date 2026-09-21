@@ -193,3 +193,98 @@ def test_the_assembly_names_the_feature_it_could_not_build():
     source = (ROOT / "tools" / "stage1f_b3_assemble.py").read_text(encoding="utf-8")
     assert '"blocked_feature"] = "asa_sum_normalized"' in source
     assert "mass_absence_reason(accession, recovered)" in source
+
+
+# ---------------------------------------------------------------------------
+# the seam that runs first when the service output lands
+# ---------------------------------------------------------------------------
+
+
+def _write_batch(directory: Path, batch_id: str, record_ids: list[str]) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    preds = [{"filename": f"{index:04d}_{rid}/{index:04d}_{rid}.json",
+              "desc": rid, "id": f"{index:04d}_{rid}"}
+             for index, rid in enumerate(record_ids)]
+    (directory / "summary.json").write_text(json.dumps({
+        "preds": preds, "n_seqs": len(record_ids), "n_residues": 0,
+        "method": "MMseqs", "time": 1.0}), encoding="utf-8")
+    records = directory / "records"
+    records.mkdir(exist_ok=True)
+    for pred in preds:
+        (records / (pred["id"] + ".json")).write_text(
+            json.dumps({"id": pred["id"], "desc": pred["desc"], "seq": "ACD",
+                        "q3": "HEC", "rsa": [0.9, 0.9, 0.1], "asa": [10.0, 10.0, 10.0],
+                        "disorder": [0.1, 0.1, 0.1]}), encoding="utf-8")
+
+
+def test_collect_records_reads_the_archived_layout(monkeypatch, tmp_path):
+    """``collect_records`` is the first thing that runs on real data; it must find the records.
+
+    Everything downstream is tested, but this seam — the summary.json plus the per-sequence
+    files under ``records/``, keyed by the frozen FASTA header — runs before any of it, and a
+    mistake here would look like 'the service returned nothing'.
+    """
+    monkeypatch.setattr(A, "SUBMISSIONS", tmp_path)
+    plan = {
+        "plan_revision": 2,
+        "protein_id_by_fasta_header": {"m0000_A": "A", "m0001_B": "B"},
+        "batches": [{"batch_id": "batch_01", "n_sequences": 2,
+                     "protein_ids": ["A", "B"], "fasta_headers": ["m0000_A", "m0001_B"]}],
+    }
+    directory = tmp_path / "revision_2" / "batch_01"
+    _write_batch(directory, "batch_01", ["m0000_A", "m0001_B"])
+
+    records, trail = A.collect_records(plan)
+    assert set(records) == {"m0000_A", "m0001_B"}
+    assert records["m0000_A"]["desc"] == "m0000_A"
+    assert trail[0]["status"] == "ok"
+    assert trail[0]["records_found"] == 2
+    assert trail[0]["profile_method"] == "MMseqs"
+    assert trail[0]["n_seqs_reported"] == 2
+
+
+def test_collect_records_reports_a_batch_whose_summary_is_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(A, "SUBMISSIONS", tmp_path)
+    plan = {
+        "plan_revision": 2,
+        "protein_id_by_fasta_header": {"m0000_A": "A"},
+        "batches": [{"batch_id": "batch_01", "n_sequences": 1,
+                     "protein_ids": ["A"], "fasta_headers": ["m0000_A"]}],
+    }
+    records, trail = A.collect_records(plan)
+    assert records == {}
+    assert trail[0]["status"] == "missing_summary"
+    assert trail[0]["summary_present"] is False
+
+
+def test_collect_records_refuses_a_record_whose_header_is_not_in_the_plan(monkeypatch,
+                                                                         tmp_path):
+    """A record that names an unknown header means the plan and the run disagree."""
+    monkeypatch.setattr(A, "SUBMISSIONS", tmp_path)
+    plan = {
+        "plan_revision": 2,
+        "protein_id_by_fasta_header": {"m0000_A": "A"},
+        "batches": [{"batch_id": "batch_01", "n_sequences": 1,
+                     "protein_ids": ["A"], "fasta_headers": ["m0000_A"]}],
+    }
+    directory = tmp_path / "revision_2" / "batch_01"
+    _write_batch(directory, "batch_01", ["m9999_UNKNOWN"])
+    with pytest.raises(SystemExit) as excinfo:
+        A.collect_records(plan)
+    assert "unknown header" in str(excinfo.value)
+
+
+def test_a_partial_batch_is_reported_as_incomplete(monkeypatch, tmp_path):
+    """Fewer records than the plan declares must not be silently accepted."""
+    monkeypatch.setattr(A, "SUBMISSIONS", tmp_path)
+    plan = {
+        "plan_revision": 2,
+        "protein_id_by_fasta_header": {"m0000_A": "A", "m0001_B": "B"},
+        "batches": [{"batch_id": "batch_01", "n_sequences": 2,
+                     "protein_ids": ["A", "B"], "fasta_headers": ["m0000_A", "m0001_B"]}],
+    }
+    _write_batch(tmp_path / "revision_2" / "batch_01", "batch_01", ["m0000_A"])
+    records, trail = A.collect_records(plan)
+    assert set(records) == {"m0000_A"}
+    assert trail[0]["status"] == "incomplete"
+    assert trail[0]["records_found"] == 1
