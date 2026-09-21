@@ -186,16 +186,84 @@ code and compared **on a real record captured from the service**
   authors' release validates the **production** code path: 36 exact at ≤ 1.1e-14 over 172
   proteins, 55 not computable from a sequence alone.
 
-## 6. Current blocker
+## 6. B3 = BLOCKED_EXTERNAL — submission stopped by PI decision
 
 The service enforces an **undocumented submission limit**, answering `HTTP 200` with
 `Service submission limit reached` once a window's allowance is spent. Eight jobs were consumed
-while establishing the transport, so the three real batches have not been accepted yet.
+while establishing the transport, so the three real batches have never been accepted.
 
-`python tools/stage1f_b3_submit.py --drive --budget-minutes 1440
---submit-interval-seconds 900 --poll-interval-seconds 300` retries submission every 15 minutes
-and polls every 5, writing its state to `submissions/drive_status.json`. It is idempotent and
-resumes from `jobs.json`, so it can be restarted at any time.
+### 6.1 The refusal record is complete and archived
+
+Eighteen attempts are archived under `submissions/revision_2/batch_01/submit_response_NN.json`,
+each carrying the response headers, the archived body, and the SHA256 of the payload that was
+sent. The first accepted job of the day was at **02:12:10 UTC**; the refusals run from
+**02:30:46 UTC to 06:19 UTC**, when this session made the single post-window attempt the
+protocol allowed (attempt 18) and was refused again.
+
+**The 24-hour reset was a hypothesis about the service and it is now falsified.** A refusal was
+still served at 05:01 UTC and again at 06:07 UTC, roughly three hours after the last accepted
+job, so the allowance did not free on the schedule the earlier session hoped for. No claim is
+made here about what the window actually is; the observation is recorded and nothing is
+inferred from it.
+
+### 6.2 PI decision — stop, and do not let B3 block the main experiment
+
+The PI stopped all further service contact: no automatic retry, no manual periodic retry, no
+batch change, no endpoint change, no NetSurfP-3.0, no substitute predictor of any kind.
+
+```
+B3 status = BLOCKED_EXTERNAL      (not FAILED, not KILL)
+Gate P primary ladder = B1 AAC20 / B2 Classic29 / B4 Frozen ESM480
+Ouassil-91 = SECONDARY LITERATURE CHALLENGE — BLOCKED_EXTERNAL
+```
+
+B3 is therefore **not** a precondition of the Gate P verdict. If the service ever recovers and
+the full 55 features can be produced for all 271 proteins, B3 may be added as a **strengthening
+test only**: it may not change the Stage 1F-B protocol, its metrics, or any parameter chosen
+from the Stage 1F-B result.
+
+The submission tool is left exactly as it is, with its payload guard intact. **Do not run
+`--drive` again without a fresh PI instruction.**
+
+## 6b. The 23 demerged masses — PI-approved rule for a future B3
+
+The archival route was attempted and failed for a cost reason that is now measured rather than
+assumed. Archived UniProt releases exist back to 2010, but the per-taxonomy divisions that would
+make a targeted lookup affordable are published **only for the current release**; recovering the
+23 rows from an archived release therefore means downloading a TrEMBL-indexed release tarball
+(≥24 GB) per candidate release, which is not a reasonable cost for 23 integers. UniParc carries
+no mass field, and the REST API has no unversioned historical-entry endpoint.
+
+Two facts were established while testing that route, and they are worth keeping:
+
+1. UniProt's integer `Mass` is `round(sum(CRC four-decimal average residue masses) + 18.0152)`.
+   The formula reproduces **220 of 235** published masses exactly, with residuals from −0.58 to
+   +0.73 Da (median +0.09). The five misses are large proteins and the model's own rounding
+   boundary, not a wrong constant. This is a *model of* the published value, not the value.
+2. For the 20 demerged accessions whose sequence length matches the one in the paper's own
+   MaxQuant database, that formula — applied to the frozen sequence — agrees with **the paper's
+   own published molecular weight to ≤1 Da on 25 of 30 cases**. That is an independent,
+   same-publication cross-check, not a self-consistency check.
+
+**The PI approved the bounded reconstruction below, for a future B3 run only.** Nothing in the
+Stage 1F-B / Gate P run used it; B3 was not built.
+
+```
+MW_reconstructed = round(sum(CRC four-decimal average residue masses) + 18.0152)
+
+applies to        the 23 accessions with no recoverable published mass, and no others
+mass_source       crc4dp_sequence_reconstruction_approximation
+historical_uniprot_mass_available = false
+forbidden          mass_source = "UniProt"; the words "exact historical MW"
+schema             unchanged: asa_sum_normalized stays, Ouassil-91 keeps its 91 features
+pre-registered     run the identical B3 evaluation under three variants:
+sensitivity          nominal / nominal - 1 Da / nominal + 1 Da
+decision             if the three variants agree on the B3-vs-ESM classification ->
+                     "mass provenance uncertainty is computationally immaterial at this scale"
+                     if they disagree ->
+                     "INCONCLUSIVE DUE TO MASS PROVENANCE UNCERTAINTY"
+                     the favourable variant is never selected
+```
 
 ## 7. What is not yet established
 
@@ -206,4 +274,25 @@ resumes from `jobs.json`, so it can be restarted at any time.
   The service's wording suggests a per-sequence search against a fixed database, and all three
   batches use the same method, but this has **not** been tested and should be treated as an
   open risk;
-* the 23 masses, pending the PI decision.
+* the 23 masses as *historical* values — the PI-approved reconstruction is a bounded
+  approximation with a recorded provenance label, and the three-variant sensitivity above is
+  what protects any future B3 result from it.
+
+## 8. A note on the sequence check recorded in `uniprot_mass.json`
+
+The `sequence_check` block records 236 accessions as `identical` and 35 as
+`no_sequence_in_entry`. A fresh authoritative query in this session gives 235 live entries with
+a sequence, all **byte-identical** to the frozen sequence, plus 26 `inactive:DELETED`, 9
+`inactive:MERGED`, and 1 with no record. **No accession's current entry carries a *different*
+sequence from ours** — the apparent "3 accessions with a different sequence" in the earlier
+handover was a record of the length of a sequence under a secondary accession, not of a frozen
+sequence that disagrees.
+
+The 35 recoveries are sound on the evidence that matters: for each, the UniParc entry whose
+sequence is byte-identical to ours exists, and for 29 of them the frozen sequence length matches
+the length in the paper's own search database. Six do not match, and their paper molecular
+weights belong to the other sequence — those six are named in
+`outputs/stage1f/b3/diag_sequence_uniprot.json` and must not have a paper MW attached to them.
+
+Diagnostic record: `outputs/stage1f/b3/diag_sequence_uniprot.json` (a diagnostic artifact; it
+writes nothing into the pipeline).
