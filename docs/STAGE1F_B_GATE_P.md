@@ -1,10 +1,41 @@
 # Stage 1F-B — Gate P: Protein Representation Adequacy Test
 
+> ## PI REVIEW — this run is SUPERSEDED as a verdict
+>
+> **The PI's review of the completed fixed-alpha run:**
+>
+> ```
+> GATE P = INCONCLUSIVE — PROBE CONFOUNDED
+> classification: B — experimental-design / diagnostic failure
+>                 NOT C — ESM architecture failure
+> ```
+>
+> **Do NOT record the scientific conclusion that ESM is inadequate.** The same frozen ESM480
+> matrix gives 0.3104 / 0.2983 / 0.3363 under the unscaled historical probe — essentially
+> indistinguishable from B1/B2 under that same diagnostic — and falls to
+> 0.1859 / 0.1664 / 0.2768 once train-fold StandardScaler is inserted ahead of a ridge penalty
+> still fixed at 1.0. The run therefore measured
+> **representation × preprocessing × fixed-regularisation compatibility**, which does not
+> isolate representation quality.
+>
+> Everything below is preserved **verbatim and unchanged** as the record of what that run
+> measured, because it is the evidence that produced the `PROBE CONFOUNDED` classification.
+> It must not be deleted and must not be rewritten.
+>
+> **The FAIL verdict stated in §6 and §11 below is withdrawn as a scientific conclusion and
+> replaced by the PI's INCONCLUSIVE.** Read it as: *the fixed-alpha probe returns FAIL for the
+> ESM arm* — a fact about the probe, not about the representation.
+>
+> The probe-fair confirmatory rerun is `docs/STAGE1F_B2_GATE_P2.md`; it selects alpha by a
+> nested inner CV identically for every arm, and it returns **INCONCLUSIVE** on its own frozen
+> rules. The historical unscaled alpha = 1 diagnostic in §7 below remains on record.
+
 ```
 session   PROTEIN-REPRESENTATION-GATE-P-20260921
 scope     whether the frozen ESM-2 representation is adequate as the Protein encoder
           for the downstream P x M branch
-verdict   Gate P = FAIL  (P-FAIL, PI decision rule 4)
+verdict   AS RECORDED BY THIS RUN:  Gate P = FAIL  (P-FAIL, PI decision rule 4)
+          PI REVIEW:                Gate P = INCONCLUSIVE — PROBE CONFOUNDED   <- governing
 not asked whether ESM is superior to every mature protein representation; B3 Ouassil-91
           is BLOCKED_EXTERNAL and that comparison was not run
 ```
