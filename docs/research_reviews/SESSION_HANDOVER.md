@@ -303,21 +303,31 @@ Both are the reason the tool has a `--preflight` mode that runs no experiment. U
 
 ## A9. Repository state
 
-Two commits carry this session: `902308b` (harness, report, STOP record) and `b3ef49f`
-(Gate-P artifacts, refusal 18). The working tree is otherwise clean **except for a parallel
-PM lane**, which this session did not touch, did not stage and did not commit:
+Six commits carry the Protein-representation session, in order:
 
-```
-?? config/pm1_protocol.json          ?? tools/pm0_audit.py
-?? src/psbinder/pmtask.py            ?? tools/pm1_head_selftest.py
-?? tools/_pm0_probe*.py (17 files)   ?? tools/_tmp_pxd061584_probe.py
-?? outputs/pm0/  outputs/pm1_head_selftest/
-```
+| commit | content |
+|---|---|
+| `902308b` | Gate P harness, report, B3 STOP record |
+| `b3ef49f` | Gate P artifacts, refusal 18 |
+| `a07c3ba` | first handover |
+| `ed47107` | Gate P2 harness, report, artifacts |
+| `d0dc29d` | handover PART A / PART B split and the PART B premise correction |
+| `9d550fd` | **Gate P CLOSED** — the PI's final verdict, in all three documents |
 
-**Lane ownership.** Those files appeared in the worktree while this session ran and belong to
-the P×M lane. This session's firewall forbids using that lane's results for any decision here,
-and repository discipline forbids touching its files. A successor should keep the same
-boundary: commit by explicit path, never `git add -A`.
+The **P×M lane committed concurrently** and interleaved its commits with the above (for example
+`b43f749`, the PM-0 audit and PM-1 protocol). Both lanes ran to completion without corrupting
+the other: the shared file `docs/research_reviews/SESSION_HANDOVER.md` was edited by both, and
+the result kept `PART A` (the closure block and sections A0–A11) and `PART B` (the PM addendum)
+intact and separately readable. **This is the one file the two lanes genuinely share.** A
+successor that touches it should expect the same interleaving and must re-read it before
+editing rather than assuming a stale copy is current.
+
+**Lane ownership.** The P×M lane's files — `config/pm1_protocol.json`, `src/psbinder/pmtask.py`,
+`tools/pm0_audit.py`, `tools/pm1_head_selftest.py`, `tests/test_pmtask.py`, `outputs/pm0/`,
+`outputs/pm1_head_selftest/`, and the `_pm0_probe*.py` scratch scripts — were never staged or
+committed by this session. This session's firewall forbids using that lane's results for any
+decision here, and repository discipline forbids touching its files. **Commit by explicit
+path, never `git add -A`.**
 
 `outputs/stage1f/b3/submissions/drive_status.json` is modified but deliberately **not**
 committed: it is the submission driver's working state, last written by the refused attempt 18.
