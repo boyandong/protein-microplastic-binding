@@ -1,0 +1,13 @@
+{
+ "stage": "dominance",
+ "value": {
+  "n_proteins_with_a_difference": 146,
+  "protein_difference_mean": 0.03512284946276984,
+  "protein_difference_sd": 0.4703739742083754,
+  "protein_difference_median": 0.004332906020965845,
+  "largest_single_protein_share": 0.418648887866945,
+  "mean_without_the_largest_contributor": 0.020559526269542175,
+  "mean_without_the_best_fold": 0.07923636300554905,
+  "best_fold": 1
+ }
+}

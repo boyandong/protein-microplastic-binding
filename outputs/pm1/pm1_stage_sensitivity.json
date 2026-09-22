@@ -1,0 +1,14 @@
+{
+ "stage": "sensitivity",
+ "value": {
+  "definition": "proteins observed in all seven material states",
+  "n_proteins": 21,
+  "n_cells": 147,
+  "target_sd": 3.128751888713477,
+  "centred_target_sd": 1.416231781744558,
+  "mean_difference": 0.12419531406062383,
+  "folds_interaction_better": 18,
+  "n_folds": 25,
+  "note": "sensitivity only. Selecting on completeness selects on target spread, so this subset's own dispersion is reported beside its result and the comparison with the primary set is not a like-for-like one"
+ }
+}

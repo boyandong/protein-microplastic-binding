@@ -171,6 +171,9 @@ class TestInteractionStatistics:
         """
         statistics = pmtask.interaction_statistics(np.array([[0.0, 1.0], [2.0, 3.0]]))
         assert statistics["residual_after_additive"] == pytest.approx(0.0, abs=1e-12)
+        # The within-protein variance is the mean over proteins of a two-value variance: each
+        # row contributes 0.25, so 0.25. With no residual, the shared component takes all of it.
+        assert statistics["within_protein_variance"] == pytest.approx(0.25, abs=1e-12)
         assert statistics["material_main_effect_variance"] == pytest.approx(0.25, abs=1e-12)
         assert "the additive fit is saturated" in statistics["material_main_effect_note"]
         assert "not evidence of an interaction in a two-state tensor" in \
@@ -233,6 +236,61 @@ class TestFrozenHead:
         centred = pmtask.protein_centred(matrix)
         assert centred.mean(axis=1) == pytest.approx([0.0, 0.0], abs=1e-12)
 
+    def test_centring_subtracts_each_proteins_own_mean(self):
+        """Pin the actual centred values, and the equality of the two broadcast forms.
+
+        A report draft once claimed the ``(n, 1)`` ``keepdims`` broadcast was defective and
+        produced row-constant output. It is not: NumPy broadcasts it against ``(n, m)`` along the
+        columns, and both forms give the same array. That claim is recorded in
+        ``docs/PM0_IDENTIFIABILITY_AUDIT.md`` §5.2 as a corrected error, and this test is what
+        makes either version checkable rather than arguable.
+        """
+        matrix = np.array([[0.0, 1.0], [2.0, 4.0]])
+        centred = pmtask.protein_centred(matrix)
+        assert centred.tolist() == [[-0.5, 0.5], [-1.0, 1.0]]
+        assert centred[0].tolist() != centred[1].tolist()
+        assert centred.sum(axis=1).tolist() == pytest.approx([0.0, 0.0], abs=1e-12)
+        # The two spellings of the broadcast agree, with and without gaps.
+        for candidate in (matrix, np.array([[0.0, np.nan], [2.0, 4.0]])):
+            explicit = candidate - np.nanmean(candidate, axis=1).reshape(-1, 1)
+            keepdims = candidate - np.nanmean(candidate, axis=1, keepdims=True)
+            assert np.array_equal(explicit, keepdims, equal_nan=True)
+        # Values [-0.5, 0.5, -1.0, 1.0]: population variance 0.625, sample variance 5/6.
+        assert float(np.nanvar(centred)) == pytest.approx(0.625, abs=1e-12)
+        assert float(np.nanvar(centred, ddof=1)) == pytest.approx(5.0 / 6.0, abs=1e-12)
+
+    def test_within_protein_variance_is_the_mean_of_per_protein_variances(self):
+        """The real defect: the pooled variance of the centred matrix is a different number.
+
+        On a balanced matrix the two coincide, which is why the pooled form looked right. With
+        proteins observed on different numbers of materials they diverge, and only the per-protein
+        mean is the quantity the decomposition needs.
+        """
+        balanced = np.array([[0.0, 1.0], [2.0, 4.0]])
+        assert pmtask.within_protein_variance(balanced) == pytest.approx(0.625, abs=1e-12)
+        unbalanced = np.array([[0.0, 2.0, 4.0], [1.0, 3.0, np.nan]])
+        per_protein = float(np.nanvar(unbalanced, axis=1).mean())
+        pooled = float(np.nanvar(unbalanced - np.nanmean(unbalanced, axis=1).reshape(-1, 1)))
+        assert pmtask.within_protein_variance(unbalanced) == pytest.approx(per_protein, abs=1e-12)
+        assert pooled != pytest.approx(per_protein, abs=1e-9)
+
+    def test_the_decomposition_components_add_up(self):
+        """The contradiction the pooled form produced: a zero shared effect beside real contrasts."""
+        rng = np.random.default_rng(11)
+        matrix = rng.normal(size=(12, 4))
+        matrix[rng.random(matrix.shape) < 0.3] = np.nan
+        statistics = pmtask.interaction_statistics(matrix)
+        # The reported terms are rounded to four decimals, so the identity holds to that grid.
+        assert (statistics["material_main_effect_variance"]
+                + statistics["residual_after_additive"]) == pytest.approx(
+            statistics["within_protein_variance"], abs=1e-3)
+
+    def test_a_protein_without_observations_centres_to_nan_not_to_zero(self):
+        matrix = np.array([[1.0, 2.0], [np.nan, np.nan]])
+        centred = pmtask.protein_centred(matrix)
+        assert np.isnan(centred[1]).all()
+        assert np.isfinite(centred[0]).all()
+
     def test_shifting_one_proteins_level_changes_nothing_for_it_or_for_others(self):
         _, matrix = self._synthetic(interaction=False)
         shifted = matrix.copy()
@@ -287,6 +345,34 @@ class TestFrozenHead:
         with pytest.raises(ValueError):
             pmtask.fit_scores(matrix, embeddings[:-1], interaction=False)
 
+    def test_the_block_solve_is_the_stacked_solve(self):
+        """The interaction fit decouples per material; the fast path must not change it.
+
+        The stacked design's Gram matrix is block diagonal by construction, so the dense solve
+        spends most of its flops on structural zeros. The block path is an implementation change
+        and must return the same coefficients, the same predictions and the same grid ranking.
+        """
+        rng = np.random.default_rng(3)
+        embeddings = rng.normal(size=(30, 12))
+        scores = rng.normal(size=(30, 4))
+        scores[0, 0] = np.nan
+        for alpha in (1e-2, 1.0, 1e2):
+            block = pmtask.interaction_coefficient_by_block(scores, embeddings, alpha)
+            built = pmtask._design(scores, embeddings, True)
+            dense = np.linalg.solve(
+                built["design"].T @ built["design"] + (alpha + 1e-6) * np.eye(built["n_columns"]),
+                built["design"].T @ built["targets"]).reshape(4, 12)
+            assert block == pytest.approx(dense, abs=1e-9)
+
+    def test_the_block_solve_leaves_an_unobserved_material_at_zero(self):
+        rng = np.random.default_rng(4)
+        embeddings = rng.normal(size=(20, 8))
+        scores = rng.normal(size=(20, 3))
+        scores[:, 1] = np.nan          # no cell observed on material 1
+        block = pmtask.interaction_coefficient_by_block(scores, embeddings, 1.0)
+        assert np.allclose(block[1], 0.0)
+        assert not np.allclose(block[0], 0.0)
+
     def test_penalty_selection_returns_a_grid_value_and_only_uses_training_cells(self):
         embeddings, matrix = self._synthetic(interaction=False)
         selection = pmtask.select_penalty(matrix, embeddings, interaction=False, n_folds=3)
@@ -294,6 +380,45 @@ class TestFrozenHead:
         assert selection["selection_used_only_training_cells"] is True
         assert len(selection["grid"]) == len(pmtask.ALPHA_GRID)
         assert all(row["n_scored_cells"] > 0 for row in selection["grid"])
+
+    def test_the_frozen_grid_is_the_pi_amended_one(self):
+        """Half-decade spacing from 1e-4 to 1e6, and identical for both models.
+
+        The earlier ``(1, 10, 100, 1000, 10000)`` grid was revoked before the formal run. A
+        silent drift here would change every selected penalty in the run.
+        """
+        grid = list(pmtask.ALPHA_GRID)
+        assert len(grid) == 21
+        assert grid[0] == pytest.approx(1e-4)
+        assert grid[-1] == pytest.approx(1e6)
+        for left, right in zip(grid, grid[1:], strict=False):
+            assert right / left == pytest.approx(10 ** 0.5, rel=1e-9)
+
+    def test_both_models_use_the_same_grid_and_the_same_inner_splits(self):
+        embeddings, matrix = self._synthetic(interaction=True)
+        groups = np.asarray(["a"] * 10 + ["b"] * 10 + ["c"] * 20)
+        inner = pmtask.inner_folds_by_group(groups, 5, seed=11)
+        additive = pmtask.select_penalty(matrix, embeddings, interaction=False, groups=groups,
+                                         fold_of=inner)
+        interaction = pmtask.select_penalty(matrix, embeddings, interaction=True, groups=groups,
+                                            fold_of=inner)
+        assert [row["alpha"] for row in additive["grid"]] == \
+            [row["alpha"] for row in interaction["grid"]]
+        assert additive["inner_fold_sizes"] == interaction["inner_fold_sizes"]
+
+    def test_inner_folds_keep_whole_components_together(self):
+        groups = np.asarray(["a"] * 4 + ["b"] * 4 + ["c"] * 4)
+        fold_of = pmtask.inner_folds_by_group(groups, 3, seed=5)
+        for group in ("a", "b", "c"):
+            assert len(set(fold_of[groups == group].tolist())) == 1
+
+    def test_a_grid_edge_selection_is_flagged_rather_than_hidden(self):
+        embeddings, matrix = self._synthetic(interaction=False)
+        selection = pmtask.select_penalty(matrix, embeddings, interaction=False, n_folds=3,
+                                          alphas=(1e6,))
+        assert selection["selected_alpha"] == 1e6
+        assert selection["on_grid_boundary"] is True
+        assert "NOT expanded" in selection["boundary_observation"]
 
     def test_penalty_selection_can_be_repeated_exactly(self):
         embeddings, matrix = self._synthetic(interaction=True)

@@ -176,6 +176,49 @@ decomposition of a two-way matrix cannot separate `h` from `q`, and the honest t
 the out-of-sample one the PM-1 protocol defines. The audit is not permitted to produce that
 number before the PI has reviewed this design.
 
+### 5.2 One real defect, and one correction to this document's own account of it
+
+Preparing the authorised PM-1 run surfaced a defect in this module's arithmetic, and then
+surfaced that this document's first account of it was itself wrong. Both are recorded, because
+the second is the more instructive failure.
+
+**The real defect: within-protein variance was the pooled variance of the centred matrix, not
+the mean of each protein's own variance.** Where the rows have different numbers of observed
+materials the two differ, and the pooled form is not the quantity the decomposition needs: it
+mixes the spread within a protein with the spread between proteins' means. It is replaced by
+`within_protein_variance`, computed row by row. This also fixed an internal contradiction the
+report had been carrying: the material panel reported a *zero* shared material component while
+the same report listed non-zero material contrasts two lines later. The material main effect is
+now computed against a per-protein residual, so the components are complementary.
+
+**The account this document first gave, which was wrong.** It claimed `protein_centred` had a
+broadcasting defect — that `values - np.nanmean(values, axis=1, keepdims=True)` broadcast the
+`(n, 1)` means along axis 1 and produced row-constant output. That is false.
+`np.nanmean(..., axis=1, keepdims=True)` returns shape `(n, 1)`, NumPy broadcasts it against
+`(n, m)` **along the columns**, and the result is a correctly centred matrix with zero row sums.
+Measured directly: the original expression and an explicit `reshape(-1, 1)` produce arrays that
+are `array_equal` on matrices without gaps, and the pooled variance of the centred matrix is
+identical under both (0.625 on `[[0, 1], [2, 4]]`). The earlier claim, and a "regression test"
+written to pin it, were both wrong; the test was corrected, not the code.
+
+**How the wrong account survived as long as it did** — the failure mode worth keeping:
+
+* the function was *replaced* on the strength of a real regression-test failure, without checking
+  whether the failing assertion was about the function or about the test. It was about the test.
+* the replacement was harmless (the two forms are equal), so nothing broke, which hid the fact
+  that the diagnosis behind it was unsupported.
+* the claim was then written into a report as a measured defect, with a mechanism
+  ("row-constant output") that no probe had ever produced. Two probes *had* printed the correct
+  values and were read past.
+
+**What this changes in the findings.** The verdict, the structural counts, the material-versus-
+batch confound, the PLA replication, the identity rule and the fact that `q` is not separable
+from `h` in sample are all unaffected. The decomposition magnitudes are corrected and the
+regenerated `docs/PM0_AUDIT_REPORT.md` carries them: the material panel's within-protein variance
+is `0.8307`, its shared material component `0.0625` (7.5% of it) and its protein-specific residue
+`0.7682`; the PS corona tensor is near-saturated and barely moved. The signal-to-noise ratio for
+the material panel is `4.75`, not the `5.4` first quoted.
+
 ---
 
 ## 6. Identity, missingness and what the audit had to decide

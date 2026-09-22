@@ -1,0 +1,47 @@
+{
+ "stage": "leave_one_material_out",
+ "value": [
+  {
+   "material_removed": "PA",
+   "mean_difference": 0.054355405845713634,
+   "folds_interaction_better": 5,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PET",
+   "mean_difference": 0.09697576501095528,
+   "folds_interaction_better": 5,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PLA",
+   "mean_difference": 0.012450572358967738,
+   "folds_interaction_better": 4,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PP",
+   "mean_difference": 0.08267068199581273,
+   "folds_interaction_better": 4,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PS100",
+   "mean_difference": 0.11425647830080987,
+   "folds_interaction_better": 5,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PS1000",
+   "mean_difference": 0.11163419316007472,
+   "folds_interaction_better": 5,
+   "n_folds": 5
+  },
+  {
+   "material_removed": "PVC",
+   "mean_difference": 0.08154247761045319,
+   "folds_interaction_better": 4,
+   "n_folds": 5
+  }
+ ]
+}

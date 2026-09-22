@@ -2,8 +2,54 @@
 
 Session: `CONDITIONAL-PROTEIN-MATERIAL-GATE-PM-20260921`
 Machine-readable specification: `config/pm1_protocol.json`.
-Status: **FROZEN — NOT EXECUTED.** No PM-1 performance number exists, and none may be produced
-before the PI has reviewed `docs/PM0_IDENTIFIABILITY_AUDIT.md` and this design.
+Status: **FROZEN — AMENDED BY PI REVIEW 2026-09-21, THEN EXECUTED ONCE.**
+
+---
+
+## 0. The PI review, and what it changed
+
+The PM-0 audit was reviewed and its verdict accepted (PM0-A), with authorisation for **one**
+bounded PM-1 experiment after two mandatory amendments. Both were implemented before the run,
+and the run's artifact records the sha256 of the amended config.
+
+**The claim boundary, in the PI's terms.** PXD061584 may test *"protein-specific response to a
+fixed known material panel under this study/acquisition design."* It may **not** establish a
+causal material-chemistry effect, a universal P×M law, unseen-material generalisation, direct
+adsorption affinity, or batch-independent material effects — because material identity is
+perfectly confounded with run order in this deposit. The endpoint remains the dataset's
+experimental corona-abundance response. ESM480 remains frozen as the conditional protein
+representation, and Gate P is **INCONCLUSIVE**, not PASS and not FAIL.
+
+**Amendment 1 — homology firewall is the primary split.** The single-accession identity rule is
+no longer the split basis. Every eligible accession is resolved to a sequence with
+accession → sequence → sha256 provenance; the six genuinely unresolved accessions are excluded
+and never substituted; the Stage-1-style graph is rebuilt with the project's validated parasail
+exact Smith-Waterman semantics at `S_short ≥ 0.30`; **connected components** are the split units;
+all observations of a protein stay in one fold; and the hard invariant
+`max cross-fold S_short < 0.30` with zero violations is verified for every declared seed. If too
+few proteins resolve, the run stops and reports the blocker rather than weakening the firewall.
+Implementation: `tools/pm1_firewall.py` → `outputs/pm1/firewall.json`, consumed by the runner,
+which recomputes none of it.
+
+**Amendment 2 — one common ridge range.** The original `(1, 10, 100, 1000, 10000)` grid is
+revoked. Both models now use exactly `α = 10^(−4), 10^(−3.5), …, 10^(5.5), 10^(6)` — 21
+half-decade values — with **the same grouped inner splits** for competing models inside each
+outer-training set. No outer-test observation influences α. Ties go to the larger α, and a
+selection landing on either grid edge is reported as a boundary observation. The grid is not
+expanded or re-gridded after seeing a PM-1 result.
+
+**Eligibility, restated.** No primary "complete across all 7 materials" subset; no new imputed
+values; the predeclared eligible observed cells are the primary set; every competing model is
+scored on the identical held-out cells; material-wise coverage, per-protein observed-material
+counts and target dispersion are reported, and any high-completeness subset is sensitivity-only
+and must carry its own dispersion.
+
+The remainder of this document is the design as originally frozen; where the amendments change
+it, the amendments govern. In particular §3 below still shows the revoked
+`[1, 10, 100, 1000, 10000]` grid and the pre-amendment protein count: **the amendment's grid
+(21 half-decade values, `1e-4` … `1e6`) and the preflight's tensor (`146` proteins, `661` cells)
+are the ones that were used.** They are left in place rather than edited so that the record shows
+what was superseded.
 
 ---
 
@@ -191,6 +237,37 @@ different session's decision, not a licence to re-encode here.
 A FAIL permits the statement that, under this task, this representation and this design, the
 interaction added no transferable information — plus a pointer to which of A/B/C the evidence
 supports.
+
+## 9b. Execution history: what went wrong before the formal run, and what it cost
+
+Recorded because a result whose run history is hidden cannot be audited. The frozen quantities —
+folds, inner splits, alpha grid, eligibility, statistic, decision rule — never changed. What
+changed was the code that computes them.
+
+| attempt | outcome |
+|---|---|
+| 1 | crashed after the primary statistic: a permutation-null function was referenced but never written |
+| 2 | primary statistic reproduced; aborted during the permutation null because the interaction fit solved a 3360-column Gram matrix that is ~98% structural zeros — an implementation defect, ~50x slower than the mathematics requires |
+| 3 | dry-run harness added; a second defect found (an `lstsq` call receiving NaNs) — the run dies in *controls*, after hours of null, twice |
+| 3b | the primary statistic was found to be reported alongside a *contradictory* decomposition: a zero shared material component beside a table of non-zero material contrasts. Cause: `within_protein_variance` used the pooled variance of the centred matrix instead of the mean of per-protein variances. Corrected |
+| dry run | all seven stages exercised on synthetic input, zero control failures |
+| formal | one execution of the frozen protocol |
+
+**What the primary statistic's stability does and does not show.** It printed `+0.08836` on three
+separate invocations spanning all the code changes above. That is evidence of determinism, not of
+correctness: the same statistic computed with a wrong target would also be stable. The
+correctness argument is separate and algebraic — the statistic is a difference of squared errors
+between two models that both predict a matrix constant along the all-ones direction, scored
+against the same truth, so any shift of the truth by a constant-per-row multiple of the all-ones
+vector cancels exactly. It was checked directly by re-running the comparison with the disputed
+centring substituted, and the two agree to ten decimals
+(`tools/_pm1_invariance_probe.py`).
+
+**One claim made during this work was false and is corrected.** A report draft asserted that
+`np.nanmean(values, axis=1, keepdims=True)` broadcast along the wrong axis and produced
+row-constant output. It does not; NumPy broadcasts the `(n, 1)` offset along the columns and the
+result is correctly centred. See `docs/PM0_IDENTIFIABILITY_AUDIT.md` §5.2, which keeps the wrong
+account on the record along with the reason it survived.
 
 ## 10. Relationship to Gate P
 

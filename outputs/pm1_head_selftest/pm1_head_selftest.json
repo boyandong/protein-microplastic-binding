@@ -19,11 +19,27 @@
   },
   "n_folds": 5,
   "alpha_grid": [
+   0.0001,
+   0.000316227766,
+   0.001,
+   0.00316227766,
+   0.01,
+   0.031622776602,
+   0.1,
+   0.316227766017,
    1.0,
+   3.162277660168,
    10.0,
+   31.622776601684,
    100.0,
+   316.227766016838,
    1000.0,
-   10000.0
+   3162.277660168379,
+   10000.0,
+   31622.776601683792,
+   100000.0,
+   316227.7660168379,
+   1000000.0
   ]
  },
  "checks": [
@@ -40,7 +56,7 @@
   {
    "name": "negative_control_additive_truth",
    "statement": "at the real tensor's dimensions, on an additive truth, the interaction model does not lose systematically once each model selects its own penalty inside the training set",
-   "mean_difference": -0.003541907787182197,
+   "mean_difference": -0.005175894654677294,
    "folds_interaction_better": 3,
    "n_folds": 5,
    "mse_additive": 1.2164977245726083,
@@ -50,54 +66,54 @@
   {
    "name": "positive_control_injected_interaction",
    "statement": "an injected material-specific, sequence-dependent response is recovered by the interaction model in every fold, at the real tensor's dimensions",
-   "mean_difference": 1.3832977395161041,
+   "mean_difference": 1.405315781318095,
    "folds_interaction_better": 5,
    "n_folds": 5,
    "per_fold": [
     {
      "fold": 0,
      "n_cells": 139,
-     "alpha_additive": 10000.0,
-     "alpha_interaction": 100.0,
+     "alpha_additive": 1000000.0,
+     "alpha_interaction": 31.622776601684,
      "mse_additive": 9.728701973186304,
-     "mse_interaction": 7.917257573944402,
-     "difference": 1.8114443992419016
+     "mse_interaction": 7.838049916854761,
+     "difference": 1.8906520563315432
     },
     {
      "fold": 1,
      "n_cells": 123,
-     "alpha_additive": 10000.0,
-     "alpha_interaction": 10.0,
+     "alpha_additive": 3162.277660168379,
+     "alpha_interaction": 31.622776601684,
      "mse_additive": 6.255326883937301,
-     "mse_interaction": 5.634183646792252,
-     "difference": 0.6211432371450494
+     "mse_interaction": 5.617835244700431,
+     "difference": 0.6374916392368704
     },
     {
      "fold": 2,
      "n_cells": 137,
-     "alpha_additive": 10000.0,
-     "alpha_interaction": 10.0,
+     "alpha_additive": 1000000.0,
+     "alpha_interaction": 31.622776601684,
      "mse_additive": 11.063388411287663,
-     "mse_interaction": 9.48055271394458,
-     "difference": 1.582835697343084
+     "mse_interaction": 9.500471103951636,
+     "difference": 1.5629173073360274
     },
     {
      "fold": 3,
      "n_cells": 137,
      "alpha_additive": 1000.0,
-     "alpha_interaction": 100.0,
+     "alpha_interaction": 31.622776601684,
      "mse_additive": 10.352720724269606,
-     "mse_interaction": 8.849512644081898,
-     "difference": 1.503208080187708
+     "mse_interaction": 8.81506010424635,
+     "difference": 1.5376606200232565
     },
     {
      "fold": 4,
      "n_cells": 140,
-     "alpha_additive": 10000.0,
+     "alpha_additive": 1000000.0,
      "alpha_interaction": 100.0,
-     "mse_additive": 6.763101950761126,
+     "mse_additive": 6.763101950761125,
      "mse_interaction": 5.365244667098348,
-     "difference": 1.3978572836627778
+     "difference": 1.397857283662777
     }
    ],
    "pass": true
@@ -106,18 +122,18 @@
    "name": "fixed_penalty_would_be_unfair",
    "statement": "with a fixed alpha = 1 the interaction model loses on an additive truth at this scale; selecting the penalty inside the training set removes that loss",
    "fixed_alpha_difference": -0.27491025187196166,
-   "selected_alpha_difference": -0.003541907787182197,
+   "selected_alpha_difference": -0.005175894654677294,
    "mse_additive": 1.2164977245726083,
    "fixed_alpha_selected_by_each_model": [
     {
      "fold": 0,
-     "additive": 10.0,
-     "interaction": 10000.0
+     "additive": 0.000316227766,
+     "interaction": 1000000.0
     },
     {
      "fold": 1,
-     "additive": 10000.0,
-     "interaction": 10000.0
+     "additive": 1000000.0,
+     "interaction": 1000000.0
     },
     {
      "fold": 2,
@@ -126,13 +142,13 @@
     },
     {
      "fold": 3,
-     "additive": 1.0,
-     "interaction": 10000.0
+     "additive": 3162.277660168379,
+     "interaction": 1000000.0
     },
     {
      "fold": 4,
-     "additive": 1000.0,
-     "interaction": 10000.0
+     "additive": 3162.277660168379,
+     "interaction": 1000000.0
     }
    ],
    "pass": true

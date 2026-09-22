@@ -375,6 +375,90 @@ Nothing is queued. In order:
 
 ## ADDENDUM — the parallel PM branch, `CONDITIONAL-PROTEIN-MATERIAL-GATE-PM-20260921`
 
+> ### PART B UPDATE — PM-1 HAS RUN. READ THIS BOX FIRST.
+>
+> The PI reviewed PM-0, accepted **PM0-A**, and authorised **one** bounded PM-1 experiment after
+> two mandatory amendments. Both were implemented; the run is at `outputs/pm1/pm1_results.json`.
+>
+> ```
+> PM-0   PM0-A — sufficient for a bounded P x M test, with the batch-confound limitation
+> PM-1   FAIL under the frozen rule — see B2 for what that does and does not mean
+> ```
+>
+> **Amendments, both implemented before the run.** (1) The Stage-1-style **homology firewall is
+> the primary split**: 165 sequences resolved with sha256 provenance, 6 unresolvable accessions
+> excluded and never substituted, 153 connected components at `S_short >= 0.30`,
+> `max cross-fold S_short 0.2639`, **zero violations across all five declared seeds**. (2) **One
+> common ridge grid for both models**, `alpha = 10^-4 ... 10^6` half-decade (21 values), the same
+> grouped inner splits for competing models, ties to the larger alpha, boundary selections
+> reported.
+>
+> **Eligible tensor: 146 proteins x 7 material states, 661 observed cells** of 1022, after the
+> identity rule, the 6 unresolved accessions, and a minimum of 2 observed material states per
+> protein (19 dropped). Material-wise coverage and target dispersion are in the artifact.
+>
+> **B2 below is the PM-1 result; read it before quoting anything from PART B.** The narrative
+> after the box is the PM-0 stage of this branch and is unchanged by PM-1.
+
+### B2. The PM-1 result
+
+Frozen comparison, 25 held-out folds (5 folds x 5 declared seeds), every competing model scored
+on the identical held-out observed cells, no imputation anywhere:
+
+```
+mean d = MSE_additive - MSE_interaction        +0.08836     (21/25 folds favour interaction)
+per repeat            +0.0917, +0.0778, +0.0938, +0.1184, +0.0601  (5/5 positive)
+paired bootstrap, 137 homology components      observed +0.03512, 95% CI [-0.03985, +0.11829]
+permutation null (200 draws)                   median -0.00148, 95th +0.00342
+```
+
+Full report with every number, the control results, the leave-one-material-out sweep and the
+claim boundary: **`docs/PM1_RESULTS.md`**.
+
+**Verdict: FAIL under the frozen rule**, because one PASS clause does not hold — the bootstrap
+interval contains zero. Every other clause passes: `d > 0`; 5/5 repeats positive; the observed
+value is above the permutation null's 95th percentile; no single protein or fold carries it;
+**the positive control is recovered** (an injected 0.5-SD interaction gives `d = +0.232`, in
+every fold); **the negative control does not win** (`d = -0.007`); and the leakage oracle confirms
+the metric can see a real effect.
+
+**How to describe this, and how not to.** The honest sentence is: *the additive account and the
+interaction account are not distinguishable at this sample size under this protocol.* It is
+**not** "P x M interaction is absent" — the positive control shows the protocol detects an
+injected interaction of roughly 2.6x the observed one, and the point estimate is positive in
+every repeat. It is **not** evidence about the protein encoder: Gate P is INCONCLUSIVE. It is
+**not** a licence to change the encoder, the material encoding, the architecture or the data.
+
+**Which category, per the protocol's A/B/C discipline.** Not A — the controls ran and the positive
+control was recovered. Leaning **B**, experimental-design limitation, with the limit now
+measured: about 80% of the evidence comes from the 21 proteins detected on all seven material
+states, and the high-completeness sensitivity subset (21 proteins, target sd 3.13 against 2.45)
+gives `d = +0.124` with 18/25 folds. The per-cell signal is consistent; the per-protein spread is
+too wide to resolve it. That is a sample-size and target-dispersion limit, not a demonstrated
+absence of the effect.
+
+**Three implementation defects were found and fixed during execution, and they cost several
+runs.** All were stale-state or indexing errors in the *reporting* path rather than in the
+measurement: a cached primary stage whose fold payload lost rows; a per-protein difference that
+indexed fold-local positions as dataset rows (collapsing 146 proteins to 31); and a
+runtime-cost defect that made the 200-draw null 50x slower than the mathematics requires. The
+primary statistic was invariant across all five invocations at `+0.08836`. The full history —
+including a false claim I made about a broadcasting bug that does not exist — is in
+`docs/PM1_PROTOCOL.md` §9b and `docs/PM0_IDENTIFIABILITY_AUDIT.md` §5.2.
+
+**First actions for a successor on this branch.**
+
+1. `python tools/pm0_audit.py`, then `python tools/pm1_head_selftest.py` — the apparatus.
+2. Read `docs/PM1_PROTOCOL.md` §9b before trusting any number in this part; it lists what was
+   wrong and what was re-measured.
+3. Do **not** re-run PM-1 looking for a better result. The frozen rule has returned FAIL. A
+   different question — more proteins, a designed panel, a human-plasma deposit — is a new branch
+   and a PI decision.
+4. If PM-1 is ever re-run, delete `outputs/pm1/pm1_stage_*.json` first. A stage cache written by
+   an earlier code path was silently reused and corrupted the downstream statistics.
+
+---
+
 > **PREMISE CORRECTED — read this box before the paragraph below.**
 >
 > This addendum was first written while the fixed-alpha Gate P run stood at FAIL, and it opened

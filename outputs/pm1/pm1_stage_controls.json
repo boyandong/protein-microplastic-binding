@@ -1,0 +1,29 @@
+{
+ "stage": "controls",
+ "value": {
+  "positive_injected_interaction": {
+   "status": "OK",
+   "effect_sd": 0.5,
+   "mean_difference": 0.23237950508798727,
+   "folds_interaction_better": 5,
+   "n_folds": 5,
+   "recovered": true,
+   "note": "an interaction with a known size is injected into the observed cells. It never contributes to a reported statistic; it asks only whether the protocol can see an effect that is there"
+  },
+  "negative_permuted_within_protein": {
+   "status": "OK",
+   "mean_difference": -0.007493933134241848,
+   "folds_interaction_better": 1,
+   "n_folds": 5,
+   "shows_a_win": false,
+   "note": "the within-protein permutation preserves each protein's own scores and the observed pattern, and destroys any protein-specific material alignment"
+  },
+  "leakage_oracle": {
+   "status": "OK",
+   "oracle_mse": 3.049868286015562e-29,
+   "additive_mse": 1.0706361415708723,
+   "metric_can_see_a_real_effect": true,
+   "note": "an oracle fitted with the held-out truth in hand. It is a positive control for the metric only, never a result"
+  }
+ }
+}

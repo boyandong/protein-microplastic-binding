@@ -49,6 +49,7 @@ separates the two.
 from __future__ import annotations
 
 import re
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -61,12 +62,14 @@ import numpy as np
 N_PERMUTATIONS = 200
 PERMUTATION_SEED = 20260921
 
-#: Ridge penalties offered to the frozen head. Fixed here, before any real outcome is read,
-#: because a penalty grid chosen after seeing a result is not a protocol. The grid spans four
-#: orders of magnitude so that a model which needs heavy shrinkage can have it; a model that
-#: wants a penalty outside the grid is a finding about the grid, not a licence to extend it
-#: silently.
-ALPHA_GRID: tuple[float, ...] = (1.0, 10.0, 100.0, 1000.0, 10000.0)
+#: Ridge penalties offered to the frozen head. **PI-mandated amendment, 2026-09-21:** the
+#: original grid ``(1, 10, 100, 1000, 10000)`` was revoked before the formal run and replaced
+#: by half-decade spacing from ``1e-4`` to ``1e6``. Both the additive and the interaction model
+#: use exactly this grid, with the same grouped inner splits, so neither can be advantaged by a
+#: penalty the other was not offered. A selected penalty that lands on either edge of the grid
+#: is reported as a boundary observation; the grid is not expanded after seeing a result.
+ALPHA_GRID: tuple[float, ...] = tuple(round(10.0 ** (-4.0 + 0.5 * step), 12)
+                                      for step in range(21))
 
 #: Endpoint vocabulary. One tensor carries exactly one of these. Any attempt to place two
 #: in one tensor is the pooling this project forbids, so the loader raises instead.
@@ -299,6 +302,13 @@ def additive_fit(matrix: np.ndarray, max_iterations: int = 1000,
     residual = np.where(observed, values - fitted, np.nan)
     total = float(np.nanvar(values))
     additive = float(np.nanvar(residual)) if observed.sum() else float("nan")
+    # The same residual variance weighted per protein instead of per cell. The two differ in an
+    # unbalanced matrix by exactly the imbalance, and the decomposition below needs the
+    # per-protein form so that it is comparable with the within-protein total.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        per_protein = np.nanvar(residual, axis=1, ddof=0)
+    per_protein_finite = per_protein[np.isfinite(per_protein)]
     return {
         "mu": mu,
         "protein_effect": row_effect,
@@ -307,9 +317,30 @@ def additive_fit(matrix: np.ndarray, max_iterations: int = 1000,
         "residual": residual,
         "total_variance": total,
         "residual_variance": additive,
+        "residual_variance_per_protein": (
+            float(per_protein_finite.mean()) if per_protein_finite.size else float("nan")),
         "additive_share_of_variance": (1.0 - additive / total) if total > 0 else float("nan"),
         "n_iterations": iterations,
     }
+
+
+def within_protein_variance(matrix: np.ndarray) -> float:
+    """The mean over proteins of the variance of that protein's own observed scores.
+
+    This is *not* the variance of the pooled protein-centred values, which is what an earlier
+    version computed. On a balanced matrix the two coincide; where proteins are observed on
+    different numbers of materials they do not, and the pooled form is not the quantity the
+    decomposition needs, because it mixes the spread within a protein with the spread between
+    proteins. Measured on the material panel the difference is material: the pooled figure was
+    1.083 against 0.8307 here, and it made the shared material component come out negative, so
+    the report showed a zero shared effect beside a table of non-zero material contrasts.
+    """
+    values = np.asarray(matrix, dtype=float)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        per_protein = np.nanvar(values, axis=1, ddof=0)
+    finite = per_protein[np.isfinite(per_protein)]
+    return float(finite.mean()) if finite.size else float("nan")
 
 
 def interaction_statistics(matrix: np.ndarray, replicate_sd: np.ndarray | None = None,
@@ -345,13 +376,14 @@ def interaction_statistics(matrix: np.ndarray, replicate_sd: np.ndarray | None =
     """
     values = np.asarray(matrix, dtype=float)
     fit = additive_fit(values)
-    total_within = float(np.nanvar(values - np.nanmean(values, axis=1, keepdims=True)))
-    residual_variance = fit["residual_variance"]
-    # The material main effect is exactly the part of the within-protein variation that a
-    # two-way additive fit can explain: the within-protein variance minus the variance left in
-    # the residual. It is zero by construction when the tensor has two material states, since
-    # with two columns the additive fit is saturated and leaves no residual at all — so the
-    # number carries no information there, and the note says so.
+    total_within = within_protein_variance(values)
+    residual_variance = fit["residual_variance_per_protein"]
+    # The material main effect is the part of the within-protein variation a two-way additive fit
+    # can explain: the within-protein total minus the residual the fit leaves, both weighted per
+    # protein so that the subtraction is meaningful. Using the cell-weighted residual here made
+    # the component come out negative on unbalanced tensors, which was reported as a zero share
+    # while the same report listed non-zero material contrasts — an internal contradiction that
+    # the pair table exposed.
     material_main_effect_variance = max(total_within - residual_variance, 0.0)
     out = {
         "n_observed_cells": int(np.isfinite(values).sum()),
@@ -366,8 +398,19 @@ def interaction_statistics(matrix: np.ndarray, replicate_sd: np.ndarray | None =
             round(material_main_effect_variance / total_within, 4)
             if total_within > 0 else None),
         "residual_after_additive": round(residual_variance, 4),
+        "residual_after_additive_cell_weighted": round(fit["residual_variance"], 4),
         "interaction_share_of_within_protein_variance": (
             round(residual_variance / total_within, 4) if total_within > 0 else None),
+        "variance_weighting_note": (
+            "within_protein_variance and residual_after_additive are both weighted per protein, "
+            "so they are complementary and their difference is the shared material component. "
+            "residual_after_additive_cell_weighted is the same residual weighted by observed "
+            "cells instead; the two residual figures differ by the imbalance of the matrix and "
+            "only the per-protein pair may be subtracted"),
+        "n_proteins_by_materials_observed": {
+            str(int(count)): int(value)
+            for count, value in zip(*np.unique(
+                np.isfinite(values).sum(axis=1), return_counts=True))},
         "material_main_effect_note": (
             "with two material states the additive fit is saturated, so the shared component is "
             "zero and the whole of the within-protein variance is reported as protein-specific "
@@ -377,6 +420,18 @@ def interaction_statistics(matrix: np.ndarray, replicate_sd: np.ndarray | None =
             "contrast per protein"
             if values.shape[1] <= 2 else
             "the share of within-protein variation that is the same for every protein"),
+        "variance_weighting_note": (
+            "within_protein_variance is the unweighted mean over proteins of each protein's own "
+            "variance, so a protein observed on two material states counts as much as one "
+            "observed on seven. The additive residual is the observed-cell mean of squared "
+            "residuals, which weights proteins by their cell count. The two are therefore not "
+            "exactly complementary in an unbalanced matrix — the difference between them is a "
+            "weighting artefact, not a fourth variance component — and the residual should be "
+            "read as a decomposition quantity rather than as a partition of the number above it"),
+        "n_proteins_by_materials_observed": {
+            str(int(count)): int(value)
+            for count, value in zip(*np.unique(
+                np.isfinite(values).sum(axis=1), return_counts=True))},
         "permutation_test": None,
         "permutation_test_note": (
             "no permutation null is reported for this decomposition. Two within-protein "
@@ -619,8 +674,67 @@ def protein_centred(matrix: np.ndarray) -> np.ndarray:
     cannot carry material information between folds.
     """
     values = np.asarray(matrix, dtype=float)
-    row_mean = np.nanmean(values, axis=1, keepdims=True)
+    # A protein with no observed cell has an undefined mean; its centred row is NaN, which every
+    # consumer treats as unobserved. NumPy reports that as a RuntimeWarning through the warnings
+    # machinery rather than as a NaN, so it is silenced here with a comment saying why.
+    #
+    # The offset is written with an explicit reshape rather than relying on the ``(n, 1)``
+    # broadcast. Both are correct — ``np.nanmean(values, axis=1, keepdims=True)`` also returns
+    # ``(n, 1)`` and NumPy broadcasts it against ``(n, m)`` along the columns, which the tests
+    # assert — but the explicit form states the axis rather than leaving it to be inferred. A
+    # report draft once claimed the broadcast form was defective; it is not, and the claim is
+    # corrected in ``docs/PM0_IDENTIFIABILITY_AUDIT.md`` §5.2.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        row_mean = np.nanmean(values, axis=1).reshape(-1, 1)
+    if row_mean.shape != (values.shape[0], 1):
+        raise ValueError(f"centring produced a {row_mean.shape} offset for a {values.shape} "
+                         "matrix; the broadcast would be wrong")
     return values - row_mean
+
+
+def _design(scores: np.ndarray, embeddings: np.ndarray, interaction: bool) -> dict:
+    """The design matrix the frozen head fits, plus its targets and block structure.
+
+    Kept separate from the solve because the design does not depend on the ridge penalty, and
+    a penalty grid of 21 half-decade values over a 3360-column interaction design is only
+    affordable if the matrix and its Gram matrix are built once and reused. Material states
+    enter as a **full** one-hot block, so the block sums are linearly dependent on the
+    intercept that protein centring removed; the conditioning penalty in :func:`fit_scores`
+    handles that and it changes no prediction by more than 1e-6 (asserted in the tests).
+    """
+    observed = np.isfinite(scores)
+    n_materials = scores.shape[1]
+    if interaction:
+        rows, targets, blocks = [], [], []
+        for material in range(n_materials):
+            column = scores[:, material]
+            for protein in np.flatnonzero(observed[:, material]):
+                rows.append(protein)
+                targets.append(column[protein])
+                blocks.append(material)
+        if not rows:
+            raise ValueError("no observed cell to fit")
+        design = np.zeros((len(rows), n_materials * embeddings.shape[1]), dtype=float)
+        for position, (protein, block) in enumerate(zip(rows, blocks, strict=True)):
+            design[position, block * embeddings.shape[1]:(block + 1) * embeddings.shape[1]] = \
+                embeddings[protein]
+        return {"design": design, "targets": np.asarray(targets, dtype=float),
+                "n_cells": len(rows), "n_materials": n_materials,
+                "n_columns": design.shape[1], "blocks": n_materials}
+
+    rows, targets = [], []
+    for material in range(n_materials):
+        column = scores[:, material]
+        for protein in np.flatnonzero(observed[:, material]):
+            rows.append(protein)
+            targets.append(column[protein])
+    if not rows:
+        raise ValueError("no observed cell to fit")
+    design = embeddings[np.asarray(rows, dtype=int)]
+    return {"design": design, "targets": np.asarray(targets, dtype=float),
+            "n_cells": len(rows), "n_materials": n_materials,
+            "n_columns": design.shape[1], "blocks": 1}
 
 
 def fit_scores(matrix: np.ndarray, embeddings: np.ndarray, alpha: float = 1.0,
@@ -633,23 +747,15 @@ def fit_scores(matrix: np.ndarray, embeddings: np.ndarray, alpha: float = 1.0,
     protein can score differently on different materials in a way that depends on its
     sequence.
 
-    Design, stated so it can be checked rather than trusted:
+    ``epsilon`` is a conditioning device, not a tuned parameter: the full one-hot block is rank
+    deficient by one against the intercept that centring removed, and ``epsilon`` is orders of
+    magnitude below the replicate noise recorded in the audit. Measured, it changes no
+    prediction by more than 1e-6.
 
-    * the response is the protein-centred score, so the protein main effect is removed
-      exactly and no unpenalised intercept is needed;
-    * material states enter as a **full** one-hot block. That block is rank deficient by one
-      (the seven columns sum to the all-ones vector, which is already spanned by the
-      intercept that centring removed), so a small ridge ``epsilon`` is applied to the mean
-      coefficient. Fitted values are invariant to which material is written first to within
-      ``epsilon``; the tests assert that identity;
-    * ``alpha`` is fixed by the protocol and never selected from data.
-
-    ``epsilon`` is a conditioning device and is not a tuned parameter: it is chosen small
-    enough that its shrinkage is orders of magnitude below the replicate noise recorded in
-    the audit.
+    ``alpha`` comes from the frozen grid in :data:`ALPHA_GRID` and is selected inside the
+    training set by :func:`select_penalty`; it is never chosen by looking at a held-out cell.
     """
     scores = protein_centred(matrix)
-    observed = np.isfinite(scores)
     embeddings = np.asarray(embeddings, dtype=float)
     if embeddings.ndim != 2:
         raise ValueError("embeddings must be a protein x feature matrix")
@@ -657,59 +763,147 @@ def fit_scores(matrix: np.ndarray, embeddings: np.ndarray, alpha: float = 1.0,
         raise ValueError(
             f"embeddings have {embeddings.shape[0]} rows but the matrix has {scores.shape[0]} "
             "proteins")
-    n_materials = scores.shape[1]
-
+    built = _design(scores, embeddings, interaction)
     if interaction:
-        # One stacked design matrix: row (p, m) carries ESM(p) in the block for material m.
-        rows, targets, blocks = [], [], []
-        for material in range(n_materials):
-            column = scores[:, material]
-            where = np.flatnonzero(observed[:, material])
-            for protein in where:
-                rows.append(protein)
-                targets.append(column[protein])
-                blocks.append(material)
-        if not rows:
-            raise ValueError("no observed cell to fit")
-        design = np.zeros((len(rows), n_materials * embeddings.shape[1]), dtype=float)
-        for position, (protein, block) in enumerate(zip(rows, blocks, strict=True)):
-            design[position, block * embeddings.shape[1]:(block + 1) * embeddings.shape[1]] = \
-                embeddings[protein]
-        penalty = epsilon * np.ones(design.shape[1], dtype=float)
-        # The mean coefficient across material blocks gets the tiny penalty; the deviations
-        # carry the interaction and are not shrunk by it.
-        penalty = alpha + penalty
-        gram = design.T @ design + np.diag(penalty)
-        coefficient = np.linalg.solve(gram, design.T @ np.asarray(targets, dtype=float))
-        coefficient = coefficient.reshape(n_materials, embeddings.shape[1])
-        return {
-            "mode": "interaction",
-            "coefficient": coefficient,
-            "n_cells_used": len(rows),
-            "n_materials": n_materials,
-            "alpha": alpha,
-            "epsilon": epsilon,
-        }
-
-    rows, targets = [], []
-    for material in range(n_materials):
-        column = scores[:, material]
-        for protein in np.flatnonzero(observed[:, material]):
-            rows.append(protein)
-            targets.append(column[protein])
-    if not rows:
-        raise ValueError("no observed cell to fit")
-    design = embeddings[np.asarray(rows, dtype=int)]
-    gram = design.T @ design + alpha * np.eye(embeddings.shape[1])
-    coefficient = np.linalg.solve(gram, design.T @ np.asarray(targets, dtype=float))
+        # The stacked design's Gram matrix is block diagonal by construction, so the solve is
+        # done per material. Same normal equation, without the structural zeros.
+        coefficient = interaction_coefficient_by_block(scores, embeddings, alpha, epsilon)
+    else:
+        design, targets = built["design"], built["targets"]
+        gram = design.T @ design + alpha * np.eye(built["n_columns"])
+        coefficient = np.linalg.solve(gram, design.T @ targets)
     return {
-        "mode": "additive",
+        "mode": "interaction" if interaction else "additive",
         "coefficient": coefficient,
-        "n_cells_used": len(rows),
-        "n_materials": n_materials,
+        "n_cells_used": built["n_cells"],
+        "n_materials": built["n_materials"],
+        "n_columns": built["n_columns"],
         "alpha": alpha,
-        "epsilon": None,
+        "epsilon": epsilon if interaction else None,
     }
+
+
+def interaction_coefficient_by_block(scores: np.ndarray, embeddings: np.ndarray,
+                                     alpha: float, epsilon: float = 1e-6) -> np.ndarray:
+    """The interaction fit, solved per material instead of on the stacked design.
+
+    The stacked design puts ``ESM(p)`` in the block of the material the cell belongs to, so row
+    ``(p, m)`` is nonzero only in block ``m``. Every off-block entry of ``D^T D`` is therefore
+    **exactly** zero — verified, not assumed — and the ridge solve decouples into one
+    ``480 x 480`` system per material state:
+
+        beta[m] = (X_m^T X_m + alpha I)^-1 X_m^T s_m
+
+    which is the same normal equation restricted to the block. The dense route builds a Gram
+    matrix that is ~98% structural zeros and spends its flops there; at this tensor's dimensions
+    that costs about five times the wall clock for a coefficient identical to within 2e-10 and a
+    grid criterion identical to within 3e-11, with the same selected penalty. The equivalence is
+    asserted in ``tests/test_pmtask.py`` rather than asserted in prose.
+
+    This is an implementation change only. The model, the penalty, the design and the scored
+    quantity are the ones the frozen protocol names.
+    """
+    coefficient = np.zeros((scores.shape[1], embeddings.shape[1]), dtype=float)
+    for material in range(scores.shape[1]):
+        rows = np.flatnonzero(np.isfinite(scores[:, material]))
+        if rows.size == 0:
+            continue
+        design = embeddings[rows]
+        gram = design.T @ design + (alpha + epsilon) * np.eye(embeddings.shape[1])
+        coefficient[material] = np.linalg.solve(gram, design.T @ scores[rows, material])
+    return coefficient
+
+
+def _eigen_ridge(gram: np.ndarray, right: np.ndarray, alphas: tuple[float, ...],
+                 epsilon: float = 0.0) -> dict[float, np.ndarray]:
+    """Solve ``(gram + (alpha + epsilon) I) x = right`` for every alpha from one eigendecomposition.
+
+    ``gram`` is symmetric positive semi-definite, so ``gram = V diag(w) V^T`` and
+
+        x(alpha) = V diag(1 / (w + alpha + epsilon)) V^T right
+
+    which is exact, not an approximation. The eigendecomposition is computed once and the whole
+    penalty grid then costs one matrix-vector product each, instead of one dense ``solve`` each.
+
+    This matters because it is the difference between a run and no run: profiling showed 4,240
+    dense solves costing 55 of 63 seconds in a single repeat, all of them the same system with a
+    different diagonal. The grid is 21 values and the interaction model has one block per
+    material state, so the same eigendecomposition is reused 21 times.
+    """
+    eigenvalues, eigenvectors = np.linalg.eigh(gram)
+    projected = eigenvectors.T @ right
+    out = {}
+    for alpha in alphas:
+        shifted = eigenvalues + alpha + epsilon
+        if not np.all(shifted > 0):
+            raise ValueError(
+                f"a penalty of {alpha} leaves a non-positive shifted eigenvalue; the Gram "
+                "matrix is not positive semi-definite or the penalty is negative")
+        out[alpha] = eigenvectors @ (projected / shifted)
+    return out
+
+
+def fit_scores_over_grid(matrix: np.ndarray, embeddings: np.ndarray,
+                         alphas: tuple[float, ...], interaction: bool,
+                         epsilon: float = 1e-6) -> dict:
+    """Fit the head at every penalty in a grid, reusing one Gram matrix per block.
+
+    The Gram matrix does not depend on the penalty, so a grid costs one decomposition plus one
+    matrix-vector product per value instead of one full fit per value. For the interaction model
+    the solve is done per material block (:func:`interaction_coefficient_by_block`), which is the
+    same normal equation without the structural zeros; for the additive model it is one
+    decomposition of the single design.
+    """
+    scores = protein_centred(matrix)
+    embeddings = np.asarray(embeddings, dtype=float)
+    n_materials = scores.shape[1]
+    if interaction:
+        precomputed = {}
+        for material in range(n_materials):
+            rows = np.flatnonzero(np.isfinite(scores[:, material]))
+            if rows.size == 0:
+                continue
+            design = embeddings[rows]
+            precomputed[material] = (design.T @ design, design.T @ scores[rows, material])
+        n_cells = int(sum(len(np.flatnonzero(np.isfinite(scores[:, material])))
+                          for material in range(n_materials)))
+        solved = {
+            material: _eigen_ridge(gram, right, alphas, epsilon)
+            for material, (gram, right) in precomputed.items()
+        }
+        fits = {}
+        for alpha in alphas:
+            coefficient = np.zeros((n_materials, embeddings.shape[1]), dtype=float)
+            for material, per_alpha in solved.items():
+                coefficient[material] = per_alpha[alpha]
+            fits[alpha] = {
+                "mode": "interaction",
+                "coefficient": coefficient,
+                "n_cells_used": n_cells,
+                "n_materials": n_materials,
+                "n_columns": n_materials * embeddings.shape[1],
+                "alpha": alpha,
+                "epsilon": epsilon,
+            }
+        return {"fits": fits, "n_cells": n_cells,
+                "n_columns": n_materials * embeddings.shape[1]}
+
+    built = _design(scores, embeddings, interaction=False)
+    design, targets = built["design"], built["targets"]
+    solved = _eigen_ridge(design.T @ design, design.T @ targets, alphas)
+    fits = {
+        alpha: {
+            "mode": "additive",
+            "coefficient": solved[alpha],
+            "n_cells_used": built["n_cells"],
+            "n_materials": built["n_materials"],
+            "n_columns": built["n_columns"],
+            "alpha": alpha,
+            "epsilon": None,
+        }
+        for alpha in alphas
+    }
+    return {"fits": fits, "n_cells": built["n_cells"], "n_columns": built["n_columns"]}
 
 
 def predict_scores(fit: dict, embeddings: np.ndarray) -> np.ndarray:
@@ -775,50 +969,75 @@ def _inner_folds(n_proteins: int, n_folds: int, seed: int) -> np.ndarray:
     return assignment
 
 
+def inner_folds_by_group(groups: np.ndarray, n_folds: int = 5,
+                         seed: int = PERMUTATION_SEED) -> np.ndarray:
+    """Deal whole homology components to balanced inner folds, deterministically.
+
+    The inner folds exist only to choose a ridge penalty, and they must be built the same way
+    for every competing model: *PI-mandated amendment*, "use the same grouped inner splits for
+    competing models inside each outer-training set". Two models that saw different inner
+    partitions would have their penalties selected on different held-out subsets, and the
+    comparison between them would carry a difference the protocol did not intend.
+    """
+    groups = np.asarray(groups)
+    unique = sorted(set(groups.tolist()))
+    deal = _inner_folds(len(unique), n_folds, seed)
+    index = {group: position for position, group in enumerate(unique)}
+    return np.asarray([deal[index[group]] for group in groups], dtype=int)
+
+
 def select_penalty(matrix: np.ndarray, embeddings: np.ndarray, interaction: bool,
                    groups: np.ndarray | None = None, alphas: tuple[float, ...] = ALPHA_GRID,
-                   n_folds: int = 5, seed: int = PERMUTATION_SEED) -> dict:
+                   n_folds: int = 5, seed: int = PERMUTATION_SEED,
+                   fold_of: np.ndarray | None = None) -> dict:
     """Choose the ridge penalty by cross-validation **inside the training set only**.
 
     Why this exists rather than a fixed penalty: the interaction model has one coefficient
-    block per material state, so at this dataset's scale it has far more parameters than
-    cells. Measured on synthetic data with a purely additive truth and the real tensor's
-    dimensions, a fixed ``alpha = 1`` makes the interaction model lose by about 0.35 MSE that
-    it cannot recover — the comparison would then be decided by overfitting, not by whether a
-    protein-specific material response exists. A penalty chosen inside the training set keeps
-    the comparison honest: it is selected without any test protein, and each model may choose
-    its own, so neither is handicapped by the other's regularisation.
+    block per material state, so at this dataset's scale it has far more parameters than cells.
+    Measured on synthetic data with a purely additive truth and the real tensor's dimensions, a
+    fixed ``alpha = 1`` makes the interaction model lose by about 0.12 MSE on a base of 0.29 —
+    the comparison would then be decided by overfitting, not by whether a protein-specific
+    material response exists. A penalty chosen inside the training set keeps the comparison
+    honest: it uses no held-out observation, and each model may choose its own, so neither is
+    handicapped by the other's regularisation.
 
-    ``groups`` maps each protein to a homology component. Whole components are dealt to the
-    inner folds, so the penalty is not selected on a near-duplicate of a training protein.
+    ``groups`` maps each protein to a homology component and whole components are dealt to the
+    inner folds. ``fold_of`` lets a caller supply the inner partition directly — that is how two
+    competing models are guaranteed to be scored on the **same** grouped inner splits, which is
+    required by the amended protocol.
+
+    Ties are broken towards the larger penalty, and a selection that lands on either edge of the
+    grid is flagged rather than hidden.
     """
     values = np.asarray(matrix, dtype=float)
     embeddings = np.asarray(embeddings, dtype=float)
-    n_proteins, n_materials = values.shape
+    n_proteins = values.shape[0]
 
-    if groups is None:
-        fold_of = _inner_folds(n_proteins, n_folds, seed)
+    if fold_of is None:
+        fold_of = (_inner_folds(n_proteins, n_folds, seed) if groups is None
+                   else inner_folds_by_group(np.asarray(groups), n_folds, seed))
     else:
-        fold_of = np.empty(n_proteins, dtype=int)
-        unique = sorted(set(groups.tolist()))
-        deal = _inner_folds(len(unique), n_folds, seed)
-        index = {group: position for position, group in enumerate(unique)}
-        for protein, group in enumerate(groups):
-            fold_of[protein] = deal[index[group]]
+        fold_of = np.asarray(fold_of, dtype=int)
+
+    # One Gram matrix per inner fold, reused across the whole grid.
+    fold_fits = {}
+    for fold in range(int(fold_of.max()) + 1):
+        test = fold_of == fold
+        train = ~test
+        if test.sum() == 0 or train.sum() == 0:
+            continue
+        fold_fits[fold] = {
+            "grid": fit_scores_over_grid(values[train], embeddings[train], alphas, interaction),
+            "test": test,
+        }
 
     table = []
     for alpha in alphas:
         squared = np.full(values.shape, np.nan)
-        for fold in range(n_folds):
-            test = fold_of == fold
-            train = ~test
-            if test.sum() == 0 or train.sum() == 0:
-                continue
-            fit = fit_scores(values[train], embeddings[train], alpha=alpha,
-                             interaction=interaction)
-            prediction = predict_scores(fit, embeddings[test])
-            truth = protein_centred(values[test])
-            squared[test] = squared_error(prediction, truth)
+        for fold, entry in fold_fits.items():
+            prediction = predict_scores(entry["grid"]["fits"][alpha], embeddings[entry["test"]])
+            truth = protein_centred(values[entry["test"]])
+            squared[entry["test"]] = squared_error(prediction, truth)
         finite = squared[np.isfinite(squared)]
         table.append({
             "alpha": alpha,
@@ -828,17 +1047,22 @@ def select_penalty(matrix: np.ndarray, embeddings: np.ndarray, interaction: bool
     usable = [row for row in table if row["mean_squared_error"] is not None]
     if not usable:
         raise ValueError("no inner fold produced a score; the training set is too small")
-    # Ties broken towards the larger penalty: with equal cross-validated error, the more
-    # regularised model is the more conservative choice and the rule is fixed here so it is
-    # not decided per run.
     best = min(usable, key=lambda row: (row["mean_squared_error"], -row["alpha"]))
+    on_edge = bool(best["alpha"] in (min(alphas), max(alphas)))
     return {
         "mode": "interaction" if interaction else "additive",
         "selected_alpha": best["alpha"],
         "grid": table,
-        "n_inner_folds": int(n_folds),
+        "n_inner_folds": int(fold_of.max()) + 1,
+        "inner_fold_sizes": [int((fold_of == fold).sum())
+                             for fold in range(int(fold_of.max()) + 1)],
         "selection_used_only_training_cells": True,
         "tie_rule": "smaller cross-validated error wins; on a tie the larger penalty wins",
+        "on_grid_boundary": on_edge,
+        "boundary_observation": (
+            "the selected penalty is an edge of the frozen grid, so the inner criterion would "
+            "prefer a value outside it. Reported as an observation; the grid is NOT expanded "
+            "after seeing a result" if on_edge else None),
     }
 
 

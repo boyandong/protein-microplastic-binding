@@ -1,12 +1,94 @@
 {
  "stage": "MORINGA-PM-1-PROTEIN-X-MATERIAL-INTERACTION",
- "status": "FROZEN — NOT EXECUTED. No PM-1 performance number exists or may be produced before the PI has reviewed the PM-0 audit and this design.",
+ "status": "FROZEN — AMENDED BY PI REVIEW 2026-09-21, THEN EXECUTED ONCE. The run is the single formal execution; its artifact records the hash of this file, so any later edit invalidates that provenance and requires a new freeze and a new run.",
  "predecessor": {
   "artifact": "outputs/pm0/pm0_report.json",
   "human_readable": "outputs/pm0/pm0_report.md",
   "verdict": "PM0-A",
   "what_it_established": "one dataset crosses seven material states with replicate samples and hundreds of proteins inside one nominal environment, so the additive-versus-interaction comparison is identifiable on protein-held-out folds",
   "what_it_did_not_establish": "nothing about performance, and nothing about whether the interaction transfers to an unseen protein"
+ },
+ "pi_review": {
+  "date": "2026-09-21",
+  "verdict_accepted": "PM0-A — SUFFICIENT FOR A BOUNDED P x M TEST",
+  "authorisation": "ONE bounded PM-1 experiment, after the two mandatory amendments below",
+  "claim_boundary": {
+   "pxd061584_may_test": "protein-specific response to a fixed known material panel under this study/acquisition design",
+   "may_not_establish": [
+    "a causal material-chemistry effect",
+    "a universal P x M law",
+    "unseen-material generalisation",
+    "direct adsorption affinity",
+    "batch-independent material effects"
+   ],
+   "why": "material identity is perfectly confounded with run order in this deposit"
+  },
+  "endpoint": "the dataset's experimental corona-abundance response; unchanged",
+  "encoder": "ESM480 remains frozen as the conditional Protein representation; Gate P is INCONCLUSIVE, not PASS and not FAIL"
+ },
+ "amendments": {
+  "amendment_1_homology_firewall": {
+   "status": "IMPLEMENTED BEFORE THE RUN",
+   "rule": "the weaker single-accession identity rule is NOT the primary split",
+   "steps": [
+    "resolve and freeze the protein sequence for every eligible accession whose identity can be established reliably",
+    "record accession -> sequence -> sha256 provenance",
+    "continue excluding the 6 genuinely unresolved accessions; never substitute them",
+    "rebuild the exact Stage-1-style homology graph with S_short(a,b) = N_identical(a,b) / min(len(a),len(b)) and the project's validated parasail exact Smith-Waterman semantics",
+    "threshold S_short >= 0.30 into the same connected component",
+    "connected components, not pairwise-only grouping, are the split units",
+    "all observations of a protein across all material states stay in one outer fold",
+    "verify and report max cross-fold S_short < 0.30 with zero violations"
+   ],
+   "implementation": "tools/pm1_firewall.py produces outputs/pm1/firewall.json; tools/pm1_run.py consumes it and recomputes nothing",
+   "blocker_rule": "if too few proteins resolve to support the experiment, STOP and report the blocker; the firewall is never weakened silently",
+   "measured": {
+    "n_eligible_single_accession": 171,
+    "n_resolved": 165,
+    "n_unresolved": 6,
+    "n_pairs_examined": 13530,
+    "n_edges_at_or_above_threshold": 12,
+    "n_components": 153,
+    "largest_component": 2,
+    "max_cross_fold_s_short_over_seeds": 0.2639,
+    "total_violations_over_seeds": 0,
+    "all_seeds_pass": true
+   }
+  },
+  "amendment_2_common_ridge_range": {
+   "status": "IMPLEMENTED BEFORE THE RUN; THE GRID IS REVOKED AND REPLACED",
+   "revoked_grid": [1.0, 10.0, 100.0, 1000.0, 10000.0],
+   "frozen_grid": "alpha = 10^(-4), 10^(-3.5), ..., 10^(5.5), 10^(6); half-decade spacing; 21 values",
+   "applies_to": "BOTH the additive and the interaction model, exactly, with no model-specific grid",
+   "inner_splits": "the same grouped inner splits for competing models inside each outer-training set",
+   "leakage_rule": "no outer-test observation may affect alpha selection",
+   "tie_rule": "on an exact score tie, choose the larger alpha",
+   "boundary_rule": "an alpha landing on either edge of the grid is reported as a boundary observation; the grid is NOT expanded or re-gridded after seeing a PM-1 result",
+   "implementation": "psbinder.pmtask.ALPHA_GRID, pmtask.inner_folds_by_group, pmtask.select_penalty"
+  }
+ },
+ "eligibility": {
+  "primary_set": "the predeclared eligible observed protein-material cells: proteins whose sequence resolved AND whose identity is not among the unresolved accessions, with at least 2 observed material states",
+  "forbidden": [
+   "a primary complete-across-all-7-materials subset",
+   "any new imputed value",
+   "eligibility that depends on model performance or response magnitude"
+  ],
+  "all_models_scored_on": "the exact same held-out observed cells",
+  "must_report": [
+   "material-wise coverage",
+   "per-protein number of observed material states",
+   "target dispersion of the primary eligible set"
+  ],
+  "high_completeness_subset": "sensitivity only, and it must report its own target dispersion",
+  "measured": {
+   "n_proteins": 146,
+   "n_cells_observed": 661,
+   "n_cells_possible": 1022,
+   "n_dropped_by_minimum_observation_rule": 19,
+   "target_sd": 2.454,
+   "centred_target_sd": 1.0346
+  }
  },
  "conditional_assumption": {
   "statement": "Conditional on the frozen ESM protein representation being adequate...",
