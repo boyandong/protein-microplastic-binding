@@ -1,0 +1,17 @@
+{
+  "protocol": "PEPBD-PROTEIN-EXTERNAL-DIRECTION-01",
+  "authorisation": "User authorised analysis-driven follow-up experiments without confirmation",
+  "reason": "Inspect actual protein adsorption evidence after out-of-domain reference-pool audit; evaluate pre-existing predictions without rescoring",
+  "classification": "retrospective reference-sequence external direction check, not blind validation or exact assay-construct validation",
+  "source": "Shikiya2013 PMC3742611, existing local XML",
+  "source_exposure": "paper already used for product evidence; cross-protein direction now extracted; model predictions and all aggregation views were frozen before this source inspection",
+  "comparison": ["P00698", "P02769"],
+  "observed_direction": "lysozyme adsorbed fraction greater than BSA under shared baseline conditions",
+  "observed_evidence": "paper describes complete binding of lysozyme and approximately30percent BSA binding; approximate prose only, no graph-digitised quantity",
+  "shared_conditions": {"protein_mg_per_ml": 0.1, "PS_surface_area_m2_per_litre": 58, "ph": 7.0, "temperature_C": 25, "incubation_h": 1, "buffer": "10mM sodium phosphate", "PS_diameter_um": 2, "surface": "terminal sulfate", "additive": "none baseline"},
+  "primary_prediction": "whole_sequence_mean from already-frozen protein-domain results; lower score favoured",
+  "diagnostics": "all-window and noCP-window means plus three fixed seed scores; report every sign without selection",
+  "if_mismatch": "record mismatch and stop general-protein efficacy claim; no refit/window rescue, no accuracy generalisation from one pair",
+  "bounded_source_inventory": ["Shikiya2013", "Kondo1992", "Haynes1994", "Fair1980", "Zhang2018NIST", "Ovalbumin2024"],
+  "no_new_model_inference_training_or_C0_selection": true
+}

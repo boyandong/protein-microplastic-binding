@@ -1,0 +1,13 @@
+{
+  "version": "material-catalog-1.0",
+  "scope": "Generic polymer chemistry only. No measured particle charge, wettability or stock availability is implied.",
+  "materials": [
+    {"id": "PS", "name": "聚苯乙烯", "aromatic": true, "nonpolar_backbone": true, "chemistry": "苯环与碳链", "polar_groups": []},
+    {"id": "PE", "name": "聚乙烯", "aromatic": false, "nonpolar_backbone": true, "chemistry": "非极性碳链", "polar_groups": []},
+    {"id": "PP", "name": "聚丙烯", "aromatic": false, "nonpolar_backbone": true, "chemistry": "含甲基的碳链", "polar_groups": []},
+    {"id": "PET", "name": "聚对苯二甲酸乙二醇酯", "aromatic": true, "nonpolar_backbone": false, "chemistry": "苯环与酯基", "polar_groups": ["ester"]},
+    {"id": "PMMA", "name": "聚甲基丙烯酸甲酯", "aromatic": false, "nonpolar_backbone": false, "chemistry": "碳链与酯基", "polar_groups": ["ester"]},
+    {"id": "PLA", "name": "聚乳酸", "aromatic": false, "nonpolar_backbone": false, "chemistry": "脂肪族聚酯", "polar_groups": ["ester"]},
+    {"id": "PVC", "name": "聚氯乙烯", "aromatic": false, "nonpolar_backbone": false, "chemistry": "含氯碳链", "polar_groups": ["chlorinated"]}
+  ]
+}

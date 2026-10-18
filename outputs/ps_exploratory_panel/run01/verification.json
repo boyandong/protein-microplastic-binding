@@ -1,0 +1,28 @@
+{
+  "all9heads_replayed": true,
+  "all_candidate_binding_labels_unknown": true,
+  "candidate_pool_no_reference_Hamming_le2": true,
+  "checkpoint_max_error": 0.0,
+  "historical_files": 329,
+  "independent_encoder_max_error": 4.76837158203125e-07,
+  "old_raw_sources_unchanged": true,
+  "pigeonhole_distance_pairs_checked": 2955,
+  "predictions_sha256": "325d863bc892a5b8acb2d5367e00e560ebd60ffbdd383ac4fa1317d2d0b3c5a6",
+  "protected_artifacts": 129,
+  "random_slots_fixed_before_inference": true,
+  "results_sha256": "c2ea10eab3f4ae478a5984f9b14f349f99b3fa2cce9b6741a620ce098afd923f",
+  "ridge_max_error": 0.0,
+  "selected_nearest_reference_Hamming": {
+    "A1": 6,
+    "A2": 6,
+    "A3": 5,
+    "B1": 5,
+    "B2": 7,
+    "D1": 7,
+    "R1": 6,
+    "R2": 5
+  },
+  "selector_replayed": true,
+  "status": "PASS",
+  "verifier_sha256": "2aa768b797e69d975f1ebb587cee2aa70844fa8142d8e3479f4b63272418df28"
+}

@@ -1,0 +1,13 @@
+{
+  "protocol_id": "PEPBD-MATERIAL-CAPACITY-01",
+  "source_run": "outputs/pepbd_delta_pilot/run01",
+  "material_dimensions": [4, 8, 16],
+  "seeds": [0, 1, 2],
+  "architecture": "ESM_mean_absolute",
+  "selection": "lowest_ensemble_equal_material_validation_Huber_tie_within_0.0001_choose_smaller_dimension",
+  "old_test": "excluded_from_training_prediction_and_evaluation",
+  "interpretation": "exploratory_validation_capacity_selection_not_independent_generalisation",
+  "C0HKC5": "not_scored",
+  "training": "inherit_source_protocol_except_material_dimension_no_delta_no_global_encoder",
+  "no_post_result_retries": true
+}

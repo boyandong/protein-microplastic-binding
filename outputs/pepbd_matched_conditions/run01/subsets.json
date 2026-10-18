@@ -1,0 +1,707 @@
+{
+  "exclusions": [
+    {
+      "context": "PS_COOH_HEPES10mM_pH7.4",
+      "reason": "qualitative_supported_vs_UNKNOWN_no_orderable_adsorption_measure",
+      "rows": 7,
+      "study": "Nasir2015"
+    },
+    {
+      "context": "PS_NH2_HEPES10mM_pH7.4",
+      "reason": "qualitative_supported_vs_UNKNOWN_no_orderable_adsorption_measure",
+      "rows": 7,
+      "study": "Nasir2015"
+    },
+    {
+      "id": "C0",
+      "reason": "no_comparable_cross_protein_experimental_panel_under_user1umPSconditions;not_ranked_here"
+    }
+  ],
+  "groups": [
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "ITC_PSCOOH25nm_pH6.8",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "id": "Assarsson2016|ITC_PSCOOH25nm_pH6.8",
+      "matching": "samePSCOOH25nm,samepH,10mMHEPES,30C,sameITCendpoint;stock30-40uM_titration_protocol",
+      "observations": [
+        {
+          "context": "ITC_PSCOOH25nm_pH6.8",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 40,
+          "ph": 6.8,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 113
+        },
+        {
+          "context": "ITC_PSCOOH25nm_pH6.8",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 10,
+          "ph": 6.8,
+          "protein": "HCAI",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 81
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "primary_experimental_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "ITC_PSCOOH25nm_pH7.4",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "id": "Assarsson2016|ITC_PSCOOH25nm_pH7.4",
+      "matching": "samePSCOOH25nm,samepH,10mMHEPES,30C,sameITCendpoint;stock30-40uM_titration_protocol",
+      "observations": [
+        {
+          "context": "ITC_PSCOOH25nm_pH7.4",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 40,
+          "ph": 7.4,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 93
+        },
+        {
+          "context": "ITC_PSCOOH25nm_pH7.4",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 5,
+          "ph": 7.4,
+          "protein": "HCAI",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 43
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "primary_experimental_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "ITC_PSCOOH25nm_pH8.2",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "id": "Assarsson2016|ITC_PSCOOH25nm_pH8.2",
+      "matching": "samePSCOOH25nm,samepH,10mMHEPES,30C,sameITCendpoint;stock30-40uM_titration_protocol",
+      "observations": [
+        {
+          "context": "ITC_PSCOOH25nm_pH8.2",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 25,
+          "ph": 8.2,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 87
+        },
+        {
+          "context": "ITC_PSCOOH25nm_pH8.2",
+          "endpoint": "ITC_fitted_coverage_percent",
+          "error": 4,
+          "ph": 8.2,
+          "protein": "HCAI",
+          "size_nm": 25,
+          "source_table": "Table2",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 37
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "primary_experimental_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH114nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH114nm_pH7.4",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH114nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 10,
+          "ph": 7.4,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 117
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH114nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 6,
+          "ph": 7.4,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 50
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH114nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 5,
+          "ph": 7.4,
+          "protein": "HCAI",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 18
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": false,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH114nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH114nm_pH8.2",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": true,
+          "context": "activity_PSCOOH114nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 111,
+          "ph": 8.2,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 250
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH114nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 1,
+          "ph": 8.2,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 9
+        }
+      ],
+      "removed": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH114nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": null,
+          "ph": 8.2,
+          "protein": "HCAI",
+          "size_nm": 114,
+          "source_table": "Table1",
+          "status": "missing_not_negative",
+          "study": "Assarsson2016",
+          "value": null
+        }
+      ],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH25nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH25nm_pH7.4",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 10,
+          "ph": 7.4,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 122
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 8,
+          "ph": 7.4,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 64
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 18,
+          "ph": 7.4,
+          "protein": "HCAI",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 59
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH25nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH25nm_pH8.2",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 15,
+          "ph": 8.2,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 130
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 4,
+          "ph": 8.2,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 36
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH25nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 3,
+          "ph": 8.2,
+          "protein": "HCAI",
+          "size_nm": 25,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 29
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH41nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH41nm_pH7.4",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 10,
+          "ph": 7.4,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 120
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 6,
+          "ph": 7.4,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 38
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 15,
+          "ph": 7.4,
+          "protein": "HCAI",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 52
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH41nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH41nm_pH8.2",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 13,
+          "ph": 8.2,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 100
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 2,
+          "ph": 8.2,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 17
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH41nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 1,
+          "ph": 8.2,
+          "protein": "HCAI",
+          "size_nm": 41,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 11
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH92nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH92nm_pH7.4",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 10,
+          "ph": 7.4,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 120
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 5,
+          "ph": 7.4,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 39
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH7.4",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 5,
+          "ph": 7.4,
+          "protein": "HCAI",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 17
+        }
+      ],
+      "removed": [],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": false,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "activity_PSCOOH92nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "id": "Assarsson2016|activity_PSCOOH92nm_pH8.2",
+      "matching": "samePSCOOHsize,pH,10mMHEPES,30C,0.35uMprotein,30-80min_incubation;model_derived_endpoint",
+      "observations": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 13,
+          "ph": 8.2,
+          "protein": "HCAII_pseudoWT",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 100
+        },
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": 1,
+          "ph": 8.2,
+          "protein": "trHCAII_pseudoWT",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "numeric",
+          "study": "Assarsson2016",
+          "value": 15
+        }
+      ],
+      "removed": [
+        {
+          "author_flagged_outlier": false,
+          "context": "activity_PSCOOH92nm_pH8.2",
+          "endpoint": "activity_model_derived_coverage_percent",
+          "error": null,
+          "ph": 8.2,
+          "protein": "HCAI",
+          "size_nm": 92,
+          "source_table": "Table1",
+          "status": "missing_not_negative",
+          "study": "Assarsson2016",
+          "value": null
+        }
+      ],
+      "study": "Assarsson2016",
+      "tier": "secondary_indirect_coverage"
+    },
+    {
+      "complete_observed_panel": false,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "bare_PS_NaCl50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "id": "Brzozowska2009|bare_PS_NaCl50mM",
+      "matching": "samebarePS_and_buffer_group;saturation_concentrations_protein_specific15-75mg_L,not_equal_dose",
+      "observations": [
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_NaCl50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.1,
+          "protein": "P00698",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 0.46
+        },
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_NaCl50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.1,
+          "protein": "betaLG_mixture",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 1.12
+        },
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_NaCl50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.1,
+          "protein": "P02769",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 0.96
+        }
+      ],
+      "removed": [
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_NaCl50mM",
+          "eligible_for_sequence_comparison": false,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.1,
+          "protein": "fibrinogen_unmapped",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 7.19
+        }
+      ],
+      "study": "Brzozowska2009",
+      "tier": "conditional_plateau_capacity"
+    },
+    {
+      "complete_observed_panel": false,
+      "construct_limit": "reference_sequences_or_reconstructed_variants_not_exact_assay_clones",
+      "context": "bare_PS_phosphate50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "id": "Brzozowska2009|bare_PS_phosphate50mM",
+      "matching": "samebarePS_and_buffer_group;saturation_concentrations_protein_specific15-75mg_L,not_equal_dose",
+      "observations": [
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_phosphate50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.7,
+          "protein": "P00698",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 0.79
+        },
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_phosphate50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.7,
+          "protein": "betaLG_mixture",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 0.83
+        },
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_phosphate50mM",
+          "eligible_for_sequence_comparison": true,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.7,
+          "protein": "P02769",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 0.69
+        }
+      ],
+      "removed": [
+        {
+          "concentration": "protein_specific15_to75mg_L_plateau",
+          "context": "bare_PS_phosphate50mM",
+          "eligible_for_sequence_comparison": false,
+          "endpoint": "plateau_adsorbed_mass_mg_m2",
+          "error": null,
+          "ph": 7.7,
+          "protein": "fibrinogen_unmapped",
+          "source_table": "chapter2_Table4",
+          "status": "numeric",
+          "study": "Brzozowska2009",
+          "value": 1.33
+        }
+      ],
+      "study": "Brzozowska2009",
+      "tier": "conditional_plateau_capacity"
+    },
+    {
+      "complete_observed_panel": true,
+      "construct_limit": "commercial_reference_sequences_not_exact_assay_clones",
+      "context": "sulfatePS2um_baseline",
+      "endpoint": "reported_adsorbed_fraction_order_only",
+      "id": "Shikiya2013|baseline",
+      "matching": "same2um_sulfatePS,0.1mg_mlprotein,58m2_LPS,pH7,10mMphosphate,25C1h,noadditive",
+      "observations": [
+        {
+          "error": null,
+          "protein": "P00698",
+          "value": 1
+        },
+        {
+          "error": null,
+          "protein": "P02769",
+          "value": 0
+        }
+      ],
+      "ordinal_only": true,
+      "removed": [],
+      "study": "Shikiya2013",
+      "tier": "primary_experimental_fraction"
+    }
+  ]
+}

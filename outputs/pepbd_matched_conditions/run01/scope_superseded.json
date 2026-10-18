@@ -1,0 +1,7 @@
+{
+  "do_not_resume_without_new_user_scope": true,
+  "frozen_main_model_preserved": "outputs/esm_material_frozen/main_v1",
+  "last_known_state": "numerical preflight corrected tolerance; group result serialization failed on numpybool; no completed result artifact",
+  "status": "INCOMPLETE_SUPERSEDED_BY_USER_P1_ONLY",
+  "user_instruction": "ONLY P1 small matched LSTM baseline,do not extend experiments"
+}

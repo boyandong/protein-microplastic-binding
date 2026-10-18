@@ -1,0 +1,12 @@
+{
+  "device": "cpu",
+  "encoding_sha256": "7a766c16356431810a77105b7440cf30c3f16d8c7568ceb0eb7bbee70577c2c9",
+  "inputs_sha256": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+  "rungs": [
+    1000,
+    10000,
+    100000
+  ],
+  "selection": "validation_only",
+  "test_targets_masked_NaN": true
+}

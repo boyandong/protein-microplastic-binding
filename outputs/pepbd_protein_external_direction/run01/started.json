@@ -1,0 +1,48 @@
+{
+  "frozen_files": {
+    "config\\pepbd_protein_external_direction_v1.json": "edb5f4dc7073e2c421b3775377166a1b954475e821314283d68fd0d431e08f3a",
+    "data\\customer_sources\\shikiya2013.xml": "f95f9ded577f04d40bd390d2b6a0f97f6199af236d12cb0f9ffc7c3db79e489e",
+    "outputs\\pepbd_protein_domain\\run01\\results.json": "de60bd34e2ed60d30b7a7a076b25de4911f2fa4674ffc16557f49454b886362f",
+    "outputs\\pepbd_protein_domain\\run01\\verification.json": "68a79c90d9f41fc5a3882dda5f9f7063fedf3209c4492a70212245427cc8f7ce",
+    "tools\\pepbd_protein_external_direction.py": "8d45a260e8dd4bf78759eb14eace74f4dbbed084bf9bdb579f160dc8230bce09"
+  },
+  "not_blind": true,
+  "predictions_before_current_label_extraction": true,
+  "protocol": {
+    "authorisation": "User authorised analysis-driven follow-up experiments without confirmation",
+    "bounded_source_inventory": [
+      "Shikiya2013",
+      "Kondo1992",
+      "Haynes1994",
+      "Fair1980",
+      "Zhang2018NIST",
+      "Ovalbumin2024"
+    ],
+    "classification": "retrospective reference-sequence external direction check, not blind validation or exact assay-construct validation",
+    "comparison": [
+      "P00698",
+      "P02769"
+    ],
+    "diagnostics": "all-window and noCP-window means plus three fixed seed scores; report every sign without selection",
+    "if_mismatch": "record mismatch and stop general-protein efficacy claim; no refit/window rescue, no accuracy generalisation from one pair",
+    "no_new_model_inference_training_or_C0_selection": true,
+    "observed_direction": "lysozyme adsorbed fraction greater than BSA under shared baseline conditions",
+    "observed_evidence": "paper describes complete binding of lysozyme and approximately30percent BSA binding; approximate prose only, no graph-digitised quantity",
+    "primary_prediction": "whole_sequence_mean from already-frozen protein-domain results; lower score favoured",
+    "protocol": "PEPBD-PROTEIN-EXTERNAL-DIRECTION-01",
+    "reason": "Inspect actual protein adsorption evidence after out-of-domain reference-pool audit; evaluate pre-existing predictions without rescoring",
+    "shared_conditions": {
+      "PS_diameter_um": 2,
+      "PS_surface_area_m2_per_litre": 58,
+      "additive": "none baseline",
+      "buffer": "10mM sodium phosphate",
+      "incubation_h": 1,
+      "ph": 7.0,
+      "protein_mg_per_ml": 0.1,
+      "surface": "terminal sulfate",
+      "temperature_C": 25
+    },
+    "source": "Shikiya2013 PMC3742611, existing local XML",
+    "source_exposure": "paper already used for product evidence; cross-protein direction now extracted; model predictions and all aggregation views were frozen before this source inspection"
+  }
+}

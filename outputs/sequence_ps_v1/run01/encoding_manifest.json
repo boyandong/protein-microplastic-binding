@@ -1,0 +1,15 @@
+{
+  "customer_prediction_generated": false,
+  "device": "cpu",
+  "dimension": 480,
+  "encoder_script_sha256": "2f5995fdffb1b56320cec262b60b79c2171ad13d75d35f3da9c43166fb84d920",
+  "features_sha256": "b5dc8627ee64bdc53bf361fc5f2c42b70e2d4049209790b2c3b3dc9f5117c980",
+  "inputs_sha256": "60ce5e3cf50db609e32379067cfd045017ab6b4882d669477c438eedbb2b881a",
+  "model_id": "facebook/esm2_t12_35M_UR50D",
+  "model_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "n_sequences": 206,
+  "pooling": "mean_last_layer_excluding_special_tokens",
+  "protocol_sha256": "f5cf6518fc5c33ac59b40d44c3531b1aee3c68df1310306d8529eda4f5e5f66f",
+  "torch": "2.14.0+cpu",
+  "weights_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0"
+}

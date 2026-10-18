@@ -1,0 +1,9 @@
+{
+  "kind": "completion_document_index_after_final_editorial_updates",
+  "scientific_manifest_unchanged": true,
+  "files": {
+    "docs/product/PS_EXPERIMENTAL_VALIDATION_RESULTS.md": "2a87ef427f14ce58b300635d50f2516310182716b05d9732366896c87f520823",
+    "docs/product/PS_EXPERIMENTAL_VALIDATION_PROTOCOL.md": "a4581dde4dfc1af7af015d0b64f8ab2d5cc869e2771a55656cb7bff9ec06ee66",
+    "docs/product/PS_WET_VALIDATION_PANEL.md": "76df09e84ab4ee1cc82b2bebecfdb071a50298b70103f078536674b8ad1905ff"
+  }
+}

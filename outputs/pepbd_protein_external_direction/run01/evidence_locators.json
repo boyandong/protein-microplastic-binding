@@ -1,0 +1,14 @@
+{
+  "assay_construct_exact_sequences_unknown": true,
+  "direction_locator": "Discussion paragraph beginning Nonspecific protein adsorption; Figure6B baseline",
+  "discussion_paragraph_sha256": "e3c51db9b9f53b0332716e40ae0196a28427b5637f8ab8e5530c71a0bfb35579",
+  "numeric_absorption_values_digitised": false,
+  "observed_direction": "lysozyme_over_BSA",
+  "same_initial_protein_mass_and_PS_area": true,
+  "shared_condition_locator": "Figure6 caption and adsorption methods; no additive baseline",
+  "shared_conditions_text_sha256": [
+    "47d7312360f9f2b0d237c8962dbe1e29ee07cdfe9e3a09789555bb1285ca6cc8",
+    "331e37da1f37879cb119daca3a0189cdda7b632bb4e406026978facdda72e28e"
+  ],
+  "source_sha256": "f95f9ded577f04d40bd390d2b6a0f97f6199af236d12cb0f9ffc7c3db79e489e"
+}

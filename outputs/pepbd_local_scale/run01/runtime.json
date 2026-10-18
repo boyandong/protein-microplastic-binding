@@ -1,0 +1,19 @@
+{
+  "CPU_observed": "Intel Core i7-13650HX,14 cores,20 logical processors",
+  "OS_visible_memory_KiB": 24883064,
+  "dependency_changes": false,
+  "device": "cpu",
+  "free_memory_before_prepare_KiB": 12759044,
+  "free_memory_during_fit_KiB": 11615644,
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "D:\\moringa-venv\\Scripts\\python.exe",
+  "python_version": "3.11.13",
+  "versions": {
+    "numpy": "2.4.6",
+    "openpyxl": "3.1.5",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "torch": "2.14.0+cpu",
+    "transformers": "5.17.0"
+  }
+}

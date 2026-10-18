@@ -1,0 +1,39 @@
+{
+  "independent_experimental_validation": false,
+  "no_model_selection": true,
+  "pairs": [
+    {
+      "control": "B1",
+      "ensemble_proxy_difference": -0.9803392291069031,
+      "measured_difference": null,
+      "priority": "A1",
+      "same_composition": true,
+      "seed_differences": [
+        -1.150494933128357,
+        -1.033262014389038,
+        -0.757260799407959
+      ],
+      "smaller_rung_differences": {
+        "1000": 0.049325406551361084,
+        "10000": 0.09083238989114761
+      }
+    },
+    {
+      "control": "B2",
+      "ensemble_proxy_difference": -0.6324084401130676,
+      "measured_difference": null,
+      "priority": "A2",
+      "same_composition": true,
+      "seed_differences": [
+        -0.14506542682647705,
+        -0.9484522342681885,
+        -0.8037077188491821
+      ],
+      "smaller_rung_differences": {
+        "1000": -0.05387743189930916,
+        "10000": -0.1500767022371292
+      }
+    }
+  ],
+  "post_selection_descriptive_only": true
+}

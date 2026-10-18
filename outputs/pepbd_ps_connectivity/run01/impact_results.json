@@ -1,0 +1,251 @@
+{
+  "interpretation": "Full-source transitive neighbours can bridge sampled partitions; descriptive score differences across strata are not causal effects or independent-study validation",
+  "no_training_or_old_artifact_changes": true,
+  "panels": {
+    "fresh_PS_A": {
+      "overlap_fraction": 0.243,
+      "radius1_components": 974,
+      "radius1_training_component_overlap_rows": 243,
+      "rows": 1000,
+      "shortest_single_substitution_paths_histogram": {
+        "-1": 757,
+        "10": 8,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 6,
+        "15": 2,
+        "16": 3,
+        "17": 1,
+        "18": 2,
+        "19": 2,
+        "21": 2,
+        "23": 1,
+        "24": 2,
+        "3": 53,
+        "4": 41,
+        "5": 35,
+        "6": 25,
+        "7": 12,
+        "8": 21,
+        "9": 15
+      },
+      "stratum_metrics": {
+        "connected_to_training": {
+          "ESM": {
+            "MAE": 0.4863806993576108,
+            "Spearman": 0.7782288541161669
+          },
+          "composition_capacity_control": {
+            "MAE": 0.5666520688408647,
+            "Spearman": 0.693617926100096
+          },
+          "composition_same_body": {
+            "MAE": 0.5506951848700575,
+            "Spearman": 0.707632073640056
+          },
+          "ridge": {
+            "MAE": 0.5709570957247501,
+            "Spearman": 0.6993985424273743
+          },
+          "rows": 243
+        },
+        "not_connected_at_radius1": {
+          "ESM": {
+            "MAE": 0.46077801533503737,
+            "Spearman": 0.6629536205221581
+          },
+          "composition_capacity_control": {
+            "MAE": 0.483939221137942,
+            "Spearman": 0.6387434948192707
+          },
+          "composition_same_body": {
+            "MAE": 0.4908982965868461,
+            "Spearman": 0.6407897610673294
+          },
+          "ridge": {
+            "MAE": 0.5042110630206917,
+            "Spearman": 0.6348694977603411
+          },
+          "rows": 757
+        }
+      }
+    },
+    "fresh_PS_B": {
+      "overlap_fraction": 0.255,
+      "radius1_components": 976,
+      "radius1_training_component_overlap_rows": 255,
+      "rows": 1000,
+      "shortest_single_substitution_paths_histogram": {
+        "-1": 745,
+        "10": 14,
+        "11": 8,
+        "12": 9,
+        "13": 2,
+        "14": 5,
+        "15": 4,
+        "16": 3,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "21": 1,
+        "23": 2,
+        "24": 1,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "3": 36,
+        "30": 1,
+        "35": 1,
+        "4": 50,
+        "5": 36,
+        "6": 21,
+        "7": 21,
+        "8": 16,
+        "9": 18
+      },
+      "stratum_metrics": {
+        "connected_to_training": {
+          "ESM": {
+            "MAE": 0.4881688138515475,
+            "Spearman": 0.7711703548727533
+          },
+          "composition_capacity_control": {
+            "MAE": 0.5179184140743792,
+            "Spearman": 0.7398037970830426
+          },
+          "composition_same_body": {
+            "MAE": 0.521545840871743,
+            "Spearman": 0.7290772463278637
+          },
+          "ridge": {
+            "MAE": 0.5323628686379454,
+            "Spearman": 0.7151406550319439
+          },
+          "rows": 255
+        },
+        "not_connected_at_radius1": {
+          "ESM": {
+            "MAE": 0.49230550605194756,
+            "Spearman": 0.6389220085892999
+          },
+          "composition_capacity_control": {
+            "MAE": 0.5254386003725471,
+            "Spearman": 0.5939076486177349
+          },
+          "composition_same_body": {
+            "MAE": 0.5265673185669869,
+            "Spearman": 0.5945484340209745
+          },
+          "ridge": {
+            "MAE": 0.5288005403330052,
+            "Spearman": 0.5873617558276173
+          },
+          "rows": 745
+        }
+      }
+    },
+    "original_PS_test": {
+      "overlap_fraction": 0.279,
+      "radius1_components": 946,
+      "radius1_training_component_overlap_rows": 279,
+      "rows": 1000,
+      "shortest_single_substitution_paths_histogram": {
+        "-1": 721,
+        "10": 9,
+        "11": 10,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 3,
+        "16": 3,
+        "17": 1,
+        "18": 1,
+        "19": 2,
+        "20": 3,
+        "23": 1,
+        "24": 2,
+        "25": 1,
+        "27": 1,
+        "28": 1,
+        "3": 39,
+        "4": 51,
+        "5": 43,
+        "6": 31,
+        "7": 20,
+        "8": 29,
+        "9": 16
+      },
+      "stratum_metrics": {
+        "connected_to_training": {
+          "ESM": {
+            "MAE": 0.4782709510081817,
+            "Spearman": 0.8287324704011119
+          },
+          "ridge": {
+            "MAE": 0.5859410544294096,
+            "Spearman": 0.7660438509528159
+          },
+          "rows": 279
+        },
+        "not_connected_at_radius1": {
+          "ESM": {
+            "MAE": 0.47504808647024427,
+            "Spearman": 0.6670506536210654
+          },
+          "ridge": {
+            "MAE": 0.5142214706557436,
+            "Spearman": 0.6264304551369683
+          },
+          "rows": 721
+        }
+      }
+    }
+  },
+  "path_witnesses": [
+    {
+      "edges": 3,
+      "endpoint_Hamming": 3,
+      "panel": "original_PS_test",
+      "path": [
+        "ADDWYKHSMSNV",
+        "ADTWYKHSMSNV",
+        "ADTWYKHLMSNV",
+        "ADTWYKRLMSNV"
+      ],
+      "test_sequence": "ADDWYKHSMSNV",
+      "training_sequence": "ADTWYKRLMSNV"
+    },
+    {
+      "edges": 6,
+      "endpoint_Hamming": 4,
+      "panel": "fresh_PS_A",
+      "path": [
+        "ADNHAYWRDIQV",
+        "HDNHAYWRDIQV",
+        "HDNHAYWRTIQV",
+        "EDNHAYWRTIQV",
+        "EDNHAYWRTIQS",
+        "EDNHAYWNTIQS",
+        "EDNHAYWNTIQR"
+      ],
+      "test_sequence": "ADNHAYWRDIQV",
+      "training_sequence": "EDNHAYWNTIQR"
+    },
+    {
+      "edges": 4,
+      "endpoint_Hamming": 4,
+      "panel": "fresh_PS_B",
+      "path": [
+        "AALNWSHIIRVG",
+        "AALNWSHHIRVG",
+        "AALGWSHHIRVG",
+        "AALGWSHHIMVG",
+        "AHLGWSHHIMVG"
+      ],
+      "test_sequence": "AALNWSHIIRVG",
+      "training_sequence": "AHLGWSHHIMVG"
+    }
+  ],
+  "radius1_components": 73856
+}

@@ -1,0 +1,102 @@
+{
+  "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+  "exact_full_reference_match": true,
+  "exact_reference_substring_coordinates": [
+    [
+      1,
+      104
+    ]
+  ],
+  "experimental_binding_status": "user_reported_positive_not_newly_tested",
+  "experimental_construct_status": "UNCONFIRMED",
+  "no_score_computed": true,
+  "organism": {
+    "commonName": "Horseradish tree",
+    "evidences": [
+      {
+        "evidenceCode": "ECO:0000303",
+        "id": "28634471",
+        "source": "PubMed"
+      }
+    ],
+    "lineage": [
+      "Eukaryota",
+      "Viridiplantae",
+      "Streptophyta",
+      "Embryophyta",
+      "Tracheophyta",
+      "Spermatophyta",
+      "Magnoliopsida",
+      "eudicotyledons",
+      "Gunneridae",
+      "Pentapetalae",
+      "rosids",
+      "malvids",
+      "Brassicales",
+      "Moringaceae",
+      "Moringa"
+    ],
+    "scientificName": "Moringa oleifera",
+    "synonyms": [
+      "Moringa pterygosperma"
+    ],
+    "taxonId": 3735
+  },
+  "processing_features": [
+    {
+      "description": "Chitin-binding protein 2",
+      "evidences": [
+        {
+          "evidenceCode": "ECO:0000269",
+          "id": "28634471",
+          "source": "PubMed"
+        }
+      ],
+      "featureId": "PRO_0000439085",
+      "location": {
+        "end": {
+          "modifier": "EXACT",
+          "value": 104
+        },
+        "start": {
+          "modifier": "EXACT",
+          "value": 1
+        }
+      },
+      "type": "Chain"
+    }
+  ],
+  "protein_description": {
+    "flag": "Fragments",
+    "recommendedName": {
+      "fullName": {
+        "evidences": [
+          {
+            "evidenceCode": "ECO:0000303",
+            "id": "28634471",
+            "source": "PubMed"
+          }
+        ],
+        "value": "Chitin-binding protein 2"
+      },
+      "shortNames": [
+        {
+          "evidences": [
+            {
+              "evidenceCode": "ECO:0000303",
+              "id": "28634471",
+              "source": "PubMed"
+            }
+          ],
+          "value": "Mo-CBP2"
+        }
+      ]
+    }
+  },
+  "query_length": 104,
+  "query_sha256": "a22533c01460b208d96a14426c8a79553c29ec0185d80aa6078ee821dd3d63a2",
+  "reference_length": 104,
+  "sequence_version": 1,
+  "source_sha256": "ae41ceaccb72f97d48c47fd98a39858a6d13d1dbf87cc7181e137ee9dfec1995",
+  "source_url": "https://rest.uniprot.org/uniprotkb/C0HKC5.json"
+}

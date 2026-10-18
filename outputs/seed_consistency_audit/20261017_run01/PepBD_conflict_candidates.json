@@ -1,0 +1,34 @@
+[
+  {
+    "material": "PP",
+    "sequence": "FHNNNIESWHAR",
+    "raw_PepBD_target": -15.42,
+    "standardised_target": 0.5163053281688524,
+    "seed_scores": [
+      0.4339141845703125,
+      -0.8455339670181274,
+      0.6849616169929504
+    ],
+    "seed_ranks": [
+      557,
+      149,
+      710
+    ]
+  },
+  {
+    "material": "PS",
+    "sequence": "RVASHVQGWRTM",
+    "raw_PepBD_target": -12.95,
+    "standardised_target": 0.29795069701345994,
+    "seed_scores": [
+      0.1745554804801941,
+      0.5080370306968689,
+      -0.3465769290924072
+    ],
+    "seed_ranks": [
+      447,
+      713,
+      282
+    ]
+  }
+]

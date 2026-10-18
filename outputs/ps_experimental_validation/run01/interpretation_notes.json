@@ -1,0 +1,8 @@
+{
+  "clarification": "exact_residues in MAPS rows means faithful Figure3B transcription, not supplier certificate or independent confirmation of synthesized construct; body15mer contradiction applies to LS2 and LS6. They are excluded from primary.",
+  "frozen_manifest_unchanged": true,
+  "model_or_scaler_changed": false,
+  "primary_source_figure": "PMC12442031 Figure3B and Figure6",
+  "scoring_not_repeated": true,
+  "supplement_contains": "PDF methods and nested GenBank archive; no numeric raw replicate retention tables recovered"
+}

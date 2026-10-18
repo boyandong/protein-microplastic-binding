@@ -1,0 +1,176 @@
+{
+  "ESM": {
+    "ensemble": {
+      "R2": 0.52534885348547,
+      "RMSE": 6.153708036541561,
+      "Spearman": 0.714929200213047,
+      "top10": {
+        "enrichment": 3.6,
+        "hits": 9.0,
+        "random_expected_hits": 2.5
+      },
+      "top50": {
+        "enrichment": 3.2,
+        "hits": 40.0,
+        "random_expected_hits": 12.5
+      }
+    },
+    "seeds": {
+      "0": {
+        "best_epoch": 10,
+        "epochs": 25,
+        "metrics": {
+          "R2": 0.4986376747213598,
+          "RMSE": 6.3244893862780645,
+          "Spearman": 0.7004710714802944,
+          "top10": {
+            "enrichment": 3.6,
+            "hits": 9.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.28,
+            "hits": 41.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 18145,
+        "training_seconds": 1.9069999999992433
+      },
+      "1": {
+        "best_epoch": 10,
+        "epochs": 25,
+        "metrics": {
+          "R2": 0.5059634357119791,
+          "RMSE": 6.278113552355789,
+          "Spearman": 0.7076132156707126,
+          "top10": {
+            "enrichment": 3.2,
+            "hits": 8.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.28,
+            "hits": 41.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 18145,
+        "training_seconds": 1.9060000000026776
+      },
+      "2": {
+        "best_epoch": 12,
+        "epochs": 27,
+        "metrics": {
+          "R2": 0.514150241467084,
+          "RMSE": 6.225878137281035,
+          "Spearman": 0.7017645512427866,
+          "top10": {
+            "enrichment": 2.8,
+            "hits": 7.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.36,
+            "hits": 42.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 18145,
+        "training_seconds": 2.0789999999979045
+      }
+    }
+  },
+  "LSTM": {
+    "ensemble": {
+      "R2": 0.640773834694506,
+      "RMSE": 5.353448156417002,
+      "Spearman": 0.7466378239051769,
+      "top10": {
+        "enrichment": 4.0,
+        "hits": 10.0,
+        "random_expected_hits": 2.5
+      },
+      "top50": {
+        "enrichment": 3.68,
+        "hits": 46.0,
+        "random_expected_hits": 12.5
+      }
+    },
+    "seeds": {
+      "0": {
+        "best_epoch": 13,
+        "epochs": 28,
+        "metrics": {
+          "R2": 0.6212817570932676,
+          "RMSE": 5.496772122239381,
+          "Spearman": 0.7383292639325412,
+          "top10": {
+            "enrichment": 4.0,
+            "hits": 10.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.84,
+            "hits": 48.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 46689,
+        "training_seconds": 10.703000000001339
+      },
+      "1": {
+        "best_epoch": 19,
+        "epochs": 34,
+        "metrics": {
+          "R2": 0.6047065801835334,
+          "RMSE": 5.615771294866978,
+          "Spearman": 0.7339497736216951,
+          "top10": {
+            "enrichment": 4.0,
+            "hits": 10.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.68,
+            "hits": 46.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 46689,
+        "training_seconds": 13.625
+      },
+      "2": {
+        "best_epoch": 17,
+        "epochs": 32,
+        "metrics": {
+          "R2": 0.6233798081364977,
+          "RMSE": 5.481525266224291,
+          "Spearman": 0.7368561658098065,
+          "top10": {
+            "enrichment": 4.0,
+            "hits": 10.0,
+            "random_expected_hits": 2.5
+          },
+          "top50": {
+            "enrichment": 3.84,
+            "hits": 48.0,
+            "random_expected_hits": 12.5
+          }
+        },
+        "trainable_parameters": 46689,
+        "training_seconds": 12.703000000001339
+      }
+    }
+  },
+  "limits": "existing inspected same-library split,not new blind test;full-sourcePSHamming2connected;not independentfamily or physical validation",
+  "paired_bootstrap": {
+    "components": 955,
+    "conditional_95_percentile_interval": [
+      -0.04964090090151636,
+      -0.01226679984972958
+    ],
+    "delta_ESM_minus_LSTM": -0.0317086236921299,
+    "replicates": 2000
+  }
+}

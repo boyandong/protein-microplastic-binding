@@ -1,0 +1,31 @@
+{
+  "all_labels_unknown": true,
+  "completed_utc": "2026-10-16T16:58:28.623323+00:00",
+  "file_sha256": {
+    "AGENTS.md": "f097263e10c85c4a7db21988677a2a9adbee648f3e8b097373d2d2a4edc933b4",
+    "SESSION_HANDOVER.md": "9acf37b6c15f8d4c7ff79be88ff7ac17e7b82a79f5d3007fe4f191bd74a28e9c",
+    "config\\ps_exploratory_panel_v1.json": "f18e1c63c59d4d164d7a0d5e801b0772cc9ec3e60710b30bfb672dee396bc87c",
+    "docs\\product\\PS_EXPLORATORY_PANEL_PROTOCOL.md": "2822772fe27624e9f5d80fe506f548ec8bc93ff0f65532db0fc086b74c196681",
+    "outputs\\ps_exploratory_panel\\run01\\candidate_cards.md": "08a627e34de39bff4eea005a2276655dc8c94b1774757cd736ccdc0ffb3f180b",
+    "outputs\\ps_exploratory_panel\\run01\\candidate_panel.csv": "84dbf21e0db76c6ea33245532caedd74b78d7ac11c1e84eae456e8d8366c7902",
+    "outputs\\ps_exploratory_panel\\run01\\candidate_panel.fasta": "f8bd28f83a3620ccb0f077d3a5fd6b8fbe83d12307b46b48b17cdc1cbe379acf",
+    "outputs\\ps_exploratory_panel\\run01\\features.npz": "d72ff23343b010c425e0381e696db5444bd0f1ee1b319d4d2215bd05fdac3029",
+    "outputs\\ps_exploratory_panel\\run01\\paired_order_diagnostics.json": "a11ce9aa3bf60ca871065b6f4cc65f1d43113c09791e57cc6556080a2483dd58",
+    "outputs\\ps_exploratory_panel\\run01\\panel_manifest.json": "6eb3d2f0e14568893dc9c58775a2ea456e0f51e6ecbecb8b9ab1c1b88d38faf4",
+    "outputs\\ps_exploratory_panel\\run01\\predictions.npz": "325d863bc892a5b8acb2d5367e00e560ebd60ffbdd383ac4fa1317d2d0b3c5a6",
+    "outputs\\ps_exploratory_panel\\run01\\protected_before.json": "d885a8234a19ed76048e784ae1416a3caae621ccaf96ba88995324183c662e6a",
+    "outputs\\ps_exploratory_panel\\run01\\protocol_snapshot.md": "2822772fe27624e9f5d80fe506f548ec8bc93ff0f65532db0fc086b74c196681",
+    "outputs\\ps_exploratory_panel\\run01\\runner_snapshot.py": "07b889acef1abcacadf262186fa50d090f9eb4e4b8e22371c50466d85c01639b",
+    "outputs\\ps_exploratory_panel\\run01\\selected_panel.json": "c2ea10eab3f4ae478a5984f9b14f349f99b3fa2cce9b6741a620ce098afd923f",
+    "outputs\\ps_exploratory_panel\\run01\\started.json": "b556fa0ec36d230131c8a2494ac543942f8aca865906d2b5a4bb710cc502f356",
+    "outputs\\ps_exploratory_panel\\run01\\verification.json": "eee2d99f14ed6170f3cd57b4d4b11ef26e2cb4e3ecf6f4d632d9560a1c81d283",
+    "tests\\test_ps_exploratory_panel.py": "bbd0283008ffe54d3b30ed8ca3a0f41f9e870a9c335ea7edc1db3f5918af6065",
+    "tools\\ps_exploratory_panel.py": "07b889acef1abcacadf262186fa50d090f9eb4e4b8e22371c50466d85c01639b",
+    "tools\\ps_exploratory_verify.py": "2aa768b797e69d975f1ebb587cee2aa70844fa8142d8e3479f4b63272418df28"
+  },
+  "git_head": "81634e8479558281815554e804b85115612a35ef",
+  "historical_unchanged": 329,
+  "no_wet_experiment_or_purchase": true,
+  "prior_artifacts_unchanged": 129,
+  "status": "COMPLETE_EXPLORATORY_UNMEASURED_PANEL"
+}

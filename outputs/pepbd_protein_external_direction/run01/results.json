@@ -1,0 +1,64 @@
+{
+  "actual_assay_construct_not_confirmed": true,
+  "all_fixed_views": {
+    "mean_all_stride1_isolated12mer_scores": {
+      "BSA_score": 0.6210705637931824,
+      "agreement": false,
+      "lysozyme_minus_BSA": 0.12001192569732666,
+      "lysozyme_score": 0.741082489490509,
+      "observed_lysozyme_favoured": true,
+      "per_seed_agreement": [
+        false,
+        false,
+        false
+      ],
+      "predicted_lysozyme_favoured": false
+    },
+    "mean_noCP_isolated12mer_scores_diagnostic_only": {
+      "BSA_score": 0.5626482367515564,
+      "agreement": false,
+      "lysozyme_minus_BSA": 0.38459765911102295,
+      "lysozyme_score": 0.9472458958625793,
+      "observed_lysozyme_favoured": true,
+      "per_seed_agreement": [
+        false,
+        false,
+        false
+      ],
+      "predicted_lysozyme_favoured": false
+    },
+    "whole_sequence_mean": {
+      "BSA_score": -0.28685468435287476,
+      "agreement": false,
+      "lysozyme_minus_BSA": 0.4413443058729172,
+      "lysozyme_score": 0.15448962152004242,
+      "observed_lysozyme_favoured": true,
+      "per_seed_agreement": [
+        false,
+        true,
+        false
+      ],
+      "predicted_lysozyme_favoured": false
+    }
+  },
+  "comparisons": 1,
+  "interpretation": "Reference-sequence frozen ensemble reverses this shared-condition observed direction; one retrospective pair cannot estimate general accuracy",
+  "no_C0_score_or_selection": true,
+  "no_model_or_view_rescue": true,
+  "no_new_model_inference": true,
+  "primary": {
+    "BSA_score": -0.28685468435287476,
+    "agreement": false,
+    "lysozyme_minus_BSA": 0.4413443058729172,
+    "lysozyme_score": 0.15448962152004242,
+    "observed_lysozyme_favoured": true,
+    "per_seed_agreement": [
+      false,
+      true,
+      false
+    ],
+    "predicted_lysozyme_favoured": false
+  },
+  "primary_direction_agreement": 0,
+  "source_previously_exposed": true
+}

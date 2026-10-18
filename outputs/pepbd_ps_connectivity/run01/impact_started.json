@@ -1,0 +1,15 @@
+{
+  "frozen_files": {
+    "outputs\\pepbd_composition_control\\run01\\inputs.json": "f6614387982d5855ad8893aa5ba2c2ddd4d98dba3df3b16d254e613306acd288",
+    "outputs\\pepbd_composition_control\\run01\\test_predictions.npz": "38e341268202f659596e613e4d7d22b7d7585bc2fe59f4e639bfd0d7f814813a",
+    "outputs\\pepbd_local_scale\\run01\\inputs.json": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+    "outputs\\pepbd_local_scale\\run01\\test_predictions.npz": "7a94adc40c301c9068c3587402efdedfb22183ebce9feb8884ed632efd5313ba",
+    "outputs\\pepbd_ps_connectivity\\run01\\certified_graphs.npz": "7a5283a6a19ef0570d0ca08a6c9635d520e6d0a47c66123f40410f95c343f051",
+    "tools\\pepbd_connectivity_impact.py": "0fb57605e56fdb18c0097e673085a70b7f7d7fbed13110da584614b63ae0b30b"
+  },
+  "metric": "descriptive PS Spearman and MAE for already-frozen predictions, no refit, no hypothesis test or selection",
+  "no_rescue": true,
+  "protocol": "PEPBD-PS-CONNECTIVITY-IMPACT-01",
+  "reason": "Quantify full-source one-substitution component overlap and shortest mutation-path proximity to fixed PS training rows",
+  "strata": "radius1 component contains any original PS training sequence versus none"
+}

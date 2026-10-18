@@ -1,0 +1,1606 @@
+{
+  "condition_comparisons_not_independent_trials": true,
+  "condition_direction_reversals": [
+    {
+      "contexts": [
+        "bare_PS_NaCl50mM",
+        "bare_PS_phosphate50mM"
+      ],
+      "contrast": [
+        "P00698",
+        "P02769"
+      ],
+      "sequence_only_score_cannot_reproduce_both": true
+    }
+  ],
+  "new_references": 9,
+  "no_model_or_view_selection": true,
+  "no_pooled_accuracy_or_calibrated_adsorption": true,
+  "pairs": [
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "ITC_PSCOOH25nm_pH6.8",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "observed_a_minus_b": 32,
+      "reported_error_ranges_nonoverlap": false,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "ITC_PSCOOH25nm_pH7.4",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "observed_a_minus_b": 50,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "ITC_PSCOOH25nm_pH8.2",
+      "endpoint": "ITC_fitted_coverage_percent",
+      "observed_a_minus_b": 50,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH25nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 58,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH25nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 63,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH25nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 5,
+      "reported_error_ranges_nonoverlap": false,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH25nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 94,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH25nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 101,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH25nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 7,
+      "reported_error_ranges_nonoverlap": false,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH41nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 82,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH41nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 68,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH41nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": -14,
+      "reported_error_ranges_nonoverlap": false,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH41nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 83,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH41nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 89,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH41nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 6,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH92nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 81,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH92nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 103,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH92nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 22,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH92nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 85,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH114nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 67,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH114nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 99,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "trHCAII_pseudoWT",
+      "author_flagged_outlier": false,
+      "b": "HCAI",
+      "context": "activity_PSCOOH114nm_pH7.4",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 32,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "b_score_range": [
+            0.8645000457763672,
+            0.8645000457763672
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.8642213940620422,
+            0.8642213940620422
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "b_score_range": [
+            0.4336143434047699,
+            0.4336143434047699
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "HCAII_pseudoWT",
+      "author_flagged_outlier": true,
+      "b": "trHCAII_pseudoWT",
+      "context": "activity_PSCOOH114nm_pH8.2",
+      "endpoint": "activity_model_derived_coverage_percent",
+      "observed_a_minus_b": 241,
+      "reported_error_ranges_nonoverlap": true,
+      "study": "Assarsson2016",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.7606732249259949,
+            0.7606732249259949
+          ],
+          "b_score_range": [
+            0.7798845171928406,
+            0.7798845171928406
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "b_score_range": [
+            0.7289389967918396,
+            0.7289389967918396
+          ],
+          "mean_order_agreement": null,
+          "mixture_robust_direction": 0
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.5126505494117737,
+            0.5126505494117737
+          ],
+          "b_score_range": [
+            0.5364516377449036,
+            0.5364516377449036
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "P00698",
+      "author_flagged_outlier": false,
+      "b": "betaLG_mixture",
+      "context": "bare_PS_NaCl50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": -0.6600000000000001,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.741082489490509,
+            0.741082489490509
+          ],
+          "b_score_range": [
+            0.6416083574295044,
+            0.647760272026062
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.9472458958625793,
+            0.9472458958625793
+          ],
+          "b_score_range": [
+            0.7224874496459961,
+            0.7246829867362976
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.15448962152004242,
+            0.15448962152004242
+          ],
+          "b_score_range": [
+            0.23875246942043304,
+            0.255024254322052
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "P00698",
+      "author_flagged_outlier": false,
+      "b": "P02769",
+      "context": "bare_PS_NaCl50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": -0.49999999999999994,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.741082489490509,
+            0.741082489490509
+          ],
+          "b_score_range": [
+            0.6210705637931824,
+            0.6210705637931824
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.9472458958625793,
+            0.9472458958625793
+          ],
+          "b_score_range": [
+            0.5626482367515564,
+            0.5626482367515564
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.15448962152004242,
+            0.15448962152004242
+          ],
+          "b_score_range": [
+            -0.28685468435287476,
+            -0.28685468435287476
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "betaLG_mixture",
+      "author_flagged_outlier": false,
+      "b": "P02769",
+      "context": "bare_PS_NaCl50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": 0.16000000000000014,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.6416083574295044,
+            0.647760272026062
+          ],
+          "b_score_range": [
+            0.6210705637931824,
+            0.6210705637931824
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7224874496459961,
+            0.7246829867362976
+          ],
+          "b_score_range": [
+            0.5626482367515564,
+            0.5626482367515564
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.23875246942043304,
+            0.255024254322052
+          ],
+          "b_score_range": [
+            -0.28685468435287476,
+            -0.28685468435287476
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "P00698",
+      "author_flagged_outlier": false,
+      "b": "betaLG_mixture",
+      "context": "bare_PS_phosphate50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": -0.039999999999999925,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.741082489490509,
+            0.741082489490509
+          ],
+          "b_score_range": [
+            0.6416083574295044,
+            0.647760272026062
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.9472458958625793,
+            0.9472458958625793
+          ],
+          "b_score_range": [
+            0.7224874496459961,
+            0.7246829867362976
+          ],
+          "mean_order_agreement": true,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.15448962152004242,
+            0.15448962152004242
+          ],
+          "b_score_range": [
+            0.23875246942043304,
+            0.255024254322052
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": 1
+        }
+      }
+    },
+    {
+      "a": "P00698",
+      "author_flagged_outlier": false,
+      "b": "P02769",
+      "context": "bare_PS_phosphate50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": 0.10000000000000009,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.741082489490509,
+            0.741082489490509
+          ],
+          "b_score_range": [
+            0.6210705637931824,
+            0.6210705637931824
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.9472458958625793,
+            0.9472458958625793
+          ],
+          "b_score_range": [
+            0.5626482367515564,
+            0.5626482367515564
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.15448962152004242,
+            0.15448962152004242
+          ],
+          "b_score_range": [
+            -0.28685468435287476,
+            -0.28685468435287476
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    },
+    {
+      "a": "betaLG_mixture",
+      "author_flagged_outlier": false,
+      "b": "P02769",
+      "context": "bare_PS_phosphate50mM",
+      "endpoint": "plateau_adsorbed_mass_mg_m2",
+      "observed_a_minus_b": 0.14,
+      "reported_error_ranges_nonoverlap": null,
+      "study": "Brzozowska2009",
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "a_score_range": [
+            0.6416083574295044,
+            0.647760272026062
+          ],
+          "b_score_range": [
+            0.6210705637931824,
+            0.6210705637931824
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "a_score_range": [
+            0.7224874496459961,
+            0.7246829867362976
+          ],
+          "b_score_range": [
+            0.5626482367515564,
+            0.5626482367515564
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        },
+        "whole_sequence_mean": {
+          "a_score_range": [
+            0.23875246942043304,
+            0.255024254322052
+          ],
+          "b_score_range": [
+            -0.28685468435287476,
+            -0.28685468435287476
+          ],
+          "mean_order_agreement": false,
+          "mixture_robust_direction": -1
+        }
+      }
+    }
+  ],
+  "prior_Shikiya_pair_retained": true,
+  "qualitative_screening_rankings": {
+    "PS_COOH_HEPES10mM_pH7.4": [
+      {
+        "protein": "OVA",
+        "score_range": [
+          -1.2175472974777222
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "HSA",
+        "score_range": [
+          -0.4334927499294281
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "P00698",
+        "score_range": [
+          0.15448962152004242
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "Calbindin_WT_reference",
+        "score_range": [
+          0.17472612857818604
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "betaLG_mixture",
+        "score_range": [
+          0.23875246942043304,
+          0.255024254322052
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "HCAI",
+        "score_range": [
+          0.4336143434047699
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "trHCAII_pseudoWT",
+        "score_range": [
+          0.5364516377449036
+        ],
+        "status": "adsorption_supported"
+      }
+    ],
+    "PS_NH2_HEPES10mM_pH7.4": [
+      {
+        "protein": "OVA",
+        "score_range": [
+          -1.2175472974777222
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "HSA",
+        "score_range": [
+          -0.4334927499294281
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "P00698",
+        "score_range": [
+          0.15448962152004242
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "Calbindin_WT_reference",
+        "score_range": [
+          0.17472612857818604
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "betaLG_mixture",
+        "score_range": [
+          0.23875246942043304,
+          0.255024254322052
+        ],
+        "status": "adsorption_supported"
+      },
+      {
+        "protein": "HCAI",
+        "score_range": [
+          0.4336143434047699
+        ],
+        "status": "UNKNOWN_not_negative"
+      },
+      {
+        "protein": "trHCAII_pseudoWT",
+        "score_range": [
+          0.5364516377449036
+        ],
+        "status": "UNKNOWN_not_negative"
+      }
+    ]
+  },
+  "references": 14,
+  "scored_primary_studies": 3,
+  "scores_sha256": "c0e0bc1bc700a7ecb3c89542cbf636ef22fbc95eec41d66d3cde7b3f5277513d",
+  "study_endpoint_summaries": {
+    "Assarsson2016|ITC_fitted_coverage_percent": {
+      "condition_comparisons": 3,
+      "unique_protein_contrasts": 1,
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "agreements": 3,
+          "ambiguous": 0,
+          "disagreements": 0,
+          "error_range_separated_agreements": 2,
+          "error_range_separated_comparisons": 2
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "agreements": 3,
+          "ambiguous": 0,
+          "disagreements": 0,
+          "error_range_separated_agreements": 2,
+          "error_range_separated_comparisons": 2
+        },
+        "whole_sequence_mean": {
+          "agreements": 0,
+          "ambiguous": 0,
+          "disagreements": 3,
+          "error_range_separated_agreements": 0,
+          "error_range_separated_comparisons": 2
+        }
+      }
+    },
+    "Assarsson2016|activity_model_derived_coverage_percent": {
+      "condition_comparisons": 20,
+      "unique_protein_contrasts": 3,
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "agreements": 19,
+          "ambiguous": 0,
+          "disagreements": 1,
+          "error_range_separated_agreements": 17,
+          "error_range_separated_comparisons": 17
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "agreements": 11,
+          "ambiguous": 8,
+          "disagreements": 1,
+          "error_range_separated_agreements": 9,
+          "error_range_separated_comparisons": 17
+        },
+        "whole_sequence_mean": {
+          "agreements": 9,
+          "ambiguous": 0,
+          "disagreements": 11,
+          "error_range_separated_agreements": 8,
+          "error_range_separated_comparisons": 17
+        }
+      }
+    },
+    "Brzozowska2009|plateau_adsorbed_mass_mg_m2": {
+      "condition_comparisons": 6,
+      "unique_protein_contrasts": 3,
+      "views": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "agreements": 3,
+          "ambiguous": 0,
+          "disagreements": 3,
+          "error_range_separated_agreements": 0,
+          "error_range_separated_comparisons": 0
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "agreements": 3,
+          "ambiguous": 0,
+          "disagreements": 3,
+          "error_range_separated_agreements": 0,
+          "error_range_separated_comparisons": 0
+        },
+        "whole_sequence_mean": {
+          "agreements": 1,
+          "ambiguous": 0,
+          "disagreements": 5,
+          "error_range_separated_agreements": 0,
+          "error_range_separated_comparisons": 0
+        }
+      }
+    }
+  }
+}

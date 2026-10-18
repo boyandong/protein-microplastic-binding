@@ -1,0 +1,26 @@
+{
+  "device": "cpu",
+  "encoder": "facebook/esm2_t12_35M_UR50D",
+  "features_sha256": "a4966030a8aa46becc12cd7051dab6b0844bdf205a7325aedc4e1fa22fa81890",
+  "inputs_sha256": "07368cbec92e4003762d624c744f91a879d2593bc48124c30d3ebd78b8644e9e",
+  "manifest_writer_sha256": "a28818a85290bfdb705d580e042cbf33b6422bc7125f9bf412b3979b1734bae1",
+  "metadata_export_recovered_before_fitting": true,
+  "missing_keys": [],
+  "pooler_used": false,
+  "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "runner_sha256": "890faa225f52416df65b8ab47cbc4d70e63b96026e1f02923f30200139cf4728",
+  "shape": [
+    1100,
+    12,
+    480
+  ],
+  "torch": "2.14.0+cpu",
+  "unexpected_keys": [
+    "lm_head.bias",
+    "lm_head.dense.bias",
+    "lm_head.dense.weight",
+    "lm_head.layer_norm.bias",
+    "lm_head.layer_norm.weight"
+  ],
+  "weights_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0"
+}

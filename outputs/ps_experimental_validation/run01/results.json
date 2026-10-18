@@ -1,0 +1,763 @@
+{
+  "absolute_negative_labels": false,
+  "calibrated_probability": false,
+  "directions": [
+    {
+      "ESM_seed_differences": [
+        0.24219632148742676,
+        0.45436185598373413,
+        0.4033931493759155
+      ],
+      "models": {
+        "ESM": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.3666504919528961
+        },
+        "aromatic_fraction": {
+          "direction_credit": 0.5,
+          "stronger_minus_weaker": 0.0
+        },
+        "composition_ridge": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.4728245147609013
+        },
+        "material_only": {
+          "direction_credit": 0.5,
+          "stronger_minus_weaker": 0.0
+        }
+      },
+      "primary": true,
+      "stronger": "S3",
+      "weaker": "S10"
+    },
+    {
+      "ESM_seed_differences": [
+        0.029085636138916016,
+        -0.08143743872642517,
+        -0.22447159886360168
+      ],
+      "models": {
+        "ESM": {
+          "direction_credit": 1.0,
+          "stronger_minus_weaker": -0.09227445721626282
+        },
+        "aromatic_fraction": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.06666666666666665
+        },
+        "composition_ridge": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.08416095318088895
+        },
+        "material_only": {
+          "direction_credit": 0.5,
+          "stronger_minus_weaker": 0.0
+        }
+      },
+      "primary": true,
+      "stronger": "S5",
+      "weaker": "S10"
+    },
+    {
+      "ESM_seed_differences": [
+        -0.07739695906639099,
+        -0.10215198993682861,
+        -0.1742493212223053
+      ],
+      "models": {
+        "ESM": {
+          "direction_credit": 1.0,
+          "stronger_minus_weaker": -0.11793279647827148
+        },
+        "aromatic_fraction": {
+          "direction_credit": 1.0,
+          "stronger_minus_weaker": -0.04255319148936171
+        },
+        "composition_ridge": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.06535622254732787
+        },
+        "material_only": {
+          "direction_credit": 0.5,
+          "stronger_minus_weaker": 0.0
+        }
+      },
+      "primary": false,
+      "stronger": "LCI_WT",
+      "weaker": "LCI_YYEE"
+    },
+    {
+      "ESM_seed_differences": [
+        -0.12475563585758209,
+        -0.15602247416973114,
+        0.06331402063369751
+      ],
+      "models": {
+        "ESM": {
+          "direction_credit": 1.0,
+          "stronger_minus_weaker": -0.07248802296817303
+        },
+        "aromatic_fraction": {
+          "direction_credit": 1.0,
+          "stronger_minus_weaker": -0.045454545454545456
+        },
+        "composition_ridge": {
+          "direction_credit": 0.0,
+          "stronger_minus_weaker": 0.06981232863010012
+        },
+        "material_only": {
+          "direction_credit": 0.5,
+          "stronger_minus_weaker": 0.0
+        }
+      },
+      "primary": false,
+      "stronger": "TA2_WT",
+      "weaker": "TA2_YYEE"
+    }
+  ],
+  "independent_particle_utility_passed": false,
+  "manifest_sha256": "f9914c431f8dd4af24f07bc47a2663d2bb6f99f4e97e495cf22935d0d78362ea",
+  "model_search": false,
+  "panels": {
+    "primary": {
+      "ESM": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.33333333333333337,
+            "precision": 1.0,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.5
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "1": 0.6666666666666666,
+              "2": 0.3333333333333333
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6666666666666666,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "S5",
+          "S10",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "aromatic_fraction": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.5,
+            "expected_wasted_tests": 0.5,
+            "gain_over_random_hits": -0.16666666666666663,
+            "precision": 0.5,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.25
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "1": 0.6666666666666666,
+              "2": 0.3333333333333333
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6666666666666666,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "S10",
+          "S3",
+          "S5"
+        ],
+        "tied_orderings": 2
+      },
+      "composition_ridge": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.6666666666666666,
+            "precision": 0.0,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.0
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "1": 0.6666666666666666,
+              "2": 0.3333333333333333
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6666666666666666,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "S10",
+          "S5",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "material_only": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.6666666666666666,
+            "expected_wasted_tests": 0.33333333333333337,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.3333333333333333
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.3333333333333333,
+            "expected_wasted_tests": 0.6666666666666667,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "1": 0.6666666666666666,
+              "2": 0.3333333333333333
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.3333333333333333,
+            "random_strong_recall": 0.6666666666666666,
+            "strong_recall": 0.6666666666666666
+          }
+        },
+        "ranking_blocks_representative": [
+          "S10",
+          "S3",
+          "S5"
+        ],
+        "tied_orderings": 6
+      }
+    },
+    "secondary": {
+      "ESM": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.19999999999999996,
+            "precision": 1.0,
+            "random_expected_hits": 0.8,
+            "random_hit_distribution": {
+              "0": 0.2,
+              "1": 0.8
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.2,
+            "strong_recall": 0.25
+          },
+          "2": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.3999999999999999,
+            "precision": 1.0,
+            "random_expected_hits": 1.6,
+            "random_hit_distribution": {
+              "1": 0.4,
+              "2": 0.6
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.6,
+            "random_strong_recall": 0.4,
+            "strong_recall": 0.5
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.3999999999999999,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.4,
+            "random_hit_distribution": {
+              "2": 0.6,
+              "3": 0.4
+            },
+            "random_precision": 0.7999999999999999,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "S5",
+          "S10",
+          "LS6",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "aromatic_fraction": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.5,
+            "expected_wasted_tests": 0.5,
+            "gain_over_random_hits": -0.30000000000000004,
+            "precision": 0.5,
+            "random_expected_hits": 0.8,
+            "random_hit_distribution": {
+              "0": 0.2,
+              "1": 0.8
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.2,
+            "strong_recall": 0.125
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.6000000000000001,
+            "precision": 0.5,
+            "random_expected_hits": 1.6,
+            "random_hit_distribution": {
+              "1": 0.4,
+              "2": 0.6
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.4,
+            "strong_recall": 0.25
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.3999999999999999,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.4,
+            "random_hit_distribution": {
+              "2": 0.6,
+              "3": 0.4
+            },
+            "random_precision": 0.7999999999999999,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "S10",
+          "S3",
+          "S5",
+          "LS6",
+          "LS2"
+        ],
+        "tied_orderings": 2
+      },
+      "composition_ridge": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.19999999999999996,
+            "precision": 1.0,
+            "random_expected_hits": 0.8,
+            "random_hit_distribution": {
+              "0": 0.2,
+              "1": 0.8
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.2,
+            "strong_recall": 0.25
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.6000000000000001,
+            "precision": 0.5,
+            "random_expected_hits": 1.6,
+            "random_hit_distribution": {
+              "1": 0.4,
+              "2": 0.6
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.4,
+            "strong_recall": 0.25
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.3999999999999999,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.4,
+            "random_hit_distribution": {
+              "2": 0.6,
+              "3": 0.4
+            },
+            "random_precision": 0.7999999999999999,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.6,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "S10",
+          "LS6",
+          "S5",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "material_only": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.8,
+            "expected_wasted_tests": 0.19999999999999996,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.8,
+            "random_expected_hits": 0.8,
+            "random_hit_distribution": {
+              "0": 0.2,
+              "1": 0.8
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.2,
+            "strong_recall": 0.2
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.6,
+            "expected_wasted_tests": 0.3999999999999999,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.8,
+            "random_expected_hits": 1.6,
+            "random_hit_distribution": {
+              "1": 0.4,
+              "2": 0.6
+            },
+            "random_precision": 0.8,
+            "random_probability_at_least_this_many_hits": 0.6,
+            "random_strong_recall": 0.4,
+            "strong_recall": 0.4
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.4,
+            "expected_wasted_tests": 0.6000000000000001,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.7999999999999999,
+            "random_expected_hits": 2.4,
+            "random_hit_distribution": {
+              "2": 0.6,
+              "3": 0.4
+            },
+            "random_precision": 0.7999999999999999,
+            "random_probability_at_least_this_many_hits": 0.4,
+            "random_strong_recall": 0.6,
+            "strong_recall": 0.6
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "LS6",
+          "S10",
+          "S3",
+          "S5"
+        ],
+        "tied_orderings": 120
+      }
+    },
+    "sensitivity": {
+      "ESM": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.33333333333333337,
+            "precision": 1.0,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.16666666666666666,
+            "strong_recall": 0.25
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "0": 0.06666666666666667,
+              "1": 0.5333333333333333,
+              "2": 0.4
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.9333333333333333,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.25
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.0,
+            "random_hit_distribution": {
+              "1": 0.2,
+              "2": 0.6,
+              "3": 0.2
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.5,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "S7",
+          "S5",
+          "S10",
+          "LS6",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "aromatic_fraction": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.5,
+            "expected_wasted_tests": 0.5,
+            "gain_over_random_hits": -0.16666666666666663,
+            "precision": 0.5,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.16666666666666666,
+            "strong_recall": 0.125
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "0": 0.06666666666666667,
+              "1": 0.5333333333333333,
+              "2": 0.4
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.9333333333333333,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.25
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.0,
+            "random_hit_distribution": {
+              "1": 0.2,
+              "2": 0.6,
+              "3": 0.2
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.5,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "S10",
+          "S3",
+          "S5",
+          "S7",
+          "LS6",
+          "LS2"
+        ],
+        "tied_orderings": 2
+      },
+      "composition_ridge": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 0.0,
+            "gain_over_random_hits": 0.33333333333333337,
+            "precision": 1.0,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.16666666666666666,
+            "strong_recall": 0.25
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": -0.33333333333333326,
+            "precision": 0.5,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "0": 0.06666666666666667,
+              "1": 0.5333333333333333,
+              "2": 0.4
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.9333333333333333,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.25
+          },
+          "3": {
+            "expected_hits_ties_averaged": 1.0,
+            "expected_wasted_tests": 2.0,
+            "gain_over_random_hits": -1.0,
+            "precision": 0.3333333333333333,
+            "random_expected_hits": 2.0,
+            "random_hit_distribution": {
+              "1": 0.2,
+              "2": 0.6,
+              "3": 0.2
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 1.0,
+            "random_strong_recall": 0.5,
+            "strong_recall": 0.25
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "S7",
+          "S10",
+          "LS6",
+          "S5",
+          "S3"
+        ],
+        "tied_orderings": 1
+      },
+      "material_only": {
+        "budgets": {
+          "1": {
+            "expected_hits_ties_averaged": 0.6666666666666666,
+            "expected_wasted_tests": 0.33333333333333337,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 0.6666666666666666,
+            "random_hit_distribution": {
+              "0": 0.3333333333333333,
+              "1": 0.6666666666666666
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.6666666666666666,
+            "random_strong_recall": 0.16666666666666666,
+            "strong_recall": 0.16666666666666666
+          },
+          "2": {
+            "expected_hits_ties_averaged": 1.3333333333333333,
+            "expected_wasted_tests": 0.6666666666666667,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 1.3333333333333333,
+            "random_hit_distribution": {
+              "0": 0.06666666666666667,
+              "1": 0.5333333333333333,
+              "2": 0.4
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.4,
+            "random_strong_recall": 0.3333333333333333,
+            "strong_recall": 0.3333333333333333
+          },
+          "3": {
+            "expected_hits_ties_averaged": 2.0,
+            "expected_wasted_tests": 1.0,
+            "gain_over_random_hits": 0.0,
+            "precision": 0.6666666666666666,
+            "random_expected_hits": 2.0,
+            "random_hit_distribution": {
+              "1": 0.2,
+              "2": 0.6,
+              "3": 0.2
+            },
+            "random_precision": 0.6666666666666666,
+            "random_probability_at_least_this_many_hits": 0.8,
+            "random_strong_recall": 0.5,
+            "strong_recall": 0.5
+          }
+        },
+        "ranking_blocks_representative": [
+          "LS2",
+          "LS6",
+          "S10",
+          "S3",
+          "S5",
+          "S7"
+        ],
+        "tied_orderings": 720
+      }
+    }
+  },
+  "primary_candidate_count": 3,
+  "primary_independent_studies": 1,
+  "protocol_id": "PS-EXPERIMENTAL-01",
+  "retrospective": true,
+  "scores_sha256": "0783c6aa41b1070abd189d55f4fec9ccfd83a4830ba74566a2a6e5cbe4c7988f",
+  "verdict": "EVIDENCE_INSUFFICIENT_FOR_PARTICLE_TEST_SAVINGS"
+}

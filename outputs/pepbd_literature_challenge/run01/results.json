@@ -1,0 +1,464 @@
+{
+  "C0HKC5_scored": false,
+  "calibrated_adsorption_probability": false,
+  "comparisons": [
+    {
+      "conditions_and_construct_matched": false,
+      "direction_agrees": true,
+      "each_seed_agrees": [
+        true,
+        true,
+        true
+      ],
+      "endpoint": "FITC-labelled PP binding efficiency at 3.5% NaCl; not DI water tie",
+      "id": "PP_saline_PPBP_over_PEBP",
+      "material": "PP",
+      "predicted_stronger_minus_weaker": -0.18161837756633759,
+      "seed_differences": [
+        -0.1845380663871765,
+        -0.287733793258667,
+        -0.07258325815200806
+      ],
+      "source": "PMC8982333",
+      "stronger": "PPBP_MPAVMSSAQVPR",
+      "weaker": "PEBP_LPPWKHKTSGVA"
+    },
+    {
+      "conditions_and_construct_matched": false,
+      "direction_agrees": true,
+      "each_seed_agrees": [
+        true,
+        true,
+        true
+      ],
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_Y29R_over_WT_PP",
+      "material": "PP",
+      "predicted_stronger_minus_weaker": -0.1095450147986412,
+      "seed_differences": [
+        -0.03808698058128357,
+        -0.10982799530029297,
+        -0.18072007596492767
+      ],
+      "source": "PMC6415234",
+      "stronger": "LCI_Y29R",
+      "weaker": "LCI_WT"
+    },
+    {
+      "conditions_and_construct_matched": false,
+      "direction_agrees": true,
+      "each_seed_agrees": [
+        true,
+        true,
+        true
+      ],
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_G35R_over_WT_PP",
+      "material": "PP",
+      "predicted_stronger_minus_weaker": -0.0788775160908699,
+      "seed_differences": [
+        -0.0301685631275177,
+        -0.08614426851272583,
+        -0.12031970918178558
+      ],
+      "source": "PMC6415234",
+      "stronger": "LCI_G35R",
+      "weaker": "LCI_WT"
+    },
+    {
+      "conditions_and_construct_matched": false,
+      "direction_agrees": true,
+      "each_seed_agrees": [
+        true,
+        true,
+        true
+      ],
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_KR2_over_WT_PP",
+      "material": "PP",
+      "predicted_stronger_minus_weaker": -0.17734400928020477,
+      "seed_differences": [
+        -0.06351146101951599,
+        -0.19729208946228027,
+        -0.27122849225997925
+      ],
+      "source": "PMC6415234",
+      "stronger": "LCI_KR2",
+      "weaker": "LCI_WT"
+    },
+    {
+      "conditions_and_construct_matched": false,
+      "direction_agrees": true,
+      "each_seed_agrees": [
+        true,
+        true,
+        true
+      ],
+      "endpoint": "fusion PS retention/surface coverage, not affinity_constant",
+      "id": "L4H_over_WT_PS",
+      "material": "PS",
+      "predicted_stronger_minus_weaker": -0.09867159277200699,
+      "seed_differences": [
+        -0.013778477907180786,
+        -0.14314448833465576,
+        -0.13909181952476501
+      ],
+      "source": "PMC12529122",
+      "stronger": "LCI_L4H",
+      "weaker": "LCI_WT"
+    }
+  ],
+  "descriptive_comparisons": 5,
+  "descriptive_direction_agreements": 5,
+  "diagnostics": [
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "domain": {
+        "domain_flags": [
+          "length_47_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "LCI_WT",
+      "length": 47,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.9,
+          "proxy_score": 0.4988825023174286,
+          "seed_scores": [
+            0.5180376768112183,
+            0.9162330031394958,
+            0.06237690523266792
+          ]
+        },
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 1.0,
+          "proxy_score": 0.4108560383319855,
+          "seed_scores": [
+            0.36744049191474915,
+            0.790745198726654,
+            0.0743824690580368
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "domain": {
+        "domain_flags": [
+          "length_47_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "LCI_Y29R",
+      "length": 47,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 1.0,
+          "proxy_score": 0.38933753967285156,
+          "seed_scores": [
+            0.4799506962299347,
+            0.8064050078392029,
+            -0.11834317445755005
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "domain": {
+        "domain_flags": [
+          "length_47_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "LCI_G35R",
+      "length": 47,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.8,
+          "proxy_score": 0.42000505328178406,
+          "seed_scores": [
+            0.48786911368370056,
+            0.83008873462677,
+            -0.05794280394911766
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "domain": {
+        "domain_flags": [
+          "length_47_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "LCI_KR2",
+      "length": 47,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.9,
+          "proxy_score": 0.3215385377407074,
+          "seed_scores": [
+            0.45452621579170227,
+            0.7189409136772156,
+            -0.20885159075260162
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "domain": {
+        "domain_flags": [
+          "length_47_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "LCI_L4H",
+      "length": 47,
+      "materials": {
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 1.0,
+          "proxy_score": 0.3121844232082367,
+          "seed_scores": [
+            0.35366201400756836,
+            0.6476007103919983,
+            -0.06470935046672821
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "mature_anchor_only_fusion_and_conjugation_omitted",
+      "domain": {
+        "domain_flags": [
+          "length_44_versus_training12",
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "TA2_mature",
+      "length": 44,
+      "materials": {
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.9,
+          "proxy_score": -0.05522732809185982,
+          "seed_scores": [
+            0.24768179655075073,
+            -0.1329740285873413,
+            -0.2803897559642792
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "domain": {
+        "domain_flags": [
+          "length_7_versus_training12"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PSBP_HWGMWSY",
+      "length": 7,
+      "materials": {
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.1,
+          "proxy_score": -0.5106632113456726,
+          "seed_scores": [
+            -1.0010384321212769,
+            -0.5344385504722595,
+            0.003487180918455124
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "domain": {
+        "domain_flags": [
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": 9,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PPBP_MPAVMSSAQVPR",
+      "length": 12,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.6,
+          "proxy_score": 0.6509847044944763,
+          "seed_scores": [
+            0.5122414231300354,
+            0.6913428902626038,
+            0.7493698000907898
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "domain": {
+        "domain_flags": [
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": 9,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PEBP_LPPWKHKTSGVA",
+      "length": 12,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 1.0,
+          "proxy_score": 0.8326030373573303,
+          "seed_scores": [
+            0.6967794895172119,
+            0.9790766835212708,
+            0.8219530582427979
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "displayed_motif_only_phage_and_fusion_omitted",
+      "domain": {
+        "domain_flags": [
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": 8,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PB_TUP",
+      "length": 12,
+      "materials": {
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.9,
+          "proxy_score": -1.0245181322097778,
+          "seed_scores": [
+            -0.8561808466911316,
+            -1.2503371238708496,
+            -0.9670361876487732
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "core_only_CGG_DNA_omitted",
+      "domain": {
+        "domain_flags": [
+          "contains_C_or_P_absent_from_training"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": 7,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PS19",
+      "length": 12,
+      "materials": {
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.4,
+          "proxy_score": -0.8663043975830078,
+          "seed_scores": [
+            -0.08363766223192215,
+            -1.0210022926330566,
+            -1.494273066520691
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "core_motif_only_tandem_and_label_ambiguity_not_quantitative_KD_input",
+      "domain": {
+        "domain_flags": [
+          "length_9_versus_training12"
+        ],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": null,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PS19_6",
+      "length": 9,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.3,
+          "proxy_score": -1.5713354349136353,
+          "seed_scores": [
+            -1.1927268505096436,
+            -1.6167795658111572,
+            -1.9045002460479736
+          ]
+        },
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.3,
+          "proxy_score": -1.5773310661315918,
+          "seed_scores": [
+            -1.101202368736267,
+            -1.7145066261291504,
+            -1.916284203529358
+          ]
+        }
+      }
+    },
+    {
+      "construct_match": "core_motif_only_tandem_and_label_ambiguity_not_quantitative_KD_input",
+      "domain": {
+        "domain_flags": [],
+        "exact_task_head_training_overlap": false,
+        "min_Hamming_to_any_pilot_record": 8,
+        "pretraining_novelty": "not_audited"
+      },
+      "id": "PS23",
+      "length": 12,
+      "materials": {
+        "PP": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.0,
+          "proxy_score": 0.559650182723999,
+          "seed_scores": [
+            0.7023748159408569,
+            0.6155945062637329,
+            0.36098116636276245
+          ]
+        },
+        "PS": {
+          "fraction_unlabelled_shuffles_scored_less_favourably": 0.0,
+          "proxy_score": 0.3491555452346802,
+          "seed_scores": [
+            0.5922567248344421,
+            0.4256908595561981,
+            0.029519129544496536
+          ]
+        }
+      }
+    }
+  ],
+  "independent_matched_construct_validation": false,
+  "known_positive_recall": "not_defined_no_threshold_or_real_negative_panel",
+  "no_training": true,
+  "panel_sha256": "83ebef47d5fa3d5fe9044a546f2e9e5deca5eef9e14da937ddd330101332bf19",
+  "predictions_sha256": "c5cceaa9c4e4c85ac2205a16cd3b008ad6c5aded53888bda4fcd8c62dfdc96be",
+  "protocol_id": "PEPBD-LITERATURE-CHECK-01"
+}

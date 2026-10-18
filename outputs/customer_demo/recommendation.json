@@ -1,0 +1,379 @@
+{
+  "product_version": "1.0.0",
+  "rule_version": "customer-rules-1.0",
+  "rule_source_sha256": "6c7fb07ed3344d51c7d7825f1f04270b0d4487ba440386823177c5c9d245b099",
+  "created_at_utc": "2026-10-08T01:27:43.708137+00:00",
+  "status": "建议从以下组合开始验证",
+  "validation_status": "decision_support_prototype_not_empirically_validated",
+  "query": {
+    "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR",
+    "protein_name": "C0HKC5 候选（实际构建身份待核对）",
+    "materials": [
+      "PS",
+      "PE",
+      "PET",
+      "PMMA"
+    ],
+    "diameter_um": 1.0,
+    "functional_group": "none",
+    "ph": 7.0,
+    "ionic_strength_m": 0.01,
+    "temperature_c": null,
+    "buffer": "",
+    "protein_concentration_mg_ml": null,
+    "plastic_concentration_mg_ml": null,
+    "incubation_time_h": null,
+    "max_tests": 2,
+    "preference": "evidence_first",
+    "material_options": {}
+  },
+  "input_sha256": "68b6179d0f42926daf3efbb776f4c063677284e6d5630aceba7d7a61a2f5f519",
+  "evidence_sha256": "bc928dff5ba6c9ff2ce6a7264686ba139c7c350a605d3e690ecdcbcf5b49acdc",
+  "catalog_sha256": "a097720b372346f957fceeadaf6c25d7f4cc75c8f18994e52db8625981e9cd8a",
+  "sequence_sha256": "32b76cf7fe64d25d0a9ba837a16ae2093de049aaf536c4afc03c7b9844d3a9e5",
+  "selected_materials": [
+    "PE",
+    "PS"
+  ],
+  "results": [
+    {
+      "material": {
+        "id": "PE",
+        "name": "聚乙烯",
+        "aromatic": false,
+        "nonpolar_backbone": true,
+        "chemistry": "非极性碳链",
+        "polar_groups": [],
+        "form": "particle",
+        "diameter_nm": 1000.0,
+        "functional_group": "none",
+        "zeta_mv": null,
+        "charge_source": "unknown",
+        "supplier": "",
+        "available": true,
+        "availability_source": "candidate_not_confirmed_stock",
+        "relative_cost": null,
+        "descriptor_source": "generic_repeat_unit_chemistry_not_measured_surface"
+      },
+      "scientific_tier": 1,
+      "label": "可作为起步测试",
+      "evidence_state": "untested",
+      "rationale": "序列中非极性残基与材料碳链提供初步接触依据；表面暴露尚未确认",
+      "compatibility": {
+        "reasons": [
+          "序列中非极性残基与材料碳链提供初步接触依据；表面暴露尚未确认"
+        ],
+        "unknowns": [
+          "颗粒电性未知，未计入静电支持"
+        ],
+        "electrostatic": "unknown",
+        "features": {
+          "length": 104,
+          "apolar_fraction": 0.355769,
+          "aromatic_fraction": 0.028846,
+          "estimated_net_charge": 7.9865
+        },
+        "method": "sequence_composition_heuristic",
+        "empirically_validated": false
+      },
+      "evidence": [],
+      "independent_comparable_studies": 0,
+      "independent_context_studies": 0,
+      "conditional": true,
+      "sensitivity_scenarios": [
+        {
+          "name": "负电情景",
+          "assumed_zeta_mv": -30.0,
+          "electrostatic": "potential_support",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "接近中性情景",
+          "assumed_zeta_mv": 0.0,
+          "electrostatic": "weak_or_neutral",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "正电情景",
+          "assumed_zeta_mv": 30.0,
+          "electrostatic": "potential_opposition",
+          "heuristic_tier": 2
+        }
+      ],
+      "probability": null,
+      "predicted_adsorption_amount": null,
+      "next_action": "先核对产品电性与缓冲液，再进行固定条件下的吸附测试",
+      "selected": true,
+      "schedule_reason": "按证据分组选择；同组材料并列，材料代码仅用于稳定展示顺序，不代表吸附能力差异",
+      "display_order": 1,
+      "support_group": 1
+    },
+    {
+      "material": {
+        "id": "PS",
+        "name": "聚苯乙烯",
+        "aromatic": true,
+        "nonpolar_backbone": true,
+        "chemistry": "苯环与碳链",
+        "polar_groups": [],
+        "form": "particle",
+        "diameter_nm": 1000.0,
+        "functional_group": "none",
+        "zeta_mv": null,
+        "charge_source": "unknown",
+        "supplier": "",
+        "available": true,
+        "availability_source": "candidate_not_confirmed_stock",
+        "relative_cost": null,
+        "descriptor_source": "generic_repeat_unit_chemistry_not_measured_surface"
+      },
+      "scientific_tier": 1,
+      "label": "可作为起步测试",
+      "evidence_state": "untested",
+      "rationale": "序列中非极性残基与材料碳链提供初步接触依据；表面暴露尚未确认",
+      "compatibility": {
+        "reasons": [
+          "序列中非极性残基与材料碳链提供初步接触依据；表面暴露尚未确认"
+        ],
+        "unknowns": [
+          "颗粒电性未知，未计入静电支持"
+        ],
+        "electrostatic": "unknown",
+        "features": {
+          "length": 104,
+          "apolar_fraction": 0.355769,
+          "aromatic_fraction": 0.028846,
+          "estimated_net_charge": 7.9865
+        },
+        "method": "sequence_composition_heuristic",
+        "empirically_validated": false
+      },
+      "evidence": [
+        {
+          "id": "shikiya2013_lysozyme_baseline",
+          "study_id": "shikiya2013",
+          "protein_name": "Hen egg white lysozyme",
+          "direction": "supports",
+          "endpoint": "direct_adsorption",
+          "comparable": false,
+          "reference_sequence_match": false,
+          "gaps": [
+            "没有与输入序列相同的蛋白证据",
+            "文献未提供已核对的实际构建序列",
+            "表面修饰不同或未知",
+            "粒径不同或未报告",
+            "离子强度缺失，不能视为条件一致",
+            "温度缺失，不能视为条件一致",
+            "蛋白浓度缺失，不能视为条件一致",
+            "颗粒浓度缺失，不能视为条件一致",
+            "接触时间缺失，不能视为条件一致",
+            "缓冲液或添加剂尚未核对"
+          ],
+          "limitations": [
+            "Sulfate-terminated particles, not unmodified PS",
+            "Reference sequence is not a published experimental construct",
+            "Total ionic strength is not inferred from buffer molarity",
+            "No graph-derived adsorption value imported"
+          ],
+          "source": {
+            "id": "shikiya2013",
+            "title": "Arginine Inhibits Adsorption of Proteins on Polystyrene Surface",
+            "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0070762",
+            "doi": "10.1371/journal.pone.0070762",
+            "license": "CC BY",
+            "reviewed_on": "2026-10-08",
+            "locator": "Materials and Methods / Results / Figure 1",
+            "finding": "Purified proteins tested on 2 micrometre PS particles. Results explicitly identify terminal sulfate groups; these are not evidence for unmodified PS. Supernatant protein concentration was measured after centrifugation."
+          },
+          "method": "Protein remaining in supernatant measured by A280 following centrifugation; baseline adsorption reported in Figure 1.",
+          "locator": "Results first paragraph; Figure 1"
+        }
+      ],
+      "independent_comparable_studies": 0,
+      "independent_context_studies": 1,
+      "conditional": true,
+      "sensitivity_scenarios": [
+        {
+          "name": "负电情景",
+          "assumed_zeta_mv": -30.0,
+          "electrostatic": "potential_support",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "接近中性情景",
+          "assumed_zeta_mv": 0.0,
+          "electrostatic": "weak_or_neutral",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "正电情景",
+          "assumed_zeta_mv": 30.0,
+          "electrostatic": "potential_opposition",
+          "heuristic_tier": 2
+        }
+      ],
+      "probability": null,
+      "predicted_adsorption_amount": null,
+      "next_action": "先核对产品电性与缓冲液，再进行固定条件下的吸附测试",
+      "selected": true,
+      "schedule_reason": "按证据分组选择；同组材料并列，材料代码仅用于稳定展示顺序，不代表吸附能力差异",
+      "display_order": 2,
+      "support_group": 1
+    },
+    {
+      "material": {
+        "id": "PET",
+        "name": "聚对苯二甲酸乙二醇酯",
+        "aromatic": true,
+        "nonpolar_backbone": false,
+        "chemistry": "苯环与酯基",
+        "polar_groups": [
+          "ester"
+        ],
+        "form": "particle",
+        "diameter_nm": 1000.0,
+        "functional_group": "none",
+        "zeta_mv": null,
+        "charge_source": "unknown",
+        "supplier": "",
+        "available": true,
+        "availability_source": "candidate_not_confirmed_stock",
+        "relative_cost": null,
+        "descriptor_source": "generic_repeat_unit_chemistry_not_measured_surface"
+      },
+      "scientific_tier": 2,
+      "label": "补充信息后再比较",
+      "evidence_state": "untested",
+      "rationale": "现有序列与材料信息不足以区分吸附潜力；没有证据不代表不吸附",
+      "compatibility": {
+        "reasons": [],
+        "unknowns": [
+          "颗粒电性未知，未计入静电支持"
+        ],
+        "electrostatic": "unknown",
+        "features": {
+          "length": 104,
+          "apolar_fraction": 0.355769,
+          "aromatic_fraction": 0.028846,
+          "estimated_net_charge": 7.9865
+        },
+        "method": "sequence_composition_heuristic",
+        "empirically_validated": false
+      },
+      "evidence": [],
+      "independent_comparable_studies": 0,
+      "independent_context_studies": 0,
+      "conditional": true,
+      "sensitivity_scenarios": [
+        {
+          "name": "负电情景",
+          "assumed_zeta_mv": -30.0,
+          "electrostatic": "potential_support",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "接近中性情景",
+          "assumed_zeta_mv": 0.0,
+          "electrostatic": "weak_or_neutral",
+          "heuristic_tier": 2
+        },
+        {
+          "name": "正电情景",
+          "assumed_zeta_mv": 30.0,
+          "electrostatic": "potential_opposition",
+          "heuristic_tier": 2
+        }
+      ],
+      "probability": null,
+      "predicted_adsorption_amount": null,
+      "next_action": "先核对产品电性与缓冲液，再进行固定条件下的吸附测试",
+      "selected": false,
+      "schedule_reason": "需要补充依据，不解释为低吸附能力",
+      "display_order": 3,
+      "support_group": 2
+    },
+    {
+      "material": {
+        "id": "PMMA",
+        "name": "聚甲基丙烯酸甲酯",
+        "aromatic": false,
+        "nonpolar_backbone": false,
+        "chemistry": "碳链与酯基",
+        "polar_groups": [
+          "ester"
+        ],
+        "form": "particle",
+        "diameter_nm": 1000.0,
+        "functional_group": "none",
+        "zeta_mv": null,
+        "charge_source": "unknown",
+        "supplier": "",
+        "available": true,
+        "availability_source": "candidate_not_confirmed_stock",
+        "relative_cost": null,
+        "descriptor_source": "generic_repeat_unit_chemistry_not_measured_surface"
+      },
+      "scientific_tier": 2,
+      "label": "补充信息后再比较",
+      "evidence_state": "untested",
+      "rationale": "现有序列与材料信息不足以区分吸附潜力；没有证据不代表不吸附",
+      "compatibility": {
+        "reasons": [],
+        "unknowns": [
+          "颗粒电性未知，未计入静电支持"
+        ],
+        "electrostatic": "unknown",
+        "features": {
+          "length": 104,
+          "apolar_fraction": 0.355769,
+          "aromatic_fraction": 0.028846,
+          "estimated_net_charge": 7.9865
+        },
+        "method": "sequence_composition_heuristic",
+        "empirically_validated": false
+      },
+      "evidence": [],
+      "independent_comparable_studies": 0,
+      "independent_context_studies": 0,
+      "conditional": true,
+      "sensitivity_scenarios": [
+        {
+          "name": "负电情景",
+          "assumed_zeta_mv": -30.0,
+          "electrostatic": "potential_support",
+          "heuristic_tier": 1
+        },
+        {
+          "name": "接近中性情景",
+          "assumed_zeta_mv": 0.0,
+          "electrostatic": "weak_or_neutral",
+          "heuristic_tier": 2
+        },
+        {
+          "name": "正电情景",
+          "assumed_zeta_mv": 30.0,
+          "electrostatic": "potential_opposition",
+          "heuristic_tier": 2
+        }
+      ],
+      "probability": null,
+      "predicted_adsorption_amount": null,
+      "next_action": "先核对产品电性与缓冲液，再进行固定条件下的吸附测试",
+      "selected": false,
+      "schedule_reason": "需要补充依据，不解释为低吸附能力",
+      "display_order": 4,
+      "support_group": 2
+    }
+  ],
+  "customer_summary": "已比较 4 种材料，安排 2 个起步组合。当前安排来自未验证的兼容性规则，请通过实测检验。",
+  "minimum_next_input": "颗粒产品型号/实测电性及缓冲液",
+  "measurement_goal": "测定固定条件下蛋白与颗粒的关联，并用蛋白单独、颗粒单独及检测背景对照排除信号干扰；不把上清变化直接等同去除率。",
+  "boundaries": [
+    "推荐是测试安排，不是吸附概率或去除率",
+    "同组材料允许并列，成本只影响安排",
+    "聚合物组成不等于实测颗粒表面性质",
+    "序列组成不等于暴露接触区域",
+    "背景文献与该输入蛋白的直接证据分开展示"
+  ],
+  "privacy": "本次请求在本机计算，未上传序列或自动保存客户输入"
+}

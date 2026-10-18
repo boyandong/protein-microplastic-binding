@@ -1,0 +1,46 @@
+{
+  "PS_index": 2,
+  "copied_files": {
+    "model_source_snapshot.py": "fc76391b7a311857385951e1db9aa353c6ad3bd6f31e87544c17cd8984cf7c0f",
+    "n100000_seed0.safetensors": "8bef4eed859a477e76fcb9260eeffbd8243992cd787d0bf1e2e7200594af4927",
+    "n100000_seed1.safetensors": "7f62e093b3a8a8a13a0e99df205f008e3479021ffe4bdc89cc26349015b35c23",
+    "n100000_seed2.safetensors": "4415adb5e0b821a05688b47570b8e4dff491e7e8dbbe49b7ae67036932e1719f",
+    "normalisation.npz": "9a3134d708bf7fd7d42f93c50891e7fa25894ea471b3b74fab6121260e9280c7"
+  },
+  "encoder": "facebook/esm2_t12_35M_UR50D",
+  "encoder_files": {
+    "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8\\config.json": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+    "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8\\model.safetensors": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+    "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8\\special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+    "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8\\tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8\\vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+  },
+  "ensemble": "all3mean",
+  "frozen_before_subset_audit": true,
+  "lower_score_more_favourable_within_material": true,
+  "material_order": [
+    "PE",
+    "PP",
+    "PS",
+    "PET"
+  ],
+  "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+  "no_condition_inputs": [
+    "pH",
+    "ionic_strength",
+    "particle_size",
+    "surface_functionalisation",
+    "temperature"
+  ],
+  "no_cross_material_score_comparison": true,
+  "no_refit": true,
+  "primary_view": "whole_sequence_residue_mean",
+  "reference_training_records": 100000,
+  "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "task_head": "InteractionHead material16 state32"
+}

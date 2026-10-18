@@ -1,0 +1,10 @@
+{
+  "encoding_sha256": "b1c9e04f7ed06633b761f311db35b42fd0fed36e10dafff589e177a0d13763e7",
+  "inputs_sha256": "07368cbec92e4003762d624c744f91a879d2593bc48124c30d3ebd78b8644e9e",
+  "model_sha256": "fc76391b7a311857385951e1db9aa353c6ad3bd6f31e87544c17cd8984cf7c0f",
+  "protocol_document_sha256": "5626f109a0020d208cede8c6842ea78913ce577d992d7cf25c26bdb1f8e22ea6",
+  "protocol_sha256": "ab09b03dc27ee82960e3048d165f0a792cac4f5e64e500a31a63356c5e903055",
+  "runner_sha256": "a28818a85290bfdb705d580e042cbf33b6422bc7125f9bf412b3979b1734bae1",
+  "test_used_for_selection": false,
+  "torch": "2.14.0+cpu"
+}

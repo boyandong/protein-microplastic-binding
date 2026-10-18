@@ -1,0 +1,6 @@
+{
+  "fresh_holdouts_not_in_fit": true,
+  "inputs_sha256": "f6614387982d5855ad8893aa5ba2c2ddd4d98dba3df3b16d254e613306acd288",
+  "train_rows": 100000,
+  "validation_rows": 2000
+}

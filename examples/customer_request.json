@@ -1,0 +1,12 @@
+{
+  "protein_name": "C0HKC5 候选（实际构建身份待核对）",
+  "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR",
+  "materials": ["PS", "PE", "PET", "PMMA"],
+  "diameter_um": 1,
+  "functional_group": "none",
+  "ph": 7,
+  "ionic_strength_m": 0.01,
+  "max_tests": 2,
+  "preference": "evidence_first",
+  "material_options": {}
+}

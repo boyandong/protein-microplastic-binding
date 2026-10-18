@@ -1,0 +1,13 @@
+{
+  "protocol": "PEPBD-PS-CONNECTIVITY-01",
+  "reason": "Full PS source produced zero eligible fresh pairs because all405828 sequences share one Hamming<=2 component; independently certify and assess prior split interpretation",
+  "authorisation": "User authorised analysis-driven subsequent experiments without per-experiment confirmation",
+  "material": "PS",
+  "graph_nodes": "every valid unique full-source PS12mer, no targets or prediction scores",
+  "graphs": ["Hamming<=1", "Hamming<=2"],
+  "certificate": "exact-distance-checked union spanning forest plus independent scipy sparse connected-components replay",
+  "no_training_or_predictions": true,
+  "prior_runs_immutable": true,
+  "interpretation": "characterise sampled split versus full-source sequence-family connectivity; no automatic claim of direct duplication or target leakage",
+  "stop_rule": "record both graph component distributions and split overlap; do not change old metrics or retrain"
+}

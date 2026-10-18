@@ -1,0 +1,9 @@
+{
+  "all_source_hashes_preserved": true,
+  "exact_single_substitution_edges": true,
+  "independent_component_solver": true,
+  "multisource_shortest_path_matches_component_membership": true,
+  "results_sha256": "9e592c50b2e1664789512afdcbb29ea3dc879249724b15658b9c7f48574012e4",
+  "shortest_path_witnesses": true,
+  "status": "PASS"
+}

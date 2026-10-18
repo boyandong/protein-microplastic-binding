@@ -1,0 +1,703 @@
+{
+  "model": "ESM-MATERIAL-MAIN-100K-V1",
+  "scope": "Post-hoc analysis of existing saved predictions only. PepBD labels are simulation targets, not wet adsorption measurements. Lower is favourable. Tails use floor(0.3*N); ties in original row order. No fitting, inference, tuning, or candidate changes. Conflicts are a candidate ranked top30 by at least one seed AND bottom30 by another. No pooled cross-material correlations.",
+  "source_prediction_sha256": "7a94adc40c301c9068c3587402efdedfb22183ebce9feb8884ed632efd5313ba",
+  "PepBD": {
+    "PE": {
+      "n": 1000,
+      "tail_k": 300,
+      "common_top_count": 251,
+      "common_top_fraction_of_one_tail": 0.8366666666666667,
+      "common_bottom_count": 248,
+      "any_top_bottom_conflict_count": 0,
+      "any_top_bottom_conflict_fraction_all": 0.0,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.9715036675036677,
+          "top_intersection": 270,
+          "top_jaccard": 0.8181818181818182,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.9659948939948941,
+          "top_intersection": 267,
+          "top_jaccard": 0.8018018018018018,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.9723293643293643,
+          "top_intersection": 265,
+          "top_jaccard": 0.7910447761194029,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        }
+      ],
+      "spearman_vs_PepBD": [
+        0.7648442967297738,
+        0.7741740042298616,
+        0.769739049812482
+      ],
+      "ensemble_spearman_vs_PepBD": 0.7769518462493992,
+      "target_summary": {
+        "common_top": {
+          "n": 251,
+          "standardised_target_q25_median_q75": [
+            -1.3327465062664892,
+            -0.8766004505606546,
+            -0.47791465381001286
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.07157157157157157,
+            0.15565565565565564,
+            0.26326326326326327
+          ],
+          "true_top30_count": 202,
+          "true_bottom30_count": 5
+        },
+        "common_bottom": {
+          "n": 248,
+          "standardised_target_q25_median_q75": [
+            0.6001282045877874,
+            0.9192536427850859,
+            1.4160638817515179
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.6830580580580581,
+            0.8038038038038038,
+            0.9191691691691692
+          ],
+          "true_top30_count": 2,
+          "true_bottom30_count": 179
+        },
+        "conflict": {
+          "n": 0,
+          "standardised_target_q25_median_q75": null,
+          "true_rank_percentile_q25_median_q75": null,
+          "true_top30_count": 0,
+          "true_bottom30_count": 0
+        }
+      },
+      "opposite_extreme_pair_target_gaps": []
+    },
+    "PP": {
+      "n": 1000,
+      "tail_k": 300,
+      "common_top_count": 260,
+      "common_top_fraction_of_one_tail": 0.8666666666666667,
+      "common_bottom_count": 259,
+      "any_top_bottom_conflict_count": 1,
+      "any_top_bottom_conflict_fraction_all": 0.001,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.9736904056904059,
+          "top_intersection": 271,
+          "top_jaccard": 0.8237082066869301,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.9760819480819481,
+          "top_intersection": 278,
+          "top_jaccard": 0.8633540372670807,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.9684280164280165,
+          "top_intersection": 276,
+          "top_jaccard": 0.8518518518518519,
+          "top_bottom_conflict_count": 1,
+          "conflict_fraction_all": 0.001,
+          "conflict_fraction_top_union": 0.0030864197530864196
+        }
+      ],
+      "spearman_vs_PepBD": [
+        0.8245271259870972,
+        0.8178317166001327,
+        0.8193211526883223
+      ],
+      "ensemble_spearman_vs_PepBD": 0.8280325589017143,
+      "target_summary": {
+        "common_top": {
+          "n": 260,
+          "standardised_target_q25_median_q75": [
+            -1.4558016805594343,
+            -1.1436646642264323,
+            -0.656454487440972
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.07082082082082082,
+            0.14664664664664664,
+            0.25462962962962965
+          ],
+          "true_top30_count": 210,
+          "true_bottom30_count": 2
+        },
+        "common_bottom": {
+          "n": 259,
+          "standardised_target_q25_median_q75": [
+            0.7047393350768933,
+            1.0304675572871256,
+            1.337997385187168
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.6886886886886887,
+            0.8228228228228228,
+            0.9214214214214214
+          ],
+          "true_top30_count": 2,
+          "true_bottom30_count": 189
+        },
+        "conflict": {
+          "n": 1,
+          "standardised_target_q25_median_q75": [
+            0.5163053281688524,
+            0.5163053281688524,
+            0.5163053281688524
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.6171171171171171,
+            0.6171171171171171,
+            0.6171171171171171
+          ],
+          "true_top30_count": 0,
+          "true_bottom30_count": 0
+        }
+      },
+      "opposite_extreme_pair_target_gaps": []
+    },
+    "PS": {
+      "n": 1000,
+      "tail_k": 300,
+      "common_top_count": 253,
+      "common_top_fraction_of_one_tail": 0.8433333333333334,
+      "common_bottom_count": 239,
+      "any_top_bottom_conflict_count": 1,
+      "any_top_bottom_conflict_fraction_all": 0.001,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.9554369114369113,
+          "top_intersection": 268,
+          "top_jaccard": 0.8072289156626506,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.948957972957973,
+          "top_intersection": 270,
+          "top_jaccard": 0.8181818181818182,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.9473468393468393,
+          "top_intersection": 264,
+          "top_jaccard": 0.7857142857142857,
+          "top_bottom_conflict_count": 1,
+          "conflict_fraction_all": 0.001,
+          "conflict_fraction_top_union": 0.002976190476190476
+        }
+      ],
+      "spearman_vs_PepBD": [
+        0.7227726035153919,
+        0.7246738202550455,
+        0.7221916286782072
+      ],
+      "ensemble_spearman_vs_PepBD": 0.7340491757649337,
+      "target_summary": {
+        "common_top": {
+          "n": 253,
+          "standardised_target_q25_median_q75": [
+            -1.551490054078717,
+            -1.0129919208547271,
+            -0.3933502333093141
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.07007007007007007,
+            0.14914914914914915,
+            0.2882882882882883
+          ],
+          "true_top30_count": 195,
+          "true_bottom30_count": 5
+        },
+        "common_bottom": {
+          "n": 239,
+          "standardised_target_q25_median_q75": [
+            0.5118746129517573,
+            0.851202203750436,
+            1.1815723892019445
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.6461461461461462,
+            0.7927927927927928,
+            0.9049049049049049
+          ],
+          "true_top30_count": 1,
+          "true_bottom30_count": 159
+        },
+        "conflict": {
+          "n": 1,
+          "standardised_target_q25_median_q75": [
+            0.29795069701345994,
+            0.29795069701345994,
+            0.29795069701345994
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.5385385385385385,
+            0.5385385385385385,
+            0.5385385385385385
+          ],
+          "true_top30_count": 0,
+          "true_bottom30_count": 0
+        }
+      },
+      "opposite_extreme_pair_target_gaps": []
+    },
+    "PET": {
+      "n": 1000,
+      "tail_k": 300,
+      "common_top_count": 243,
+      "common_top_fraction_of_one_tail": 0.81,
+      "common_bottom_count": 238,
+      "any_top_bottom_conflict_count": 0,
+      "any_top_bottom_conflict_fraction_all": 0.0,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.9571096891096892,
+          "top_intersection": 267,
+          "top_jaccard": 0.8018018018018018,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.9567597687597689,
+          "top_intersection": 261,
+          "top_jaccard": 0.7699115044247787,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.9555294795294795,
+          "top_intersection": 263,
+          "top_jaccard": 0.7804154302670623,
+          "top_bottom_conflict_count": 0,
+          "conflict_fraction_all": 0.0,
+          "conflict_fraction_top_union": 0.0
+        }
+      ],
+      "spearman_vs_PepBD": [
+        0.7993288055053421,
+        0.7903262855049824,
+        0.7959935210594077
+      ],
+      "ensemble_spearman_vs_PepBD": 0.8068787475694152,
+      "target_summary": {
+        "common_top": {
+          "n": 243,
+          "standardised_target_q25_median_q75": [
+            -1.4277657016413254,
+            -1.093652291312312,
+            -0.6284650962304466
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.07057057057057056,
+            0.14614614614614616,
+            0.25475475475475473
+          ],
+          "true_top30_count": 189,
+          "true_bottom30_count": 2
+        },
+        "common_bottom": {
+          "n": 238,
+          "standardised_target_q25_median_q75": [
+            0.9852969183914216,
+            1.341671762148445,
+            1.684229164467393
+          ],
+          "true_rank_percentile_q25_median_q75": [
+            0.705955955955956,
+            0.8108108108108107,
+            0.9096596596596597
+          ],
+          "true_top30_count": 2,
+          "true_bottom30_count": 181
+        },
+        "conflict": {
+          "n": 0,
+          "standardised_target_q25_median_q75": null,
+          "true_rank_percentile_q25_median_q75": null,
+          "true_top30_count": 0,
+          "true_bottom30_count": 0
+        }
+      },
+      "opposite_extreme_pair_target_gaps": []
+    }
+  },
+  "AstralDIA": {
+    "peptides": {
+      "n": 3416,
+      "tail_k": 1024,
+      "common_top_count": 601,
+      "common_top_fraction_of_one_tail": 0.5869140625,
+      "common_bottom_count": 590,
+      "any_top_bottom_conflict_count": 89,
+      "any_top_bottom_conflict_fraction_all": 0.026053864168618268,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.7866644623527822,
+          "top_intersection": 725,
+          "top_jaccard": 0.5479969765684052,
+          "top_bottom_conflict_count": 41,
+          "conflict_fraction_all": 0.012002341920374707,
+          "conflict_fraction_top_union": 0.030990173847316706
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.807966114900562,
+          "top_intersection": 731,
+          "top_jaccard": 0.5550493545937737,
+          "top_bottom_conflict_count": 33,
+          "conflict_fraction_all": 0.009660421545667448,
+          "conflict_fraction_top_union": 0.025056947608200455
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.7959031745100856,
+          "top_intersection": 730,
+          "top_jaccard": 0.5538694992412747,
+          "top_bottom_conflict_count": 35,
+          "conflict_fraction_all": 0.010245901639344262,
+          "conflict_fraction_top_union": 0.026555386949924126
+        }
+      ]
+    },
+    "main_proteins": {
+      "n": 1130,
+      "tail_k": 339,
+      "common_top_count": 101,
+      "common_top_fraction_of_one_tail": 0.29793510324483774,
+      "common_bottom_count": 97,
+      "any_top_bottom_conflict_count": 229,
+      "any_top_bottom_conflict_fraction_all": 0.20265486725663717,
+      "pairwise": [
+        {
+          "seeds": [
+            0,
+            1
+          ],
+          "spearman": 0.4175882920782079,
+          "top_intersection": 181,
+          "top_jaccard": 0.3641851106639839,
+          "top_bottom_conflict_count": 99,
+          "conflict_fraction_all": 0.08761061946902655,
+          "conflict_fraction_top_union": 0.19919517102615694
+        },
+        {
+          "seeds": [
+            0,
+            2
+          ],
+          "spearman": 0.38277742246223206,
+          "top_intersection": 170,
+          "top_jaccard": 0.3346456692913386,
+          "top_bottom_conflict_count": 95,
+          "conflict_fraction_all": 0.084070796460177,
+          "conflict_fraction_top_union": 0.18700787401574803
+        },
+        {
+          "seeds": [
+            1,
+            2
+          ],
+          "spearman": 0.37773511265230797,
+          "top_intersection": 148,
+          "top_jaccard": 0.2792452830188679,
+          "top_bottom_conflict_count": 116,
+          "conflict_fraction_all": 0.10265486725663717,
+          "conflict_fraction_top_union": 0.2188679245283019
+        }
+      ]
+    }
+  },
+  "losses": {
+    "0": {
+      "selected_epoch": 18,
+      "epochs_run": 33,
+      "selected_validation_Huber": 0.1725287139415741,
+      "first_validation_Huber": 0.1934140920639038,
+      "last_validation_Huber": 0.17793816328048706,
+      "train_loss": "NOT_LOGGED: historical loop used training Huber but only saved validation histories. No retraining/reconstruction.",
+      "validation_history": [
+        0.1934140920639038,
+        0.18683810532093048,
+        0.18528638780117035,
+        0.18650397658348083,
+        0.18383614718914032,
+        0.17890729010105133,
+        0.1795736402273178,
+        0.18332061171531677,
+        0.17845052480697632,
+        0.17681816220283508,
+        0.17987744510173798,
+        0.17647483944892883,
+        0.17684751749038696,
+        0.17531542479991913,
+        0.17691446840763092,
+        0.17544357478618622,
+        0.17592570185661316,
+        0.1725287139415741,
+        0.17412933707237244,
+        0.17634962499141693,
+        0.17676560580730438,
+        0.17734438180923462,
+        0.17552557587623596,
+        0.17785196006298065,
+        0.1732594072818756,
+        0.17801696062088013,
+        0.1729336977005005,
+        0.17384833097457886,
+        0.17390944063663483,
+        0.17552687227725983,
+        0.17615987360477448,
+        0.17546755075454712,
+        0.17793816328048706
+      ]
+    },
+    "1": {
+      "selected_epoch": 47,
+      "epochs_run": 62,
+      "selected_validation_Huber": 0.16512155532836914,
+      "first_validation_Huber": 0.19339828193187714,
+      "last_validation_Huber": 0.16845740377902985,
+      "train_loss": "NOT_LOGGED: historical loop used training Huber but only saved validation histories. No retraining/reconstruction.",
+      "validation_history": [
+        0.19339828193187714,
+        0.18792295455932617,
+        0.18890824913978577,
+        0.18111945688724518,
+        0.18023273348808289,
+        0.18202684819698334,
+        0.18128032982349396,
+        0.18235036730766296,
+        0.1745729148387909,
+        0.17823123931884766,
+        0.1764220893383026,
+        0.18095628917217255,
+        0.17598746716976166,
+        0.1784411370754242,
+        0.17463478446006775,
+        0.18067151308059692,
+        0.1743740737438202,
+        0.17419324815273285,
+        0.1748722940683365,
+        0.17538711428642273,
+        0.1715487688779831,
+        0.1742066740989685,
+        0.17434699833393097,
+        0.17098189890384674,
+        0.17207738757133484,
+        0.17204119265079498,
+        0.17687737941741943,
+        0.17112119495868683,
+        0.17043933272361755,
+        0.17133672535419464,
+        0.17007267475128174,
+        0.171525239944458,
+        0.17059101164340973,
+        0.1713334321975708,
+        0.16995584964752197,
+        0.16962966322898865,
+        0.1685963273048401,
+        0.17194285988807678,
+        0.16866356134414673,
+        0.17045266926288605,
+        0.1701059341430664,
+        0.17132596671581268,
+        0.16949254274368286,
+        0.16770489513874054,
+        0.17144814133644104,
+        0.17065125703811646,
+        0.16512155532836914,
+        0.16632051765918732,
+        0.16839861869812012,
+        0.16992807388305664,
+        0.16813400387763977,
+        0.16782180964946747,
+        0.1698225438594818,
+        0.1698928326368332,
+        0.1683759242296219,
+        0.1675109565258026,
+        0.17135046422481537,
+        0.17023524641990662,
+        0.17134210467338562,
+        0.1698836088180542,
+        0.16955019533634186,
+        0.16845740377902985
+      ]
+    },
+    "2": {
+      "selected_epoch": 54,
+      "epochs_run": 69,
+      "selected_validation_Huber": 0.16764813661575317,
+      "first_validation_Huber": 0.19594426453113556,
+      "last_validation_Huber": 0.17045855522155762,
+      "train_loss": "NOT_LOGGED: historical loop used training Huber but only saved validation histories. No retraining/reconstruction.",
+      "validation_history": [
+        0.19594426453113556,
+        0.1884627640247345,
+        0.1849227249622345,
+        0.1838679313659668,
+        0.18306057155132294,
+        0.17834697663784027,
+        0.17997489869594574,
+        0.17961400747299194,
+        0.17898939549922943,
+        0.17764849960803986,
+        0.17895197868347168,
+        0.18111178278923035,
+        0.17951998114585876,
+        0.17761582136154175,
+        0.17865081131458282,
+        0.1761380434036255,
+        0.17524906992912292,
+        0.1780615895986557,
+        0.17850163578987122,
+        0.175538569688797,
+        0.17628204822540283,
+        0.17764049768447876,
+        0.17638073861598969,
+        0.17234377562999725,
+        0.175167515873909,
+        0.1739925742149353,
+        0.17605546116828918,
+        0.17345397174358368,
+        0.1720254123210907,
+        0.1746976673603058,
+        0.17323711514472961,
+        0.1739508956670761,
+        0.1757756620645523,
+        0.17457911372184753,
+        0.17284733057022095,
+        0.1716388761997223,
+        0.17341464757919312,
+        0.17501625418663025,
+        0.1720527708530426,
+        0.17295576632022858,
+        0.17301522195339203,
+        0.17306821048259735,
+        0.1742415577173233,
+        0.17118282616138458,
+        0.1707918345928192,
+        0.17263111472129822,
+        0.17266812920570374,
+        0.17580130696296692,
+        0.16986456513404846,
+        0.17192251980304718,
+        0.17297087609767914,
+        0.16914010047912598,
+        0.16991277039051056,
+        0.16764813661575317,
+        0.1700829267501831,
+        0.16971951723098755,
+        0.16960161924362183,
+        0.17149761319160461,
+        0.17158176004886627,
+        0.1701781153678894,
+        0.16761326789855957,
+        0.16773609817028046,
+        0.16947101056575775,
+        0.17000405490398407,
+        0.16832083463668823,
+        0.16936594247817993,
+        0.1690947413444519,
+        0.1695484071969986,
+        0.17045855522155762
+      ]
+    }
+  },
+  "PS_top_membership_disagreements": {
+    "count": 98,
+    "true_PepBD_rank_q25_median_q75": [
+      186.25,
+      320.5,
+      519.625
+    ],
+    "true_top30_count": 45,
+    "true_bottom30_count": 13,
+    "true_standardised_target_q25_median_q75": [
+      -0.8240960492688169,
+      -0.2884959001277348,
+      0.2492118738009167
+    ]
+  },
+  "source_checkpoint_hashes_match_frozen_main": true
+}

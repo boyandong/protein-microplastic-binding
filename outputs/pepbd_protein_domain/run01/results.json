@@ -1,0 +1,263 @@
+{
+  "condition_inputs": {
+    "material": true,
+    "particle_size": false,
+    "ph": false,
+    "salt": false,
+    "surface": false
+  },
+  "domain_reference_sha256": "0dd912b1f66faf5643462a23f775b212f59a377bf618c24c2328ab532711586f",
+  "exploratory_pool_ranks": {
+    "mean_all_stride1_isolated12mer_scores": {
+      "C0HKC5_repository104": 2.0,
+      "P00698": 3.0,
+      "P00711": 4.0,
+      "P02769": 1.0,
+      "P61823": 5.0
+    },
+    "mean_noCP_isolated12mer_scores_diagnostic_only": {
+      "C0HKC5_repository104": 2.0,
+      "P00698": 4.0,
+      "P00711": 3.0,
+      "P02769": 1.0,
+      "P61823": 5.0
+    },
+    "whole_sequence_mean": {
+      "C0HKC5_repository104": 2.0,
+      "P00698": 3.0,
+      "P00711": 4.0,
+      "P02769": 1.0,
+      "P61823": 5.0
+    }
+  },
+  "geometry_reference_PS12mer_records": 2000,
+  "inputs_sha256": "cb09b44094de674eb3533695a87602e8874c7e6725848d014d18f618020b40f1",
+  "lower_score_more_favourable_within_PS_only": true,
+  "no_view_selection": true,
+  "not_an_adsorption_benchmark": true,
+  "predictions_sha256": "04e6b1b808f24dd8e31726750acc4f11409e9a88a59cf46ffcc0df792b301b94",
+  "primary_view": "whole_sequence_mean fixed before scoring; alternate views are sensitivity diagnostics, never choose best C0 rank",
+  "proteins": {
+    "C0HKC5_repository104": {
+      "C_count": 6,
+      "P_count": 7,
+      "all_window_count": 93,
+      "full_vs_all_windows_score_difference": -0.837963342666626,
+      "length": 104,
+      "native_minus_shuffle_mean": -0.42385339736938477,
+      "noCP_window_count": 22,
+      "noCP_window_fraction": 0.23655913978494625,
+      "physical_adsorption_probability": null,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6471726298332214,
+          "per_seed": [
+            0.6667287945747375,
+            0.6027296781539917,
+            0.6720593571662903
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.8876118659973145,
+          "per_seed": [
+            0.8728237152099609,
+            0.8589490652084351,
+            0.9310629367828369
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -0.1907907873392105,
+          "per_seed": [
+            0.2711598873138428,
+            -0.5400235652923584,
+            -0.3035086989402771
+          ]
+        }
+      },
+      "shuffle_mean_score": 0.23306261003017426,
+      "shuffles_better_than_native": 0,
+      "validated_recommendation": false,
+      "whole_feature_norm": 1.4178357124328613,
+      "whole_feature_outside_fraction": 0.33958333333333335,
+      "whole_norm_reference_percentile": 1.0,
+      "whole_outside_reference_percentile": 1.0
+    },
+    "P00698": {
+      "C_count": 8,
+      "P_count": 2,
+      "all_window_count": 118,
+      "full_vs_all_windows_score_difference": -0.5865929126739502,
+      "length": 129,
+      "native_minus_shuffle_mean": -0.6861578226089478,
+      "noCP_window_count": 45,
+      "noCP_window_fraction": 0.3813559322033898,
+      "physical_adsorption_probability": null,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.741082489490509,
+          "per_seed": [
+            0.8349116444587708,
+            0.6954245567321777,
+            0.6929113864898682
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9472458958625793,
+          "per_seed": [
+            0.9892085790634155,
+            0.9614286422729492,
+            0.8911004066467285
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.15448962152004242,
+          "per_seed": [
+            0.6809367537498474,
+            -0.5812458992004395,
+            0.3637779951095581
+          ]
+        }
+      },
+      "shuffle_mean_score": 0.8406474590301514,
+      "shuffles_better_than_native": 1,
+      "validated_recommendation": false,
+      "whole_feature_norm": 1.5707969665527344,
+      "whole_feature_outside_fraction": 0.3645833333333333,
+      "whole_norm_reference_percentile": 1.0,
+      "whole_outside_reference_percentile": 1.0
+    },
+    "P00711": {
+      "C_count": 8,
+      "P_count": 2,
+      "all_window_count": 112,
+      "full_vs_all_windows_score_difference": -0.5881800055503845,
+      "length": 123,
+      "native_minus_shuffle_mean": -0.3111061453819275,
+      "noCP_window_count": 37,
+      "noCP_window_fraction": 0.33035714285714285,
+      "physical_adsorption_probability": null,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.763744056224823,
+          "per_seed": [
+            0.7676911354064941,
+            0.7382878661155701,
+            0.78525310754776
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9024915099143982,
+          "per_seed": [
+            0.8963072299957275,
+            0.872571587562561,
+            0.9385956525802612
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.17556418478488922,
+          "per_seed": [
+            0.5880396962165833,
+            0.18516391515731812,
+            -0.24651102721691132
+          ]
+        }
+      },
+      "shuffle_mean_score": 0.4866703450679779,
+      "shuffles_better_than_native": 1,
+      "validated_recommendation": false,
+      "whole_feature_norm": 1.2965251207351685,
+      "whole_feature_outside_fraction": 0.28125,
+      "whole_norm_reference_percentile": 1.0,
+      "whole_outside_reference_percentile": 1.0
+    },
+    "P02769": {
+      "C_count": 35,
+      "P_count": 28,
+      "all_window_count": 572,
+      "full_vs_all_windows_score_difference": -0.9079251289367676,
+      "length": 583,
+      "native_minus_shuffle_mean": -0.49492383003234863,
+      "noCP_window_count": 137,
+      "noCP_window_fraction": 0.2395104895104895,
+      "physical_adsorption_probability": null,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6210705637931824,
+          "per_seed": [
+            0.6603217720985413,
+            0.5352150797843933,
+            0.6676748394966125
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.5626482367515564,
+          "per_seed": [
+            0.5798482894897461,
+            0.48910215497016907,
+            0.6189942359924316
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -0.28685468435287476,
+          "per_seed": [
+            0.4018121361732483,
+            -0.5096234083175659,
+            -0.7527527809143066
+          ]
+        }
+      },
+      "shuffle_mean_score": 0.20806913077831268,
+      "shuffles_better_than_native": 0,
+      "validated_recommendation": false,
+      "whole_feature_norm": 1.2886601686477661,
+      "whole_feature_outside_fraction": 0.32916666666666666,
+      "whole_norm_reference_percentile": 1.0,
+      "whole_outside_reference_percentile": 1.0
+    },
+    "P61823": {
+      "C_count": 8,
+      "P_count": 4,
+      "all_window_count": 113,
+      "full_vs_all_windows_score_difference": -0.1608150601387024,
+      "length": 124,
+      "native_minus_shuffle_mean": 0.17948991060256958,
+      "noCP_window_count": 23,
+      "noCP_window_fraction": 0.20353982300884957,
+      "physical_adsorption_probability": null,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.9241525530815125,
+          "per_seed": [
+            0.9439350366592407,
+            0.9002125859260559,
+            0.928309977054596
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9753217697143555,
+          "per_seed": [
+            0.9764652848243713,
+            0.9333394169807434,
+            1.016160488128662
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.7633376121520996,
+          "per_seed": [
+            0.896321713924408,
+            0.564376950263977,
+            0.8293142318725586
+          ]
+        }
+      },
+      "shuffle_mean_score": 0.58384770154953,
+      "shuffles_better_than_native": 13,
+      "validated_recommendation": false,
+      "whole_feature_norm": 0.9538320899009705,
+      "whole_feature_outside_fraction": 0.1625,
+      "whole_norm_reference_percentile": 0.9965,
+      "whole_outside_reference_percentile": 0.9965
+    }
+  },
+  "whole_vs_window_rank_Spearman": 0.9999999999999999
+}

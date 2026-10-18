@@ -1,0 +1,270 @@
+{
+  "candidate_count": 8,
+  "candidates": [
+    {
+      "ESM_PS_proxy": -1.8153468370437622,
+      "KR_minus_DE_count": 0,
+      "aromatic_fraction": 0.3333333333333333,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": -0.9256985614339529,
+      "family": "F156",
+      "id": "F156_v1",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.00048828125,
+      "ridge_fraction_rank_lower_better": 0.013671875,
+      "role": "priority_recommendation",
+      "seed_fraction_ranks": [
+        0.00146484375,
+        0.00048828125,
+        0.00146484375
+      ],
+      "seed_scores": [
+        -1.7534856796264648,
+        -2.0274558067321777,
+        -1.6650991439819336
+      ],
+      "sequence": "WARMEFSLWWIQ",
+      "slot": "A1",
+      "smaller_model_diagnostics": {
+        "1000": -0.8298928737640381,
+        "10000": -1.1648987531661987
+      }
+    },
+    {
+      "ESM_PS_proxy": -1.584686279296875,
+      "KR_minus_DE_count": 2,
+      "aromatic_fraction": 0.25,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": -1.0114642502739595,
+      "family": "F250",
+      "id": "F250_v0",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.00146484375,
+      "ridge_fraction_rank_lower_better": 0.005859375,
+      "role": "priority_recommendation",
+      "seed_fraction_ranks": [
+        0.00634765625,
+        0.00244140625,
+        0.00048828125
+      ],
+      "seed_scores": [
+        -1.359006643295288,
+        -1.6199707984924316,
+        -1.7750813961029053
+      ],
+      "sequence": "VIRNIIYWAWIR",
+      "slot": "A2",
+      "smaller_model_diagnostics": {
+        "1000": -0.9646226763725281,
+        "10000": -1.300620675086975
+      }
+    },
+    {
+      "ESM_PS_proxy": -1.4209617376327515,
+      "KR_minus_DE_count": 0,
+      "aromatic_fraction": 0.16666666666666666,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": -0.9754949941027046,
+      "family": "F044",
+      "id": "F044_v3",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.00244140625,
+      "ridge_fraction_rank_lower_better": 0.009765625,
+      "role": "priority_recommendation",
+      "seed_fraction_ranks": [
+        0.00927734375,
+        0.00146484375,
+        0.00537109375
+      ],
+      "seed_scores": [
+        -1.2714015245437622,
+        -1.657871127128601,
+        -1.3336124420166016
+      ],
+      "sequence": "WHGHRIMEWRQE",
+      "slot": "A3",
+      "smaller_model_diagnostics": {
+        "1000": -1.0494385957717896,
+        "10000": -1.1189581155776978
+      }
+    },
+    {
+      "ESM_PS_proxy": -0.8350076675415039,
+      "KR_minus_DE_count": 0,
+      "aromatic_fraction": 0.3333333333333333,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": -0.9256985614339529,
+      "family": "F156",
+      "id": "F156_v3",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": "A1",
+      "pool_fraction_rank_lower_better": 0.01904296875,
+      "ridge_fraction_rank_lower_better": 0.013671875,
+      "role": "same_composition_order_control_unmeasured",
+      "seed_fraction_ranks": [
+        0.02587890625,
+        0.01025390625,
+        0.02294921875
+      ],
+      "seed_scores": [
+        -0.6029907464981079,
+        -0.9941937923431396,
+        -0.9078383445739746
+      ],
+      "sequence": "WWFWMLIRAQSE",
+      "slot": "B1",
+      "smaller_model_diagnostics": {
+        "1000": -0.8792182803153992,
+        "10000": -1.255731225013733
+      }
+    },
+    {
+      "ESM_PS_proxy": -0.9522778391838074,
+      "KR_minus_DE_count": 2,
+      "aromatic_fraction": 0.25,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": -1.0114642502739595,
+      "family": "F250",
+      "id": "F250_v2",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": "A2",
+      "pool_fraction_rank_lower_better": 0.01708984375,
+      "ridge_fraction_rank_lower_better": 0.005859375,
+      "role": "same_composition_order_control_unmeasured",
+      "seed_fraction_ranks": [
+        0.01025390625,
+        0.02001953125,
+        0.02099609375
+      ],
+      "seed_scores": [
+        -1.213941216468811,
+        -0.6715185642242432,
+        -0.9713736772537231
+      ],
+      "sequence": "IRWIIINARWVY",
+      "slot": "B2",
+      "smaller_model_diagnostics": {
+        "1000": -0.9107453227043152,
+        "10000": -1.1505440473556519
+      }
+    },
+    {
+      "ESM_PS_proxy": 0.5036588311195374,
+      "KR_minus_DE_count": -1,
+      "aromatic_fraction": 0.16666666666666666,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": 0.5151266585765651,
+      "family": "F063",
+      "id": "F063_v1",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.41455078125,
+      "ridge_fraction_rank_lower_better": 0.509765625,
+      "role": "preinference_random_exploration",
+      "seed_fraction_ranks": [
+        0.42138671875,
+        0.47802734375,
+        0.37255859375
+      ],
+      "seed_scores": [
+        0.5058447122573853,
+        0.5368035435676575,
+        0.4683282971382141
+      ],
+      "sequence": "HANDMTFQMAWT",
+      "slot": "R1",
+      "smaller_model_diagnostics": {
+        "1000": 0.41587671637535095,
+        "10000": 0.5417380928993225
+      }
+    },
+    {
+      "ESM_PS_proxy": -0.6244414448738098,
+      "KR_minus_DE_count": 2,
+      "aromatic_fraction": 0.16666666666666666,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": 0.06938734411223957,
+      "family": "F194",
+      "id": "F194_v2",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.02392578125,
+      "ridge_fraction_rank_lower_better": 0.228515625,
+      "role": "preinference_random_exploration",
+      "seed_fraction_ranks": [
+        0.02392578125,
+        0.02197265625,
+        0.04541015625
+      ],
+      "seed_scores": [
+        -0.656157910823822,
+        -0.6476123332977295,
+        -0.5695539712905884
+      ],
+      "sequence": "SAGRSLQFIIWK",
+      "slot": "R2",
+      "smaller_model_diagnostics": {
+        "1000": 0.5379950404167175,
+        "10000": 0.03431657329201698
+      }
+    },
+    {
+      "ESM_PS_proxy": 0.7444407343864441,
+      "KR_minus_DE_count": 4,
+      "aromatic_fraction": 0.08333333333333333,
+      "charge_note": "residue_count_proxy_not_pH_specific_charge_or_zeta",
+      "chemical_construct": "free_N_terminus_free_C_terminal_carboxyl_unlabelled_L_peptide_no_fusion_no_FAM_not_ordered",
+      "composition_ridge_proxy": 0.047594697192786806,
+      "family": "F034",
+      "id": "F034_v1",
+      "label": "unmeasured_unknown",
+      "measured_binding": null,
+      "paired_to": null,
+      "pool_fraction_rank_lower_better": 0.66943359375,
+      "ridge_fraction_rank_lower_better": 0.216796875,
+      "role": "composition_vs_ESM_disagreement",
+      "seed_fraction_ranks": [
+        0.74755859375,
+        0.71240234375,
+        0.53564453125
+      ],
+      "seed_scores": [
+        0.856390655040741,
+        0.7456167936325073,
+        0.6313148736953735
+      ],
+      "sequence": "IKKKQSWRQQLS",
+      "slot": "D1",
+      "smaller_model_diagnostics": {
+        "1000": 0.570290744304657,
+        "10000": 0.6653945446014404
+      }
+    }
+  ],
+  "manifest_sha256": "6eb3d2f0e14568893dc9c58775a2ea456e0f51e6ecbecb8b9ab1c1b88d38faf4",
+  "no_training": true,
+  "peptides_ordered": false,
+  "predictions_sha256": "325d863bc892a5b8acb2d5367e00e560ebd60ffbdd383ac4fa1317d2d0b3c5a6",
+  "priority_count": 3,
+  "probability_or_hit_rate": null,
+  "protocol_id": "PS-EXPLORATORY-PANEL-01",
+  "scope": "unmeasured_exploratory12mer_PS_panel_not_full_protein_or_adsorption_validation",
+  "wet_experiments_performed": false
+}

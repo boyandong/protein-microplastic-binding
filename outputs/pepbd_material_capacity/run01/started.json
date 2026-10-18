@@ -1,0 +1,34 @@
+{
+  "config_sha256": "fc03cc09ca8e40d86aacef308e9bdf9922e9576371ec0e7dce985a9977180960",
+  "dependency_sha256": "a28818a85290bfdb705d580e042cbf33b6422bc7125f9bf412b3979b1734bae1",
+  "device": "cpu",
+  "document_sha256": "f480390699fa67992cc6f5c399fbdecc35d392449540fc8b0a4527bf9422c186",
+  "features_sha256": "a4966030a8aa46becc12cd7051dab6b0844bdf205a7325aedc4e1fa22fa81890",
+  "independent_test": false,
+  "inputs_sha256": "07368cbec92e4003762d624c744f91a879d2593bc48124c30d3ebd78b8644e9e",
+  "model_sha256": "fc76391b7a311857385951e1db9aa353c6ad3bd6f31e87544c17cd8984cf7c0f",
+  "old_test_excluded": true,
+  "protocol": {
+    "C0HKC5": "not_scored",
+    "architecture": "ESM_mean_absolute",
+    "interpretation": "exploratory_validation_capacity_selection_not_independent_generalisation",
+    "material_dimensions": [
+      4,
+      8,
+      16
+    ],
+    "no_post_result_retries": true,
+    "old_test": "excluded_from_training_prediction_and_evaluation",
+    "protocol_id": "PEPBD-MATERIAL-CAPACITY-01",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "selection": "lowest_ensemble_equal_material_validation_Huber_tie_within_0.0001_choose_smaller_dimension",
+    "source_run": "outputs/pepbd_delta_pilot/run01",
+    "training": "inherit_source_protocol_except_material_dimension_no_delta_no_global_encoder"
+  },
+  "runner_sha256": "6724a28c4e1e064f136146bf6c3f60c2d06500092ca86a886bdf41f1c956fa64",
+  "torch": "2.14.0+cpu"
+}

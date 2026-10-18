@@ -1,0 +1,10 @@
+{
+  "challenge_not_used_for_selection": true,
+  "encoding_manifest_sha256": "063a86400ad3588a5f5f4fd20509a592bed2663fdc2f3ac06476cf7db6376b2e",
+  "head_sha256": "39f6de4d8beaf3dbe1b2e7b4b4e0c3d0c14eb0a2b39967bd9060249daa2a8b5a",
+  "inputs_sha256": "60ce5e3cf50db609e32379067cfd045017ab6b4882d669477c438eedbb2b881a",
+  "protocol_sha256": "f5cf6518fc5c33ac59b40d44c3531b1aee3c68df1310306d8529eda4f5e5f66f",
+  "runner_sha256": "055daa306b476285f48d1d7c08cd97bc2689783aa33d1a1887477a7c948b2265",
+  "test_not_used_for_selection": true,
+  "torch": "2.14.0+cpu"
+}

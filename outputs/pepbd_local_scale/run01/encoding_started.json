@@ -1,0 +1,12 @@
+{
+  "batch": 128,
+  "cached": "raw_residue_mean_FP32",
+  "device": "cpu",
+  "encoder_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+  "inputs_sha256": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+  "rows": 106000,
+  "shape": [
+    106000,
+    480
+  ]
+}

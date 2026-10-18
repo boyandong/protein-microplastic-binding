@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "source-based architecture and six checkpoints",
+    "target-independent identical sample IDs",
+    "original split and exhaustive direct Hamming2 exclusion",
+    "train-only scalers and test-target poisoning",
+    "identical per-seed batch permutation prefixes",
+    "validation minimum checkpoint replay",
+    "all test predictions",
+    "independent rank/RMSE/R2/topK and paired bootstrap",
+    "prior scientific artifacts and original model preserved"
+  ],
+  "max_prediction_replay_difference": 0.0,
+  "prediction_sha256": "244eebf31ea0784e0c5587b64020b9ba939454cf4f60b2dc504dfbd1e1d8a5b9",
+  "protected_files": 203,
+  "results_sha256": "222f41b52d5cc62e75000b5a61db9905ba9d1e73a5cf00f39cedacc43e4ecd16",
+  "status": "PASS",
+  "verifier_sha256": "ddd9820b65fb636478670a6ba18985f278e4531c3e8cb566136a6a0d75cd291c"
+}

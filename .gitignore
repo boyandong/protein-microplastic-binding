@@ -47,3 +47,24 @@ outputs/**/*.html
 venv/
 moringa-venv/
 *.log
+
+# Rebuildable customer package artifacts.
+/build/
+/outputs/customer_build/
+
+# Machine-local dependencies, credentials and temporary working files.
+node_modules/
+/tmp/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded third-party publications/source mirrors: provenance retained in docs.
+/data/customer_sources/
+
+# Reconstructible embeddings; keep saved predictions and normalisation files.
+/outputs/**/*.npy
+/outputs/**/features.npz
+/outputs/**/features_*.npz

@@ -1,0 +1,7 @@
+{
+  "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "encoder_weights_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+  "no_training": true,
+  "panel_sha256": "83ebef47d5fa3d5fe9044a546f2e9e5deca5eef9e14da937ddd330101332bf19",
+  "torch": "2.14.0+cpu"
+}

@@ -1,0 +1,44 @@
+{
+  "bad2_by_material": {
+    "PE": {
+      "reference_sequences": 4,
+      "rows": 60,
+      "studies": 9
+    },
+    "PET": {
+      "reference_sequences": 2,
+      "rows": 2,
+      "studies": 1
+    },
+    "PMMA": {
+      "reference_sequences": 1,
+      "rows": 1,
+      "studies": 1
+    },
+    "PP": {
+      "reference_sequences": 2,
+      "rows": 2,
+      "studies": 1
+    },
+    "PS": {
+      "reference_sequences": 5,
+      "rows": 64,
+      "studies": 5
+    },
+    "PTFE": {
+      "reference_sequences": 4,
+      "rows": 24,
+      "studies": 1
+    }
+  },
+  "bad2_exclusion": "flat surfaces; reference/construct and multichain identity limits; not particle labels",
+  "bad2_reference_sequences": 18,
+  "bad2_studies": 67,
+  "bad2_target_particle_eligible_rows": 0,
+  "bad2_total_rows": 860,
+  "common_microplastic_release": "NOT_VALIDATED",
+  "gate": "GO_PROXY_EXPERIMENT_ONLY",
+  "psbinder_excluded_near_challenge": 3,
+  "psbinder_retained": 205,
+  "psbinder_rows": 208
+}

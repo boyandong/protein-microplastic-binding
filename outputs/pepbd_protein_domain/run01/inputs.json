@@ -1,0 +1,8030 @@
+{
+  "labels_for_benchmark": false,
+  "pool_selection_before_inference": true,
+  "proteins": [
+    {
+      "C_count": 6,
+      "P_count": 7,
+      "construct_status": "user_reported_positive_experimental_construct_unconfirmed",
+      "id": "C0HKC5_repository104",
+      "known_positive": true,
+      "length": 104,
+      "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR",
+      "shuffle_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "source": "inputs\\query_001.fasta",
+      "source_sha256": "a22533c01460b208d96a14426c8a79553c29ec0185d80aa6078ee821dd3d63a2",
+      "source_url": null,
+      "supported_window_indices": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        49,
+        50,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "whole_index": 0,
+      "window_indices": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "C_count": 8,
+      "P_count": 2,
+      "chain_end": 147,
+      "chain_start": 19,
+      "construct_status": "UniProt_mature_reference_not_assay_construct",
+      "id": "P00698",
+      "known_positive": null,
+      "length": 129,
+      "name": "Lysozyme C",
+      "retrieved_date": "2026-10-17",
+      "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "sequence_version": 1,
+      "shuffle_indices": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "source": "data\\customer_sources\\protein_domain_20261017\\P00698.json",
+      "source_sha256": "cd9677775c87a03dfd0ce44320a8ed7ba80908afa21ac8b674ce9271290f1855",
+      "source_url": "https://rest.uniprot.org/uniprotkb/P00698.json",
+      "supported_window_indices": [
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        207,
+        208,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229
+      ],
+      "whole_index": 110,
+      "window_indices": [
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ]
+    },
+    {
+      "C_count": 35,
+      "P_count": 28,
+      "chain_end": 607,
+      "chain_start": 25,
+      "construct_status": "UniProt_mature_reference_not_assay_construct",
+      "id": "P02769",
+      "known_positive": null,
+      "length": 583,
+      "name": "Albumin",
+      "retrieved_date": "2026-10-17",
+      "sequence": "DTHKSEIAHRFKDLGEEHFKGLVLIAFSQYLQQCPFDEHVKLVNELTEFAKTCVADESHAGCEKSLHTLFGDELCKVASLRETYGDMADCCEKQEPERNECFLSHKDDSPDLPKLKPDPNTLCDEFKADEKKFWGKYLYEIARRHPYFYAPELLYYANKYNGVFQECCQAEDKGACLLPKIETMREKVLASSARQRLRCASIQKFGERALKAWSVARLSQKFPKAEFVEVTKLVTDLTKVHKECCHGDLLECADDRADLAKYICDNQDTISSKLKECCDKPLLEKSHCIAEVEKDAIPENLPPLTADFAEDKDVCKNYQEAKDAFLGSFLYEYSRRHPEYAVSVLLRLAKEYEATLEECCAKDDPHACYSTVFDKLKHLVDEPQNLIKQNCDQFEKLGEYGFQNALIVRYTRKVPQVSTPTLVEVSRSLGKVGTRCCTKPESERMPCTEDYLSLILNRLCVLHEKTPVSEKVTKCCTESLVNRRPCFSALTPDETYVPKAFDEKLFTFHADICTLPDTEKQIKKQTALVELLKHKPKATEEQLKTVMENFVAFVDKCCAADDKEACFAVEGPKLVVSTQTALA",
+      "sequence_version": 4,
+      "shuffle_indices": [
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "source": "data\\customer_sources\\protein_domain_20261017\\P02769.json",
+      "source_sha256": "d5925586c37f62fc130257f257a27f80506c0e8bc41f7c680d8377f2a0adea63",
+      "source_url": "https://rest.uniprot.org/uniprotkb/P02769.json",
+      "supported_window_indices": [
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        324,
+        337,
+        338,
+        339,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        413,
+        414,
+        415,
+        416,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        526,
+        577,
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        630,
+        631,
+        632,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        682,
+        683,
+        684,
+        685,
+        709,
+        760,
+        761,
+        762,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        798,
+        799,
+        800,
+        801,
+        802,
+        803,
+        804,
+        805,
+        806
+      ],
+      "whole_index": 245,
+      "window_indices": [
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563,
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721,
+        722,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        732,
+        733,
+        734,
+        735,
+        736,
+        737,
+        738,
+        739,
+        740,
+        741,
+        742,
+        743,
+        744,
+        745,
+        746,
+        747,
+        748,
+        749,
+        750,
+        751,
+        752,
+        753,
+        754,
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763,
+        764,
+        765,
+        766,
+        767,
+        768,
+        769,
+        770,
+        771,
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799,
+        800,
+        801,
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        832,
+        833
+      ]
+    },
+    {
+      "C_count": 8,
+      "P_count": 4,
+      "chain_end": 150,
+      "chain_start": 27,
+      "construct_status": "UniProt_mature_reference_not_assay_construct",
+      "id": "P61823",
+      "known_positive": null,
+      "length": 124,
+      "name": "Ribonuclease pancreatic",
+      "retrieved_date": "2026-10-17",
+      "sequence": "KETAAAKFERQHMDSSTSAASSSNYCNQMMKSRNLTKDRCKPVNTFVHESLADVQAVCSQKNVACKNGQTNCYQSYSTMSITDCRETGSSKYPNCAYKTTQANKHIIVACEGNPYVPVHFDASV",
+      "sequence_version": 1,
+      "shuffle_indices": [
+        835,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846,
+        847,
+        848,
+        849,
+        850
+      ],
+      "source": "data\\customer_sources\\protein_domain_20261017\\P61823.json",
+      "source_sha256": "38985053bee398390acfbca3c717f60b74727d4ac8e6ba78fccf13700fc5e594",
+      "source_url": "https://rest.uniprot.org/uniprotkb/P61823.json",
+      "supported_window_indices": [
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        877,
+        878,
+        893,
+        894,
+        895,
+        896,
+        946,
+        947,
+        948
+      ],
+      "whole_index": 834,
+      "window_indices": [
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        865,
+        866,
+        867,
+        868,
+        869,
+        870,
+        871,
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879,
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940,
+        941,
+        942,
+        943,
+        944,
+        945,
+        946,
+        947,
+        948,
+        949,
+        950,
+        951,
+        952,
+        953,
+        954,
+        955,
+        956,
+        957,
+        958,
+        959,
+        960,
+        961,
+        962,
+        963
+      ]
+    },
+    {
+      "C_count": 8,
+      "P_count": 2,
+      "chain_end": 142,
+      "chain_start": 20,
+      "construct_status": "UniProt_mature_reference_not_assay_construct",
+      "id": "P00711",
+      "known_positive": null,
+      "length": 123,
+      "name": "Alpha-lactalbumin",
+      "retrieved_date": "2026-10-17",
+      "sequence": "EQLTKCEVFRELKDLKGYGGVSLPEWVCTTFHTSGYDTQAIVQNNDSTEYGLFQINNKIWCKDDQNPHSSNICNISCDKFLDDDLTDDIMCVKKILDKVGINYWLAHKALCSEKLDQWLCEKL",
+      "sequence_version": 2,
+      "shuffle_indices": [
+        965,
+        966,
+        967,
+        968,
+        969,
+        970,
+        971,
+        972,
+        973,
+        974,
+        975,
+        976,
+        977,
+        978,
+        979,
+        980
+      ],
+      "source": "data\\customer_sources\\protein_domain_20261017\\P00711.json",
+      "source_sha256": "65f715dad10e77a5888b687d28c2b1eb01164a0817fd3529cc5f76da352e4411",
+      "source_url": "https://rest.uniprot.org/uniprotkb/P00711.json",
+      "supported_window_indices": [
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1058,
+        1059,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079
+      ],
+      "whole_index": 964,
+      "window_indices": [
+        981,
+        982,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1089,
+        1090,
+        1091,
+        1092
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "kind": "whole",
+      "protein": "C0HKC5_repository104",
+      "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 0,
+      "sequence": "QLFGQQQRPQQPDQRPNPRYMVQQCVQAQGQPQSCAQRVQCRIVQHHCQGAAGQVACQGLLVQLQRAQQQQQQAQPCLQPTLVQRMVQHTSQGQRAVGIRFAHQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 1,
+      "sequence": "PTAVQQPQQQQQRQRQPYRMQCQQQAAQMGAGVTQVRPQPVLCDQQQQVQIFNQRQLRCPQFVLHAQRQQHAHGQCRQRQHVVVQCLCLLGSAQIPAGQSAGGQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 2,
+      "sequence": "RPVTQQQQAPQLAQHARLDQYQRPQQFQQQQQCQRPRVMSGQPQVVHVCQQAGCGQAPSPLQQQAQHRLQLIAFQGNCRLGVQMGVRCQCRQAHTIVVAQGQQQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 3,
+      "sequence": "QQIGPLQLAQQMAQDQQLTRLCPYQVCPCQQQGPGVRHLRQQQQQVRHPCRQQQFVRQQVRAIRAVQGCANAHVVQQSFMQAQSQQGQAAPQPGQHGLCRTVQQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 4,
+      "sequence": "YQGAHQQAQAAQHHHCCQQQQICRQVTLTRQQQCVVQQGQLRQPQNAQGQPVQLVDCSGPLQMFQRQCRRRMVQIAQPQFQQRAGLVPQQQAGPGAVVQRPQSL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 5,
+      "sequence": "QQPRARQQQNVHQHTHQVRAGPCAQIRQPQGMQQGCCYARRDAQAHVQQSLCGVFLQALQIQQQAQQGQVTQRQPPRVQFVGLSQQPACQPLQLRVQVQCQMQG"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 6,
+      "sequence": "DGQQLAPGGLTPHQRCGIHAPQRLCQPFQQSVVRQQRQMRARVVQLQSVCQQMQAGQAQRAHPCQVGCVAVQTYCFQILQPQNLRQQHQQQQAQQAGQQPVRQQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 7,
+      "sequence": "QQMQQFPSQAYMQGHCHHQLLRQQQQAIPVPQGVAQQQPQTVPNQTRSLCQGQAACVQVDVAGRQPLQAQFRVLGRQQRCLGCRQPQIQVQQQQRRAQACQHGV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 8,
+      "sequence": "CGCQQIASAHQRQQVQGTFQLRGQQVQAMRHCCMQQPAQCVVQVHQLPGQQRYRVLHAQRFAQPQGPCQQQQATAGPQQIQSQPRDVQPVAQLGNLRQRQLVQQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 9,
+      "sequence": "QLRALRGMQQRQQLQACQQHQIAPGVFGQQVQPRTQPPRLRGAIQQCDSHLAVMQVQSFQLQPRGVQCQCVPCAQAGQCVQHAAQVTQHQQNPQQQVQRGQQYR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 10,
+      "sequence": "QNLLSMLRLVAQQQQAVARQQCPQQGVQYHQHGGPQVRCGQARQQQPCQAARQMQVQGQQQHQVQHCAAFTLQVDQLIFQSAQGPQQCQIRVRVQPCPGTQRPR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 11,
+      "sequence": "QGQQVRQYRLPPRVPAFGQGGVQLVQQQQFIQRLPGVHQASACVRRAPVQTAQRQAQQCQTQQAQLACVQMQQCHQCQNQQRQGHARIHPGQQSQCLLVDQPMQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 12,
+      "sequence": "VQPAVCRHQGSVIRQQQCRVAFLRAGQATQVVQAQNTIPAQQGVQGRQDFLGGQRQPMQQVYPLQQQMPQQVGQRQQRPQQCSQQLHCRQQCHQHQAPQCLAAL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 13,
+      "sequence": "PQAQQHVACPAGCRQQVNQQPQAQSIVVLQQHGVMQMPLQQVQQQQYRQLRRRGVQSQQALLQRCPQFRLGPQQQQQAGTQCQHVGPGTCRDAQAACQQVFIRH"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 14,
+      "sequence": "TQPVLQRSCQAQQARIQQCPCQAQISRCQVMQLTAGQQQNCGAGRVQVGPVVRPQPLQVCFHQHQQGQQLLQAQLADMQVQQQRRHRQQPQAFVHAQRYQPQGG"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "C0HKC5_repository104",
+      "replicate": 15,
+      "sequence": "AGPQQQQLQVIRHPGQPCQAAPQHRYQQVQMRGPTPQCLTVLGAQQQQQHAQDQQVRQCGQVVALLAQAQQLSQGQVIRSARHMVQCQRFGRQPQQCVNCQQFR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 1,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QPDFQRCPSLRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 2,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PDFQRCPSLRCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 3,
+      "protein": "C0HKC5_repository104",
+      "sequence": "DFQRCPSLRCCQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 4,
+      "protein": "C0HKC5_repository104",
+      "sequence": "FQRCPSLRCCQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 5,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QRCPSLRCCQQL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 6,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RCPSLRCCQQLR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 7,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CPSLRCCQQLRQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 8,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PSLRCCQQLRQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 9,
+      "protein": "C0HKC5_repository104",
+      "sequence": "SLRCCQQLRQAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 10,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LRCCQQLRQAVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 11,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RCCQQLRQAVQL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 12,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CCQQLRQAVQLT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 13,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CQQLRQAVQLTH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 14,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQLRQAVQLTHQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 15,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QLRQAVQLTHQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 16,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LRQAVQLTHQQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 17,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RQAVQLTHQQQG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 18,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QAVQLTHQQQGQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 19,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AVQLTHQQQGQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 20,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VQLTHQQQGQVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 21,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QLTHQQQGQVGP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 22,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LTHQQQGQVGPQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 23,
+      "protein": "C0HKC5_repository104",
+      "sequence": "THQQQGQVGPQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 24,
+      "protein": "C0HKC5_repository104",
+      "sequence": "HQQQGQVGPQQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 25,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQQGQVGPQQVR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 26,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQGQVGPQQVRQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 27,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QGQVGPQQVRQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 28,
+      "protein": "C0HKC5_repository104",
+      "sequence": "GQVGPQQVRQQF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 29,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QVGPQQVRQQFQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 30,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VGPQQVRQQFQT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 31,
+      "protein": "C0HKC5_repository104",
+      "sequence": "GPQQVRQQFQTH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 32,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PQQVRQQFQTHQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 33,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQVRQQFQTHQR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 34,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QVRQQFQTHQRI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 35,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VRQQFQTHQRIP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 36,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RQQFQTHQRIPA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 37,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQFQTHQRIPAI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 38,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QFQTHQRIPAIC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 39,
+      "protein": "C0HKC5_repository104",
+      "sequence": "FQTHQRIPAICN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 40,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QTHQRIPAICNL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 41,
+      "protein": "C0HKC5_repository104",
+      "sequence": "THQRIPAICNLQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 42,
+      "protein": "C0HKC5_repository104",
+      "sequence": "HQRIPAICNLQP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 43,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QRIPAICNLQPM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 44,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RIPAICNLQPMR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 45,
+      "protein": "C0HKC5_repository104",
+      "sequence": "IPAICNLQPMRQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 46,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PAICNLQPMRQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 47,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AICNLQPMRQAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 48,
+      "protein": "C0HKC5_repository104",
+      "sequence": "ICNLQPMRQAVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 49,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CNLQPMRQAVQL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 50,
+      "protein": "C0HKC5_repository104",
+      "sequence": "NLQPMRQAVQLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 51,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LQPMRQAVQLAH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 52,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QPMRQAVQLAHQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 53,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PMRQAVQLAHQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 54,
+      "protein": "C0HKC5_repository104",
+      "sequence": "MRQAVQLAHQQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 55,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RQAVQLAHQQQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 56,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QAVQLAHQQQQG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 57,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AVQLAHQQQQGQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 58,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VQLAHQQQQGQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 59,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QLAHQQQQGQVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 60,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LAHQQQQGQVGP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 61,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AHQQQQGQVGPQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 62,
+      "protein": "C0HKC5_repository104",
+      "sequence": "HQQQQGQVGPQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 63,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQQQGQVGPQQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 64,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQQGQVGPQQVR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 65,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQGQVGPQQVRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 66,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QGQVGPQQVRCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 67,
+      "protein": "C0HKC5_repository104",
+      "sequence": "GQVGPQQVRCCQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 68,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QVGPQQVRCCQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 69,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VGPQQVRCCQQL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 70,
+      "protein": "C0HKC5_repository104",
+      "sequence": "GPQQVRCCQQLR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 71,
+      "protein": "C0HKC5_repository104",
+      "sequence": "PQQVRCCQQLRQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 72,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQVRCCQQLRQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 73,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QVRCCQQLRQAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 74,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VRCCQQLRQAVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 75,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RCCQQLRQAVQS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 76,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CCQQLRQAVQSQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 77,
+      "protein": "C0HKC5_repository104",
+      "sequence": "CQQLRQAVQSQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 78,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QQLRQAVQSQAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 79,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QLRQAVQSQAAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 80,
+      "protein": "C0HKC5_repository104",
+      "sequence": "LRQAVQSQAAAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 81,
+      "protein": "C0HKC5_repository104",
+      "sequence": "RQAVQSQAAAAG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 82,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QAVQSQAAAAGQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 83,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AVQSQAAAAGQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 84,
+      "protein": "C0HKC5_repository104",
+      "sequence": "VQSQAAAAGQVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 85,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QSQAAAAGQVGP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 86,
+      "protein": "C0HKC5_repository104",
+      "sequence": "SQAAAAGQVGPQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 87,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QAAAAGQVGPQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 88,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AAAAGQVGPQQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 89,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AAAGQVGPQQVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 90,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AAGQVGPQQVGH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 91,
+      "protein": "C0HKC5_repository104",
+      "sequence": "AGQVGPQQVGHM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 92,
+      "protein": "C0HKC5_repository104",
+      "sequence": "GQVGPQQVGHMY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 93,
+      "protein": "C0HKC5_repository104",
+      "sequence": "QVGPQQVGHMYR"
+    },
+    {
+      "kind": "whole",
+      "protein": "P00698",
+      "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 0,
+      "sequence": "RLSRDNIWNSRRAGASAHNSMNIRQLSARRWGKTWARKDGPLCVLCGIETFSPWALAQGQYFTDYCKACDNTYVSDNWVTVLADNEWARGGGGMRNIDISCCAGFTSLGNVCGVLNKSNNKNTAKCRNI"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 1,
+      "sequence": "YYRTLHINCGADLCVGQLRKCLCTEVPSKAKNRKAEWLAICDVFACGCVSITMDGFYAARDWMAQAARLNGGRCDSAVNGNKRRNSSGSPLTSNQGWSIGTNDWRWSLIWNKTFNSTNNIGNDNVRRAG"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 2,
+      "sequence": "DKYNNITSLMAPSNFFSNNGTDWTWSRRKRLIDWRAVGENGMGRASDSANRGCIGQRIVDNGWCRLSLQCTVAAKGGSWVVYEDKFACCAANNCRPAYTWLKQGLLVCNIDNNNHLRIKGTCSGATSRA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 3,
+      "sequence": "MAKDTSWTDTLNLGVKKRGPIAQAAHNYAMTAGLAWRALRWRGLQGYSANNFSCNDRWEIKNDGSICALSYQAVDRGTKLSNNLNWVGGNGGNCSITVVICWNTRINRRFSVKCSRCPACNDDRECGFS"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 4,
+      "sequence": "MCGINAKNDMQCKICRLSALTVNGIRSTYNPFKNLWTSRADTNRDLSQPRGASARAGDYRLCYNLASNGRRDWTNRLISKAWGWNTFSAVNTDVAWDGGHCNSIGFNRQSVKGCAGACWEKICVGELNV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 5,
+      "sequence": "DKKMGDGGCIRRLSSSSDQALGDIAGDNSREANVMRTWNERRAYPLFSQTAYGNKFRWNGNCSCCRGWISNVSHSIKCIANTLRANLAAFWTLGICKTVNAGCWYGRTNNVAATNWQKCPNLVDLDVGR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 6,
+      "sequence": "GSSIAGWNKGGCDGVALNIAKNRKLCAGSNNWRYNKWGGADNRSHTWLDATSTFLIKSYWMNNSCDGFQNAANDWERSRTDSTCIKQCAEVRNLMTNAQARRPVLGRDRPNGCSCVIVRVALLFGITCY"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 7,
+      "sequence": "INVDACSNSAYSLNNDGRLLSSGGKDACACGCVRRDKYPCAVWTARFRFNGKANLWGVIVAGKGWCNDQEITGGRWTKARDMIKRTNLGEDRCRGSSTTSFNNSPNLHNVTWASIWYAALRMIQNQNCL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 8,
+      "sequence": "CDAAAMRWCHGSGCGRGPLRTSENRNNLNGKPWDKYNIAKDQVTLAINGTNSLTDGFRVGGSVIDACFSSLNGDAAAIQGWARGIVCLAMARKQLWTTSETNYVLNCWRRVWDNSRRCNKNSFCKSYIN"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 9,
+      "sequence": "IKAFRWRDLGNTYQNNRGVANNIIGTCPAWGWEDNVLTFGDTRSLSGSMCNAASATVASYSVRLRRWKMCDNASDSGAENSNSVVDGWFKGRTWNNKLGIKDNCKARRCCGLQCAPQNGTHIAYLCLRI"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 10,
+      "sequence": "LSQRCYVGNNGANADYIDIWANRIGWVRLNHSRQKKGALSWSNLLAWVSRTDRSRDYKLGKVVRGGRLGCSRMTISKANQGFPCAIANWCDAEGCTSPMRFAGFCTNGTNASAWDNLTVDTENCNCINK"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 11,
+      "sequence": "GRLGNLATAPRAAYDGNRCRNGGNNMDMTSCNQPYIGKTQWCCIVRGTAKAGRWSCWLGFGINTNNVNSRDLVDSVLLVICKYVWAHSTLWIDRCANDQKSSASCKKFNEANGDNSIETSAGLRRRFAW"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 12,
+      "sequence": "CGRRLDFNNNRRTDSMSVDNPIAWVIACQNDTFGDGKSLYGIPYEKASRSECMTKKLAGTSRVRCHCANSKRFNIAARNGCKDQGDRTLNNLIALNWWAQGWLCTCNGGTSLVRAGVWAGYISSNVWNA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 13,
+      "sequence": "WTRKDGSRLKVATVCDCGAILLMHFRFKKRGQCLNNTAVVSCERAWNACLPIDAKCQRMNCYYIRSRLSTSACTWDDGIPNNNNGNIDAANGKNAWITNRLSEQRNSGGVDSVGWGYWTLNGRFGSAAS"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 14,
+      "sequence": "YPAKSKNAGIRSTAIDCAERQTNRNAACTCRPIGTHKRSVGRIILAGQCVCFRRINASSGNWRKDAGFGNNVGTGGRWNNGMSDQNNLFWLLSYNDVWGYDESKRLSNALNKATVLSCWMAVCWDTCLD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00698",
+      "replicate": 15,
+      "sequence": "ANIRFSKNVCRLFETQGCNRNNAKNDMLMRGYDRCQWIVCLATARASNWVRAWVTPIDSSNGKQARLSSNGNTCDDSAAWFLHCWLKYKVGGLRSTGESNGGRIDAIGTVDGAAPNICWYRCNGLKNTS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 1,
+      "protein": "P00698",
+      "sequence": "KVFGRCELAAAM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 2,
+      "protein": "P00698",
+      "sequence": "VFGRCELAAAMK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 3,
+      "protein": "P00698",
+      "sequence": "FGRCELAAAMKR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 4,
+      "protein": "P00698",
+      "sequence": "GRCELAAAMKRH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 5,
+      "protein": "P00698",
+      "sequence": "RCELAAAMKRHG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 6,
+      "protein": "P00698",
+      "sequence": "CELAAAMKRHGL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 7,
+      "protein": "P00698",
+      "sequence": "ELAAAMKRHGLD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 8,
+      "protein": "P00698",
+      "sequence": "LAAAMKRHGLDN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 9,
+      "protein": "P00698",
+      "sequence": "AAAMKRHGLDNY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 10,
+      "protein": "P00698",
+      "sequence": "AAMKRHGLDNYR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 11,
+      "protein": "P00698",
+      "sequence": "AMKRHGLDNYRG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 12,
+      "protein": "P00698",
+      "sequence": "MKRHGLDNYRGY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 13,
+      "protein": "P00698",
+      "sequence": "KRHGLDNYRGYS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 14,
+      "protein": "P00698",
+      "sequence": "RHGLDNYRGYSL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 15,
+      "protein": "P00698",
+      "sequence": "HGLDNYRGYSLG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 16,
+      "protein": "P00698",
+      "sequence": "GLDNYRGYSLGN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 17,
+      "protein": "P00698",
+      "sequence": "LDNYRGYSLGNW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 18,
+      "protein": "P00698",
+      "sequence": "DNYRGYSLGNWV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 19,
+      "protein": "P00698",
+      "sequence": "NYRGYSLGNWVC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 20,
+      "protein": "P00698",
+      "sequence": "YRGYSLGNWVCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 21,
+      "protein": "P00698",
+      "sequence": "RGYSLGNWVCAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 22,
+      "protein": "P00698",
+      "sequence": "GYSLGNWVCAAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 23,
+      "protein": "P00698",
+      "sequence": "YSLGNWVCAAKF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 24,
+      "protein": "P00698",
+      "sequence": "SLGNWVCAAKFE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 25,
+      "protein": "P00698",
+      "sequence": "LGNWVCAAKFES"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 26,
+      "protein": "P00698",
+      "sequence": "GNWVCAAKFESN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 27,
+      "protein": "P00698",
+      "sequence": "NWVCAAKFESNF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 28,
+      "protein": "P00698",
+      "sequence": "WVCAAKFESNFN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 29,
+      "protein": "P00698",
+      "sequence": "VCAAKFESNFNT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 30,
+      "protein": "P00698",
+      "sequence": "CAAKFESNFNTQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 31,
+      "protein": "P00698",
+      "sequence": "AAKFESNFNTQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 32,
+      "protein": "P00698",
+      "sequence": "AKFESNFNTQAT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 33,
+      "protein": "P00698",
+      "sequence": "KFESNFNTQATN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 34,
+      "protein": "P00698",
+      "sequence": "FESNFNTQATNR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 35,
+      "protein": "P00698",
+      "sequence": "ESNFNTQATNRN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 36,
+      "protein": "P00698",
+      "sequence": "SNFNTQATNRNT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 37,
+      "protein": "P00698",
+      "sequence": "NFNTQATNRNTD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 38,
+      "protein": "P00698",
+      "sequence": "FNTQATNRNTDG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 39,
+      "protein": "P00698",
+      "sequence": "NTQATNRNTDGS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 40,
+      "protein": "P00698",
+      "sequence": "TQATNRNTDGST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 41,
+      "protein": "P00698",
+      "sequence": "QATNRNTDGSTD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 42,
+      "protein": "P00698",
+      "sequence": "ATNRNTDGSTDY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 43,
+      "protein": "P00698",
+      "sequence": "TNRNTDGSTDYG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 44,
+      "protein": "P00698",
+      "sequence": "NRNTDGSTDYGI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 45,
+      "protein": "P00698",
+      "sequence": "RNTDGSTDYGIL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 46,
+      "protein": "P00698",
+      "sequence": "NTDGSTDYGILQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 47,
+      "protein": "P00698",
+      "sequence": "TDGSTDYGILQI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 48,
+      "protein": "P00698",
+      "sequence": "DGSTDYGILQIN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 49,
+      "protein": "P00698",
+      "sequence": "GSTDYGILQINS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 50,
+      "protein": "P00698",
+      "sequence": "STDYGILQINSR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 51,
+      "protein": "P00698",
+      "sequence": "TDYGILQINSRW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 52,
+      "protein": "P00698",
+      "sequence": "DYGILQINSRWW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 53,
+      "protein": "P00698",
+      "sequence": "YGILQINSRWWC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 54,
+      "protein": "P00698",
+      "sequence": "GILQINSRWWCN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 55,
+      "protein": "P00698",
+      "sequence": "ILQINSRWWCND"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 56,
+      "protein": "P00698",
+      "sequence": "LQINSRWWCNDG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 57,
+      "protein": "P00698",
+      "sequence": "QINSRWWCNDGR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 58,
+      "protein": "P00698",
+      "sequence": "INSRWWCNDGRT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 59,
+      "protein": "P00698",
+      "sequence": "NSRWWCNDGRTP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 60,
+      "protein": "P00698",
+      "sequence": "SRWWCNDGRTPG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 61,
+      "protein": "P00698",
+      "sequence": "RWWCNDGRTPGS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 62,
+      "protein": "P00698",
+      "sequence": "WWCNDGRTPGSR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 63,
+      "protein": "P00698",
+      "sequence": "WCNDGRTPGSRN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 64,
+      "protein": "P00698",
+      "sequence": "CNDGRTPGSRNL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 65,
+      "protein": "P00698",
+      "sequence": "NDGRTPGSRNLC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 66,
+      "protein": "P00698",
+      "sequence": "DGRTPGSRNLCN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 67,
+      "protein": "P00698",
+      "sequence": "GRTPGSRNLCNI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 68,
+      "protein": "P00698",
+      "sequence": "RTPGSRNLCNIP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 69,
+      "protein": "P00698",
+      "sequence": "TPGSRNLCNIPC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 70,
+      "protein": "P00698",
+      "sequence": "PGSRNLCNIPCS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 71,
+      "protein": "P00698",
+      "sequence": "GSRNLCNIPCSA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 72,
+      "protein": "P00698",
+      "sequence": "SRNLCNIPCSAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 73,
+      "protein": "P00698",
+      "sequence": "RNLCNIPCSALL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 74,
+      "protein": "P00698",
+      "sequence": "NLCNIPCSALLS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 75,
+      "protein": "P00698",
+      "sequence": "LCNIPCSALLSS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 76,
+      "protein": "P00698",
+      "sequence": "CNIPCSALLSSD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 77,
+      "protein": "P00698",
+      "sequence": "NIPCSALLSSDI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 78,
+      "protein": "P00698",
+      "sequence": "IPCSALLSSDIT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 79,
+      "protein": "P00698",
+      "sequence": "PCSALLSSDITA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 80,
+      "protein": "P00698",
+      "sequence": "CSALLSSDITAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 81,
+      "protein": "P00698",
+      "sequence": "SALLSSDITASV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 82,
+      "protein": "P00698",
+      "sequence": "ALLSSDITASVN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 83,
+      "protein": "P00698",
+      "sequence": "LLSSDITASVNC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 84,
+      "protein": "P00698",
+      "sequence": "LSSDITASVNCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 85,
+      "protein": "P00698",
+      "sequence": "SSDITASVNCAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 86,
+      "protein": "P00698",
+      "sequence": "SDITASVNCAKK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 87,
+      "protein": "P00698",
+      "sequence": "DITASVNCAKKI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 88,
+      "protein": "P00698",
+      "sequence": "ITASVNCAKKIV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 89,
+      "protein": "P00698",
+      "sequence": "TASVNCAKKIVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 90,
+      "protein": "P00698",
+      "sequence": "ASVNCAKKIVSD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 91,
+      "protein": "P00698",
+      "sequence": "SVNCAKKIVSDG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 92,
+      "protein": "P00698",
+      "sequence": "VNCAKKIVSDGN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 93,
+      "protein": "P00698",
+      "sequence": "NCAKKIVSDGNG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 94,
+      "protein": "P00698",
+      "sequence": "CAKKIVSDGNGM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 95,
+      "protein": "P00698",
+      "sequence": "AKKIVSDGNGMN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 96,
+      "protein": "P00698",
+      "sequence": "KKIVSDGNGMNA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 97,
+      "protein": "P00698",
+      "sequence": "KIVSDGNGMNAW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 98,
+      "protein": "P00698",
+      "sequence": "IVSDGNGMNAWV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 99,
+      "protein": "P00698",
+      "sequence": "VSDGNGMNAWVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 100,
+      "protein": "P00698",
+      "sequence": "SDGNGMNAWVAW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 101,
+      "protein": "P00698",
+      "sequence": "DGNGMNAWVAWR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 102,
+      "protein": "P00698",
+      "sequence": "GNGMNAWVAWRN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 103,
+      "protein": "P00698",
+      "sequence": "NGMNAWVAWRNR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 104,
+      "protein": "P00698",
+      "sequence": "GMNAWVAWRNRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 105,
+      "protein": "P00698",
+      "sequence": "MNAWVAWRNRCK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 106,
+      "protein": "P00698",
+      "sequence": "NAWVAWRNRCKG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 107,
+      "protein": "P00698",
+      "sequence": "AWVAWRNRCKGT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 108,
+      "protein": "P00698",
+      "sequence": "WVAWRNRCKGTD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 109,
+      "protein": "P00698",
+      "sequence": "VAWRNRCKGTDV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 110,
+      "protein": "P00698",
+      "sequence": "AWRNRCKGTDVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 111,
+      "protein": "P00698",
+      "sequence": "WRNRCKGTDVQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 112,
+      "protein": "P00698",
+      "sequence": "RNRCKGTDVQAW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 113,
+      "protein": "P00698",
+      "sequence": "NRCKGTDVQAWI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 114,
+      "protein": "P00698",
+      "sequence": "RCKGTDVQAWIR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 115,
+      "protein": "P00698",
+      "sequence": "CKGTDVQAWIRG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 116,
+      "protein": "P00698",
+      "sequence": "KGTDVQAWIRGC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 117,
+      "protein": "P00698",
+      "sequence": "GTDVQAWIRGCR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 118,
+      "protein": "P00698",
+      "sequence": "TDVQAWIRGCRL"
+    },
+    {
+      "kind": "whole",
+      "protein": "P02769",
+      "sequence": "DTHKSEIAHRFKDLGEEHFKGLVLIAFSQYLQQCPFDEHVKLVNELTEFAKTCVADESHAGCEKSLHTLFGDELCKVASLRETYGDMADCCEKQEPERNECFLSHKDDSPDLPKLKPDPNTLCDEFKADEKKFWGKYLYEIARRHPYFYAPELLYYANKYNGVFQECCQAEDKGACLLPKIETMREKVLASSARQRLRCASIQKFGERALKAWSVARLSQKFPKAEFVEVTKLVTDLTKVHKECCHGDLLECADDRADLAKYICDNQDTISSKLKECCDKPLLEKSHCIAEVEKDAIPENLPPLTADFAEDKDVCKNYQEAKDAFLGSFLYEYSRRHPEYAVSVLLRLAKEYEATLEECCAKDDPHACYSTVFDKLKHLVDEPQNLIKQNCDQFEKLGEYGFQNALIVRYTRKVPQVSTPTLVEVSRSLGKVGTRCCTKPESERMPCTEDYLSLILNRLCVLHEKTPVSEKVTKCCTESLVNRRPCFSALTPDETYVPKAFDEKLFTFHADICTLPDTEKQIKKQTALVELLKHKPKATEEQLKTVMENFVAFVDKCCAADDKEACFAVEGPKLVVSTQTALA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 0,
+      "sequence": "STYEDYAEEGEAVRNAKLGQYSEKQSVFARFLETCYESHCDGDAPSKKAELWEECELADLQVRAELCTLAAVVLAYLPETLDCCPLSDKDHQRKDSLGKEENFTDYDEVMLFHKMEDKLVADVGIVIKQDLGSKGLPYTFLSQTSALTLHRARCESFVPELISDANDRQTPRKPAVRNLGTKESTKCKDSGFTKRYKEAHKEKNKLIYCILAPAKREDKNKISAETATLSQPKVFVASPDVEKLCFFEQHAAVCKEQQHVKVDPFDKFYDHEFQPCALNCPFYKVLPFNIYCEENQLPETATEMYALPDIIHGDTELVKELANVENALYTLMTLLVDIVEIKCHPETEFDCKASSQRCPYDANSHVDCHETTQAKKKKTYLAKAYLPHKRRLKKFEKCLEFIYFLYVVSHLLTLEKDSDAERCTRPCLVCDKRAACKLTKLEPPAECQSFLCKAETLGDYFKWCNSQCLFLVCCKGKCFEVSEVALLLCLIDHKEGVDFDARRCEGTLGCPPAVEDVKPDTEKQHLKGVPCDFISKKAEARETQKSVLLPCTTREADEEAEVKKLLDAQNFVSFKPLRTDREH"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 1,
+      "sequence": "EAKKKTTLADYEFYVAKVFFRKLLEYEGCSLPLNEQFPEFKQLDFIEHSPSYSKVEELVASYELRCRASELRAYCEEAVPTKTKRNQCMSATIQPPMLCHVHRNDVDLAVTDAGECHPLDVLYAPLNCFKVTESKKKWQEANLPEQLLGLDLTGKSLYEKLVACRAFDKIHRLKDVVREGLELYKKKCALAIGTKCKLGLHCTHQFSCDVVCTIDLPPDSFPCGIEGEEEAAAQVYESLVHRLGCKDKAYDELKYDASTDEKEKLDRPTETLNKEKFYSEKLDHGQQVPVNYLPLCQKESPVSELVPFGLCVLRSKCEQVNSFVEKRVLTECVEGGVKVDIKYVIDIIDDEKDKRYVCEYDDFDEAKTTEDSFPKFLLKAAQLRDCDENLIEKCLSYMRPASTHCPAKCAAFQFEFEDQETLLAFMHKFLCAQEKKARTDDLISTDATDCGRFAVKEEELFAKHFLWKKCKTEDAAPTNSDLVLHVIHLLPHCEFTQECSQTVRDLIPLGKTPCRCSPAKEQPFKNKSAHSNCCTDANATKTAYVTPHALELKARSEEKCTDKPRLFCYAVEANLQRKTAAED"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 2,
+      "sequence": "LKLYSLVVKFLYFNTLNCTLHDTPNDIMVLAEKSKAKVEEPPHRTYTYITAKKRYEEKTSPRQMNAYEEAALQGLPAKDALADDANVSEDEPTECQVDYLGTPLAGYEGTFEAFSLDLARHELTLFYCYQPLDYSWSQLCRFLDPTTEKKFIVVQKKGCKCAKPEKVATTNYKCFGLLHSNEEECMVASGMTGLVKAHCRLDQEKCVPKDRKQDKVEFLRHLLTCKLEEKKELTEKPTKCDPAVHGEHFAYFLELKKNKCEASRQPPGTQDKDVNSRLAEHDAKENTKVKELCLQCQFPEEQCALVPVLVSRLKGFCIETAQIKEADHAAIKVEQEFHQPAFIEFVILALLCCGDFPFVTHHTVVNVERKELKQNESDLRCHDITQAADIEEELCALCSLEEKDYFKHPVDFDKLCQCSLECVLLTSLVLIRECYVTADPIAPDCEPDPYFKASFSRAHLKAECVSSSTAVDSKRRAQIGLYKENLCDATFGCSRRGEFFPLSACVPVEAKRFYRKEKVITCALEYTSYGHWDAAKKEDDPCLKDSLECDDKKLDVADKKCRFKLTTDNEKKESARLVEDSPL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 3,
+      "sequence": "GLKDRERKGKKLEFDSVNQAEQRKNDLTERNFVRSKMFLEGAEGFDVSLVELAKQTAEPGHKTHKMKGFDKCEAACLVKEIKCKYLNCDKRHAQSAKLHHLVKARLAEDAHPANCSLAKKPDQMETKFRPAEAYAQKAVNSRKKLRPLPKDLEPAKLYARKLQSDVCCTVEDACLLTLFQKHQYAEIESIPRVCLLDLPVPVFVQYLDVTVDDKCFSKVVAKFLIVSTKCCGDLLSLYAHTDLKVCQHLIGRKNETDEEPLKLETKKPALTPTDEKSEDSIEDERSLYLDHYEYENACDDEAEFHYETYVTVTCFLKGSLTNKFPFCLLEAVTKDCFHKSKEYSLEPCFPDTHYSGAANERQVQATFFLVCLTDFFCVQKMIYQPSCLCEDTALDVLVTCPKCSLKPSEPLIEYEAKLAEAWSAEKAVLAYRQEERVEITRDFYIKCCDTLGKQAEECPCSSKAHQTLWCELKIFAYRKACYCLDAKNKFKDCDIGLDESARVHTKTSKNNQRVNEEISYFDHPTLFPPLEVITDSGLLHDADACTLACEEPFGRETFEDEVLKCGEQVVPGERKPLTEAEPV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 4,
+      "sequence": "LAAQEPKKEKKKLNKYVFCPKSELPCEDGKLRDTTAEKKCCKLALLKLFREKEYEPGCKVETTIQDFRDTDELEHDKHSYLKVHLHYAFMLPFAVECLGYEAFCTCFGDKTVGRLKRVTDSKPPPYYSCHESMRPAVAARSLELIQEDSLYVAEELLMRKVFKRVFCQPASYLPLLVDCGNKSKVTDEHDYFCTAILAQRCAVKRLCDPCELPDRAYIEKPKCESTNGHSNLEYATTNKEFAQKKQTILAMRPVIFLEDALVTEHECTLQIEKRKYINVDPCLKTADKHALVPFQTPPTEDLHEAAFKCQGEGFDVHLEFCAPKKHAINETVKCYDKTLEKVKLNLSVDSYNEINPELEATEALKADANATAHYKNVLLLFLDYEESIEKVPSKDVEDKAFTKAKDAECQLFRSKRECDEVKIVDNYADPLSSVLQTEDEPLSRGLFSQADQVIKNKCEKSFVCKPFQCAQLAARCTWGHKDCAKFSCGEDKCQYDDLLFVQCVLEAALCRCTFFATLDLEHGSRLLKIFSERLPTCVASHKRDVECSPEVQVEDVTSLTLLDAKDRTQGESPYTWEEHGEGA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 5,
+      "sequence": "GQAPGATLETEALVAKFLAGSQEPWLLVTKRKLYDQEFKALKDPKGLDAKLRDLKELVRFKINCTIFRKVELLLFEAEPEEVTFDHTYVPPPDHKFSRKPIRKEQCVAGKLLHSECAACDRLCQTAQFDAFKQEADLKTLTLPGAARDAYSAAHVSFCYLAFGVQCLKDTQEEKRDDGKGQSPAKLLARKLIVKQYQSCCLLKCRVSETVETQPENECALLEVKFSDEINELLHELEEDKNFDFKLKRYTETRPELHVPAECKVGKCEQSFKVKYACNEKCTEVETTPTNSLVSCSLIYTHKETECLLVVHCPRKDKLYPKALESRKFFATCNAVAWYCDQQCYGMDNPAKKEAADESFNPAEVCPLSNDLKFAVHITTSTLDKAYEITKRVDEKDDNEKSLQVVTLPTDLKIDKAQHKSKDLEYACELEISPSFFEPEECVRFCYKEYVQITAGRKTPKVDVEVAYLVKAIDCSIYGKQDELMDALYLSDRAYEMCKLHLRFKCFCKLVVAHPCSELMRSSTCELRKDCCCKANDFTEVEHGNTSTCIDLFHLFYHNDGHEADDDSELPLHGPAPREEKPVA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 6,
+      "sequence": "KLSRLPEDAEKRPFNEFVESSLPPQFYCVAICLEALALMKKSPELPAKLIFECKEENCQEAELTVVDFASKVVYRLFDTAKYEDGKFKNALKAPSDKSCCVKAVAYGSLEAPPRFAKKDERKSGDANTPKDCSEDLCLCIQQTKSKKLKEEVNFSEKNDKKQAAAAEAEECEGHVEITDQPCETFEYECVKEGRLKCCEKDKAGKCSCVHELPAVTSVPLSHTTCQVGDPDELEVDELGSETPFHRLTARYRMKFEKTSLVTTEKKDEAHREAKLDGTVPVGHDLYSLECVQEEKKYKLECARAKKLTEFNKILMAHCLILQHVDSAACLCCVVQRISKFFYIPVDSKACADGHACKDELDHYWQLSLLIIKLHSQGREHYCRFLGEVQPCFTKLPDEDKTLVDDALCHAKADQIALFFSPYLKTASGEEDQVFCCTYPVRDKFAYEYRFTTYPEKTLGNFPSPVDVRCTHNQYVNVHRKELCVEVPANQRSNEQFLTLSLVDIELWVKDLLDLFCDLDDKLQTECTAQEHFATEEKLRLLLDKPYAALKRGLMRATEAYNAKTYLDPCTKFDTKIPHNLITR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 7,
+      "sequence": "IQTYAKLFPRFRDQAEEFKEKVDPKRFLREMIRKEVSRSESCEAELLAKKTAFNGCRCRNDEEDLTVEEYEFLKCLKTGHCEKLAYVTPEEKEDYPQKAANYDQVAKVTVLGYKISSLKFCLPDCALYAVMDPQDYCHYCLRKVKEFSYEPQEHYSFERAREKESSSKYRRGGTFGKDAAEDKSRPTAGKCVAKVHDENRTVEVKLCQDQQLTKQVKELGETAFSACTADIEKLFAMVATYALKDLASLQDELEHLEPVDLCDPAKLLADLQASAHAKTVSELIVPHKGKIRNDRLKQGVTDLHKFDSETIVLLQDDHSILAEEAEYGNETKLFMLSKAEELDGNCKKPVDQITWKPHHLSTTKCAAKEDHENGPTKDFAAKCTLDCGSAEFLDCVTPVFAFTKCFEVLSIVTCVKSSCRNACELNFKEIWDTPSDIELAPFKCELRCTAHDFELFPYDQKEQKDEAFKHSLILIQLLGPAKQFCYKCTYYCFEPKLLVLVVEHPQCLDPPTTLFKCVKPTYNAEVLSNVVLCNHLARELKSCELPAKCNLPPECVDCKKLARETLVGHDPTSLADERCYRVD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 8,
+      "sequence": "GEAQLEFLTLKEEMCPGSEQEVCTLTPIKFLAQMTHLMREPTQKVSLHQYSLVFDCFEAVCFVEVALRHLCKECADALRQLHALKQSPYLRPKEPKTFKLHDQEAISPASIYCKDVKDIEHYHDPKVEHYLANLEHFKDEAFKLDFLEPNFDECRYPGNQGFCDAAKCIATFRFTCLKDNSKKTRFDQILVEDRVQCLYLSVVCEELTRVPREAKSVEIAADLKETCAQKFQELKKAVETFHYLLRNTDCDALLEELNTVKDLEELKADSYKITRDTKPIPSPVIWALKEFQNKKDKTGCICLYFAAKVHPEDKPVGDEERHCDCKLCALAKECEKTVGEPGMEYAEEADNIYGTKKLVNCEYIAKDCAECYFACGEQTVDHTQTTVECFPLHLENSKAGEAALDLPYNLDGLDAPKRVNASCCGHKLVRCIEKFDSKPECKCKCTEESRAVAEKCKYKFRVALDREDVRFLASVTSSPVYFSSTFGKTALHYDTTRLKSPFLCDQSVEKSELLANRCTPLVLADSSGLLYQEREYPEDPQHKTKVEQLLADGVFSKKWLDDNTSPKTKKERSLVKDAAPLAV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 9,
+      "sequence": "EFGAIDRRECYNLSECELQVEGLNTSKEMDLVADDEFPCNKVLRTTKHSDAPRLVACQSQTEEVKEKSKAFEALNHLAPCFAVCTLDLWADQPPVAACDHVALVYSELEVMRATKKKCFRQAEHPAAVLTCDVYCLFLFPLAVLDIQPTFPIHCSVSKKRLGRSRRSFPVVGLKALVEAKVLPEVWLLEAQNLEREEFKTDEPCLNGKELYASTKPEAKIDKKEKVLCIAKYTSLRDQIKDGLPLRLEDMHFTVCHSFDNAEFKCGNLAGVKTLLSFEEQQCKSKEQYHLKRAPPLLLHTQMFSEEHDDRELKDITHSFLHEKGSATQLTQKCDRIAAPYSYPFDFSLVDKEEPPDAIRAPLKGISSFRTYLHSKELQEFEKEEYCKTYEVEKYGVECEHVYEDVYQKCSTKLLADAEFGVCRDTLSHTAYTNDTCDENDTDRIALHFCDVEECREIEKEAFGALRDLCKEAKNCGQDLDKIVADVEEKDLTVAKCVGGKVELNAQLTAKKYIYKFAPKKCKKYPCQSPYCEYTCTCTLDAPHDNPKLLKKETFTCRLVKCLPNKLAAEKFQDFASTDCKSPV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 10,
+      "sequence": "GILMCPLPVLYVTLKSYEHKESPHATTFLEEKSRAKQPCHDHEDPELDTLECLQCSAHEVDLEASALVTTPQMEEKKDDCASSRLKSFEYPLYHEKYLVYSCVLKKLCFSYEAATPIWPLPKAFLIEEKEDREEELKDKGPKTHVVDRAKGKFTLEPVDILPILLNDGAVCPDLFKEKVRKYEDADRAHKKSTQKFRPSLVGFTFPVVAKFAWDLQLHKYCKPVQLETCQCVDIILDCEEEKDSKAEPHEDSEFKFEKTLFLYCCDVELDRSKVTAFACLNKSELGCLKVAVCRLTFEDPFPALKVNAKENKLTLKPCKGRKKPVMVLSDHSDDFEAKNCHNRAQLQVCLVSTSGEALQSHACTEFKDPPNDAEQELIQDASPYGIVVVCARYLYQLDEAKEAIENDSDKEKAIAVCCQHEGALKKQCASCKETKAVCLQVTVKFQRALESKDRDGEREEDRLQRTPGAKETLNCAALLIAIVMGFEGYAARCAQCLDKVFANDTKHSFRIKREGFAELCYYLETKEHATNCDYNTFRPYTCCFTYCLGVLKNDLDSLVERTFAEETTTQSDYKHTLPLKFNR"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 11,
+      "sequence": "KKAADLESTTSDHKKRGTWFRVCLCFEVLSLSVEELQMGELAQYYLVLYACELSRLAPKNKKRHRTEPAQEAPEFICDEDLEQEPACMIQTADSKKQEEAKDSCKLCNKDKPKKVYAFVRKAKLVSETEEVLALKKCPWKASKPAQEFTQFDKTEPTGLTKGAVLVKQSCSDDKESGEDEPDVFLVPTMLVNHATFLECCRHPIEALPCHFLYAEAECQGEKKYGQSTSNEDENLEKQADLNDGFPLYEERAQFLHLQEKECLEPVCVKLYLCSDRIDFDGEKDRDLSLNSVFYATVDVFEAAVLIQELYRLFGVCLCHKSKENQLTTYKRKCDCLQVTPCDILVTSKHTKHTLNRLTLFFEHFAAVDLVEHEATSCEAPCYHRKDIFGTKDFNLAPCEASQGDVIYCPCAKAKKIDFIRGLKHVPDRLDKTPPECAPVKFPYFAVNQKLSAERAAESVRYFVFCIHVLPKKLAKLDPFTVEVYDKTRTLLGMKKVYLKPAAYLERHKEYSLDDITECATSCEECLIKEDGCLGCDLTKTTNDDSHSAHQCFVEDRPYRNAPALVEEKALITELSKADCNKRE"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 12,
+      "sequence": "TVQQEVYKIKPETDACKDARFVSMHDDPENASTKFDDVFNDFDLTVGAEKEYLSQCFDQLVHECDFFLDQSEALLVEVVLHNSHSTHLCAKAGNCDVTCYRKDFKLVQGCKTIYVLILKKIIERLVQSSKAEAPIWFPDFCAYTEGSVTPCKETQVECRTCILEETSFCEVGGAKCERDKCGEERLNDFPKLQEPYDILIKTAVHRKPRDTNRCLERKYAKQQDATKTLEKVLTCILIYCLKAGCDCHVLKHVKAETSAVEGLKKKWHLEALPHCYAKHVAVLTPALKQVDKRYEMPLLESDTEGECEIGSDSKRTDLVKLKLEPTDFAKKAGITNDKSRGRNLDVACYFVTKEYELQHGDHKKREREESKTVTHAVPYTAFAYFYSPFECFDAKVANTKCHPSSEQEACPPFLAEKLCSKRAFFKQRPCDFKEEALACCSRKEFLPLESTEAKCLCCPDRGLYDDLLVYACPADKRSPELFYRSQSNSVLAPKLLEYEFEEAIAAVKELMTPFLAEPVSNPYLCLLLDDQTDHGECTLDDEAAVPAKPESRVEKAFLKKELQNKELLLHKELDANNQMLKQT"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 13,
+      "sequence": "AAKIDLYDGKLAPTGVPAKLKYYTKKVDNQLNDKSETVYLLCPSVRIALLRLAEKEARDKVRGFAFKFSPPMLIEHVEGAVLQDLKKALAAPDIKKLREDVRTCRDHAETDGACLTEAVTVVPPMQVESDNRYHCADFPTLFFGSEPEVLEEYCETDSKKLYEVFKELEESMEVASNEARYKPFYYPARETVHDSRSHTLKPDPLALEYASCLKIETKAKLSHSCDTEQLKLTCYRECLMEVVLDCKDKECEKVELKEALAFSEVVIPQELVRGTDEECRKKKAPFDANTLCKRELCQVFHCSSRKNVKSTNHDNPACAEGIRTDCCPKLPTLHCRPSAATTKVCESKQKEQFSQSCEPTVTKDECKELVADLSYHHTAIRGCFDVELPEIEDNLFAFYPQALEFKEEHLKSLYQQVQTSDEQTDPAFGVKAKKLLIQSLLFKLLQCQLALKDCNFWRGIGPDHVAECGVLADLQCLNATKLLVTFVDAKDKFNYGHEDLFAFICDKCDRHAYKDDQTLPKHYATDFAKSEYGSVRIAVDCFFEIFLCQCAHKGPKNELRTSYCECTWEKKPLTLENEKKECE"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 14,
+      "sequence": "QKVAQHCTASCEFYWEGKYNFKRDKLLATNREAEKDHNALGEFGKAAAAIETCEASLLPTLVDVKTYKTCAFCVAHCLLKYTLVLGAPDTEPHVIQSKHVFRELLCESDFARGYQAMEEKKRNEQKAKLKVTKEFKPVKALKPKIKAAAVETQYFIPSKQKCAKVHKAELCTVSTSAVCDFELWFNGETDEEVVVEKKYAGEAAYRLPPDLGKKVASYTPDLVLEGEKHPLLRVEEFAEEDFSLNKYNFPDCEFLLLPECEIQRLARPDAASIFNLGSFKLTTDQGHYSYQETCNQDCHFTELSVDECCIVKHACRLKLGCQCEPELLDRTQAHKTYFAKVKDFERSELCATKKSLECLTEATFDRIYITDCPDECECPMMREDCDVKSYNDERDFATPIPFAPSGLKPPKDLLKASAEKVHKDEEKRLFCKCFLRANLTPTKGDFDGKLTEGVNRTQLDPEDVIESYVLAMKTPEHEFHTLLQINPSEEPKCVRYSLVLQSDHYCVAASKSVCCRDVDSLHAELPLCEERSLERVSSVDCAKLKDDAVQLQCIKEKRLDLLFHTLNKKKQYLCPTDVYIQDD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P02769",
+      "replicate": 15,
+      "sequence": "SPTDHLLCADQMELCIALYDKRKPQDEFCSGATANKATPCRKSQCFDLTVFFERFFATPAAEYHFIFIKAKLQLMCCRIKKPEPQKSDEYVYQLLTSLKQLEEGCDRLLVMFHLSDELTGFEEADLRDDKQNPPLSVVSKCCRGACLKTTLVYELKNKPDVLPTDYSYHEPKCDRCMPTGLHCLTFGKKKLKHEIVKNYCCLVLTSVKVEFRPCRCKSKAVSEEGVLVCVKEVSADDRQVLDCNNRKSHFKCAQTQEPPALCKLEANIDEHKVYTWLKLEVRDNLWIKALKAQAISEVEYENHKVESQKDEVKEAFQDAKSVELATIETCEVLCENKTTCAYAEYTTVYQLCEAAPVHHTEESEKGAAKRDTLLAFGSASPDCDFGKPYFPKSDLILIAYPGEGFENADTLDDLSVFAEEPNILKCKRLLPTFACKVAEDAYALGVSKHEIPHLKGAKLKPEKFAPLRKAKKEDENKEKCTSLTKGIAVEDVCLVLCYRYDVFCPVTEEEDQDDFRPEDKEVLTFLLASEAFLTHRERAQNQDDHQEKSAARATCLLKVTESRLKFSPLYFTEQDREDCHHGY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 1,
+      "protein": "P02769",
+      "sequence": "DTHKSEIAHRFK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 2,
+      "protein": "P02769",
+      "sequence": "THKSEIAHRFKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 3,
+      "protein": "P02769",
+      "sequence": "HKSEIAHRFKDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 4,
+      "protein": "P02769",
+      "sequence": "KSEIAHRFKDLG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 5,
+      "protein": "P02769",
+      "sequence": "SEIAHRFKDLGE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 6,
+      "protein": "P02769",
+      "sequence": "EIAHRFKDLGEE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 7,
+      "protein": "P02769",
+      "sequence": "IAHRFKDLGEEH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 8,
+      "protein": "P02769",
+      "sequence": "AHRFKDLGEEHF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 9,
+      "protein": "P02769",
+      "sequence": "HRFKDLGEEHFK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 10,
+      "protein": "P02769",
+      "sequence": "RFKDLGEEHFKG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 11,
+      "protein": "P02769",
+      "sequence": "FKDLGEEHFKGL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 12,
+      "protein": "P02769",
+      "sequence": "KDLGEEHFKGLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 13,
+      "protein": "P02769",
+      "sequence": "DLGEEHFKGLVL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 14,
+      "protein": "P02769",
+      "sequence": "LGEEHFKGLVLI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 15,
+      "protein": "P02769",
+      "sequence": "GEEHFKGLVLIA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 16,
+      "protein": "P02769",
+      "sequence": "EEHFKGLVLIAF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 17,
+      "protein": "P02769",
+      "sequence": "EHFKGLVLIAFS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 18,
+      "protein": "P02769",
+      "sequence": "HFKGLVLIAFSQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 19,
+      "protein": "P02769",
+      "sequence": "FKGLVLIAFSQY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 20,
+      "protein": "P02769",
+      "sequence": "KGLVLIAFSQYL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 21,
+      "protein": "P02769",
+      "sequence": "GLVLIAFSQYLQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 22,
+      "protein": "P02769",
+      "sequence": "LVLIAFSQYLQQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 23,
+      "protein": "P02769",
+      "sequence": "VLIAFSQYLQQC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 24,
+      "protein": "P02769",
+      "sequence": "LIAFSQYLQQCP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 25,
+      "protein": "P02769",
+      "sequence": "IAFSQYLQQCPF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 26,
+      "protein": "P02769",
+      "sequence": "AFSQYLQQCPFD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 27,
+      "protein": "P02769",
+      "sequence": "FSQYLQQCPFDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 28,
+      "protein": "P02769",
+      "sequence": "SQYLQQCPFDEH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 29,
+      "protein": "P02769",
+      "sequence": "QYLQQCPFDEHV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 30,
+      "protein": "P02769",
+      "sequence": "YLQQCPFDEHVK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 31,
+      "protein": "P02769",
+      "sequence": "LQQCPFDEHVKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 32,
+      "protein": "P02769",
+      "sequence": "QQCPFDEHVKLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 33,
+      "protein": "P02769",
+      "sequence": "QCPFDEHVKLVN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 34,
+      "protein": "P02769",
+      "sequence": "CPFDEHVKLVNE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 35,
+      "protein": "P02769",
+      "sequence": "PFDEHVKLVNEL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 36,
+      "protein": "P02769",
+      "sequence": "FDEHVKLVNELT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 37,
+      "protein": "P02769",
+      "sequence": "DEHVKLVNELTE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 38,
+      "protein": "P02769",
+      "sequence": "EHVKLVNELTEF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 39,
+      "protein": "P02769",
+      "sequence": "HVKLVNELTEFA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 40,
+      "protein": "P02769",
+      "sequence": "VKLVNELTEFAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 41,
+      "protein": "P02769",
+      "sequence": "KLVNELTEFAKT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 42,
+      "protein": "P02769",
+      "sequence": "LVNELTEFAKTC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 43,
+      "protein": "P02769",
+      "sequence": "VNELTEFAKTCV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 44,
+      "protein": "P02769",
+      "sequence": "NELTEFAKTCVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 45,
+      "protein": "P02769",
+      "sequence": "ELTEFAKTCVAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 46,
+      "protein": "P02769",
+      "sequence": "LTEFAKTCVADE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 47,
+      "protein": "P02769",
+      "sequence": "TEFAKTCVADES"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 48,
+      "protein": "P02769",
+      "sequence": "EFAKTCVADESH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 49,
+      "protein": "P02769",
+      "sequence": "FAKTCVADESHA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 50,
+      "protein": "P02769",
+      "sequence": "AKTCVADESHAG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 51,
+      "protein": "P02769",
+      "sequence": "KTCVADESHAGC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 52,
+      "protein": "P02769",
+      "sequence": "TCVADESHAGCE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 53,
+      "protein": "P02769",
+      "sequence": "CVADESHAGCEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 54,
+      "protein": "P02769",
+      "sequence": "VADESHAGCEKS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 55,
+      "protein": "P02769",
+      "sequence": "ADESHAGCEKSL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 56,
+      "protein": "P02769",
+      "sequence": "DESHAGCEKSLH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 57,
+      "protein": "P02769",
+      "sequence": "ESHAGCEKSLHT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 58,
+      "protein": "P02769",
+      "sequence": "SHAGCEKSLHTL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 59,
+      "protein": "P02769",
+      "sequence": "HAGCEKSLHTLF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 60,
+      "protein": "P02769",
+      "sequence": "AGCEKSLHTLFG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 61,
+      "protein": "P02769",
+      "sequence": "GCEKSLHTLFGD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 62,
+      "protein": "P02769",
+      "sequence": "CEKSLHTLFGDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 63,
+      "protein": "P02769",
+      "sequence": "EKSLHTLFGDEL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 64,
+      "protein": "P02769",
+      "sequence": "KSLHTLFGDELC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 65,
+      "protein": "P02769",
+      "sequence": "SLHTLFGDELCK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 66,
+      "protein": "P02769",
+      "sequence": "LHTLFGDELCKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 67,
+      "protein": "P02769",
+      "sequence": "HTLFGDELCKVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 68,
+      "protein": "P02769",
+      "sequence": "TLFGDELCKVAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 69,
+      "protein": "P02769",
+      "sequence": "LFGDELCKVASL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 70,
+      "protein": "P02769",
+      "sequence": "FGDELCKVASLR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 71,
+      "protein": "P02769",
+      "sequence": "GDELCKVASLRE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 72,
+      "protein": "P02769",
+      "sequence": "DELCKVASLRET"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 73,
+      "protein": "P02769",
+      "sequence": "ELCKVASLRETY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 74,
+      "protein": "P02769",
+      "sequence": "LCKVASLRETYG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 75,
+      "protein": "P02769",
+      "sequence": "CKVASLRETYGD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 76,
+      "protein": "P02769",
+      "sequence": "KVASLRETYGDM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 77,
+      "protein": "P02769",
+      "sequence": "VASLRETYGDMA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 78,
+      "protein": "P02769",
+      "sequence": "ASLRETYGDMAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 79,
+      "protein": "P02769",
+      "sequence": "SLRETYGDMADC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 80,
+      "protein": "P02769",
+      "sequence": "LRETYGDMADCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 81,
+      "protein": "P02769",
+      "sequence": "RETYGDMADCCE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 82,
+      "protein": "P02769",
+      "sequence": "ETYGDMADCCEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 83,
+      "protein": "P02769",
+      "sequence": "TYGDMADCCEKQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 84,
+      "protein": "P02769",
+      "sequence": "YGDMADCCEKQE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 85,
+      "protein": "P02769",
+      "sequence": "GDMADCCEKQEP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 86,
+      "protein": "P02769",
+      "sequence": "DMADCCEKQEPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 87,
+      "protein": "P02769",
+      "sequence": "MADCCEKQEPER"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 88,
+      "protein": "P02769",
+      "sequence": "ADCCEKQEPERN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 89,
+      "protein": "P02769",
+      "sequence": "DCCEKQEPERNE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 90,
+      "protein": "P02769",
+      "sequence": "CCEKQEPERNEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 91,
+      "protein": "P02769",
+      "sequence": "CEKQEPERNECF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 92,
+      "protein": "P02769",
+      "sequence": "EKQEPERNECFL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 93,
+      "protein": "P02769",
+      "sequence": "KQEPERNECFLS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 94,
+      "protein": "P02769",
+      "sequence": "QEPERNECFLSH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 95,
+      "protein": "P02769",
+      "sequence": "EPERNECFLSHK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 96,
+      "protein": "P02769",
+      "sequence": "PERNECFLSHKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 97,
+      "protein": "P02769",
+      "sequence": "ERNECFLSHKDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 98,
+      "protein": "P02769",
+      "sequence": "RNECFLSHKDDS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 99,
+      "protein": "P02769",
+      "sequence": "NECFLSHKDDSP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 100,
+      "protein": "P02769",
+      "sequence": "ECFLSHKDDSPD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 101,
+      "protein": "P02769",
+      "sequence": "CFLSHKDDSPDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 102,
+      "protein": "P02769",
+      "sequence": "FLSHKDDSPDLP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 103,
+      "protein": "P02769",
+      "sequence": "LSHKDDSPDLPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 104,
+      "protein": "P02769",
+      "sequence": "SHKDDSPDLPKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 105,
+      "protein": "P02769",
+      "sequence": "HKDDSPDLPKLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 106,
+      "protein": "P02769",
+      "sequence": "KDDSPDLPKLKP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 107,
+      "protein": "P02769",
+      "sequence": "DDSPDLPKLKPD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 108,
+      "protein": "P02769",
+      "sequence": "DSPDLPKLKPDP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 109,
+      "protein": "P02769",
+      "sequence": "SPDLPKLKPDPN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 110,
+      "protein": "P02769",
+      "sequence": "PDLPKLKPDPNT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 111,
+      "protein": "P02769",
+      "sequence": "DLPKLKPDPNTL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 112,
+      "protein": "P02769",
+      "sequence": "LPKLKPDPNTLC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 113,
+      "protein": "P02769",
+      "sequence": "PKLKPDPNTLCD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 114,
+      "protein": "P02769",
+      "sequence": "KLKPDPNTLCDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 115,
+      "protein": "P02769",
+      "sequence": "LKPDPNTLCDEF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 116,
+      "protein": "P02769",
+      "sequence": "KPDPNTLCDEFK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 117,
+      "protein": "P02769",
+      "sequence": "PDPNTLCDEFKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 118,
+      "protein": "P02769",
+      "sequence": "DPNTLCDEFKAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 119,
+      "protein": "P02769",
+      "sequence": "PNTLCDEFKADE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 120,
+      "protein": "P02769",
+      "sequence": "NTLCDEFKADEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 121,
+      "protein": "P02769",
+      "sequence": "TLCDEFKADEKK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 122,
+      "protein": "P02769",
+      "sequence": "LCDEFKADEKKF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 123,
+      "protein": "P02769",
+      "sequence": "CDEFKADEKKFW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 124,
+      "protein": "P02769",
+      "sequence": "DEFKADEKKFWG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 125,
+      "protein": "P02769",
+      "sequence": "EFKADEKKFWGK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 126,
+      "protein": "P02769",
+      "sequence": "FKADEKKFWGKY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 127,
+      "protein": "P02769",
+      "sequence": "KADEKKFWGKYL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 128,
+      "protein": "P02769",
+      "sequence": "ADEKKFWGKYLY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 129,
+      "protein": "P02769",
+      "sequence": "DEKKFWGKYLYE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 130,
+      "protein": "P02769",
+      "sequence": "EKKFWGKYLYEI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 131,
+      "protein": "P02769",
+      "sequence": "KKFWGKYLYEIA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 132,
+      "protein": "P02769",
+      "sequence": "KFWGKYLYEIAR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 133,
+      "protein": "P02769",
+      "sequence": "FWGKYLYEIARR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 134,
+      "protein": "P02769",
+      "sequence": "WGKYLYEIARRH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 135,
+      "protein": "P02769",
+      "sequence": "GKYLYEIARRHP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 136,
+      "protein": "P02769",
+      "sequence": "KYLYEIARRHPY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 137,
+      "protein": "P02769",
+      "sequence": "YLYEIARRHPYF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 138,
+      "protein": "P02769",
+      "sequence": "LYEIARRHPYFY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 139,
+      "protein": "P02769",
+      "sequence": "YEIARRHPYFYA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 140,
+      "protein": "P02769",
+      "sequence": "EIARRHPYFYAP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 141,
+      "protein": "P02769",
+      "sequence": "IARRHPYFYAPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 142,
+      "protein": "P02769",
+      "sequence": "ARRHPYFYAPEL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 143,
+      "protein": "P02769",
+      "sequence": "RRHPYFYAPELL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 144,
+      "protein": "P02769",
+      "sequence": "RHPYFYAPELLY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 145,
+      "protein": "P02769",
+      "sequence": "HPYFYAPELLYY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 146,
+      "protein": "P02769",
+      "sequence": "PYFYAPELLYYA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 147,
+      "protein": "P02769",
+      "sequence": "YFYAPELLYYAN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 148,
+      "protein": "P02769",
+      "sequence": "FYAPELLYYANK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 149,
+      "protein": "P02769",
+      "sequence": "YAPELLYYANKY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 150,
+      "protein": "P02769",
+      "sequence": "APELLYYANKYN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 151,
+      "protein": "P02769",
+      "sequence": "PELLYYANKYNG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 152,
+      "protein": "P02769",
+      "sequence": "ELLYYANKYNGV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 153,
+      "protein": "P02769",
+      "sequence": "LLYYANKYNGVF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 154,
+      "protein": "P02769",
+      "sequence": "LYYANKYNGVFQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 155,
+      "protein": "P02769",
+      "sequence": "YYANKYNGVFQE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 156,
+      "protein": "P02769",
+      "sequence": "YANKYNGVFQEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 157,
+      "protein": "P02769",
+      "sequence": "ANKYNGVFQECC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 158,
+      "protein": "P02769",
+      "sequence": "NKYNGVFQECCQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 159,
+      "protein": "P02769",
+      "sequence": "KYNGVFQECCQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 160,
+      "protein": "P02769",
+      "sequence": "YNGVFQECCQAE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 161,
+      "protein": "P02769",
+      "sequence": "NGVFQECCQAED"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 162,
+      "protein": "P02769",
+      "sequence": "GVFQECCQAEDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 163,
+      "protein": "P02769",
+      "sequence": "VFQECCQAEDKG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 164,
+      "protein": "P02769",
+      "sequence": "FQECCQAEDKGA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 165,
+      "protein": "P02769",
+      "sequence": "QECCQAEDKGAC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 166,
+      "protein": "P02769",
+      "sequence": "ECCQAEDKGACL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 167,
+      "protein": "P02769",
+      "sequence": "CCQAEDKGACLL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 168,
+      "protein": "P02769",
+      "sequence": "CQAEDKGACLLP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 169,
+      "protein": "P02769",
+      "sequence": "QAEDKGACLLPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 170,
+      "protein": "P02769",
+      "sequence": "AEDKGACLLPKI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 171,
+      "protein": "P02769",
+      "sequence": "EDKGACLLPKIE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 172,
+      "protein": "P02769",
+      "sequence": "DKGACLLPKIET"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 173,
+      "protein": "P02769",
+      "sequence": "KGACLLPKIETM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 174,
+      "protein": "P02769",
+      "sequence": "GACLLPKIETMR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 175,
+      "protein": "P02769",
+      "sequence": "ACLLPKIETMRE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 176,
+      "protein": "P02769",
+      "sequence": "CLLPKIETMREK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 177,
+      "protein": "P02769",
+      "sequence": "LLPKIETMREKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 178,
+      "protein": "P02769",
+      "sequence": "LPKIETMREKVL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 179,
+      "protein": "P02769",
+      "sequence": "PKIETMREKVLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 180,
+      "protein": "P02769",
+      "sequence": "KIETMREKVLAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 181,
+      "protein": "P02769",
+      "sequence": "IETMREKVLASS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 182,
+      "protein": "P02769",
+      "sequence": "ETMREKVLASSA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 183,
+      "protein": "P02769",
+      "sequence": "TMREKVLASSAR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 184,
+      "protein": "P02769",
+      "sequence": "MREKVLASSARQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 185,
+      "protein": "P02769",
+      "sequence": "REKVLASSARQR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 186,
+      "protein": "P02769",
+      "sequence": "EKVLASSARQRL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 187,
+      "protein": "P02769",
+      "sequence": "KVLASSARQRLR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 188,
+      "protein": "P02769",
+      "sequence": "VLASSARQRLRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 189,
+      "protein": "P02769",
+      "sequence": "LASSARQRLRCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 190,
+      "protein": "P02769",
+      "sequence": "ASSARQRLRCAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 191,
+      "protein": "P02769",
+      "sequence": "SSARQRLRCASI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 192,
+      "protein": "P02769",
+      "sequence": "SARQRLRCASIQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 193,
+      "protein": "P02769",
+      "sequence": "ARQRLRCASIQK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 194,
+      "protein": "P02769",
+      "sequence": "RQRLRCASIQKF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 195,
+      "protein": "P02769",
+      "sequence": "QRLRCASIQKFG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 196,
+      "protein": "P02769",
+      "sequence": "RLRCASIQKFGE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 197,
+      "protein": "P02769",
+      "sequence": "LRCASIQKFGER"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 198,
+      "protein": "P02769",
+      "sequence": "RCASIQKFGERA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 199,
+      "protein": "P02769",
+      "sequence": "CASIQKFGERAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 200,
+      "protein": "P02769",
+      "sequence": "ASIQKFGERALK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 201,
+      "protein": "P02769",
+      "sequence": "SIQKFGERALKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 202,
+      "protein": "P02769",
+      "sequence": "IQKFGERALKAW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 203,
+      "protein": "P02769",
+      "sequence": "QKFGERALKAWS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 204,
+      "protein": "P02769",
+      "sequence": "KFGERALKAWSV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 205,
+      "protein": "P02769",
+      "sequence": "FGERALKAWSVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 206,
+      "protein": "P02769",
+      "sequence": "GERALKAWSVAR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 207,
+      "protein": "P02769",
+      "sequence": "ERALKAWSVARL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 208,
+      "protein": "P02769",
+      "sequence": "RALKAWSVARLS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 209,
+      "protein": "P02769",
+      "sequence": "ALKAWSVARLSQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 210,
+      "protein": "P02769",
+      "sequence": "LKAWSVARLSQK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 211,
+      "protein": "P02769",
+      "sequence": "KAWSVARLSQKF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 212,
+      "protein": "P02769",
+      "sequence": "AWSVARLSQKFP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 213,
+      "protein": "P02769",
+      "sequence": "WSVARLSQKFPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 214,
+      "protein": "P02769",
+      "sequence": "SVARLSQKFPKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 215,
+      "protein": "P02769",
+      "sequence": "VARLSQKFPKAE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 216,
+      "protein": "P02769",
+      "sequence": "ARLSQKFPKAEF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 217,
+      "protein": "P02769",
+      "sequence": "RLSQKFPKAEFV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 218,
+      "protein": "P02769",
+      "sequence": "LSQKFPKAEFVE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 219,
+      "protein": "P02769",
+      "sequence": "SQKFPKAEFVEV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 220,
+      "protein": "P02769",
+      "sequence": "QKFPKAEFVEVT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 221,
+      "protein": "P02769",
+      "sequence": "KFPKAEFVEVTK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 222,
+      "protein": "P02769",
+      "sequence": "FPKAEFVEVTKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 223,
+      "protein": "P02769",
+      "sequence": "PKAEFVEVTKLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 224,
+      "protein": "P02769",
+      "sequence": "KAEFVEVTKLVT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 225,
+      "protein": "P02769",
+      "sequence": "AEFVEVTKLVTD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 226,
+      "protein": "P02769",
+      "sequence": "EFVEVTKLVTDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 227,
+      "protein": "P02769",
+      "sequence": "FVEVTKLVTDLT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 228,
+      "protein": "P02769",
+      "sequence": "VEVTKLVTDLTK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 229,
+      "protein": "P02769",
+      "sequence": "EVTKLVTDLTKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 230,
+      "protein": "P02769",
+      "sequence": "VTKLVTDLTKVH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 231,
+      "protein": "P02769",
+      "sequence": "TKLVTDLTKVHK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 232,
+      "protein": "P02769",
+      "sequence": "KLVTDLTKVHKE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 233,
+      "protein": "P02769",
+      "sequence": "LVTDLTKVHKEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 234,
+      "protein": "P02769",
+      "sequence": "VTDLTKVHKECC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 235,
+      "protein": "P02769",
+      "sequence": "TDLTKVHKECCH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 236,
+      "protein": "P02769",
+      "sequence": "DLTKVHKECCHG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 237,
+      "protein": "P02769",
+      "sequence": "LTKVHKECCHGD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 238,
+      "protein": "P02769",
+      "sequence": "TKVHKECCHGDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 239,
+      "protein": "P02769",
+      "sequence": "KVHKECCHGDLL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 240,
+      "protein": "P02769",
+      "sequence": "VHKECCHGDLLE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 241,
+      "protein": "P02769",
+      "sequence": "HKECCHGDLLEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 242,
+      "protein": "P02769",
+      "sequence": "KECCHGDLLECA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 243,
+      "protein": "P02769",
+      "sequence": "ECCHGDLLECAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 244,
+      "protein": "P02769",
+      "sequence": "CCHGDLLECADD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 245,
+      "protein": "P02769",
+      "sequence": "CHGDLLECADDR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 246,
+      "protein": "P02769",
+      "sequence": "HGDLLECADDRA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 247,
+      "protein": "P02769",
+      "sequence": "GDLLECADDRAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 248,
+      "protein": "P02769",
+      "sequence": "DLLECADDRADL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 249,
+      "protein": "P02769",
+      "sequence": "LLECADDRADLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 250,
+      "protein": "P02769",
+      "sequence": "LECADDRADLAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 251,
+      "protein": "P02769",
+      "sequence": "ECADDRADLAKY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 252,
+      "protein": "P02769",
+      "sequence": "CADDRADLAKYI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 253,
+      "protein": "P02769",
+      "sequence": "ADDRADLAKYIC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 254,
+      "protein": "P02769",
+      "sequence": "DDRADLAKYICD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 255,
+      "protein": "P02769",
+      "sequence": "DRADLAKYICDN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 256,
+      "protein": "P02769",
+      "sequence": "RADLAKYICDNQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 257,
+      "protein": "P02769",
+      "sequence": "ADLAKYICDNQD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 258,
+      "protein": "P02769",
+      "sequence": "DLAKYICDNQDT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 259,
+      "protein": "P02769",
+      "sequence": "LAKYICDNQDTI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 260,
+      "protein": "P02769",
+      "sequence": "AKYICDNQDTIS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 261,
+      "protein": "P02769",
+      "sequence": "KYICDNQDTISS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 262,
+      "protein": "P02769",
+      "sequence": "YICDNQDTISSK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 263,
+      "protein": "P02769",
+      "sequence": "ICDNQDTISSKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 264,
+      "protein": "P02769",
+      "sequence": "CDNQDTISSKLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 265,
+      "protein": "P02769",
+      "sequence": "DNQDTISSKLKE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 266,
+      "protein": "P02769",
+      "sequence": "NQDTISSKLKEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 267,
+      "protein": "P02769",
+      "sequence": "QDTISSKLKECC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 268,
+      "protein": "P02769",
+      "sequence": "DTISSKLKECCD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 269,
+      "protein": "P02769",
+      "sequence": "TISSKLKECCDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 270,
+      "protein": "P02769",
+      "sequence": "ISSKLKECCDKP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 271,
+      "protein": "P02769",
+      "sequence": "SSKLKECCDKPL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 272,
+      "protein": "P02769",
+      "sequence": "SKLKECCDKPLL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 273,
+      "protein": "P02769",
+      "sequence": "KLKECCDKPLLE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 274,
+      "protein": "P02769",
+      "sequence": "LKECCDKPLLEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 275,
+      "protein": "P02769",
+      "sequence": "KECCDKPLLEKS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 276,
+      "protein": "P02769",
+      "sequence": "ECCDKPLLEKSH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 277,
+      "protein": "P02769",
+      "sequence": "CCDKPLLEKSHC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 278,
+      "protein": "P02769",
+      "sequence": "CDKPLLEKSHCI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 279,
+      "protein": "P02769",
+      "sequence": "DKPLLEKSHCIA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 280,
+      "protein": "P02769",
+      "sequence": "KPLLEKSHCIAE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 281,
+      "protein": "P02769",
+      "sequence": "PLLEKSHCIAEV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 282,
+      "protein": "P02769",
+      "sequence": "LLEKSHCIAEVE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 283,
+      "protein": "P02769",
+      "sequence": "LEKSHCIAEVEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 284,
+      "protein": "P02769",
+      "sequence": "EKSHCIAEVEKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 285,
+      "protein": "P02769",
+      "sequence": "KSHCIAEVEKDA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 286,
+      "protein": "P02769",
+      "sequence": "SHCIAEVEKDAI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 287,
+      "protein": "P02769",
+      "sequence": "HCIAEVEKDAIP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 288,
+      "protein": "P02769",
+      "sequence": "CIAEVEKDAIPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 289,
+      "protein": "P02769",
+      "sequence": "IAEVEKDAIPEN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 290,
+      "protein": "P02769",
+      "sequence": "AEVEKDAIPENL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 291,
+      "protein": "P02769",
+      "sequence": "EVEKDAIPENLP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 292,
+      "protein": "P02769",
+      "sequence": "VEKDAIPENLPP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 293,
+      "protein": "P02769",
+      "sequence": "EKDAIPENLPPL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 294,
+      "protein": "P02769",
+      "sequence": "KDAIPENLPPLT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 295,
+      "protein": "P02769",
+      "sequence": "DAIPENLPPLTA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 296,
+      "protein": "P02769",
+      "sequence": "AIPENLPPLTAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 297,
+      "protein": "P02769",
+      "sequence": "IPENLPPLTADF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 298,
+      "protein": "P02769",
+      "sequence": "PENLPPLTADFA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 299,
+      "protein": "P02769",
+      "sequence": "ENLPPLTADFAE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 300,
+      "protein": "P02769",
+      "sequence": "NLPPLTADFAED"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 301,
+      "protein": "P02769",
+      "sequence": "LPPLTADFAEDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 302,
+      "protein": "P02769",
+      "sequence": "PPLTADFAEDKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 303,
+      "protein": "P02769",
+      "sequence": "PLTADFAEDKDV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 304,
+      "protein": "P02769",
+      "sequence": "LTADFAEDKDVC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 305,
+      "protein": "P02769",
+      "sequence": "TADFAEDKDVCK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 306,
+      "protein": "P02769",
+      "sequence": "ADFAEDKDVCKN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 307,
+      "protein": "P02769",
+      "sequence": "DFAEDKDVCKNY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 308,
+      "protein": "P02769",
+      "sequence": "FAEDKDVCKNYQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 309,
+      "protein": "P02769",
+      "sequence": "AEDKDVCKNYQE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 310,
+      "protein": "P02769",
+      "sequence": "EDKDVCKNYQEA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 311,
+      "protein": "P02769",
+      "sequence": "DKDVCKNYQEAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 312,
+      "protein": "P02769",
+      "sequence": "KDVCKNYQEAKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 313,
+      "protein": "P02769",
+      "sequence": "DVCKNYQEAKDA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 314,
+      "protein": "P02769",
+      "sequence": "VCKNYQEAKDAF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 315,
+      "protein": "P02769",
+      "sequence": "CKNYQEAKDAFL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 316,
+      "protein": "P02769",
+      "sequence": "KNYQEAKDAFLG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 317,
+      "protein": "P02769",
+      "sequence": "NYQEAKDAFLGS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 318,
+      "protein": "P02769",
+      "sequence": "YQEAKDAFLGSF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 319,
+      "protein": "P02769",
+      "sequence": "QEAKDAFLGSFL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 320,
+      "protein": "P02769",
+      "sequence": "EAKDAFLGSFLY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 321,
+      "protein": "P02769",
+      "sequence": "AKDAFLGSFLYE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 322,
+      "protein": "P02769",
+      "sequence": "KDAFLGSFLYEY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 323,
+      "protein": "P02769",
+      "sequence": "DAFLGSFLYEYS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 324,
+      "protein": "P02769",
+      "sequence": "AFLGSFLYEYSR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 325,
+      "protein": "P02769",
+      "sequence": "FLGSFLYEYSRR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 326,
+      "protein": "P02769",
+      "sequence": "LGSFLYEYSRRH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 327,
+      "protein": "P02769",
+      "sequence": "GSFLYEYSRRHP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 328,
+      "protein": "P02769",
+      "sequence": "SFLYEYSRRHPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 329,
+      "protein": "P02769",
+      "sequence": "FLYEYSRRHPEY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 330,
+      "protein": "P02769",
+      "sequence": "LYEYSRRHPEYA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 331,
+      "protein": "P02769",
+      "sequence": "YEYSRRHPEYAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 332,
+      "protein": "P02769",
+      "sequence": "EYSRRHPEYAVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 333,
+      "protein": "P02769",
+      "sequence": "YSRRHPEYAVSV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 334,
+      "protein": "P02769",
+      "sequence": "SRRHPEYAVSVL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 335,
+      "protein": "P02769",
+      "sequence": "RRHPEYAVSVLL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 336,
+      "protein": "P02769",
+      "sequence": "RHPEYAVSVLLR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 337,
+      "protein": "P02769",
+      "sequence": "HPEYAVSVLLRL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 338,
+      "protein": "P02769",
+      "sequence": "PEYAVSVLLRLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 339,
+      "protein": "P02769",
+      "sequence": "EYAVSVLLRLAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 340,
+      "protein": "P02769",
+      "sequence": "YAVSVLLRLAKE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 341,
+      "protein": "P02769",
+      "sequence": "AVSVLLRLAKEY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 342,
+      "protein": "P02769",
+      "sequence": "VSVLLRLAKEYE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 343,
+      "protein": "P02769",
+      "sequence": "SVLLRLAKEYEA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 344,
+      "protein": "P02769",
+      "sequence": "VLLRLAKEYEAT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 345,
+      "protein": "P02769",
+      "sequence": "LLRLAKEYEATL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 346,
+      "protein": "P02769",
+      "sequence": "LRLAKEYEATLE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 347,
+      "protein": "P02769",
+      "sequence": "RLAKEYEATLEE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 348,
+      "protein": "P02769",
+      "sequence": "LAKEYEATLEEC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 349,
+      "protein": "P02769",
+      "sequence": "AKEYEATLEECC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 350,
+      "protein": "P02769",
+      "sequence": "KEYEATLEECCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 351,
+      "protein": "P02769",
+      "sequence": "EYEATLEECCAK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 352,
+      "protein": "P02769",
+      "sequence": "YEATLEECCAKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 353,
+      "protein": "P02769",
+      "sequence": "EATLEECCAKDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 354,
+      "protein": "P02769",
+      "sequence": "ATLEECCAKDDP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 355,
+      "protein": "P02769",
+      "sequence": "TLEECCAKDDPH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 356,
+      "protein": "P02769",
+      "sequence": "LEECCAKDDPHA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 357,
+      "protein": "P02769",
+      "sequence": "EECCAKDDPHAC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 358,
+      "protein": "P02769",
+      "sequence": "ECCAKDDPHACY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 359,
+      "protein": "P02769",
+      "sequence": "CCAKDDPHACYS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 360,
+      "protein": "P02769",
+      "sequence": "CAKDDPHACYST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 361,
+      "protein": "P02769",
+      "sequence": "AKDDPHACYSTV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 362,
+      "protein": "P02769",
+      "sequence": "KDDPHACYSTVF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 363,
+      "protein": "P02769",
+      "sequence": "DDPHACYSTVFD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 364,
+      "protein": "P02769",
+      "sequence": "DPHACYSTVFDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 365,
+      "protein": "P02769",
+      "sequence": "PHACYSTVFDKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 366,
+      "protein": "P02769",
+      "sequence": "HACYSTVFDKLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 367,
+      "protein": "P02769",
+      "sequence": "ACYSTVFDKLKH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 368,
+      "protein": "P02769",
+      "sequence": "CYSTVFDKLKHL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 369,
+      "protein": "P02769",
+      "sequence": "YSTVFDKLKHLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 370,
+      "protein": "P02769",
+      "sequence": "STVFDKLKHLVD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 371,
+      "protein": "P02769",
+      "sequence": "TVFDKLKHLVDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 372,
+      "protein": "P02769",
+      "sequence": "VFDKLKHLVDEP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 373,
+      "protein": "P02769",
+      "sequence": "FDKLKHLVDEPQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 374,
+      "protein": "P02769",
+      "sequence": "DKLKHLVDEPQN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 375,
+      "protein": "P02769",
+      "sequence": "KLKHLVDEPQNL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 376,
+      "protein": "P02769",
+      "sequence": "LKHLVDEPQNLI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 377,
+      "protein": "P02769",
+      "sequence": "KHLVDEPQNLIK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 378,
+      "protein": "P02769",
+      "sequence": "HLVDEPQNLIKQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 379,
+      "protein": "P02769",
+      "sequence": "LVDEPQNLIKQN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 380,
+      "protein": "P02769",
+      "sequence": "VDEPQNLIKQNC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 381,
+      "protein": "P02769",
+      "sequence": "DEPQNLIKQNCD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 382,
+      "protein": "P02769",
+      "sequence": "EPQNLIKQNCDQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 383,
+      "protein": "P02769",
+      "sequence": "PQNLIKQNCDQF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 384,
+      "protein": "P02769",
+      "sequence": "QNLIKQNCDQFE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 385,
+      "protein": "P02769",
+      "sequence": "NLIKQNCDQFEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 386,
+      "protein": "P02769",
+      "sequence": "LIKQNCDQFEKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 387,
+      "protein": "P02769",
+      "sequence": "IKQNCDQFEKLG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 388,
+      "protein": "P02769",
+      "sequence": "KQNCDQFEKLGE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 389,
+      "protein": "P02769",
+      "sequence": "QNCDQFEKLGEY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 390,
+      "protein": "P02769",
+      "sequence": "NCDQFEKLGEYG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 391,
+      "protein": "P02769",
+      "sequence": "CDQFEKLGEYGF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 392,
+      "protein": "P02769",
+      "sequence": "DQFEKLGEYGFQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 393,
+      "protein": "P02769",
+      "sequence": "QFEKLGEYGFQN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 394,
+      "protein": "P02769",
+      "sequence": "FEKLGEYGFQNA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 395,
+      "protein": "P02769",
+      "sequence": "EKLGEYGFQNAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 396,
+      "protein": "P02769",
+      "sequence": "KLGEYGFQNALI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 397,
+      "protein": "P02769",
+      "sequence": "LGEYGFQNALIV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 398,
+      "protein": "P02769",
+      "sequence": "GEYGFQNALIVR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 399,
+      "protein": "P02769",
+      "sequence": "EYGFQNALIVRY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 400,
+      "protein": "P02769",
+      "sequence": "YGFQNALIVRYT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 401,
+      "protein": "P02769",
+      "sequence": "GFQNALIVRYTR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 402,
+      "protein": "P02769",
+      "sequence": "FQNALIVRYTRK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 403,
+      "protein": "P02769",
+      "sequence": "QNALIVRYTRKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 404,
+      "protein": "P02769",
+      "sequence": "NALIVRYTRKVP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 405,
+      "protein": "P02769",
+      "sequence": "ALIVRYTRKVPQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 406,
+      "protein": "P02769",
+      "sequence": "LIVRYTRKVPQV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 407,
+      "protein": "P02769",
+      "sequence": "IVRYTRKVPQVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 408,
+      "protein": "P02769",
+      "sequence": "VRYTRKVPQVST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 409,
+      "protein": "P02769",
+      "sequence": "RYTRKVPQVSTP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 410,
+      "protein": "P02769",
+      "sequence": "YTRKVPQVSTPT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 411,
+      "protein": "P02769",
+      "sequence": "TRKVPQVSTPTL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 412,
+      "protein": "P02769",
+      "sequence": "RKVPQVSTPTLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 413,
+      "protein": "P02769",
+      "sequence": "KVPQVSTPTLVE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 414,
+      "protein": "P02769",
+      "sequence": "VPQVSTPTLVEV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 415,
+      "protein": "P02769",
+      "sequence": "PQVSTPTLVEVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 416,
+      "protein": "P02769",
+      "sequence": "QVSTPTLVEVSR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 417,
+      "protein": "P02769",
+      "sequence": "VSTPTLVEVSRS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 418,
+      "protein": "P02769",
+      "sequence": "STPTLVEVSRSL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 419,
+      "protein": "P02769",
+      "sequence": "TPTLVEVSRSLG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 420,
+      "protein": "P02769",
+      "sequence": "PTLVEVSRSLGK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 421,
+      "protein": "P02769",
+      "sequence": "TLVEVSRSLGKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 422,
+      "protein": "P02769",
+      "sequence": "LVEVSRSLGKVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 423,
+      "protein": "P02769",
+      "sequence": "VEVSRSLGKVGT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 424,
+      "protein": "P02769",
+      "sequence": "EVSRSLGKVGTR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 425,
+      "protein": "P02769",
+      "sequence": "VSRSLGKVGTRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 426,
+      "protein": "P02769",
+      "sequence": "SRSLGKVGTRCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 427,
+      "protein": "P02769",
+      "sequence": "RSLGKVGTRCCT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 428,
+      "protein": "P02769",
+      "sequence": "SLGKVGTRCCTK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 429,
+      "protein": "P02769",
+      "sequence": "LGKVGTRCCTKP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 430,
+      "protein": "P02769",
+      "sequence": "GKVGTRCCTKPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 431,
+      "protein": "P02769",
+      "sequence": "KVGTRCCTKPES"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 432,
+      "protein": "P02769",
+      "sequence": "VGTRCCTKPESE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 433,
+      "protein": "P02769",
+      "sequence": "GTRCCTKPESER"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 434,
+      "protein": "P02769",
+      "sequence": "TRCCTKPESERM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 435,
+      "protein": "P02769",
+      "sequence": "RCCTKPESERMP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 436,
+      "protein": "P02769",
+      "sequence": "CCTKPESERMPC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 437,
+      "protein": "P02769",
+      "sequence": "CTKPESERMPCT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 438,
+      "protein": "P02769",
+      "sequence": "TKPESERMPCTE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 439,
+      "protein": "P02769",
+      "sequence": "KPESERMPCTED"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 440,
+      "protein": "P02769",
+      "sequence": "PESERMPCTEDY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 441,
+      "protein": "P02769",
+      "sequence": "ESERMPCTEDYL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 442,
+      "protein": "P02769",
+      "sequence": "SERMPCTEDYLS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 443,
+      "protein": "P02769",
+      "sequence": "ERMPCTEDYLSL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 444,
+      "protein": "P02769",
+      "sequence": "RMPCTEDYLSLI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 445,
+      "protein": "P02769",
+      "sequence": "MPCTEDYLSLIL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 446,
+      "protein": "P02769",
+      "sequence": "PCTEDYLSLILN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 447,
+      "protein": "P02769",
+      "sequence": "CTEDYLSLILNR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 448,
+      "protein": "P02769",
+      "sequence": "TEDYLSLILNRL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 449,
+      "protein": "P02769",
+      "sequence": "EDYLSLILNRLC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 450,
+      "protein": "P02769",
+      "sequence": "DYLSLILNRLCV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 451,
+      "protein": "P02769",
+      "sequence": "YLSLILNRLCVL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 452,
+      "protein": "P02769",
+      "sequence": "LSLILNRLCVLH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 453,
+      "protein": "P02769",
+      "sequence": "SLILNRLCVLHE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 454,
+      "protein": "P02769",
+      "sequence": "LILNRLCVLHEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 455,
+      "protein": "P02769",
+      "sequence": "ILNRLCVLHEKT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 456,
+      "protein": "P02769",
+      "sequence": "LNRLCVLHEKTP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 457,
+      "protein": "P02769",
+      "sequence": "NRLCVLHEKTPV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 458,
+      "protein": "P02769",
+      "sequence": "RLCVLHEKTPVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 459,
+      "protein": "P02769",
+      "sequence": "LCVLHEKTPVSE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 460,
+      "protein": "P02769",
+      "sequence": "CVLHEKTPVSEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 461,
+      "protein": "P02769",
+      "sequence": "VLHEKTPVSEKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 462,
+      "protein": "P02769",
+      "sequence": "LHEKTPVSEKVT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 463,
+      "protein": "P02769",
+      "sequence": "HEKTPVSEKVTK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 464,
+      "protein": "P02769",
+      "sequence": "EKTPVSEKVTKC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 465,
+      "protein": "P02769",
+      "sequence": "KTPVSEKVTKCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 466,
+      "protein": "P02769",
+      "sequence": "TPVSEKVTKCCT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 467,
+      "protein": "P02769",
+      "sequence": "PVSEKVTKCCTE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 468,
+      "protein": "P02769",
+      "sequence": "VSEKVTKCCTES"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 469,
+      "protein": "P02769",
+      "sequence": "SEKVTKCCTESL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 470,
+      "protein": "P02769",
+      "sequence": "EKVTKCCTESLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 471,
+      "protein": "P02769",
+      "sequence": "KVTKCCTESLVN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 472,
+      "protein": "P02769",
+      "sequence": "VTKCCTESLVNR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 473,
+      "protein": "P02769",
+      "sequence": "TKCCTESLVNRR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 474,
+      "protein": "P02769",
+      "sequence": "KCCTESLVNRRP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 475,
+      "protein": "P02769",
+      "sequence": "CCTESLVNRRPC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 476,
+      "protein": "P02769",
+      "sequence": "CTESLVNRRPCF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 477,
+      "protein": "P02769",
+      "sequence": "TESLVNRRPCFS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 478,
+      "protein": "P02769",
+      "sequence": "ESLVNRRPCFSA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 479,
+      "protein": "P02769",
+      "sequence": "SLVNRRPCFSAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 480,
+      "protein": "P02769",
+      "sequence": "LVNRRPCFSALT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 481,
+      "protein": "P02769",
+      "sequence": "VNRRPCFSALTP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 482,
+      "protein": "P02769",
+      "sequence": "NRRPCFSALTPD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 483,
+      "protein": "P02769",
+      "sequence": "RRPCFSALTPDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 484,
+      "protein": "P02769",
+      "sequence": "RPCFSALTPDET"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 485,
+      "protein": "P02769",
+      "sequence": "PCFSALTPDETY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 486,
+      "protein": "P02769",
+      "sequence": "CFSALTPDETYV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 487,
+      "protein": "P02769",
+      "sequence": "FSALTPDETYVP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 488,
+      "protein": "P02769",
+      "sequence": "SALTPDETYVPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 489,
+      "protein": "P02769",
+      "sequence": "ALTPDETYVPKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 490,
+      "protein": "P02769",
+      "sequence": "LTPDETYVPKAF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 491,
+      "protein": "P02769",
+      "sequence": "TPDETYVPKAFD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 492,
+      "protein": "P02769",
+      "sequence": "PDETYVPKAFDE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 493,
+      "protein": "P02769",
+      "sequence": "DETYVPKAFDEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 494,
+      "protein": "P02769",
+      "sequence": "ETYVPKAFDEKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 495,
+      "protein": "P02769",
+      "sequence": "TYVPKAFDEKLF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 496,
+      "protein": "P02769",
+      "sequence": "YVPKAFDEKLFT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 497,
+      "protein": "P02769",
+      "sequence": "VPKAFDEKLFTF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 498,
+      "protein": "P02769",
+      "sequence": "PKAFDEKLFTFH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 499,
+      "protein": "P02769",
+      "sequence": "KAFDEKLFTFHA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 500,
+      "protein": "P02769",
+      "sequence": "AFDEKLFTFHAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 501,
+      "protein": "P02769",
+      "sequence": "FDEKLFTFHADI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 502,
+      "protein": "P02769",
+      "sequence": "DEKLFTFHADIC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 503,
+      "protein": "P02769",
+      "sequence": "EKLFTFHADICT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 504,
+      "protein": "P02769",
+      "sequence": "KLFTFHADICTL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 505,
+      "protein": "P02769",
+      "sequence": "LFTFHADICTLP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 506,
+      "protein": "P02769",
+      "sequence": "FTFHADICTLPD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 507,
+      "protein": "P02769",
+      "sequence": "TFHADICTLPDT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 508,
+      "protein": "P02769",
+      "sequence": "FHADICTLPDTE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 509,
+      "protein": "P02769",
+      "sequence": "HADICTLPDTEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 510,
+      "protein": "P02769",
+      "sequence": "ADICTLPDTEKQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 511,
+      "protein": "P02769",
+      "sequence": "DICTLPDTEKQI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 512,
+      "protein": "P02769",
+      "sequence": "ICTLPDTEKQIK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 513,
+      "protein": "P02769",
+      "sequence": "CTLPDTEKQIKK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 514,
+      "protein": "P02769",
+      "sequence": "TLPDTEKQIKKQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 515,
+      "protein": "P02769",
+      "sequence": "LPDTEKQIKKQT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 516,
+      "protein": "P02769",
+      "sequence": "PDTEKQIKKQTA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 517,
+      "protein": "P02769",
+      "sequence": "DTEKQIKKQTAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 518,
+      "protein": "P02769",
+      "sequence": "TEKQIKKQTALV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 519,
+      "protein": "P02769",
+      "sequence": "EKQIKKQTALVE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 520,
+      "protein": "P02769",
+      "sequence": "KQIKKQTALVEL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 521,
+      "protein": "P02769",
+      "sequence": "QIKKQTALVELL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 522,
+      "protein": "P02769",
+      "sequence": "IKKQTALVELLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 523,
+      "protein": "P02769",
+      "sequence": "KKQTALVELLKH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 524,
+      "protein": "P02769",
+      "sequence": "KQTALVELLKHK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 525,
+      "protein": "P02769",
+      "sequence": "QTALVELLKHKP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 526,
+      "protein": "P02769",
+      "sequence": "TALVELLKHKPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 527,
+      "protein": "P02769",
+      "sequence": "ALVELLKHKPKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 528,
+      "protein": "P02769",
+      "sequence": "LVELLKHKPKAT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 529,
+      "protein": "P02769",
+      "sequence": "VELLKHKPKATE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 530,
+      "protein": "P02769",
+      "sequence": "ELLKHKPKATEE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 531,
+      "protein": "P02769",
+      "sequence": "LLKHKPKATEEQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 532,
+      "protein": "P02769",
+      "sequence": "LKHKPKATEEQL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 533,
+      "protein": "P02769",
+      "sequence": "KHKPKATEEQLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 534,
+      "protein": "P02769",
+      "sequence": "HKPKATEEQLKT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 535,
+      "protein": "P02769",
+      "sequence": "KPKATEEQLKTV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 536,
+      "protein": "P02769",
+      "sequence": "PKATEEQLKTVM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 537,
+      "protein": "P02769",
+      "sequence": "KATEEQLKTVME"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 538,
+      "protein": "P02769",
+      "sequence": "ATEEQLKTVMEN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 539,
+      "protein": "P02769",
+      "sequence": "TEEQLKTVMENF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 540,
+      "protein": "P02769",
+      "sequence": "EEQLKTVMENFV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 541,
+      "protein": "P02769",
+      "sequence": "EQLKTVMENFVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 542,
+      "protein": "P02769",
+      "sequence": "QLKTVMENFVAF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 543,
+      "protein": "P02769",
+      "sequence": "LKTVMENFVAFV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 544,
+      "protein": "P02769",
+      "sequence": "KTVMENFVAFVD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 545,
+      "protein": "P02769",
+      "sequence": "TVMENFVAFVDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 546,
+      "protein": "P02769",
+      "sequence": "VMENFVAFVDKC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 547,
+      "protein": "P02769",
+      "sequence": "MENFVAFVDKCC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 548,
+      "protein": "P02769",
+      "sequence": "ENFVAFVDKCCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 549,
+      "protein": "P02769",
+      "sequence": "NFVAFVDKCCAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 550,
+      "protein": "P02769",
+      "sequence": "FVAFVDKCCAAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 551,
+      "protein": "P02769",
+      "sequence": "VAFVDKCCAADD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 552,
+      "protein": "P02769",
+      "sequence": "AFVDKCCAADDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 553,
+      "protein": "P02769",
+      "sequence": "FVDKCCAADDKE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 554,
+      "protein": "P02769",
+      "sequence": "VDKCCAADDKEA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 555,
+      "protein": "P02769",
+      "sequence": "DKCCAADDKEAC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 556,
+      "protein": "P02769",
+      "sequence": "KCCAADDKEACF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 557,
+      "protein": "P02769",
+      "sequence": "CCAADDKEACFA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 558,
+      "protein": "P02769",
+      "sequence": "CAADDKEACFAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 559,
+      "protein": "P02769",
+      "sequence": "AADDKEACFAVE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 560,
+      "protein": "P02769",
+      "sequence": "ADDKEACFAVEG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 561,
+      "protein": "P02769",
+      "sequence": "DDKEACFAVEGP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 562,
+      "protein": "P02769",
+      "sequence": "DKEACFAVEGPK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 563,
+      "protein": "P02769",
+      "sequence": "KEACFAVEGPKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 564,
+      "protein": "P02769",
+      "sequence": "EACFAVEGPKLV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 565,
+      "protein": "P02769",
+      "sequence": "ACFAVEGPKLVV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 566,
+      "protein": "P02769",
+      "sequence": "CFAVEGPKLVVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 567,
+      "protein": "P02769",
+      "sequence": "FAVEGPKLVVST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 568,
+      "protein": "P02769",
+      "sequence": "AVEGPKLVVSTQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 569,
+      "protein": "P02769",
+      "sequence": "VEGPKLVVSTQT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 570,
+      "protein": "P02769",
+      "sequence": "EGPKLVVSTQTA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 571,
+      "protein": "P02769",
+      "sequence": "GPKLVVSTQTAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 572,
+      "protein": "P02769",
+      "sequence": "PKLVVSTQTALA"
+    },
+    {
+      "kind": "whole",
+      "protein": "P61823",
+      "sequence": "KETAAAKFERQHMDSSTSAASSSNYCNQMMKSRNLTKDRCKPVNTFVHESLADVQAVCSQKNVACKNGQTNCYQSYSTMSITDCRETGSSKYPNCAYKTTQANKHIIVACEGNPYVPVHFDASV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 0,
+      "sequence": "NIIDKGHACMQARVCARSHQRMAKAGDHFKNNQYLSSTYVQMVCKSCDNPHVQSGNEKPTVNYVPAQAVFCITDRCNNQEAATEKVKSTKTTTYMSENYKCSTSTSKYSASSVAENSFDCAPSL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 1,
+      "sequence": "TKDNKNIPSMPVEVSACSSTKSTEEAAFTKLSPVKSSAQYAFVCTNVKANSYRNGPMDSACMVRASRSHGVQQCLHVIGTTYTQKFDNTYHSDQHSCAQYMNNATYAAQCDCVKNRKKEICSEN"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 2,
+      "sequence": "CNMIAHATRANDTKSVYEVKTFIQSCKSMSTPSKQYGYRKALQCMYFPYKRQKINCDESAASECVCNATQETAVMHFKATSNYSTDSQSNNVDAVVNHNVSCGKSQHTKTCDARSVLGPPENSA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 3,
+      "sequence": "MKSMAACIGKQAVAENAGVSNVLQSNVSATPKYYSMHQSNNDPADSAQPLSMCCTVKYCTRATSANKDYNAREVKSYSTFSCNHCTTFAESERTYKKCKVDFNHISGITEHPQVQDKQNVCRTS"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 4,
+      "sequence": "HYAVQNGFMLQKCHCNTTPQQCATYKMVKTSATRCNCSIINECYRNKADSCDTSNATSRKKDVKMGQEVESHARINCNYPPPMNSSSYTAQYQLVNSEAVSDTFESKAVGASFSDAKTVKHSAV"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 5,
+      "sequence": "HKCTCSSGYADDSCSNPFQCTDNTAEARIQTDTYVSNTPKQNSKQACMGMEHNRAVYSTRHKVACLSEQNEPTAIAQAVAHCRSNVYLMSEPSKSYVYSQKTNAVDTKSISCAFNNVMKVFGKK"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 6,
+      "sequence": "NCTVHKKSHNYESADSCARTTAFAVTSPARVMPESEAPHQCYYVVVSCIFQAAISNKCDSNSYGHAYVKSRESQVLKKINSNNKRADCTMETQQASSGTDTYAMNDPCKFQVTGKKNSTLMQCN"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 7,
+      "sequence": "AHDSARTCVYCDAQCNAYVEQNSGTANVILYSCSSYDEVKFSFPNYTVVKQNCQASSMASMNCKNTIVKFTKREQDEPTGKAIPADAHSYSQRSACQKEVRGVKKPKCHHNTTMNLSTTSNSAM"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 8,
+      "sequence": "ANAVTHKAYNSFQCTVQSTRSKSPNESSGDICYTAFAKKQYCAMRHCYLKSNVEHGNSNNCVPFAIRKSVESYVQHTPPAASLSRDTTMKACISQVENNKDDQDNMTKCGTYMCVASTSQVKAE"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 9,
+      "sequence": "AHNSDNSEKKASRVSNQPKGSVTAFVAKVTNTEMCDTQYCAAVHLALKDNQNQFCANERMSACRDSSTNKYDVPVGCPTHQYPVYGKTQSEISNNQVMHSRSYKISACFAICMSTKEKTYSTCA"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 10,
+      "sequence": "YPVSANMQKATDERVCAGKSSAKTCSTAKCSSDAVFTDSRKILSVPYRIYYQESVTCTAPGTYVDEAVNNQIDNQNTMSQNNCTSLAHESFQSNPRANKNEKHAHYSFKKATCCCSVQMGVMKH"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 11,
+      "sequence": "YTNIEACRNYHSSTASQCLEGRNNEFKFQAMVAMMPNVVVARNNSYKKNQTCDDTPETSCTSVQSAAACATKSYHNYKGKAQCIDFKYKRKISACGTVVCSTHDTSVSAPNQMESHKQVPLSSD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 12,
+      "sequence": "KKSYAVCCQDACHVQAFNQFVVNKDVDVTFVGTENYCKTITQASSGSQPCSYALSNATTENAMNKSRKPKEKQMLSCHEAKSIRNYGDVSHCEDATVICASRSRQNYSNSAHPTPANKSYTMTM"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 13,
+      "sequence": "QGKYTAFEEPYNDTCRKKHHVNSDSKKNHTYASTNIPVSRCAQMVEQVQSKAVAANSHSITCCSSCRNMQSSDEMKVFDVSANCSNGYITTVPEAKNATPMKLYNAKRTAVQDQSLFCTSAYGC"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 14,
+      "sequence": "LGSKKPAMTKMRACAEAYKSCVSITRCTFYDASAYEKSTNSQVDLTYCMDYNDRSGEMQTSHPSQHVCTSHKKNYANEDANEAVNIKVNVVNSGSRVVPCKQTFTKSPNIQCACSNFAAHQSTQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P61823",
+      "replicate": 15,
+      "sequence": "GVPCNVQCSQHQVKVMYNAQSKCYKYPTTSCVSNASFQYKERVHCSSAKKCRDFLSTPCVLDESRETANSSTSQTRASKEAMKVDDCNTAMGTDYHNATAFANIGNKVIEHYMIPSAAKNQNST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 1,
+      "protein": "P61823",
+      "sequence": "KETAAAKFERQH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 2,
+      "protein": "P61823",
+      "sequence": "ETAAAKFERQHM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 3,
+      "protein": "P61823",
+      "sequence": "TAAAKFERQHMD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 4,
+      "protein": "P61823",
+      "sequence": "AAAKFERQHMDS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 5,
+      "protein": "P61823",
+      "sequence": "AAKFERQHMDSS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 6,
+      "protein": "P61823",
+      "sequence": "AKFERQHMDSST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 7,
+      "protein": "P61823",
+      "sequence": "KFERQHMDSSTS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 8,
+      "protein": "P61823",
+      "sequence": "FERQHMDSSTSA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 9,
+      "protein": "P61823",
+      "sequence": "ERQHMDSSTSAA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 10,
+      "protein": "P61823",
+      "sequence": "RQHMDSSTSAAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 11,
+      "protein": "P61823",
+      "sequence": "QHMDSSTSAASS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 12,
+      "protein": "P61823",
+      "sequence": "HMDSSTSAASSS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 13,
+      "protein": "P61823",
+      "sequence": "MDSSTSAASSSN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 14,
+      "protein": "P61823",
+      "sequence": "DSSTSAASSSNY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 15,
+      "protein": "P61823",
+      "sequence": "SSTSAASSSNYC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 16,
+      "protein": "P61823",
+      "sequence": "STSAASSSNYCN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 17,
+      "protein": "P61823",
+      "sequence": "TSAASSSNYCNQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 18,
+      "protein": "P61823",
+      "sequence": "SAASSSNYCNQM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 19,
+      "protein": "P61823",
+      "sequence": "AASSSNYCNQMM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 20,
+      "protein": "P61823",
+      "sequence": "ASSSNYCNQMMK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 21,
+      "protein": "P61823",
+      "sequence": "SSSNYCNQMMKS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 22,
+      "protein": "P61823",
+      "sequence": "SSNYCNQMMKSR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 23,
+      "protein": "P61823",
+      "sequence": "SNYCNQMMKSRN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 24,
+      "protein": "P61823",
+      "sequence": "NYCNQMMKSRNL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 25,
+      "protein": "P61823",
+      "sequence": "YCNQMMKSRNLT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 26,
+      "protein": "P61823",
+      "sequence": "CNQMMKSRNLTK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 27,
+      "protein": "P61823",
+      "sequence": "NQMMKSRNLTKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 28,
+      "protein": "P61823",
+      "sequence": "QMMKSRNLTKDR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 29,
+      "protein": "P61823",
+      "sequence": "MMKSRNLTKDRC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 30,
+      "protein": "P61823",
+      "sequence": "MKSRNLTKDRCK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 31,
+      "protein": "P61823",
+      "sequence": "KSRNLTKDRCKP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 32,
+      "protein": "P61823",
+      "sequence": "SRNLTKDRCKPV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 33,
+      "protein": "P61823",
+      "sequence": "RNLTKDRCKPVN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 34,
+      "protein": "P61823",
+      "sequence": "NLTKDRCKPVNT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 35,
+      "protein": "P61823",
+      "sequence": "LTKDRCKPVNTF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 36,
+      "protein": "P61823",
+      "sequence": "TKDRCKPVNTFV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 37,
+      "protein": "P61823",
+      "sequence": "KDRCKPVNTFVH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 38,
+      "protein": "P61823",
+      "sequence": "DRCKPVNTFVHE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 39,
+      "protein": "P61823",
+      "sequence": "RCKPVNTFVHES"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 40,
+      "protein": "P61823",
+      "sequence": "CKPVNTFVHESL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 41,
+      "protein": "P61823",
+      "sequence": "KPVNTFVHESLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 42,
+      "protein": "P61823",
+      "sequence": "PVNTFVHESLAD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 43,
+      "protein": "P61823",
+      "sequence": "VNTFVHESLADV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 44,
+      "protein": "P61823",
+      "sequence": "NTFVHESLADVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 45,
+      "protein": "P61823",
+      "sequence": "TFVHESLADVQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 46,
+      "protein": "P61823",
+      "sequence": "FVHESLADVQAV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 47,
+      "protein": "P61823",
+      "sequence": "VHESLADVQAVC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 48,
+      "protein": "P61823",
+      "sequence": "HESLADVQAVCS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 49,
+      "protein": "P61823",
+      "sequence": "ESLADVQAVCSQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 50,
+      "protein": "P61823",
+      "sequence": "SLADVQAVCSQK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 51,
+      "protein": "P61823",
+      "sequence": "LADVQAVCSQKN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 52,
+      "protein": "P61823",
+      "sequence": "ADVQAVCSQKNV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 53,
+      "protein": "P61823",
+      "sequence": "DVQAVCSQKNVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 54,
+      "protein": "P61823",
+      "sequence": "VQAVCSQKNVAC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 55,
+      "protein": "P61823",
+      "sequence": "QAVCSQKNVACK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 56,
+      "protein": "P61823",
+      "sequence": "AVCSQKNVACKN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 57,
+      "protein": "P61823",
+      "sequence": "VCSQKNVACKNG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 58,
+      "protein": "P61823",
+      "sequence": "CSQKNVACKNGQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 59,
+      "protein": "P61823",
+      "sequence": "SQKNVACKNGQT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 60,
+      "protein": "P61823",
+      "sequence": "QKNVACKNGQTN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 61,
+      "protein": "P61823",
+      "sequence": "KNVACKNGQTNC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 62,
+      "protein": "P61823",
+      "sequence": "NVACKNGQTNCY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 63,
+      "protein": "P61823",
+      "sequence": "VACKNGQTNCYQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 64,
+      "protein": "P61823",
+      "sequence": "ACKNGQTNCYQS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 65,
+      "protein": "P61823",
+      "sequence": "CKNGQTNCYQSY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 66,
+      "protein": "P61823",
+      "sequence": "KNGQTNCYQSYS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 67,
+      "protein": "P61823",
+      "sequence": "NGQTNCYQSYST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 68,
+      "protein": "P61823",
+      "sequence": "GQTNCYQSYSTM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 69,
+      "protein": "P61823",
+      "sequence": "QTNCYQSYSTMS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 70,
+      "protein": "P61823",
+      "sequence": "TNCYQSYSTMSI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 71,
+      "protein": "P61823",
+      "sequence": "NCYQSYSTMSIT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 72,
+      "protein": "P61823",
+      "sequence": "CYQSYSTMSITD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 73,
+      "protein": "P61823",
+      "sequence": "YQSYSTMSITDC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 74,
+      "protein": "P61823",
+      "sequence": "QSYSTMSITDCR"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 75,
+      "protein": "P61823",
+      "sequence": "SYSTMSITDCRE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 76,
+      "protein": "P61823",
+      "sequence": "YSTMSITDCRET"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 77,
+      "protein": "P61823",
+      "sequence": "STMSITDCRETG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 78,
+      "protein": "P61823",
+      "sequence": "TMSITDCRETGS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 79,
+      "protein": "P61823",
+      "sequence": "MSITDCRETGSS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 80,
+      "protein": "P61823",
+      "sequence": "SITDCRETGSSK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 81,
+      "protein": "P61823",
+      "sequence": "ITDCRETGSSKY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 82,
+      "protein": "P61823",
+      "sequence": "TDCRETGSSKYP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 83,
+      "protein": "P61823",
+      "sequence": "DCRETGSSKYPN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 84,
+      "protein": "P61823",
+      "sequence": "CRETGSSKYPNC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 85,
+      "protein": "P61823",
+      "sequence": "RETGSSKYPNCA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 86,
+      "protein": "P61823",
+      "sequence": "ETGSSKYPNCAY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 87,
+      "protein": "P61823",
+      "sequence": "TGSSKYPNCAYK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 88,
+      "protein": "P61823",
+      "sequence": "GSSKYPNCAYKT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 89,
+      "protein": "P61823",
+      "sequence": "SSKYPNCAYKTT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 90,
+      "protein": "P61823",
+      "sequence": "SKYPNCAYKTTQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 91,
+      "protein": "P61823",
+      "sequence": "KYPNCAYKTTQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 92,
+      "protein": "P61823",
+      "sequence": "YPNCAYKTTQAN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 93,
+      "protein": "P61823",
+      "sequence": "PNCAYKTTQANK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 94,
+      "protein": "P61823",
+      "sequence": "NCAYKTTQANKH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 95,
+      "protein": "P61823",
+      "sequence": "CAYKTTQANKHI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 96,
+      "protein": "P61823",
+      "sequence": "AYKTTQANKHII"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 97,
+      "protein": "P61823",
+      "sequence": "YKTTQANKHIIV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 98,
+      "protein": "P61823",
+      "sequence": "KTTQANKHIIVA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 99,
+      "protein": "P61823",
+      "sequence": "TTQANKHIIVAC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 100,
+      "protein": "P61823",
+      "sequence": "TQANKHIIVACE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 101,
+      "protein": "P61823",
+      "sequence": "QANKHIIVACEG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 102,
+      "protein": "P61823",
+      "sequence": "ANKHIIVACEGN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 103,
+      "protein": "P61823",
+      "sequence": "NKHIIVACEGNP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 104,
+      "protein": "P61823",
+      "sequence": "KHIIVACEGNPY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 105,
+      "protein": "P61823",
+      "sequence": "HIIVACEGNPYV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 106,
+      "protein": "P61823",
+      "sequence": "IIVACEGNPYVP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 107,
+      "protein": "P61823",
+      "sequence": "IVACEGNPYVPV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 108,
+      "protein": "P61823",
+      "sequence": "VACEGNPYVPVH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 109,
+      "protein": "P61823",
+      "sequence": "ACEGNPYVPVHF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 110,
+      "protein": "P61823",
+      "sequence": "CEGNPYVPVHFD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 111,
+      "protein": "P61823",
+      "sequence": "EGNPYVPVHFDA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 112,
+      "protein": "P61823",
+      "sequence": "GNPYVPVHFDAS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 113,
+      "protein": "P61823",
+      "sequence": "NPYVPVHFDASV"
+    },
+    {
+      "kind": "whole",
+      "protein": "P00711",
+      "sequence": "EQLTKCEVFRELKDLKGYGGVSLPEWVCTTFHTSGYDTQAIVQNNDSTEYGLFQINNKIWCKDDQNPHSSNICNISCDKFLDDDLTDDIMCVKKILDKVGINYWLAHKALCSEKLDQWLCEKL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 0,
+      "sequence": "KNPVKDGFKWSSNLCYLENTKEVITWGNQIACKQDEQKVSDKVYKDHDQLSNLMKACVPFLICCHISHIYCWGRKNLDNLEKTTDILILAQEGDYDINLFCFTVDLGTWSEGEQKSDLTCDDL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 1,
+      "sequence": "KWLLDMIKIEITNLKEESNDLGQEDADKPLKSDGWDADEKENFDFSLYGLCSCVGIVSLVGVCCQPTKILKIKDWCYYYQIHVLSECTNDDKSATKQNCLFNTWHNVRDLDKHCLIFQQNTGT"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 2,
+      "sequence": "KILLRWLSVFQNSFEHHDLKEEQKIICCLITSEKQFGPGSKDYFIEKVCLNSDDDTNADCMGAGSLSYDLVVDLCGVNCKYNNTKEKWEQITDCLDQDNKHCYAILIDTVQKDWWKLTGLPTN"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 3,
+      "sequence": "KLWLACNFKVCDDIQIIGAHKNFEELQILYHCRNDEYMIGDYQTFKLNTSDIFDQADNWWVKLQSSEKCDSTSCDGKVGLETLDCIKNSTKKTTELGIVHNNSLCLLQVDYVKGCDDLPEPKW"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 4,
+      "sequence": "YDEFKECGNYDHLDTLILNQLCHLAGIKEIDDVENTGINSTWHSDNPYDCDWLLWDSGICKINKVVLVCFGKCLPKSYTKALDNDGTAVFSNLFCQLLKWCIQKQQKDTQISEKDSEEVRKMT"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 5,
+      "sequence": "CENTLTGFTDTCCVCVCAKIYKEKNYIESKDLCLSQIIDDSLDPNHTDSLSYWQEKASKGGLICNALKGKKGEDDIYWLTNCDVFIQLKEWDLDPHMVWQQLGFLDHVRDFKNTLNEKSINVQ"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 6,
+      "sequence": "DKSCVSLWIFLLLTSGRDHCDNSKAGNLWCDESKFHKKNPYMTTLEYDAFKECLLCNTIDQNNKDVQQCSNKECPQDEQVKIWLFDVDKNCTIQGYHYLVSILEKIILWGGKDLTIDEDVAGT"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 7,
+      "sequence": "YKVEIQYTTSNGDGHKSHNCTCDKDKLRVCNQWWLCWIITELDCGLNEELDNSFCLFSQIPLAIEYFTNLGQDVACDTNDVPKMGVSKTKNILKDFVKDKDQLAEEQKSIIHYLWDSLLKDCG"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 8,
+      "sequence": "FIADMNWSCDSYYNSQKPCKTLKFWIEIIKEDSLQETGHLLDTKIWDLVGQDTGLYSSLNPECINFNNCLWQYGVIDTIEDKLNVGSDELVKLKCVCEANHAKDQCKKGRLDLFTQTHVKDCD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 9,
+      "sequence": "EDKLLSEMDHGVNCVEAYLIPEWLQLWFKEWFDIGLEKDLKDFCLKNITNQSVTKQKTNCQTDIWYIGLYGCSNKICINSDNNHYVCPDVCIGCLVLSDLKQHDDTLDKSEQKAGFRKDATTS"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 10,
+      "sequence": "KIDYAKYSDKKVIGTICVTNLKCPPIELNIWVKTCCSDENSTEGKENIHYWQCRKSLCVNDCTAFQKDKLLNHETDWSLGQFNQQGYDSLVLCEENGIWQDFSMKLLHVDGDDTLLAFKDIDL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 11,
+      "sequence": "STWDICKIHNHLITSEMKNTQCFCVGIPDDGLEEQCGKVKKVNKYSARLLCSVPTDLYDDSNSDKHSNYLQWITDCQKDKKTIICDDGFQKFCLNLNDVELWLWLYELATEKFADEQVLGIGN"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 12,
+      "sequence": "LWKQLHESELIDDSDGSDEKNGCGVCGCLCICQDSNCSETAILVLQHCLTPKQIFKHQAKVDDKRNYNAIKTGDQKLKDTNDYMTVNDKLIKILWSDWIDNYVCSKPEFWNVFGYFTELTELL"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 13,
+      "sequence": "YNADMFVVGLHLWDLPKQKTENEGWEWLLKIDKAILFKETDNEDNWGCGEYTDDCLTQYFEDLQKQLAFDCQCTDGSICLDKLIHSNYSLNIISNSVDGKCKICVLKRTKINKCHQTVSPVSD"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 14,
+      "sequence": "KKCSDIQLSLAHSGLELGVNNSFNDGGNVNDKECDPDTIQKINAKLECSCKWYTTKDGTICKEESGQQIKTADQWWYEIKDSENRDDDHCYLLKVVIPCNWHMLVLDKCLLFLDLQFFYTTVI"
+    },
+    {
+      "kind": "shuffle",
+      "protein": "P00711",
+      "replicate": 15,
+      "sequence": "VDNGDYIDDENLEYSKHQGSKIKMTLIYDKFHEGTQQFCDDSCDLTNACWPKFWTTKNGLDAKKGKIDEWALCQIQCSYTHCNIKVPELGIVCSLLLITFNLEKLSCQSVVNLREVKDDWDLN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 1,
+      "protein": "P00711",
+      "sequence": "EQLTKCEVFREL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 2,
+      "protein": "P00711",
+      "sequence": "QLTKCEVFRELK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 3,
+      "protein": "P00711",
+      "sequence": "LTKCEVFRELKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 4,
+      "protein": "P00711",
+      "sequence": "TKCEVFRELKDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 5,
+      "protein": "P00711",
+      "sequence": "KCEVFRELKDLK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 6,
+      "protein": "P00711",
+      "sequence": "CEVFRELKDLKG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 7,
+      "protein": "P00711",
+      "sequence": "EVFRELKDLKGY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 8,
+      "protein": "P00711",
+      "sequence": "VFRELKDLKGYG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 9,
+      "protein": "P00711",
+      "sequence": "FRELKDLKGYGG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 10,
+      "protein": "P00711",
+      "sequence": "RELKDLKGYGGV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 11,
+      "protein": "P00711",
+      "sequence": "ELKDLKGYGGVS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 12,
+      "protein": "P00711",
+      "sequence": "LKDLKGYGGVSL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 13,
+      "protein": "P00711",
+      "sequence": "KDLKGYGGVSLP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 14,
+      "protein": "P00711",
+      "sequence": "DLKGYGGVSLPE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 15,
+      "protein": "P00711",
+      "sequence": "LKGYGGVSLPEW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 16,
+      "protein": "P00711",
+      "sequence": "KGYGGVSLPEWV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 17,
+      "protein": "P00711",
+      "sequence": "GYGGVSLPEWVC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 18,
+      "protein": "P00711",
+      "sequence": "YGGVSLPEWVCT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 19,
+      "protein": "P00711",
+      "sequence": "GGVSLPEWVCTT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 20,
+      "protein": "P00711",
+      "sequence": "GVSLPEWVCTTF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 21,
+      "protein": "P00711",
+      "sequence": "VSLPEWVCTTFH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 22,
+      "protein": "P00711",
+      "sequence": "SLPEWVCTTFHT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 23,
+      "protein": "P00711",
+      "sequence": "LPEWVCTTFHTS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 24,
+      "protein": "P00711",
+      "sequence": "PEWVCTTFHTSG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 25,
+      "protein": "P00711",
+      "sequence": "EWVCTTFHTSGY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 26,
+      "protein": "P00711",
+      "sequence": "WVCTTFHTSGYD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 27,
+      "protein": "P00711",
+      "sequence": "VCTTFHTSGYDT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 28,
+      "protein": "P00711",
+      "sequence": "CTTFHTSGYDTQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 29,
+      "protein": "P00711",
+      "sequence": "TTFHTSGYDTQA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 30,
+      "protein": "P00711",
+      "sequence": "TFHTSGYDTQAI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 31,
+      "protein": "P00711",
+      "sequence": "FHTSGYDTQAIV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 32,
+      "protein": "P00711",
+      "sequence": "HTSGYDTQAIVQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 33,
+      "protein": "P00711",
+      "sequence": "TSGYDTQAIVQN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 34,
+      "protein": "P00711",
+      "sequence": "SGYDTQAIVQNN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 35,
+      "protein": "P00711",
+      "sequence": "GYDTQAIVQNND"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 36,
+      "protein": "P00711",
+      "sequence": "YDTQAIVQNNDS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 37,
+      "protein": "P00711",
+      "sequence": "DTQAIVQNNDST"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 38,
+      "protein": "P00711",
+      "sequence": "TQAIVQNNDSTE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 39,
+      "protein": "P00711",
+      "sequence": "QAIVQNNDSTEY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 40,
+      "protein": "P00711",
+      "sequence": "AIVQNNDSTEYG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 41,
+      "protein": "P00711",
+      "sequence": "IVQNNDSTEYGL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 42,
+      "protein": "P00711",
+      "sequence": "VQNNDSTEYGLF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 43,
+      "protein": "P00711",
+      "sequence": "QNNDSTEYGLFQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 44,
+      "protein": "P00711",
+      "sequence": "NNDSTEYGLFQI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 45,
+      "protein": "P00711",
+      "sequence": "NDSTEYGLFQIN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 46,
+      "protein": "P00711",
+      "sequence": "DSTEYGLFQINN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 47,
+      "protein": "P00711",
+      "sequence": "STEYGLFQINNK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 48,
+      "protein": "P00711",
+      "sequence": "TEYGLFQINNKI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 49,
+      "protein": "P00711",
+      "sequence": "EYGLFQINNKIW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 50,
+      "protein": "P00711",
+      "sequence": "YGLFQINNKIWC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 51,
+      "protein": "P00711",
+      "sequence": "GLFQINNKIWCK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 52,
+      "protein": "P00711",
+      "sequence": "LFQINNKIWCKD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 53,
+      "protein": "P00711",
+      "sequence": "FQINNKIWCKDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 54,
+      "protein": "P00711",
+      "sequence": "QINNKIWCKDDQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 55,
+      "protein": "P00711",
+      "sequence": "INNKIWCKDDQN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 56,
+      "protein": "P00711",
+      "sequence": "NNKIWCKDDQNP"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 57,
+      "protein": "P00711",
+      "sequence": "NKIWCKDDQNPH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 58,
+      "protein": "P00711",
+      "sequence": "KIWCKDDQNPHS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 59,
+      "protein": "P00711",
+      "sequence": "IWCKDDQNPHSS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 60,
+      "protein": "P00711",
+      "sequence": "WCKDDQNPHSSN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 61,
+      "protein": "P00711",
+      "sequence": "CKDDQNPHSSNI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 62,
+      "protein": "P00711",
+      "sequence": "KDDQNPHSSNIC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 63,
+      "protein": "P00711",
+      "sequence": "DDQNPHSSNICN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 64,
+      "protein": "P00711",
+      "sequence": "DQNPHSSNICNI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 65,
+      "protein": "P00711",
+      "sequence": "QNPHSSNICNIS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 66,
+      "protein": "P00711",
+      "sequence": "NPHSSNICNISC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 67,
+      "protein": "P00711",
+      "sequence": "PHSSNICNISCD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 68,
+      "protein": "P00711",
+      "sequence": "HSSNICNISCDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 69,
+      "protein": "P00711",
+      "sequence": "SSNICNISCDKF"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 70,
+      "protein": "P00711",
+      "sequence": "SNICNISCDKFL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 71,
+      "protein": "P00711",
+      "sequence": "NICNISCDKFLD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 72,
+      "protein": "P00711",
+      "sequence": "ICNISCDKFLDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 73,
+      "protein": "P00711",
+      "sequence": "CNISCDKFLDDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 74,
+      "protein": "P00711",
+      "sequence": "NISCDKFLDDDL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 75,
+      "protein": "P00711",
+      "sequence": "ISCDKFLDDDLT"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 76,
+      "protein": "P00711",
+      "sequence": "SCDKFLDDDLTD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 77,
+      "protein": "P00711",
+      "sequence": "CDKFLDDDLTDD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 78,
+      "protein": "P00711",
+      "sequence": "DKFLDDDLTDDI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 79,
+      "protein": "P00711",
+      "sequence": "KFLDDDLTDDIM"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 80,
+      "protein": "P00711",
+      "sequence": "FLDDDLTDDIMC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 81,
+      "protein": "P00711",
+      "sequence": "LDDDLTDDIMCV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 82,
+      "protein": "P00711",
+      "sequence": "DDDLTDDIMCVK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 83,
+      "protein": "P00711",
+      "sequence": "DDLTDDIMCVKK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 84,
+      "protein": "P00711",
+      "sequence": "DLTDDIMCVKKI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 85,
+      "protein": "P00711",
+      "sequence": "LTDDIMCVKKIL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 86,
+      "protein": "P00711",
+      "sequence": "TDDIMCVKKILD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 87,
+      "protein": "P00711",
+      "sequence": "DDIMCVKKILDK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 88,
+      "protein": "P00711",
+      "sequence": "DIMCVKKILDKV"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 89,
+      "protein": "P00711",
+      "sequence": "IMCVKKILDKVG"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 90,
+      "protein": "P00711",
+      "sequence": "MCVKKILDKVGI"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 91,
+      "protein": "P00711",
+      "sequence": "CVKKILDKVGIN"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 92,
+      "protein": "P00711",
+      "sequence": "VKKILDKVGINY"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 93,
+      "protein": "P00711",
+      "sequence": "KKILDKVGINYW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 94,
+      "protein": "P00711",
+      "sequence": "KILDKVGINYWL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 95,
+      "protein": "P00711",
+      "sequence": "ILDKVGINYWLA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 96,
+      "protein": "P00711",
+      "sequence": "LDKVGINYWLAH"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 97,
+      "protein": "P00711",
+      "sequence": "DKVGINYWLAHK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 98,
+      "protein": "P00711",
+      "sequence": "KVGINYWLAHKA"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 99,
+      "protein": "P00711",
+      "sequence": "VGINYWLAHKAL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 100,
+      "protein": "P00711",
+      "sequence": "GINYWLAHKALC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 101,
+      "protein": "P00711",
+      "sequence": "INYWLAHKALCS"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 102,
+      "protein": "P00711",
+      "sequence": "NYWLAHKALCSE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 103,
+      "protein": "P00711",
+      "sequence": "YWLAHKALCSEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 104,
+      "protein": "P00711",
+      "sequence": "WLAHKALCSEKL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 105,
+      "protein": "P00711",
+      "sequence": "LAHKALCSEKLD"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 106,
+      "protein": "P00711",
+      "sequence": "AHKALCSEKLDQ"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 107,
+      "protein": "P00711",
+      "sequence": "HKALCSEKLDQW"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 108,
+      "protein": "P00711",
+      "sequence": "KALCSEKLDQWL"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 109,
+      "protein": "P00711",
+      "sequence": "ALCSEKLDQWLC"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 110,
+      "protein": "P00711",
+      "sequence": "LCSEKLDQWLCE"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 111,
+      "protein": "P00711",
+      "sequence": "CSEKLDQWLCEK"
+    },
+    {
+      "kind": "window",
+      "offset_1based": 112,
+      "protein": "P00711",
+      "sequence": "SEKLDQWLCEKL"
+    }
+  ],
+  "source_order_results_sha256": "45caa013c614293511e6f8969cb42c3dca772c08d02b71210b7157d19928ddb1",
+  "unavailable": []
+}

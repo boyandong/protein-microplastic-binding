@@ -1,0 +1,17 @@
+{
+  "access_policy": "open public sources only,no purchase/login/bypass",
+  "eligibility": "primary evidence,shared PS form/surface and solution/exposure conditions,known operational endpoint,sequence-resolved comparator; no corona-as-adsorption substitution",
+  "max_primary_candidates": 6,
+  "protocol": "PEPBD-EXTERNAL-SOURCE-INVENTORY-01",
+  "queries": [
+    "polystyrene nanoparticles adsorption lysozyme albumin ribonuclease alpha lactalbumin comparative adsorption protein same conditions",
+    "polystyrene latex protein adsorption lysozyme bovine serum albumin adsorption isotherms comparative study",
+    "polystyrene microplastics adsorption different proteins lysozyme BSA ovalbumin adsorption capacity",
+    "Adsorption of model proteins with wide variation Kondo Higashitani1992 pdf",
+    "Structural and electrostatic properties of globular proteins polystyrene1994 pdf",
+    "polystyrene adsorption lysozyme albumin ribonuclease data binding affinity comparative",
+    "polystyrene protein adsorption lysozyme BSA Table adsorption capacity"
+  ],
+  "runner_sha256": "14692cd8b5d48213df0db9b6e5b37dbd4b4e3afac13cde71011d7a015f708e45",
+  "type": "bounded exploratory discovery,not systematic review or proof no dataset exists"
+}

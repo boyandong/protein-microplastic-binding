@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 51.51599999999962,
+  "excluded": 11416,
+  "inputs_sha256": "f6614387982d5855ad8893aa5ba2c2ddd4d98dba3df3b16d254e613306acd288",
+  "pool_sha256": "6d631ad9b9509f61ea2103d2f8f0f6691526cd3a1ef46044e23c8c9192f09b5e",
+  "rows": 8000,
+  "status": "FROZEN_BEFORE_FITTING_OR_FRESH_TEST_PREDICTIONS"
+}

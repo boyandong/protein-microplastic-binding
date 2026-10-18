@@ -1,0 +1,13 @@
+{
+  "feature_max_abs_error": {
+    "S10": 2.1457672119140625e-06,
+    "S3": 2.682209014892578e-06,
+    "S5": 2.086162567138672e-06,
+    "TA2_YYEE": 1.8477439880371094e-06
+  },
+  "features_sha256": "d92892ebddf5840852caee4ed0afc4c2c1440de17d328dfed8c5ce8440988633",
+  "manifest_sha256": "f9914c431f8dd4af24f07bc47a2663d2bb6f99f4e97e495cf22935d0d78362ea",
+  "runner_sha256": "30144942ed31f125d14ab3ea62ff1f6cb6e80b26f39a516ba2603676cab7acdb",
+  "singleton_no_padding": true,
+  "status": "PASS"
+}

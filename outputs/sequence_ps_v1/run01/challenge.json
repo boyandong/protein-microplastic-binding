@@ -1,0 +1,28 @@
+{
+  "challenge": {
+    "id": "C0HKC5_candidate",
+    "known_positive_not_blind": true,
+    "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR",
+    "sequence_sha256": "32b76cf7fe64d25d0a9ba837a16ae2093de049aaf536c4afc03c7b9844d3a9e5",
+    "used_in_training": false
+  },
+  "ensemble_proxy_score": 0.0035367905414508036,
+  "interpretation": "retrospective extrapolation of a PS-selection proxy; not calibrated adsorption or particle validation",
+  "outside_training_length_range": true,
+  "per_seed_proxy_scores": [
+    0.009879841469228268,
+    0.00014719550381414592,
+    0.0005833346513099968
+  ],
+  "positive_tendency": false,
+  "proxy_signal_gate_passed": false,
+  "query_length": 104,
+  "representation_gain_gate_passed": false,
+  "results_sha256": "a15f170e37d35ecca313982877075131fa2a8973defca6bd39aceaa740b9faa8",
+  "success_claim_permitted": false,
+  "threshold": 0.5,
+  "training_length_range": [
+    7,
+    38
+  ]
+}

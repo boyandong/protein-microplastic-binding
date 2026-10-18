@@ -1,0 +1,61 @@
+{
+  "new_independent_sequence_resolved_mult_protein_benchmark": null,
+  "no_new_model_scores": true,
+  "no_numeric_values_digitised": true,
+  "outcome": "One real shared-condition pair contradicts frozen full-protein ranking; additional benchmark availability remains unresolved,not proven absent",
+  "primary_candidates": 6,
+  "sources": [
+    {
+      "access": "full_text",
+      "detail": "Lysozyme/BSA baseline share0.1mg/ml,58m2/L,2um sulfatePS,pH7,25C1h; lysozyme greater adsorption. RNase uses double PS area,subtilisin different protein dose; exclude from same-condition protein ranking. Exact commercial constructs unconfirmed; paper already exposed.",
+      "eligibility": "usable_reference_based_retrospective_pair_only",
+      "id": "Shikiya2013",
+      "local": "data/customer_sources/shikiya2013.xml",
+      "result": "Frozen ensemble reverses this pair; all fixed aggregation views disagree; no refit",
+      "sha256": "f95f9ded577f04d40bd390d2b6a0f97f6199af236d12cb0f9ffc7c3db79e489e",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3742611/"
+    },
+    {
+      "access": "full_text_not_retrieved_publisher403",
+      "detail": "Potential multi-protein isotherms; no verified numeric same-condition panel imported from inaccessible full text. Do not treat absent data as negative.",
+      "eligibility": "unresolved",
+      "id": "Kondo1992",
+      "url": "https://doi.org/10.1016/0021-9797(92)90204-Y"
+    },
+    {
+      "access": "full_text_not_retrieved",
+      "detail": "Potential lysozyme/alpha-lactalbumin comparison; exact conditions and data not verified from primary full text; no outcome imported.",
+      "eligibility": "unresolved",
+      "id": "Haynes1994",
+      "url": "https://doi.org/10.1006/jcis.1994.1182"
+    },
+    {
+      "access": "primary_publisher_abstract",
+      "detail": "BSA/gamma-globulin isotherms; abstract alone does not resolve heterogeneous gamma-globulin sequence/construct and matched numeric endpoints.",
+      "eligibility": "unresolved",
+      "id": "Fair1980",
+      "url": "https://doi.org/10.1016/0021-9797(80)90325-2"
+    },
+    {
+      "access": "full_text",
+      "detail": "PS thin-film lysozyme/mAb-X adsorption; antibody sequence unidentified. Film and low-pH conditions differ from sulfate particles. Useful applicability boundary,not interchangeable negative label for lysozyme under other conditions.",
+      "eligibility": "not_sequence_resolved_for_pair_validation",
+      "filename": "Zhang2018_NIST.pdf",
+      "id": "Zhang2018NIST",
+      "local": "data\\customer_sources\\protein_external_20261017\\Zhang2018_NIST.pdf",
+      "sha256": "bf9856fad3ecc4f72d279bd52edd3d4930652e39237e2b7a903f4daefa959589",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=924413"
+    },
+    {
+      "access": "full_text",
+      "detail": "One ovalbumin on PS/PET,size effects and isotherms. Model lacks particle-size input and cross-material score calibration; cannot convert into multi-protein validation.",
+      "eligibility": "single_protein_material_size_comparison_not_cross_protein_panel",
+      "filename": "Ovalbumin2024_accepted.pdf",
+      "id": "Ovalbumin2024",
+      "local": "data\\customer_sources\\protein_external_20261017\\Ovalbumin2024_accepted.pdf",
+      "sha256": "66af5adb8e188c7605f594a62a8cf6d4d7c2475f68ea80968119405a444a073b",
+      "url": "https://backoffice.biblio.ugent.be/download/01JT09A9A0A8XDMHNSNPSF03PG/01JT10Y9WQ3N5KA8W9PD1N2XFN"
+    }
+  ],
+  "usable_retrospective_reference_pair": 1
+}

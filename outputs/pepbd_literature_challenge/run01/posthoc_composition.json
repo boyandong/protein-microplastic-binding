@@ -1,0 +1,64 @@
+{
+  "checkpoint_sha256": {
+    "composition_absolute_seed0.safetensors": "a8cdc7521b2bedadf25fac595d53549b3ce28b4aaaf7b73dc4351ea9ecfd490b",
+    "composition_absolute_seed1.safetensors": "3fa815d806c5e9b0ebf4c535cdb3a64dd9e8f11654b064b68aa290df314112f1",
+    "composition_absolute_seed2.safetensors": "e459ada0c40459ed0f0196ea20a577e8085e54d62ab91d69d0de7acdf03d6a1a"
+  },
+  "comparisons": [
+    {
+      "difference": 0.0,
+      "direction_agrees": false,
+      "id": "PP_saline_PPBP_over_PEBP",
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "difference": 0.0,
+      "direction_agrees": false,
+      "id": "LCI_Y29R_over_WT_PP",
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "difference": 0.0,
+      "direction_agrees": false,
+      "id": "LCI_G35R_over_WT_PP",
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "difference": 0.0,
+      "direction_agrees": false,
+      "id": "LCI_KR2_over_WT_PP",
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "difference": 0.0,
+      "direction_agrees": false,
+      "id": "L4H_over_WT_PS",
+      "seed_differences": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "controlled_ESM_superiority_test": false,
+  "descriptive_agreements": 0,
+  "models_differ_in_material_dim": true,
+  "no_training": true,
+  "posthoc": true
+}

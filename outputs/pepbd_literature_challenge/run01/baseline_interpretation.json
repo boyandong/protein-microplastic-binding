@@ -1,0 +1,26 @@
+{
+  "C_P_training_std": {
+    "C": 9.999999974752427e-07,
+    "P": 9.999999974752427e-07
+  },
+  "baseline_report_sha256": "c6621854a4c4e5a994a2cf71872080e578998ff0c991bf12c04fe77f90bd61d9",
+  "conclusion": "All five comparisons are ties, not five reversed directions. C/P were absent during fitting; training-only std floor1e-6 creates huge inputs for C/P-containing queries, consistent with downstream saturation. This extrapolation-invalid baseline cannot establish ESM superiority.",
+  "equal_prediction_comparisons": 5,
+  "maximum_abs_standardised_composition_per_candidate": {
+    "LCI_G35R": 21276.595703125,
+    "LCI_KR2": 21276.595703125,
+    "LCI_L4H": 21276.595703125,
+    "LCI_WT": 21276.595703125,
+    "LCI_Y29R": 21276.595703125,
+    "PB_TUP": 83333.3359375,
+    "PEBP_LPPWKHKTSGVA": 166666.671875,
+    "PPBP_MPAVMSSAQVPR": 166666.671875,
+    "PS19": 83333.3359375,
+    "PS19_6": 7.9334797859191895,
+    "PS23": 3.5352675914764404,
+    "PSBP_HWGMWSY": 1.894429087638855,
+    "TA2_mature": 136363.640625
+  },
+  "no_changes_to_frozen_models_scalers_or_main_results": true,
+  "opposite_direction_comparisons": 0
+}

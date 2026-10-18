@@ -1,0 +1,557 @@
+{
+  "features_sha256": "d7c32651f6871467acf8b4dbacf54e5133ac1722f68ced07a6ad0e6f676a960d",
+  "inputs_sha256": "819589da68bfd310289456d09559b33461a46219cde01824da9a0aa86fceafdf",
+  "predictions_sha256": "ee1f9a0603d48a168b80373413aefdc5aa0d5b19d46d855b59d76fcd28ab99ae",
+  "references": {
+    "C0HKC5_repository104": {
+      "all_windows": 93,
+      "length": 104,
+      "noCP_windows": 22,
+      "old_scores_reused": true,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6471726298332214,
+          "per_seed": [
+            0.6667287945747375,
+            0.6027296781539917,
+            0.6720593571662903
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.8876118659973145,
+          "per_seed": [
+            0.8728237152099609,
+            0.8589490652084351,
+            0.9310629367828369
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -0.1907907873392105,
+          "per_seed": [
+            0.2711598873138428,
+            -0.5400235652923584,
+            -0.3035086989402771
+          ]
+        }
+      }
+    },
+    "Calbindin_WT_reference": {
+      "all_windows": 67,
+      "length": 78,
+      "mapping": {
+        "accession": "P02633",
+        "canonical_end": 79,
+        "canonical_start": 2,
+        "organism": "Bos taurus",
+        "sha256": "609eabac1fd1138a2a99e8de7f387ebc1760bc21addc0b77420c05b2bbce1175",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P02633.json"
+      },
+      "noCP_windows": 31,
+      "old_scores_reused": false,
+      "role": "clone_unresolved_reference_only",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.7189640998840332,
+          "per_seed": [
+            0.8396790027618408,
+            0.6078848838806152,
+            0.7093284726142883
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.6920816898345947,
+          "per_seed": [
+            0.7933525443077087,
+            0.57454913854599,
+            0.7083433866500854
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.17472612857818604,
+          "per_seed": [
+            0.5931985974311829,
+            0.22115391492843628,
+            -0.29017412662506104
+          ]
+        }
+      }
+    },
+    "HCAI": {
+      "all_windows": 249,
+      "length": 260,
+      "mapping": {
+        "accession": "P00915",
+        "canonical_end": 261,
+        "canonical_start": 2,
+        "organism": "Homo sapiens",
+        "sha256": "13fbd42b58c94ce6d79485dbf12203dafb626b63b3a8f82283bb7649e53e607f",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P00915.json"
+      },
+      "noCP_windows": 106,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.8645000457763672,
+          "per_seed": [
+            0.8890173435211182,
+            0.810126543045044,
+            0.894356369972229
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.8642213940620422,
+          "per_seed": [
+            0.8498674631118774,
+            0.8309113383293152,
+            0.9118855595588684
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.4336143434047699,
+          "per_seed": [
+            0.7131341099739075,
+            0.4594280421733856,
+            0.12828092277050018
+          ]
+        }
+      }
+    },
+    "HCAII_WT_diagnostic": {
+      "all_windows": 248,
+      "length": 259,
+      "mapping": {
+        "accession": "P00918",
+        "canonical_end": 260,
+        "canonical_start": 2,
+        "organism": "Homo sapiens",
+        "sha256": "bf5b6447afcadab512f1a7e055202c4a85beb25845f1ffd8a3ef9dca1752641a",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P00918.json"
+      },
+      "noCP_windows": 96,
+      "old_scores_reused": false,
+      "role": "construct_sensitivity_only_not_assayed_WT",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.7513874173164368,
+          "per_seed": [
+            0.7903187274932861,
+            0.6870975494384766,
+            0.7767460346221924
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.733465850353241,
+          "per_seed": [
+            0.7619285583496094,
+            0.6722385883331299,
+            0.7662304043769836
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.4747732877731323,
+          "per_seed": [
+            0.6060564517974854,
+            0.5135679841041565,
+            0.3046954870223999
+          ]
+        }
+      }
+    },
+    "HCAII_pseudoWT": {
+      "all_windows": 248,
+      "length": 259,
+      "mapping": {
+        "accession": "P00918",
+        "actual_mature_index_1based": 204,
+        "canonical_end": 260,
+        "canonical_start": 2,
+        "numbering_discrepancy": true,
+        "organism": "Homo sapiens",
+        "published_mutation": "C206S",
+        "reconstruction": "soleCys_toSer_not_exact_clone_sequence",
+        "sha256": "bf5b6447afcadab512f1a7e055202c4a85beb25845f1ffd8a3ef9dca1752641a",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P00918.json"
+      },
+      "noCP_windows": 97,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.7606732249259949,
+          "per_seed": [
+            0.7979685068130493,
+            0.6972226500511169,
+            0.7868285179138184
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.7289389967918396,
+          "per_seed": [
+            0.7583741545677185,
+            0.6689468622207642,
+            0.7594959735870361
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.5126505494117737,
+          "per_seed": [
+            0.6220747232437134,
+            0.5390319228172302,
+            0.37684500217437744
+          ]
+        }
+      }
+    },
+    "HSA": {
+      "all_windows": 574,
+      "length": 585,
+      "mapping": {
+        "accession": "P02768",
+        "canonical_end": 609,
+        "canonical_start": 25,
+        "organism": "Homo sapiens",
+        "sha256": "788d86479e30b2c19168d3c71bbba066c3c81ede382d277218995a108feaeb91",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P02768.json"
+      },
+      "noCP_windows": 145,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6216205954551697,
+          "per_seed": [
+            0.6622000932693481,
+            0.5327166318893433,
+            0.6699450016021729
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.5714585185050964,
+          "per_seed": [
+            0.595948338508606,
+            0.48701173067092896,
+            0.6314154863357544
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -0.4334927499294281,
+          "per_seed": [
+            0.24253736436367035,
+            -0.7729992270469666,
+            -0.7700163125991821
+          ]
+        }
+      }
+    },
+    "OVA": {
+      "all_windows": 374,
+      "length": 385,
+      "mapping": {
+        "accession": "P01012",
+        "canonical_end": 386,
+        "canonical_start": 2,
+        "organism": "Gallus gallus",
+        "sha256": "93f931940ffe04c8c0c28f60a21feda4c5b341e35ff12013b07404cf036e006a",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P01012.json"
+      },
+      "noCP_windows": 195,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6835576891899109,
+          "per_seed": [
+            0.7105171084403992,
+            0.6221286654472351,
+            0.7180272340774536
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.791442334651947,
+          "per_seed": [
+            0.8008351922035217,
+            0.7355996966362,
+            0.8378921151161194
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -1.2175472974777222,
+          "per_seed": [
+            -1.2718020677566528,
+            -1.4204990863800049,
+            -0.9603406190872192
+          ]
+        }
+      }
+    },
+    "P00698": {
+      "all_windows": 118,
+      "length": 129,
+      "noCP_windows": 45,
+      "old_scores_reused": true,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.741082489490509,
+          "per_seed": [
+            0.8349116444587708,
+            0.6954245567321777,
+            0.6929113864898682
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9472458958625793,
+          "per_seed": [
+            0.9892085790634155,
+            0.9614286422729492,
+            0.8911004066467285
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.15448962152004242,
+          "per_seed": [
+            0.6809367537498474,
+            -0.5812458992004395,
+            0.3637779951095581
+          ]
+        }
+      }
+    },
+    "P00711": {
+      "all_windows": 112,
+      "length": 123,
+      "noCP_windows": 37,
+      "old_scores_reused": true,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.763744056224823,
+          "per_seed": [
+            0.7676911354064941,
+            0.7382878661155701,
+            0.78525310754776
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9024915099143982,
+          "per_seed": [
+            0.8963072299957275,
+            0.872571587562561,
+            0.9385956525802612
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.17556418478488922,
+          "per_seed": [
+            0.5880396962165833,
+            0.18516391515731812,
+            -0.24651102721691132
+          ]
+        }
+      }
+    },
+    "P02769": {
+      "all_windows": 572,
+      "length": 583,
+      "noCP_windows": 137,
+      "old_scores_reused": true,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6210705637931824,
+          "per_seed": [
+            0.6603217720985413,
+            0.5352150797843933,
+            0.6676748394966125
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.5626482367515564,
+          "per_seed": [
+            0.5798482894897461,
+            0.48910215497016907,
+            0.6189942359924316
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": -0.28685468435287476,
+          "per_seed": [
+            0.4018121361732483,
+            -0.5096234083175659,
+            -0.7527527809143066
+          ]
+        }
+      }
+    },
+    "P61823": {
+      "all_windows": 113,
+      "length": 124,
+      "noCP_windows": 23,
+      "old_scores_reused": true,
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.9241525530815125,
+          "per_seed": [
+            0.9439350366592407,
+            0.9002125859260559,
+            0.928309977054596
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.9753217697143555,
+          "per_seed": [
+            0.9764652848243713,
+            0.9333394169807434,
+            1.016160488128662
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.7633376121520996,
+          "per_seed": [
+            0.896321713924408,
+            0.564376950263977,
+            0.8293142318725586
+          ]
+        }
+      }
+    },
+    "betaLG_A_reference": {
+      "all_windows": 151,
+      "length": 162,
+      "mapping": {
+        "accession": "P02754",
+        "assay": "A_B_mixture_unspecified_fraction",
+        "canonical_end": 178,
+        "canonical_start": 17,
+        "organism": "Bos taurus",
+        "sha256": "b364a1b6a9d9cbf9f4619498dcb424075bee569c54b4326713b0fa11ccdff679",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P02754.json",
+        "variant_changes": [
+          {
+            "alternative": "D",
+            "canonical_position": 80,
+            "original": "G"
+          },
+          {
+            "alternative": "V",
+            "canonical_position": 134,
+            "original": "A"
+          }
+        ]
+      },
+      "noCP_windows": 52,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.6416083574295044,
+          "per_seed": [
+            0.6877748370170593,
+            0.5790643095970154,
+            0.6579859256744385
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.7224874496459961,
+          "per_seed": [
+            0.7505379319190979,
+            0.651922881603241,
+            0.7650015950202942
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.23875246942043304,
+          "per_seed": [
+            0.4418715238571167,
+            0.4123929440975189,
+            -0.13800711929798126
+          ]
+        }
+      }
+    },
+    "betaLG_B_reference": {
+      "all_windows": 151,
+      "length": 162,
+      "mapping": {
+        "accession": "P02754",
+        "canonical_end": 178,
+        "canonical_start": 17,
+        "organism": "Bos taurus",
+        "sha256": "b364a1b6a9d9cbf9f4619498dcb424075bee569c54b4326713b0fa11ccdff679",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P02754.json"
+      },
+      "noCP_windows": 52,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.647760272026062,
+          "per_seed": [
+            0.6942289471626282,
+            0.5843420028686523,
+            0.6647099256515503
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.7246829867362976,
+          "per_seed": [
+            0.7532239556312561,
+            0.6513256430625916,
+            0.7694993615150452
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.255024254322052,
+          "per_seed": [
+            0.4526289105415344,
+            0.4624454379081726,
+            -0.15000157058238983
+          ]
+        }
+      }
+    },
+    "trHCAII_pseudoWT": {
+      "all_windows": 231,
+      "length": 242,
+      "mapping": {
+        "accession": "P00918",
+        "canonical_end": 260,
+        "canonical_start": 2,
+        "deletion": "first17_mature_residues",
+        "numbering_discrepancy": true,
+        "organism": "Homo sapiens",
+        "published_mutation": "C206S",
+        "reconstruction": "pseudoWT_Nterminal_deletion_assumption",
+        "sha256": "bf5b6447afcadab512f1a7e055202c4a85beb25845f1ffd8a3ef9dca1752641a",
+        "source": "data\\customer_sources\\protein_reference_expansion_20261017\\P00918.json"
+      },
+      "noCP_windows": 97,
+      "old_scores_reused": false,
+      "role": "reference_based_assay_proxy",
+      "scores": {
+        "mean_all_stride1_isolated12mer_scores": {
+          "mean": 0.7798845171928406,
+          "per_seed": [
+            0.8191890716552734,
+            0.7128058075904846,
+            0.8076586127281189
+          ]
+        },
+        "mean_noCP_isolated12mer_scores_diagnostic_only": {
+          "mean": 0.7289389967918396,
+          "per_seed": [
+            0.7583741545677185,
+            0.6689468622207642,
+            0.7594959735870361
+          ]
+        },
+        "whole_sequence_mean": {
+          "mean": 0.5364516377449036,
+          "per_seed": [
+            0.6716302037239075,
+            0.5504007339477539,
+            0.3873239755630493
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "all_spanning_edges_exact_distance_checked": true,
+  "independent_sparse_graph_solver": true,
+  "results_sha256": "e21ee46cfcb59605de5990c0ee3fa4ad8d9d2fd21dc8260ce4cb1e8de8828e06",
+  "runner_sha256": "0b0c1a1483dfb099e92c8ef42d85dc83e33b54063d583b0c5e294678404f9028",
+  "source_pool_previously_independently_verified": true,
+  "status": "PASS"
+}

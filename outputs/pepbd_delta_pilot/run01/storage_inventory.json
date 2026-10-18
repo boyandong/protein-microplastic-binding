@@ -1,0 +1,433 @@
+{
+  "files": [
+    {
+      "bytes": 1784,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/_tools/dl.js",
+      "sha256": null
+    },
+    {
+      "bytes": 2985,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/_tools/fetch.py",
+      "sha256": null
+    },
+    {
+      "bytes": 305797,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/am4c06759_si_001.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 949249,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/am4c06759_si_002.pdf",
+      "sha256": null
+    },
+    {
+      "bytes": 34624,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/am4c06759_si_002_text.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 139545,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/bad2_table_scraped.tsv",
+      "sha256": null
+    },
+    {
+      "bytes": 689193,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/bionanoinfo_bad_page.html",
+      "sha256": null
+    },
+    {
+      "bytes": 6167588,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/Cho-et-al-2024.pdf",
+      "sha256": null
+    },
+    {
+      "bytes": 103582,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/cho_thesis_2026.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 59957,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/bad2_molecularsense/ieee_dataport_page.html",
+      "sha256": null
+    },
+    {
+      "bytes": 931326733,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/lesa_meurs_2025/E8_quantification.zip",
+      "sha256": null
+    },
+    {
+      "bytes": 18968,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Data__MD_Data_EDL_Paper_v1.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 18073355,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Data__PE.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 8123477,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Data__PET.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 8977168,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Data__PP.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 8506488,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Data__PS.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 17689,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/LICENSE",
+      "sha256": null
+    },
+    {
+      "bytes": 3698,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/README.md",
+      "sha256": null
+    },
+    {
+      "bytes": 12243,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__AminoAcidFrequencies.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 31455,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__EDL__PE.csv",
+      "sha256": null
+    },
+    {
+      "bytes": 31385,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__EDL__PET.csv",
+      "sha256": null
+    },
+    {
+      "bytes": 31044,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__EDL__PP.csv",
+      "sha256": null
+    },
+    {
+      "bytes": 31496,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__EDL__PS.csv",
+      "sha256": null
+    },
+    {
+      "bytes": 15274,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pepbd/Results__MD_Data_ PepBD_EDL.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 1600098,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pla_protein_corona_2025/ez5c00183_si_001.pdf",
+      "sha256": null
+    },
+    {
+      "bytes": 9070331,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pla_protein_corona_2025/ez5c00183_si_002.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 9703481,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pla_protein_corona_2025/ez5c00183_si_003.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 468675,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pla_protein_corona_2025/si001_text.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 620094058,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/2peptidesperprotein.zip",
+      "sha256": null
+    },
+    {
+      "bytes": 18983661,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/evidence.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 3234,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/parameters.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 4502132,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/peptides.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 1607850,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/proteinGroups.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 1489,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/README_sample-rename.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 6673,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/extracted/2peptidesperprotein/summary.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 4648,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/ftp_dirlisting.html",
+      "sha256": null
+    },
+    {
+      "bytes": 16874,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/pride_api_files_PXD018160.json",
+      "sha256": null
+    },
+    {
+      "bytes": 2242,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD018160/README.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 1998,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/checksum.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 10301,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/CorrectionFactorsTMT.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 11901,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/ExperimentalDesign.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 7000,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/ftp_dirlisting.html",
+      "sha256": null
+    },
+    {
+      "bytes": 27526,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/pride_api_files_PXD032162.json",
+      "sha256": null
+    },
+    {
+      "bytes": 12700721,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/Proteinkorona_Nanoplastik_static.mzid.gz",
+      "sha256": null
+    },
+    {
+      "bytes": 242655101,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/Proteinkorona_Nanoplastik_static_QuanSpectra.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 7475,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/PXD032162_community_annotated.sdrf.tsv",
+      "sha256": null
+    },
+    {
+      "bytes": 181125,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD032162/PXD032162_mzid_DBSequences.tsv",
+      "sha256": null
+    },
+    {
+      "bytes": 3809,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD060795/PXD060795_community_annotated.sdrf.tsv",
+      "sha256": null
+    },
+    {
+      "bytes": 177288,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD060795/Search_result.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 1745095,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/extracted/2024-04-22_proteinGroups_filtered.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 694,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/extracted/experimentalDesignTemplate.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 3650,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/extracted/parameters.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 1747116,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/extracted/proteinGroups.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 8695,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/extracted/summary.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 6063,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/ftp_dirlisting.html",
+      "sha256": null
+    },
+    {
+      "bytes": 24025599,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/MQresult_Shuo28-51.zip",
+      "sha256": null
+    },
+    {
+      "bytes": 27154,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/PXD061584/pride_api_files_PXD061584.json",
+      "sha256": null
+    },
+    {
+      "bytes": 34484,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/pride/VERIFICATION_REPORT.md",
+      "sha256": null
+    },
+    {
+      "bytes": 9562,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/PROVENANCE_bad2_pla_corona.md",
+      "sha256": null
+    },
+    {
+      "bytes": 10433,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/PROVENANCE_lesa_meurs_2025.md",
+      "sha256": null
+    },
+    {
+      "bytes": 18487,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/PROVENANCE_ps_corona_brouwer_2024.md",
+      "sha256": null
+    },
+    {
+      "bytes": 12307,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/PROVENANCE_psbinder_pepbd.md",
+      "sha256": null
+    },
+    {
+      "bytes": 2626900,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/ps_corona_brouwer_2024/12989_2024_563_MOESM1_ESM.docx",
+      "sha256": null
+    },
+    {
+      "bytes": 291708,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/ps_corona_brouwer_2024/12989_2024_563_MOESM2_ESM.xlsx",
+      "sha256": null
+    },
+    {
+      "bytes": 2765,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/5761517.f1.zip",
+      "sha256": null
+    },
+    {
+      "bytes": 1969,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/BMRI2017-5761517.001.gif",
+      "sha256": null
+    },
+    {
+      "bytes": 25856,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/BMRI2017-5761517.001.jpg",
+      "sha256": null
+    },
+    {
+      "bytes": 2253,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/negative.txt",
+      "sha256": null
+    },
+    {
+      "bytes": 25979,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/PMC5763211_supplementaryFiles.zip",
+      "sha256": null
+    },
+    {
+      "bytes": 2253,
+      "checksum_status": "not_yet_hashed_for_transfer",
+      "relative_path": "data/raw/psbinder/positive.txt",
+      "sha256": null
+    }
+  ],
+  "model_cache_note": "Unique sequence per-residue FP16 ESM features for all four pools would occupy about 24.3 GB uncompressed; use subset/chunking/deduplication rather than duplicating all tensors.",
+  "required_before_deletion": [
+    "exact_paths_approved",
+    "remote_sha256_verified",
+    "remote_readback_and_restore_verified"
+  ],
+  "root": "C:\\Users\\董伯言\\Desktop\\AI moringa\\data\\raw",
+  "status": "READ_ONLY_PLAN_NO_UPLOAD_NO_DELETION",
+  "total_bytes": 1936133490
+}

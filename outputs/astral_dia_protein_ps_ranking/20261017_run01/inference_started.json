@@ -1,0 +1,7 @@
+{
+  "inputs_sha256": "62e0985da96e0b3c1919c14bc2328475e1dbd5ab79133eae98b2103f0976963c",
+  "runner_sha256": "0955fa56ba7f32ca12c97813d36f2d791096045c8c9d533e21432a72c40261db",
+  "torch": "2.14.0+cpu",
+  "device": "cpu",
+  "no_training": true
+}

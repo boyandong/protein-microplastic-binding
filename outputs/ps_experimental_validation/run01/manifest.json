@@ -1,0 +1,560 @@
+{
+  "checkpoint_sha256": {
+    "dim16_seed0.safetensors": "5b99b7f2c86230cd117eaa4020bbbbee1f622174f853838ae68e1e3b6e2c9206",
+    "dim16_seed1.safetensors": "adc7b69cbfc87b418c5638ab652fe6b2bde7d8c22b02067d79e875efc90ec373",
+    "dim16_seed2.safetensors": "be704c9d6e4e90e9558469c1379898486b0bf0b183a6eb89dfa45de8f932e98f"
+  },
+  "date": "2026-10-16",
+  "encoder_config_sha256": {
+    "config.json": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+    "special_tokens_map.json": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+    "tokenizer_config.json": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "vocab.txt": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+  },
+  "encoder_path": "cache\\huggingface\\hub\\models--facebook--esm2_t12_35M_UR50D\\snapshots\\6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "encoder_sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+  "excluded": [
+    {
+      "id": "MAPS_D_on_cell",
+      "reason": "whole_cell_His_variable_GS_autotransporter_construct_not_free_peptide; expression_and_shear_confounding; apparent_Figure3_table_graph_S7_discrepancy",
+      "sequences": [
+        "S3",
+        "S5",
+        "S10",
+        "LS2",
+        "LS6",
+        "S7"
+      ],
+      "source": "PMC12442031"
+    },
+    {
+      "id": "MAPS_D_Figure3_on_cell",
+      "reason": "not_combined_with_free_peptide_Figure6; no_numeric_on_cell_ranking",
+      "source": "PMC12442031"
+    },
+    {
+      "endpoint": "QCM_D_PS_films",
+      "id": "MacHis_WT_and_7_YE_variants",
+      "reason": "exact_sequence_not_in_body_supporting_docx_unavailable; mutation_names_cannot_define_sequence",
+      "sequence": null,
+      "source": "PMC13482935"
+    },
+    {
+      "id": "LCIM3_TA2_M1_M2_PS19_6_PS23_KD_panel",
+      "reason": "prior_audit_construct_repeat_and_TA2_name_ambiguities_unresolved; not_fresh",
+      "sequence": null,
+      "source": "PMC12558382"
+    },
+    {
+      "id": "old_13_literature_cores",
+      "reason": "previously_scored_retrospective_panel_not_new_utility_test",
+      "source": "outputs/pepbd_literature_challenge/run01/panel.json"
+    },
+    {
+      "id": "old_130_shuffles",
+      "reason": "not_experimentally_measured_no_negative_labels",
+      "sequence": null
+    },
+    {
+      "id": "C0HKC5",
+      "reason": "user_confirmed_1um_PS_adsorption_known_positive_query_construct_not_reconfirmed_no_rescoring",
+      "sequence": null
+    },
+    {
+      "id": "HCV_256_peptides_1995",
+      "reason": "abstract_only_irradiated_PS_240of256_adsorbed; no_exact_per_sequence_matched_labels",
+      "sequence": null,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7590923/"
+    },
+    {
+      "id": "PS_CRET_stent_2011",
+      "reason": "biotin_and_disulfide_construct; apparent_ELISA_EC50_not_common_free_FAM_retention; no_weak_15mer_panel",
+      "sequence": "FFSFFFPASAWGSSGSSGKCRRETAWAC",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3064855/"
+    }
+  ],
+  "independent_studies": 1,
+  "inference_source": "old_frozen_capacity16",
+  "model_source_sha256": "fc76391b7a311857385951e1db9aa353c6ad3bd6f31e87544c17cd8984cf7c0f",
+  "no_network_training": true,
+  "no_numeric_bar_digitization": true,
+  "old_inputs_sha256": "07368cbec92e4003762d624c744f91a879d2593bc48124c30d3ebd78b8644e9e",
+  "particle_utility_gate_eligible": false,
+  "predictions_inspected": false,
+  "primary": {
+    "budgets": [
+      1,
+      2
+    ],
+    "ids": [
+      "S3",
+      "S5",
+      "S10"
+    ],
+    "stronger": [
+      "S3",
+      "S5"
+    ],
+    "weaker": [
+      "S10"
+    ]
+  },
+  "primary_independent_studies": 1,
+  "protocol_id": "PS-EXPERIMENTAL-01",
+  "protocol_sha256": "a4581dde4dfc1af7af015d0b64f8ab2d5cc869e2771a55656cb7bff9ec06ee66",
+  "raw_replicates_available": false,
+  "retrospective": true,
+  "ridge": {
+    "C_P_coefficients": "zero_no_training_evidence",
+    "alpha": 1.0,
+    "features": "raw20_fractions_no_std_division",
+    "material": "PS",
+    "phenotype_used": false,
+    "split": "train_only"
+  },
+  "rows": [
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "S3",
+      "label": "higher_retention",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": null,
+      "previously_scored_in_literature": false,
+      "role": "primary",
+      "sequence": "TSNPRLFNYTQSYVF",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 15,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "S5",
+      "label": "higher_retention",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": null,
+      "previously_scored_in_literature": false,
+      "role": "primary",
+      "sequence": "DTRLGSYPRFLPIVF",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 15,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "S10",
+      "label": "lower_retention",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": null,
+      "previously_scored_in_literature": false,
+      "role": "primary",
+      "sequence": "PHLRPIYSTWPVNFY",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 15,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "LS2",
+      "label": "higher_retention",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": "PS19_6",
+      "previously_scored_in_literature": true,
+      "role": "secondary_previously_scored",
+      "sequence": "RIIIRRIRR",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 9,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "LS6",
+      "label": "higher_retention",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": "PEBP_LPPWKHKTSGVA",
+      "previously_scored_in_literature": true,
+      "role": "secondary_previously_scored",
+      "sequence": "LPPWKHKTSGVA",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 12,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "contact_min": 10,
+        "endpoint": "fluorescence_fraction_remaining_after_15min_wash",
+        "form": "flat_coupon_not_particle",
+        "ionic_strength": null,
+        "label": "C_terminal_FAM_not_encoded",
+        "molarity": "not_equalized",
+        "pH": null,
+        "peptide_mg_per_mL": 0.5,
+        "polymer": "PS",
+        "solvent": "ddH2O",
+        "source_figure": "6",
+        "surface": "70percent_ethanol_cleaned",
+        "temperature": "room_temperature_numeric_unknown",
+        "volume_uL": 50,
+        "wash": "DI_water_40rpm"
+      },
+      "construct": "free_peptide_with_C_terminal_FAM",
+      "doi": "10.1039/d5ra02983j",
+      "exact_any_pilot_overlap": false,
+      "exact_chemical_construct_represented": false,
+      "exact_previous_sequence_ps_exposure": false,
+      "exact_residues": true,
+      "exact_task_head_train_overlap": false,
+      "exclusion_reason": "unusually_bright_FAM_and_on_off_cell_discrepancy_discussed_by_authors",
+      "family": "unassigned_no_claim_of_homology_independence",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "S7",
+      "label": "lower_retention_uncertain_fluorophore",
+      "label_basis": "author_free_peptide_description_and_Figure6_not_pixel_regression",
+      "label_is_absolute_nonbinder": false,
+      "limitation": "FAM omitted; 12mer simulation to 15mer/9mer transfer; C/P effects absent from training",
+      "previous_alias": null,
+      "previously_scored_in_literature": false,
+      "role": "sensitivity_only",
+      "sequence": "FDQSRVRLLFPMVSN",
+      "sequence_basis": "manual_transcription_original_Figure3B",
+      "sequence_length": 15,
+      "source": "PMC12442031"
+    },
+    {
+      "conditions": {
+        "binding_min": 15,
+        "buffer": "50mM_MOPS_pH7.9",
+        "concentration_uM": 5,
+        "endpoint": "QCM_D_retained_frequency_shift_not_equilibrium_KD",
+        "form": "spin_coated_QCM_sensor",
+        "polymer": "PS",
+        "wash": "at_least_1h_or_plateau"
+      },
+      "construct": "tag_free_recombinant_peptide_cleavage_termini_unverified",
+      "doi": "10.1002/advs.77104",
+      "exact_experimental_construct": false,
+      "exact_task_head_train_overlap": false,
+      "exclusion_from_primary": "full_construct_unverified_and_WT_previously_exposed",
+      "family": "LCI",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "LCI_WT",
+      "label": "stronger_WT",
+      "previously_scored_in_literature": true,
+      "reported_reduction_percent": null,
+      "role": "core_only_supplementary_direction_diagnostic",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKYYDSSKGYWVGIYEVWDRK",
+      "sequence_basis": "reference_mature_core_plus_named_substitutions_not_experimental_full_construct",
+      "sequence_length": 47,
+      "source": "PMC13482935"
+    },
+    {
+      "conditions": {
+        "binding_min": 15,
+        "buffer": "50mM_MOPS_pH7.9",
+        "concentration_uM": 5,
+        "endpoint": "QCM_D_retained_frequency_shift_not_equilibrium_KD",
+        "form": "spin_coated_QCM_sensor",
+        "polymer": "PS",
+        "wash": "at_least_1h_or_plateau"
+      },
+      "construct": "tag_free_recombinant_peptide_cleavage_termini_unverified",
+      "doi": "10.1002/advs.77104",
+      "exact_experimental_construct": false,
+      "exact_task_head_train_overlap": false,
+      "exclusion_from_primary": "full_construct_unverified_and_WT_previously_exposed",
+      "family": "LCI",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "LCI_YYEE",
+      "label": "reduced_binding_variant_not_nonbinder",
+      "previously_scored_in_literature": false,
+      "reported_reduction_percent": 67,
+      "role": "core_only_supplementary_direction_diagnostic",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKEEDSSKGYWVGIYEVWDRK",
+      "sequence_basis": "reference_mature_core_plus_named_substitutions_not_experimental_full_construct",
+      "sequence_length": 47,
+      "source": "PMC13482935"
+    },
+    {
+      "conditions": {
+        "binding_min": null,
+        "buffer": "not_fully_resolved",
+        "concentration_uM": null,
+        "endpoint": "eGFP_fusion_fluorescence_not_core_peptide_affinity",
+        "form": "PS_fluorescence_assay",
+        "polymer": "PS",
+        "wash": "not_fully_resolved"
+      },
+      "construct": "eGFP_fusion_not_reconstructed",
+      "doi": "10.1002/advs.77104",
+      "exact_experimental_construct": false,
+      "exact_task_head_train_overlap": false,
+      "exclusion_from_primary": "full_construct_unverified_and_WT_previously_exposed",
+      "family": "TA2",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "TA2_WT",
+      "label": "stronger_WT",
+      "previously_scored_in_literature": true,
+      "reported_reduction_percent": null,
+      "role": "core_only_supplementary_direction_diagnostic",
+      "sequence": "YSRCQLQGFNCVVRSYGLPTIPCCRGLTCRSYFPGSTYGRCQRY",
+      "sequence_basis": "reference_mature_core_plus_named_substitutions_not_experimental_full_construct",
+      "sequence_length": 44,
+      "source": "PMC13482935"
+    },
+    {
+      "conditions": {
+        "binding_min": null,
+        "buffer": "not_fully_resolved",
+        "concentration_uM": null,
+        "endpoint": "eGFP_fusion_fluorescence_not_core_peptide_affinity",
+        "form": "PS_fluorescence_assay",
+        "polymer": "PS",
+        "wash": "not_fully_resolved"
+      },
+      "construct": "eGFP_fusion_not_reconstructed",
+      "doi": "10.1002/advs.77104",
+      "exact_experimental_construct": false,
+      "exact_task_head_train_overlap": false,
+      "exclusion_from_primary": "full_construct_unverified_and_WT_previously_exposed",
+      "family": "TA2",
+      "foundation_pretraining_novelty": "not_audited",
+      "id": "TA2_YYEE",
+      "label": "reduced_binding_variant_not_nonbinder",
+      "previously_scored_in_literature": false,
+      "reported_reduction_percent": 74,
+      "role": "core_only_supplementary_direction_diagnostic",
+      "sequence": "YSRCQLQGFNCVVRSEGLPTIPCCRGLTCRSYFPGSTEGRCQRY",
+      "sequence_basis": "reference_mature_core_plus_named_substitutions_not_experimental_full_construct",
+      "sequence_length": 44,
+      "source": "PMC13482935"
+    }
+  ],
+  "runner_sha256": "19e8c1bf42c06fe99cf2280fb99d8ce3f79a01035acfad6b4e46dbc805bf5bdb",
+  "scaler_sha256": "9a3134d708bf7fd7d42f93c50891e7fa25894ea471b3b74fab6121260e9280c7",
+  "secondary": {
+    "budgets": [
+      1,
+      2,
+      3
+    ],
+    "ids": [
+      "S3",
+      "S5",
+      "S10",
+      "LS2",
+      "LS6"
+    ],
+    "stronger": [
+      "S3",
+      "S5",
+      "LS2",
+      "LS6"
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sensitivity": {
+    "budgets": [
+      1,
+      2,
+      3
+    ],
+    "ids": [
+      "S3",
+      "S5",
+      "S10",
+      "LS2",
+      "LS6",
+      "S7"
+    ],
+    "stronger": [
+      "S3",
+      "S5",
+      "LS2",
+      "LS6"
+    ]
+  },
+  "sequence_file_mismatch": "body_calls_all_six_15mers_but_Figure3B_LS2_is9_LS6_is12; primary_three_are15",
+  "source_sha256": {
+    "PMC12442031.txt": "e11a35af34c160f1ed0cb49f71a2cfeca058968e487cc47e2239137599c5e5bb",
+    "PMC12442031.xml": "0269c12f2ec60b60fe2a3d22566179e521c6f66e5dbe0d6e941ebaa48a467969",
+    "PMC12442031_RA-015-D5RA02983J-s001.pdf": "0c772fa3995694258c841477698b3edb4ce64c34b302121bdd75ecedaf45fd77",
+    "PMC12442031_RA-015-D5RA02983J-s002.zip": "f615ca92198320984d3a4f680240c1497512178102bf2d09481e17c75fd6b2d0",
+    "PMC12442031_d5ra02983j-f1.gif": "cfd00d361616bf8eca3d14b1bc53288cf6fb315a5af59787af7c3a62984546cb",
+    "PMC12442031_d5ra02983j-f1.jpg": "3e89a5d91d56ae1e4d661df9329a1a35920b3368c884fecec2aa1bcf208b7900",
+    "PMC12442031_d5ra02983j-f2.gif": "10f9773162a974299bd39aad99f311607c1a4df8b0a9cf2ca017cb176d1d31e4",
+    "PMC12442031_d5ra02983j-f2.jpg": "16fb7c35bb5cf76d7178ceb5865a4458361d53c9502270a96ebe4311c0be3d23",
+    "PMC12442031_d5ra02983j-f3.gif": "47bc891ed29d81e2b7bf4c98612955839d38d802d16135a47a4975c836fc1c49",
+    "PMC12442031_d5ra02983j-f3.jpg": "713a20791fb573e02593d9057a66b2d68f72042adc8fa0e24edcc2a311e36097",
+    "PMC12442031_d5ra02983j-f4.gif": "187216bfb31bea524cba08971fda70e19ae482ef41abbeb72e43a1cd1fd5495a",
+    "PMC12442031_d5ra02983j-f4.jpg": "e03ba3fa87b9e7b309883bdaac1d770ba1f7d2595a30997b825de59be01653da",
+    "PMC12442031_d5ra02983j-f5.gif": "280ac57e13a19aa274aefb5c48073a4304a6f9c92ecd23f5c1c9551da1166260",
+    "PMC12442031_d5ra02983j-f5.jpg": "a1cf6f985e3dffb015bc89fd6fffd0251495d2dde528433d281186f7f2178b43",
+    "PMC12442031_d5ra02983j-f6.gif": "0a7b796a0d3d462cda187632df5674f023eb9bb06618d7efac2eff5b807d39c8",
+    "PMC12442031_d5ra02983j-f6.jpg": "290350b3f5758cf40084e05df887419b8273ec691013f853e58b0320624b90df",
+    "PMC12442031_d5ra02983j-ga.jpg": "d92e6f21ac82dfa8390913f32a059454154396d2fd79a631993fde4a0041fac7",
+    "PMC12442031_d5ra02983j-t1.jpg": "c10b5c64ba991ce48e39241758f7e1658ce0c32a387e083530771fca9d82ea5f",
+    "PMC12442031_d5ra02983j-t2.jpg": "399057f105ac443a6865b8c0c0ea255edcfe43adb3b6c737d40f2c8eb0c4c338",
+    "PMC12442031_d5ra02983j-t3.jpg": "a812edc68ed85484c9a8131910b60251bb7292e37d4f485131092fb6315df62e",
+    "PMC12442031_d5ra02983j-t4.jpg": "04718081815f9c97a9256e5763d6b64bfc4f4f7f1eca2f83ca53caddcddb53e3",
+    "PMC12442031_supplement.zip": "4ece96e0f0671129adcbd8a5afbab33acb1e03248945ec11624ffe8aff721f1c",
+    "PMC13482935.txt": "a4dbe65575e46b75279c6e97f6aaea30663b0828506ad2e70c92bf40da2a0724",
+    "PMC13482935.xml": "e23d0870f6379b7dcabb848293617bb8e8bcdcfa7ab2fb32872bbe6e559c2752"
+  },
+  "source_urls": {
+    "PMC12442031": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12442031/fullTextXML",
+    "PMC13482935": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13482935/fullTextXML"
+  },
+  "supplement_status": {
+    "PMC12442031": "retrieved_with_figures_PDF_and_GenBank_zip",
+    "PMC13482935": "read_timeout_supporting_docx_not_retrieved"
+  },
+  "supplementary_pairs": [
+    [
+      "LCI_WT",
+      "LCI_YYEE"
+    ],
+    [
+      "TA2_WT",
+      "TA2_YYEE"
+    ]
+  ],
+  "tie_tolerance": 1e-06
+}

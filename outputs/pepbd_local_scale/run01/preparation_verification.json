@@ -1,0 +1,10 @@
+{
+  "distance_pairs_checked": 73520,
+  "independent_full_source_hash_sampler_and_duplicate_medians": true,
+  "independent_three_block_Hamming_check": true,
+  "inputs_sha256": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+  "nested_balanced_training": true,
+  "no_exposed_or_cross_split_direct_neighbours": true,
+  "status": "PASS",
+  "verifier_sha256": "1bbd41fab8bd610ca5f139a376370d63e22cbf31cf0adee1af71b5589bacc503"
+}

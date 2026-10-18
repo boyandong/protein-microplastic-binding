@@ -1,0 +1,54 @@
+{
+  "adsorption_probability": null,
+  "cross_material_ranking_valid": false,
+  "features_sha256": "0a3f66e78ce636d9742464db1c3cbb7e68bc6dfd7db5085fdfde803f7ba0974d",
+  "length": 104,
+  "no_training": true,
+  "predicted_adsorption_status": "not_calibrated_out_of_domain",
+  "protocol_id": "PEPBD-C0-INFERENCE-01",
+  "request_sha256": "612fed369c28c9eeae8ea59656cec68428f3ec6702e6fd185c15e4e69df89176",
+  "score_direction": "lower_is_more_favourable_only_within_same_material",
+  "scores": {
+    "PE": {
+      "seed_max": 0.6992536187171936,
+      "seed_min": 0.40891820192337036,
+      "seed_scores": [
+        0.6992536187171936,
+        0.5230964422225952,
+        0.40891820192337036
+      ],
+      "standardised_simulation_proxy_mean": 0.5437560876210531
+    },
+    "PET": {
+      "seed_max": 0.865206778049469,
+      "seed_min": 0.6769738793373108,
+      "seed_scores": [
+        0.6769738793373108,
+        0.865206778049469,
+        0.7795355319976807
+      ],
+      "standardised_simulation_proxy_mean": 0.7739053964614868
+    },
+    "PP": {
+      "seed_max": 0.5755176544189453,
+      "seed_min": -0.12228196859359741,
+      "seed_scores": [
+        0.33645695447921753,
+        0.5755176544189453,
+        -0.12228196859359741
+      ],
+      "standardised_simulation_proxy_mean": 0.2632308801015218
+    },
+    "PS": {
+      "seed_max": 0.27662140130996704,
+      "seed_min": -0.2234342247247696,
+      "seed_scores": [
+        0.1091890037059784,
+        0.27662140130996704,
+        -0.2234342247247696
+      ],
+      "standardised_simulation_proxy_mean": 0.054125393430391945
+    }
+  },
+  "size_specific_prediction": false
+}

@@ -1,0 +1,13 @@
+{
+  "outputs/pepbd_reference_expansion/run01/inputs.json": "819589da68bfd310289456d09559b33461a46219cde01824da9a0aa86fceafdf",
+  "outputs/pepbd_reference_expansion/run01/scores.json": "c0e0bc1bc700a7ecb3c89542cbf636ef22fbc95eec41d66d3cde7b3f5277513d",
+  "outputs/pepbd_reference_expansion/run01/results.json": "dcc98676d0b283ba5c3376980379e4a4ba344ceaafc8029ff9f0736a1fa48be0",
+  "outputs/pepbd_reference_expansion/run01/verification.json": "dda69dec6534a72ffe87b21b343934788eb78ae08af8d8c4dc5a634f1dc088c5",
+  "outputs/pepbd_composition_control/run01/results.json": "a95f1e6e53909edc5e88a537d12dc59e7fd8161d72af0d1ef42296842675700e",
+  "outputs/pepbd_composition_control/run01/verification.json": "1b4be9ba29044146634fd56149de20067b56501a2b99e1eb207dbf0d205aca61",
+  "outputs/pepbd_composition_control/run01/config_snapshot.json": "f39228573195833440ea97479e98cdf1a41d1c8b9d035a32d63f77f6d735138d",
+  "outputs/pepbd_composition_control/run01/protocol_snapshot.md": "9e86e7ac627015bd05c2454680c8bb3db644ddde0f0f4466aeedc47c600ed373",
+  "outputs/esm_material_frozen/main_v1/manifest.json": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+  "outputs/pepbd_ps_connectivity/run01/verification.json": "450d99afce9352e41cf982730abbd64e154352f36881596173391ddba06972df",
+  "outputs/pepbd_protein_external_direction/run01/results.json": "a1a59c6bcf8ec6fe7489e9ef9d8df58a1bab7c31df93ec1a0be9b905e9f1767d"
+}

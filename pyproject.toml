@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "moringa-ps-binder"
 version = "0.2.0"
-description = "Retrieval-first protein x plastic surface x environment adsorption-potential system"
+description = "Customer protein–microplastic testing recommendations with traceable evidence"
 requires-python = ">=3.10"
 # The default path stays dependency-free on purpose.
 dependencies = []
@@ -24,10 +24,13 @@ homology = ["parasail>=1.3.4"]
 test = ["pytest", "scipy"]
 
 [project.scripts]
-psbinder = "psbinder.cli:main"
+psbinder = "psbinder.dispatch:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"psbinder.product" = ["resources/*.json", "web/*.html"]

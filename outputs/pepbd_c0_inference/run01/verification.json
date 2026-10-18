@@ -1,0 +1,10 @@
+{
+  "checkpoints_replayed": 3,
+  "encoder_shape": [
+    104,
+    480
+  ],
+  "max_prediction_error": 0.0,
+  "results_sha256": "d33d8345975af160b8edaffd5eafb1903322aff7eac39e3e408c0f89e846fcab",
+  "status": "PASS"
+}

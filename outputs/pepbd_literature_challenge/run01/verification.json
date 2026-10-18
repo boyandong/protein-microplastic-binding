@@ -1,0 +1,11 @@
+{
+  "ESM_feature_max_error": 2.086162567138672e-06,
+  "ESM_reencoded_queries": 4,
+  "all_primary_directions_recomputed": true,
+  "all_shuffles_composition_matched": true,
+  "baseline_agreements": 0,
+  "checkpoint_prediction_max_error": 0.0,
+  "features_sha256": "097d31ad2ef3e7ad303131533ee62f593ac80731d6302be5e6329a3f6d5d7bda",
+  "results_sha256": "2059ceb45d7e9b442eb40f524d624d5bde2f3067b53eb989d91144a0cb5c17ba",
+  "status": "PASS"
+}

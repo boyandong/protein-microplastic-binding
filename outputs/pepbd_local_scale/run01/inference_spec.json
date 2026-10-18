@@ -1,0 +1,30 @@
+{
+  "architecture": "ESM35M_residue_mean_absolute_head",
+  "calibrated_adsorption_probability": false,
+  "candidate_rungs": [
+    1000,
+    10000,
+    100000
+  ],
+  "cross_material_adsorption_ranking": false,
+  "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "ensemble_seeds": [
+    0,
+    1,
+    2
+  ],
+  "material_dim": 16,
+  "material_order": [
+    "PE",
+    "PP",
+    "PS",
+    "PET"
+  ],
+  "model_source": "src/psbinder/product/pepbd_delta_model.py",
+  "normalisation_is_identical_external_reference": true,
+  "normalisation_sha256": "9a3134d708bf7fd7d42f93c50891e7fa25894ea471b3b74fab6121260e9280c7",
+  "normalisation_source": "outputs/pepbd_material_capacity/run01/normalisation.npz",
+  "score_direction": "lower_more_favourable_simulation_proxy_within_same_material",
+  "selected_test_winner": null,
+  "state_dim": 32
+}

@@ -1,0 +1,27 @@
+{
+  "inputs_sha256": "819589da68bfd310289456d09559b33461a46219cde01824da9a0aa86fceafdf",
+  "missing_cells_verified": 2,
+  "numeric_or_qualitative_cells_verified": 50,
+  "original_PDF_table_coordinate_extraction": true,
+  "primary_XML_labels_checked": true,
+  "raw_table_extractions": {
+    "HCA_Table1": "Table 1 Coverage (%) at different pH obtained from activity\nmeasurementsforallvariantsandparticlesizes\nHCAII trHCAII HCAI\npH7.4 pH8.2 pH7.4 pH8.2 pH7.4 pH8.2\n25nm 122(cid:5)10 130(cid:5)15 64(cid:5)8 36(cid:5)4 59(cid:5)18 29(cid:5)3\n41nm 120(cid:5)10 100(cid:5)13 38(cid:5)6 17(cid:5)2 52(cid:5)15 11(cid:5)1\n92nm 120(cid:5)10 100(cid:5)13 39(cid:5)5 15(cid:5)1 17(cid:5)5\n114nm 117(cid:5)10 250(cid:5)111a 50(cid:5)6 9(cid:5)1 18(cid:5)5\naTrendoutlier.",
+    "HCA_Table2": "catethedecreasingstoichiometrytrendaspHincreases.\nTable2 HCAIIandHCAIcoverage(%)for25nmPSCOOHparticlesat\ndifferentpHextractedfromITCexperiments\nHCAII HCAI\npH6.8 113(cid:5)40 81(cid:5)10\npH7.4 93(cid:5)40 43(cid:5)5\npH8.2 87(cid:5)25 37(cid:5)4"
+  },
+  "source_PDF_sha256": {
+    "Assarsson2016.pdf": "108c7964e3939087b3fbb5ec697b9741884824c02056632e47081a6885f8734e",
+    "Brzozowska_thesis.pdf": "ced7f576754b084ccd07ea5ed5d9d94095226d68fd1dcdc7c6d656bc9fced670"
+  },
+  "status": "PASS",
+  "unknown_not_negative": true,
+  "verifier_sha256": "e327973bcdb38b1278617afd6d50ff548d84488d620d0a24ca4ac52f115e17af",
+  "visual_reviewed_PDF_pages": {
+    "Assarsson2016": [
+      4,
+      5
+    ],
+    "Brzozowska_thesis": [
+      44
+    ]
+  }
+}

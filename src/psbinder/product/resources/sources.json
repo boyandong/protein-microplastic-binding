@@ -1,0 +1,8 @@
+{
+  "version": "sources-20261008",
+  "sources": [
+    {"id": "shikiya2013", "title": "Arginine Inhibits Adsorption of Proteins on Polystyrene Surface", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0070762", "doi": "10.1371/journal.pone.0070762", "license": "CC BY", "reviewed_on": "2026-10-08", "locator": "Materials and Methods / Results / Figure 1", "finding": "Purified proteins tested on 2 micrometre PS particles. Results explicitly identify terminal sulfate groups; these are not evidence for unmodified PS. Supernatant protein concentration was measured after centrifugation."},
+    {"id": "wieland2024", "title": "Nominally identical microplastic models differ greatly in their particle-cell interactions", "url": "https://www.nature.com/articles/s41467-024-45281-4", "doi": "10.1038/s41467-024-45281-4", "reviewed_on": "2026-10-08", "locator": "Abstract / Results: zeta potential", "finding": "Nominally identical PS microparticles from different suppliers differ in zeta potential. This supports preserving unknown particle charge; it is not a protein adsorption label."},
+    {"id": "milani2019", "title": "Formation of a Monolayer Protein Corona around Polystyrene Nanoparticles and Implications for Nanoparticle Agglomeration", "url": "https://pubmed.ncbi.nlm.nih.gov/31021510/", "reviewed_on": "2026-10-08", "locator": "Abstract", "finding": "Transferrin and human serum albumin on PS nanoparticles up to 100 nm. Nanoparticle size and sulfate/carboxyl chemistry differ from an unmodified 1 micrometre query; no numerical label imported."}
+  ]
+}

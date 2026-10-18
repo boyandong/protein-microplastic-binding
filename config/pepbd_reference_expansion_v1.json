@@ -1,0 +1,20 @@
+{
+  "protocol": "PEPBD-REFERENCE-EXPANSION-01",
+  "authorisation": "User requested more reference-sequence experiments because one empirical comparison is insufficient",
+  "studies": ["Shikiya2013_existing", "Brzozowska2009_thesis_chapter2", "Nasir2015_PLOS", "Assarsson2016_RSC"],
+  "models": "fixed100k ESM3heads,seeds0/1/2,mean; no refit or model/view choice",
+  "new_reference_accessions": ["P02768", "P01012", "P02754", "P00915", "P00918", "P02633"],
+  "constructs": "UniProt exact mature Chain; betaLG B canonical and A annotated variants; HCAII soleCys->Ser reconstruction plus WT sensitivity; remove first17 mature residues for trHCAII; Calbindin WTreference diagnostic,experimental clone unspecified",
+  "HCA_numbering_caveat": "Published C206S does not match current UniProt literal position; map soleCys chemically and retain discrepancy,do not claim exact assay sequence",
+  "old_five_references": "reuse frozen predictions and features,including C0; never rescore to choose C0 rank",
+  "primary_view": "whole_sequence_mean",
+  "secondary_views": ["all_stride1_isolated12mer_score_mean", "noCP_window_mean_coverage_diagnostic"],
+  "primary_external_comparison": "Assarsson2016 Table2 ITC mean surface coverage order of HCAII vs HCAI at each pH; report uncertainties and overlap; three conditions share one protein contrast",
+  "secondary_external_comparisons": ["Assarsson2016 Table1 activity-derived coverage,keep distinct from direct adsorption", "Brzozowska2009 Table4 uncoated PS plateau mass/area,protein-specific saturation concentrations,not affinity", "Nasir2015 Table2 supported adsorption versus uncertain,never encode dash as nonbinder"],
+  "uncertainty_rule": "mean-order agreement descriptive; also report direction only when reported mean+/-error ranges do not overlap; these are not confidence intervals and no global accuracy claim",
+  "mixture_rule": "betaLG_A_B directions only declared robust if both reference variants give same sign; no favorable variant choice",
+  "independence": "report studies,lab overlaps,protein families,unique constructs and condition counts separately; repeated pH/size comparisons not independent trials",
+  "missing": "unknown,never negative; missing Table1 cells retained missing; explicit trend outlier retained flagged",
+  "no_threshold_or_adsorption_probability": true,
+  "no_training_C0_tuning_server_upload_delete_deploy": true
+}

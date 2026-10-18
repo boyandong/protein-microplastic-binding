@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "records": 1426,
+  "unique_sequences": 1415,
+  "source_and_frozen_models_unchanged": true,
+  "heads_replayed": 3,
+  "max_prediction_error": 0.0,
+  "reencoded_sequences": 4,
+  "max_encoding_error": 3.0994415283203125e-06,
+  "both_rankings_recomputed": true,
+  "C0_rank": 210
+}

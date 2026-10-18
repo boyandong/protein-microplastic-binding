@@ -1,0 +1,28 @@
+{
+  "files": {
+    "data\\raw\\pepbd\\Data__PE.xlsx": {
+      "bytes": 18073355,
+      "sha256": "e6b885369b65b595af77092ac9f85d59d3059af9b21379e0959afb42531541e9"
+    },
+    "data\\raw\\pepbd\\Data__PET.xlsx": {
+      "bytes": 8123477,
+      "sha256": "3f20b88aefc330773ecd9c9881a8718b254308d9ac5d229437dc99cf7f5a1bcd"
+    },
+    "data\\raw\\pepbd\\Data__PP.xlsx": {
+      "bytes": 8977168,
+      "sha256": "98fa4fa3234e4aa336c283f3f8a9a9a3d570bf11029a6a4864835af28b624b74"
+    },
+    "data\\raw\\pepbd\\Data__PS.xlsx": {
+      "bytes": 8506488,
+      "sha256": "756f51301c3fcbd09587f32ab158e572cb851c979df9d4e332e60fd83e1ae3ef"
+    }
+  },
+  "note": "Original study provenance and licences remain required; no server configured in this pilot",
+  "required_before_local_removal": [
+    "user_approved_exact_paths",
+    "remote_checksum_verified",
+    "remote_readback_verified",
+    "restore_path_recorded"
+  ],
+  "status": "PLAN_ONLY_NO_TRANSFER_OR_DELETION"
+}

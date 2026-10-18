@@ -1,0 +1,8 @@
+{
+  "new_runner_sha256": "7adbe240f0ccdfa730d0ed431455bcf3045fdfcd936aaeae4d1048f3a9666046",
+  "new_tolerance": 1e-05,
+  "old_runner_sha256": "e2ed3611a49998c0239a0dc8053878e29b503abd214a64870662bf4e385e2208",
+  "old_tolerance": 1e-06,
+  "reason": "FP32 head replay batch14 versus original batch512 differs at most1.4901161e-6; tolerance1e-5; no model/data/subset/score changes",
+  "recorded_before_group_metrics": true
+}

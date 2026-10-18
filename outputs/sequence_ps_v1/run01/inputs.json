@@ -1,0 +1,1958 @@
+{
+  "challenge": {
+    "id": "C0HKC5_candidate",
+    "known_positive_not_blind": true,
+    "sequence": "QPDFQRCPSLRCCQQLRQAVQLTHQQQGQVGPQQVRQQFQTHQRIPAICNLQPMRQAVQLAHQQQQGQVGPQQVRCCQQLRQAVQSQAAAAGQVGPQQVGHMYR",
+    "sequence_sha256": "32b76cf7fe64d25d0a9ba837a16ae2093de049aaf536c4afc03c7b9844d3a9e5",
+    "used_in_training": false
+  },
+  "excluded": [
+    {
+      "challenge_s_short": 0.3333333333333333,
+      "id": "psbinder_positive_94",
+      "label": 1,
+      "sequence": "SSLLRAVPEPTG",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.3076923076923077,
+      "id": "psbinder_negative_9",
+      "label": 0,
+      "sequence": "DCLVTYCPQVRCQ",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.4,
+      "id": "psbinder_negative_103",
+      "label": 0,
+      "sequence": "DWVAVKQSYF",
+      "tier": "WEAK_NEGATIVE"
+    }
+  ],
+  "independent_study_validation": false,
+  "max_cross_split_s_short": 0.7142857142857143,
+  "n_groups": 205,
+  "protocol": {
+    "backbone_frozen": true,
+    "baselines": [
+      "train_prevalence",
+      "AA20_plus_log_length_MLP",
+      "shuffled_train_labels_ESM_MLP"
+    ],
+    "batch_size": 32,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261016,
+    "challenge_cannot_override_failed_proxy_gate": true,
+    "challenge_criterion": "frozen_ensemble_score_ge_0.5_after_models_and_threshold_locked",
+    "challenge_exclusion_s_short": 0.3,
+    "challenge_fasta": "inputs/query_001.fasta",
+    "challenge_identity": "C0HKC5_candidate_experimental_construct_not_reconfirmed",
+    "challenge_known_result": "user_reports_adsorption_positive_on_1um_PS",
+    "challenge_status": "retrospective_known_positive_not_blind",
+    "checkpoint_selection": "minimum_validation_BCE_per_seed",
+    "classification_threshold": 0.5,
+    "date": "2026-10-16",
+    "dropout": 0.1,
+    "early_stopping_min_delta": 0.0001,
+    "early_stopping_patience": 20,
+    "endpoint": "PS_phage_selection_vs_weak_controls",
+    "ensemble": "arithmetic_mean_sigmoid_scores_all_three_seeds",
+    "hidden_dim": 32,
+    "initial_scope": "PS_selected_peptide_proxy",
+    "learning_rate": 0.001,
+    "max_epochs": 200,
+    "model_id": "facebook/esm2_t12_35M_UR50D",
+    "model_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "optimizer": "AdamW",
+    "output_claim": "uncalibrated_proxy_selection_score_not_adsorption_probability",
+    "particle_release_gate": "not_evaluated_requires_independent_particle_panel",
+    "pooling": "mean_last_layer_excluding_special_tokens",
+    "protocol_id": "SEQ-PS-01",
+    "proxy_signal_gate": "test_AUROC_ge_0.70_and_bootstrap_lower_gt_0.50",
+    "representation_gain_gate": "paired_AUROC_ESM_minus_composition_bootstrap_lower_gt_0",
+    "retry_policy": "no_hyperparameter_or_seed_search_after_test_or_challenge_results",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "split_group_s_short": 0.8,
+    "split_seed": 20261016,
+    "ultimate_scope": "common_microplastics",
+    "weight_decay": 0.01
+  },
+  "protocol_sha256": "f5cf6518fc5c33ac59b40d44c3531b1aee3c68df1310306d8529eda4f5e5f66f",
+  "records": [
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00000",
+      "id": "psbinder_negative_1",
+      "label": 0,
+      "sequence": "DGFPGCRGDCSQE",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00001",
+      "id": "psbinder_negative_10",
+      "label": 0,
+      "sequence": "RCLTGTFAPWAFC",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00002",
+      "id": "psbinder_negative_100",
+      "label": 0,
+      "sequence": "MAEVLENSVG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.18181818181818182,
+      "group": "component_00003",
+      "id": "psbinder_negative_101",
+      "label": 0,
+      "sequence": "LSNTLQTTNKK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.25,
+      "group": "component_00004",
+      "id": "psbinder_negative_102",
+      "label": 0,
+      "sequence": "EQYQLAWPAMQS",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00005",
+      "id": "psbinder_negative_104",
+      "label": 0,
+      "sequence": "HLVAVIGSYR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00006",
+      "id": "psbinder_negative_11",
+      "label": 0,
+      "sequence": "GCGGTEGHIGRGC",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00007",
+      "id": "psbinder_negative_12",
+      "label": 0,
+      "sequence": "QHKTSITGHHLEP",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00008",
+      "id": "psbinder_negative_13",
+      "label": 0,
+      "sequence": "SRTQDECWWTLTK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00009",
+      "id": "psbinder_negative_14",
+      "label": 0,
+      "sequence": "WSLFHRPLPPLPP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00010",
+      "id": "psbinder_negative_15",
+      "label": 0,
+      "sequence": "PQPYDKNRGPTLN",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00011",
+      "id": "psbinder_negative_16",
+      "label": 0,
+      "sequence": "AEDLWGCIQLKSK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00012",
+      "id": "psbinder_negative_17",
+      "label": 0,
+      "sequence": "TEFLWGFRTVFHG",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00013",
+      "id": "psbinder_negative_18",
+      "label": 0,
+      "sequence": "NHPFNALSFSSRG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00014",
+      "id": "psbinder_negative_19",
+      "label": 0,
+      "sequence": "NHNYPPLSLLTF",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00015",
+      "id": "psbinder_negative_2",
+      "label": 0,
+      "sequence": "CCRERGCENMVCP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00016",
+      "id": "psbinder_negative_20",
+      "label": 0,
+      "sequence": "SHDWRLMLSHLQ",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00017",
+      "id": "psbinder_negative_21",
+      "label": 0,
+      "sequence": "QHDRLLMLSYLV",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00018",
+      "id": "psbinder_negative_22",
+      "label": 0,
+      "sequence": "HHILPPKALLFG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00019",
+      "id": "psbinder_negative_23",
+      "label": 0,
+      "sequence": "SHTFPPSWLLVR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00020",
+      "id": "psbinder_negative_24",
+      "label": 0,
+      "sequence": "YSVKPPLPYLPP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.25,
+      "group": "component_00021",
+      "id": "psbinder_negative_25",
+      "label": 0,
+      "sequence": "SHKIHPFQTTPY",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00022",
+      "id": "psbinder_negative_26",
+      "label": 0,
+      "sequence": "HSPRYHSEPQFG",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00023",
+      "id": "psbinder_negative_27",
+      "label": 0,
+      "sequence": "HAPRYHTIYGWP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.25,
+      "group": "component_00024",
+      "id": "psbinder_negative_28",
+      "label": 0,
+      "sequence": "AFDWTFVPSLIL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00025",
+      "id": "psbinder_negative_29",
+      "label": 0,
+      "sequence": "SLDWSHVPLLVL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00026",
+      "id": "psbinder_negative_3",
+      "label": 0,
+      "sequence": "GCWTDVSYWSFFC",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00027",
+      "id": "psbinder_negative_30",
+      "label": 0,
+      "sequence": "GPFINKSLGSSP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00028",
+      "id": "psbinder_negative_31",
+      "label": 0,
+      "sequence": "HHGGGQDYEGGGESLIFHEYVPG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00029",
+      "id": "psbinder_negative_32",
+      "label": 0,
+      "sequence": "NKVRNVHDTVGGGNRLILSEYTI",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00030",
+      "id": "psbinder_negative_33",
+      "label": 0,
+      "sequence": "VTPGAMILVEGGVSPKGARCTDL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.13043478260869565,
+      "group": "component_00031",
+      "id": "psbinder_negative_34",
+      "label": 0,
+      "sequence": "EMEWMKALRQHISGELRRNYTEE",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.13043478260869565,
+      "group": "component_00032",
+      "id": "psbinder_negative_35",
+      "label": 0,
+      "sequence": "QHQNRQQLGSNIAATLPGKRESV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.09523809523809523,
+      "group": "component_00033",
+      "id": "psbinder_negative_36",
+      "label": 0,
+      "sequence": "RFINPTSHCFGSLSLWRQLSY",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00034",
+      "id": "psbinder_negative_37",
+      "label": 0,
+      "sequence": "HGMASQYFTCFHDSEPSSPGMFGWDPTTPTLPHPQVDE",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00035",
+      "id": "psbinder_negative_38",
+      "label": 0,
+      "sequence": "IAHRVVAYNSLDSNPIWLPGEESSSVFGDYHPMFRAPV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00036",
+      "id": "psbinder_negative_39",
+      "label": 0,
+      "sequence": "HVPVFTRYNYAKPNDTDWPGGFVDSLSAHPQGPIAGGR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00037",
+      "id": "psbinder_negative_4",
+      "label": 0,
+      "sequence": "LGTPRKCTKTELC",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00038",
+      "id": "psbinder_negative_40",
+      "label": 0,
+      "sequence": "MTLGYDRASPAPNTSFSNPGLDFNPFTYHPQGPHQILQ",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00039",
+      "id": "psbinder_negative_41",
+      "label": 0,
+      "sequence": "AGRAARDDDCRGHACMIIPGVSLFNSDHPMGAHPSIRR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00040",
+      "id": "psbinder_negative_42",
+      "label": 0,
+      "sequence": "DFSSFLTGTNAMAPFWPFPGSTYLLGHPMAPRDLQTSN",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00041",
+      "id": "psbinder_negative_43",
+      "label": 0,
+      "sequence": "SASWKFNSSFGYPTGGIEPGPNCHPQACPDVALKSLSP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00042",
+      "id": "psbinder_negative_44",
+      "label": 0,
+      "sequence": "VSEMSSFSGCNTDHHPQGPGGRHDIMRSISESRGYGSL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00043",
+      "id": "psbinder_negative_45",
+      "label": 0,
+      "sequence": "EMLTLPLTSIPIPWHPQGPGYLYHKPPRGTDFRMLSSK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00044",
+      "id": "psbinder_negative_46",
+      "label": 0,
+      "sequence": "PYRFYHPYSHPRHPQGDVPGSSAEVFHTFPNTQGRNSR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00045",
+      "id": "psbinder_negative_47",
+      "label": 0,
+      "sequence": "ADYGTIGESPCHPQVDICPGALHHEFNEFFVGMSPEPS",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00046",
+      "id": "psbinder_negative_48",
+      "label": 0,
+      "sequence": "PSALGRFTRGPL",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00047",
+      "id": "psbinder_negative_49",
+      "label": 0,
+      "sequence": "GPIFVNSDKGER",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00048",
+      "id": "psbinder_negative_5",
+      "label": 0,
+      "sequence": "RCLSALTCKMALC",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00049",
+      "id": "psbinder_negative_50",
+      "label": 0,
+      "sequence": "LSLSLDLLTFRT",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00050",
+      "id": "psbinder_negative_51",
+      "label": 0,
+      "sequence": "PDIRHYFIQNRG",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00051",
+      "id": "psbinder_negative_52",
+      "label": 0,
+      "sequence": "GCRIVYRRPLHL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00052",
+      "id": "psbinder_negative_53",
+      "label": 0,
+      "sequence": "RTAGFDIKLIDT",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00053",
+      "id": "psbinder_negative_54",
+      "label": 0,
+      "sequence": "RIQYQAISTVSL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00054",
+      "id": "psbinder_negative_55",
+      "label": 0,
+      "sequence": "SMWAHSSRDDAV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00055",
+      "id": "psbinder_negative_56",
+      "label": 0,
+      "sequence": "AKSSAKGKASGV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00056",
+      "id": "psbinder_negative_57",
+      "label": 0,
+      "sequence": "RHTDGLRRIAAR",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00057",
+      "id": "psbinder_negative_58",
+      "label": 0,
+      "sequence": "RTRRQGGDVSRD",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00058",
+      "id": "psbinder_negative_59",
+      "label": 0,
+      "sequence": "RPRRSAARGSEG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00059",
+      "id": "psbinder_negative_6",
+      "label": 0,
+      "sequence": "HEARTVSTTYLML",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00060",
+      "id": "psbinder_negative_60",
+      "label": 0,
+      "sequence": "ADRTRGRIRGNC",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00061",
+      "id": "psbinder_negative_61",
+      "label": 0,
+      "sequence": "NTVWRLNSSCGM",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00062",
+      "id": "psbinder_negative_62",
+      "label": 0,
+      "sequence": "EKWGMHQECYRH",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00063",
+      "id": "psbinder_negative_63",
+      "label": 0,
+      "sequence": "TMEPRWWCNPIN",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00064",
+      "id": "psbinder_negative_64",
+      "label": 0,
+      "sequence": "VRTRDDARTHRK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00065",
+      "id": "psbinder_negative_65",
+      "label": 0,
+      "sequence": "PASRVEKNGVRR",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00066",
+      "id": "psbinder_negative_66",
+      "label": 0,
+      "sequence": "KSLENSQ",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00067",
+      "id": "psbinder_negative_67",
+      "label": 0,
+      "sequence": "AWLSPAR",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00068",
+      "id": "psbinder_negative_68",
+      "label": 0,
+      "sequence": "LGRSPRY",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00069",
+      "id": "psbinder_negative_69",
+      "label": 0,
+      "sequence": "MLFNISE",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00070",
+      "id": "psbinder_negative_7",
+      "label": 0,
+      "sequence": "VNCGWMYYGPCTN",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00071",
+      "id": "psbinder_negative_70",
+      "label": 0,
+      "sequence": "SSHSWRL",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00072",
+      "id": "psbinder_negative_71",
+      "label": 0,
+      "sequence": "TPITQLL",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00073",
+      "id": "psbinder_negative_72",
+      "label": 0,
+      "sequence": "NQDVPLF",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00074",
+      "id": "psbinder_negative_73",
+      "label": 0,
+      "sequence": "TTKKNVT",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00075",
+      "id": "psbinder_negative_74",
+      "label": 0,
+      "sequence": "PKPEQGR",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00076",
+      "id": "psbinder_negative_75",
+      "label": 0,
+      "sequence": "PLLSAWP",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.06666666666666667,
+      "group": "component_00077",
+      "id": "psbinder_negative_76",
+      "label": 0,
+      "sequence": "RGGLMRGGSSDTRLMGWQSSSIYSFQARGS",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00078",
+      "id": "psbinder_negative_77",
+      "label": 0,
+      "sequence": "RAYQTTLLTL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00079",
+      "id": "psbinder_negative_78",
+      "label": 0,
+      "sequence": "ATQVQHEAMH",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00080",
+      "id": "psbinder_negative_79",
+      "label": 0,
+      "sequence": "GKYFTAAPAS",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00081",
+      "id": "psbinder_negative_8",
+      "label": 0,
+      "sequence": "NAKFSGCVGRGGH",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00082",
+      "id": "psbinder_negative_80",
+      "label": 0,
+      "sequence": "GIRWLAFPYG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00083",
+      "id": "psbinder_negative_81",
+      "label": 0,
+      "sequence": "WARWLLLTPA",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00084",
+      "id": "psbinder_negative_82",
+      "label": 0,
+      "sequence": "IVRLLSEYHM",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00085",
+      "id": "psbinder_negative_83",
+      "label": 0,
+      "sequence": "GPAEPRGAWV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00086",
+      "id": "psbinder_negative_84",
+      "label": 0,
+      "sequence": "DTHAGMHSPT",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00087",
+      "id": "psbinder_negative_85",
+      "label": 0,
+      "sequence": "ESVREQVMKY",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00088",
+      "id": "psbinder_negative_86",
+      "label": 0,
+      "sequence": "MGNKRSAKRP",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00089",
+      "id": "psbinder_negative_87",
+      "label": 0,
+      "sequence": "EVFRWSAASV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00090",
+      "id": "psbinder_negative_88",
+      "label": 0,
+      "sequence": "GLGWCGVRWG",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00091",
+      "id": "psbinder_negative_89",
+      "label": 0,
+      "sequence": "PCNTKRTASC",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00092",
+      "id": "psbinder_negative_90",
+      "label": 0,
+      "sequence": "GMWWWPLFTL",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00093",
+      "id": "psbinder_negative_91",
+      "label": 0,
+      "sequence": "PQVWGVWTDE",
+      "split": "test",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00094",
+      "id": "psbinder_negative_92",
+      "label": 0,
+      "sequence": "VLNWPGMLLV",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00095",
+      "id": "psbinder_negative_93",
+      "label": 0,
+      "sequence": "WHLACAGVFS",
+      "split": "val",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00096",
+      "id": "psbinder_negative_94",
+      "label": 0,
+      "sequence": "WGRFWGRWLA",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00097",
+      "id": "psbinder_negative_95",
+      "label": 0,
+      "sequence": "WWDFLQGSER",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00098",
+      "id": "psbinder_negative_96",
+      "label": 0,
+      "sequence": "FAMWYPLGWR",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00099",
+      "id": "psbinder_negative_97",
+      "label": 0,
+      "sequence": "TWWWTWAGKH",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00100",
+      "id": "psbinder_negative_98",
+      "label": 0,
+      "sequence": "SGFDPLITHA",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00101",
+      "id": "psbinder_negative_99",
+      "label": 0,
+      "sequence": "SDWDPLFTHK",
+      "split": "train",
+      "tier": "WEAK_NEGATIVE"
+    },
+    {
+      "challenge_s_short": 0.23076923076923078,
+      "group": "component_00102",
+      "id": "psbinder_positive_1",
+      "label": 1,
+      "sequence": "FRMDFDYLYPSLP",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00103",
+      "id": "psbinder_positive_10",
+      "label": 1,
+      "sequence": "GENFCPYSFFGCG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00104",
+      "id": "psbinder_positive_100",
+      "label": 1,
+      "sequence": "GAMHLPWHMGTL",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00105",
+      "id": "psbinder_positive_101",
+      "label": 1,
+      "sequence": "HWNIWWQHHPSP",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00106",
+      "id": "psbinder_positive_102",
+      "label": 1,
+      "sequence": "HFFKWHTRTNDQ",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00107",
+      "id": "psbinder_positive_103",
+      "label": 1,
+      "sequence": "HFFRWHPSAHLG",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00108",
+      "id": "psbinder_positive_104",
+      "label": 1,
+      "sequence": "HFAYWWNGVRGP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00109",
+      "id": "psbinder_positive_11",
+      "label": 1,
+      "sequence": "YLSLHAYESFGGS",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00110",
+      "id": "psbinder_positive_12",
+      "label": 1,
+      "sequence": "FFGFDVYDMSNAL",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00111",
+      "id": "psbinder_positive_13",
+      "label": 1,
+      "sequence": "FYMPFGPTWWQHV",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00112",
+      "id": "psbinder_positive_14",
+      "label": 1,
+      "sequence": "LPHLIQYRVLLVS",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00113",
+      "id": "psbinder_positive_15",
+      "label": 1,
+      "sequence": "GFAWSSYLGTTVH",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00114",
+      "id": "psbinder_positive_16",
+      "label": 1,
+      "sequence": "FLSFVFPASAWGG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00115",
+      "id": "psbinder_positive_17",
+      "label": 1,
+      "sequence": "FFPSSWYSHLGVL",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00116",
+      "id": "psbinder_positive_18",
+      "label": 1,
+      "sequence": "FFSFFFPASAWGS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00117",
+      "id": "psbinder_positive_19",
+      "label": 1,
+      "sequence": "FKFWLYEHVIRG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00118",
+      "id": "psbinder_positive_2",
+      "label": 1,
+      "sequence": "LNFMIFYLSLNPW",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00119",
+      "id": "psbinder_positive_20",
+      "label": 1,
+      "sequence": "YWFHNFPTKMYA",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00120",
+      "id": "psbinder_positive_21",
+      "label": 1,
+      "sequence": "FYRFVGDHKQLY",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00121",
+      "id": "psbinder_positive_22",
+      "label": 1,
+      "sequence": "YIWPLMGSHYAK",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00122",
+      "id": "psbinder_positive_23",
+      "label": 1,
+      "sequence": "WHYGVELWIRRF",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00123",
+      "id": "psbinder_positive_24",
+      "label": 1,
+      "sequence": "PWWWVSWVDAGGGSLALPTQPSD",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00124",
+      "id": "psbinder_positive_25",
+      "label": 1,
+      "sequence": "WGWPTWWGWTGGDARHPSAPEAH",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.17391304347826086,
+      "group": "component_00125",
+      "id": "psbinder_positive_26",
+      "label": 1,
+      "sequence": "WWDPDIWFGWGGAHPPNLIQPIS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.09523809523809523,
+      "group": "component_00126",
+      "id": "psbinder_positive_27",
+      "label": 1,
+      "sequence": "GWQSGWEWWIGGGNWTSNTTH",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00127",
+      "id": "psbinder_positive_28",
+      "label": 1,
+      "sequence": "PYWMFYGFDWRGGFPPSHQIMDQ",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08695652173913043,
+      "group": "component_00128",
+      "id": "psbinder_positive_29",
+      "label": 1,
+      "sequence": "WMQSWYYHWGGGETFPIRRDSGG",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00129",
+      "id": "psbinder_positive_3",
+      "label": 1,
+      "sequence": "FSYSVSYAHPEGL",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00130",
+      "id": "psbinder_positive_30",
+      "label": 1,
+      "sequence": "EIHGNLYNWSPLLGYSYFPGISPKHISGEVPPRPSTKV",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00131",
+      "id": "psbinder_positive_31",
+      "label": 1,
+      "sequence": "YTGWETWYSFDPFTHYGGPGSRFDFVHDKSEDPIDRSY",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00132",
+      "id": "psbinder_positive_32",
+      "label": 1,
+      "sequence": "QDLDHWSYWSMYSTYPTSPGLVPYSWGYGSPNSHTDKL",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00133",
+      "id": "psbinder_positive_33",
+      "label": 1,
+      "sequence": "IYYPFFVWGNYANGGLLSPGHVYSSNFIPLYMQREVSP",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00134",
+      "id": "psbinder_positive_34",
+      "label": 1,
+      "sequence": "SSRLAYDHYFPSWRSYIFPGSNSSYYNNSWPTITMETN",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07894736842105263,
+      "group": "component_00135",
+      "id": "psbinder_positive_35",
+      "label": 1,
+      "sequence": "RPYLYDPNEWHRYYSYLLPGHSYNVQSWPDGLGKSASR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00136",
+      "id": "psbinder_positive_36",
+      "label": 1,
+      "sequence": "LGFSGWYWQGLYGLGSHDPGFIHEQSPAEVAMEDTEQS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07894736842105263,
+      "group": "component_00137",
+      "id": "psbinder_positive_37",
+      "label": 1,
+      "sequence": "QTLIDFHDLHYWGAYYGWPGIYDEASGSQAVRHNMTHT",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07894736842105263,
+      "group": "component_00138",
+      "id": "psbinder_positive_38",
+      "label": 1,
+      "sequence": "DSWPLRIYSGLSNYYHYFPGSLVYNMMYPSLSRLPKGD",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00139",
+      "id": "psbinder_positive_39",
+      "label": 1,
+      "sequence": "HHGAMNRYYTWLWDNSRFPGRSYLLSAPATQPEASISQ",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00140",
+      "id": "psbinder_positive_4",
+      "label": 1,
+      "sequence": "SVAFYDYLPTDLP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.05263157894736842,
+      "group": "component_00141",
+      "id": "psbinder_positive_40",
+      "label": 1,
+      "sequence": "TYDYTYDWSGLFWSPFTHPGAHMTTHSPWAGHKPHAET",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00142",
+      "id": "psbinder_positive_41",
+      "label": 1,
+      "sequence": "KGLRGWREMISL",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00143",
+      "id": "psbinder_positive_42",
+      "label": 1,
+      "sequence": "LDPGAMRTIVRP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00144",
+      "id": "psbinder_positive_43",
+      "label": 1,
+      "sequence": "QLVEGVRHRIWN",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00145",
+      "id": "psbinder_positive_44",
+      "label": 1,
+      "sequence": "FHENWPS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00146",
+      "id": "psbinder_positive_45",
+      "label": 1,
+      "sequence": "FHWTWYW",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.06666666666666667,
+      "group": "component_00147",
+      "id": "psbinder_positive_46",
+      "label": 1,
+      "sequence": "APFYYSWFPSYMAEGLPSPSPLDPVQDNLY",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00148",
+      "id": "psbinder_positive_47",
+      "label": 1,
+      "sequence": "VDWVGWGASW",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00149",
+      "id": "psbinder_positive_48",
+      "label": 1,
+      "sequence": "WVEWRRGWLS",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00150",
+      "id": "psbinder_positive_49",
+      "label": 1,
+      "sequence": "SRTWVLWIRY",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00151",
+      "id": "psbinder_positive_5",
+      "label": 1,
+      "sequence": "LSFSDFYFSEGSE",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00152",
+      "id": "psbinder_positive_50",
+      "label": 1,
+      "sequence": "WGYVFHGWNL",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00153",
+      "id": "psbinder_positive_51",
+      "label": 1,
+      "sequence": "MWGMHWAGEW",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00154",
+      "id": "psbinder_positive_52",
+      "label": 1,
+      "sequence": "CCWGYGGSLV",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00155",
+      "id": "psbinder_positive_53",
+      "label": 1,
+      "sequence": "PWNAWGRTWV",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00156",
+      "id": "psbinder_positive_54",
+      "label": 1,
+      "sequence": "VYRVIWFVGR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00157",
+      "id": "psbinder_positive_55",
+      "label": 1,
+      "sequence": "GGWAMWGRVW",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00158",
+      "id": "psbinder_positive_56",
+      "label": 1,
+      "sequence": "FHAFHAWSAA",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00159",
+      "id": "psbinder_positive_57",
+      "label": 1,
+      "sequence": "RPVAGDHPGS",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.18181818181818182,
+      "group": "component_00160",
+      "id": "psbinder_positive_58",
+      "label": 1,
+      "sequence": "GSVWWQAHVDR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00161",
+      "id": "psbinder_positive_59",
+      "label": 1,
+      "sequence": "WRLGFARWIG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00162",
+      "id": "psbinder_positive_6",
+      "label": 1,
+      "sequence": "FAPMKSYGVSLPP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00163",
+      "id": "psbinder_positive_60",
+      "label": 1,
+      "sequence": "WMRWGRSWGR",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00164",
+      "id": "psbinder_positive_61",
+      "label": 1,
+      "sequence": "GSWKEWGGAW",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00165",
+      "id": "psbinder_positive_62",
+      "label": 1,
+      "sequence": "LNWRGGWNWF",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00166",
+      "id": "psbinder_positive_63",
+      "label": 1,
+      "sequence": "SAWVRWGRVW",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00167",
+      "id": "psbinder_positive_64",
+      "label": 1,
+      "sequence": "FLPYARWFSR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2,
+      "group": "component_00168",
+      "id": "psbinder_positive_65",
+      "label": 1,
+      "sequence": "WSAWVGDWAL",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00169",
+      "id": "psbinder_positive_66",
+      "label": 1,
+      "sequence": "VIYYFLVMFM",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00170",
+      "id": "psbinder_positive_67",
+      "label": 1,
+      "sequence": "SRGFWLVWEQ",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00171",
+      "id": "psbinder_positive_68",
+      "label": 1,
+      "sequence": "VCFVMFSMCR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00172",
+      "id": "psbinder_positive_69",
+      "label": 1,
+      "sequence": "GVIHWRAWGGDW",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00173",
+      "id": "psbinder_positive_7",
+      "label": 1,
+      "sequence": "LFGPIEYTQFLAN",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00174",
+      "id": "psbinder_positive_70",
+      "label": 1,
+      "sequence": "LWGGLYGIWM",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00175",
+      "id": "psbinder_positive_71",
+      "label": 1,
+      "sequence": "TWTLWFASMS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00176",
+      "id": "psbinder_positive_72",
+      "label": 1,
+      "sequence": "LSAWARWGSS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00177",
+      "id": "psbinder_positive_73",
+      "label": 1,
+      "sequence": "GETRAPL",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00178",
+      "id": "psbinder_positive_74",
+      "label": 1,
+      "sequence": "FPGRPSP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00179",
+      "id": "psbinder_positive_75",
+      "label": 1,
+      "sequence": "YLTMPTP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00180",
+      "id": "psbinder_positive_76",
+      "label": 1,
+      "sequence": "FSWEAFA",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.14285714285714285,
+      "group": "component_00181",
+      "id": "psbinder_positive_77",
+      "label": 1,
+      "sequence": "HLESTPG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00182",
+      "id": "psbinder_positive_78",
+      "label": 1,
+      "sequence": "RHEPPLA",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00183",
+      "id": "psbinder_positive_79",
+      "label": 1,
+      "sequence": "GETQCAA",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.07692307692307693,
+      "group": "component_00184",
+      "id": "psbinder_positive_8",
+      "label": 1,
+      "sequence": "LFDAYWYSDTAMS",
+      "split": "val",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.2857142857142857,
+      "group": "component_00185",
+      "id": "psbinder_positive_80",
+      "label": 1,
+      "sequence": "HTAQSTA",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00186",
+      "id": "psbinder_positive_81",
+      "label": 1,
+      "sequence": "GRIQRWWVMFLL",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00187",
+      "id": "psbinder_positive_82",
+      "label": 1,
+      "sequence": "IISRAGVVRGNE",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00188",
+      "id": "psbinder_positive_83",
+      "label": 1,
+      "sequence": "ADYLSRWGSIRN",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00189",
+      "id": "psbinder_positive_84",
+      "label": 1,
+      "sequence": "ETYVFDNHFHAP",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00190",
+      "id": "psbinder_positive_85",
+      "label": 1,
+      "sequence": "TVSEVASTSNLD",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00191",
+      "id": "psbinder_positive_86",
+      "label": 1,
+      "sequence": "SRVHRAVLNGVS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00192",
+      "id": "psbinder_positive_87",
+      "label": 1,
+      "sequence": "RPPGVVRRYALG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00193",
+      "id": "psbinder_positive_88",
+      "label": 1,
+      "sequence": "VRSWEEQARVTT",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00194",
+      "id": "psbinder_positive_89",
+      "label": 1,
+      "sequence": "RAFIASRRIKRP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.15384615384615385,
+      "group": "component_00195",
+      "id": "psbinder_positive_9",
+      "label": 1,
+      "sequence": "PASLELYENLVAG",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00196",
+      "id": "psbinder_positive_90",
+      "label": 1,
+      "sequence": "VSQRVGFITSAP",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00197",
+      "id": "psbinder_positive_91",
+      "label": 1,
+      "sequence": "AGAGGGNVPVCS",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00198",
+      "id": "psbinder_positive_92",
+      "label": 1,
+      "sequence": "RESTLKGTSRAV",
+      "split": "test",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00199",
+      "id": "psbinder_positive_93",
+      "label": 1,
+      "sequence": "AGLRLKKAAIHR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00200",
+      "id": "psbinder_positive_95",
+      "label": 1,
+      "sequence": "EWDITTECTVTF",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00201",
+      "id": "psbinder_positive_96",
+      "label": 1,
+      "sequence": "WHRWPWLVSG",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.1,
+      "group": "component_00202",
+      "id": "psbinder_positive_97",
+      "label": 1,
+      "sequence": "WHWWYWALDR",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.08333333333333333,
+      "group": "component_00203",
+      "id": "psbinder_positive_98",
+      "label": 1,
+      "sequence": "WHWNAPWWNGVY",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    },
+    {
+      "challenge_s_short": 0.16666666666666666,
+      "group": "component_00204",
+      "id": "psbinder_positive_99",
+      "label": 1,
+      "sequence": "FHWTWQFPYTST",
+      "split": "train",
+      "tier": "PHAGE_DISPLAY_POSITIVE"
+    }
+  ],
+  "source_sha256": {
+    "config\\sequence_ps_v1.json": "f5cf6518fc5c33ac59b40d44c3531b1aee3c68df1310306d8529eda4f5e5f66f",
+    "data\\raw\\psbinder\\negative.txt": "67aa7b0e0947c8c1dd1c3c756af7b29dd6695d592ee8deed2c10bdf3d44edd9d",
+    "data\\raw\\psbinder\\positive.txt": "f9af20389991f67d6583117629d6e810fb4231eec3954b03dbbe6e9e85f1bd08",
+    "inputs\\query_001.fasta": "a22533c01460b208d96a14426c8a79553c29ec0185d80aa6078ee821dd3d63a2"
+  },
+  "split_counts": {
+    "test": {
+      "0": 16,
+      "1": 16
+    },
+    "train": {
+      "0": 71,
+      "1": 72
+    },
+    "val": {
+      "0": 15,
+      "1": 15
+    }
+  },
+  "warning": "single published compilation; library identities unavailable; weak controls; no particle labels"
+}

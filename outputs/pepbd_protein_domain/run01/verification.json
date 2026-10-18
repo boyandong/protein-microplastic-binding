@@ -1,0 +1,40 @@
+{
+  "all_view_aggregations_and_ranks": true,
+  "all_windows_and_shuffle_compositions": true,
+  "changed": [],
+  "deterministic_shuffle_replay": true,
+  "encoder_singleton_max_error": 1.430511474609375e-06,
+  "geometry_and_reference_replayed": true,
+  "historical_files": 329,
+  "official_chain_provenance": true,
+  "prediction_max_error": 0.0,
+  "protected_prior_artifacts": 181,
+  "results_sha256": "de60bd34e2ed60d30b7a7a076b25de4911f2fa4674ffc16557f49454b886362f",
+  "sequence_and_material_only_architecture": true,
+  "status": "PASS",
+  "train_only_geometry_bounds": true,
+  "verifier_sha256": "7008d1b56894fd338a428bcaddc5ef29bf5c42ab95708061e10eb1621cc2769d",
+  "whole_view_per_seed_ranks": {
+    "0": {
+      "C0HKC5_repository104": 1.0,
+      "P00698": 4.0,
+      "P00711": 3.0,
+      "P02769": 2.0,
+      "P61823": 5.0
+    },
+    "1": {
+      "C0HKC5_repository104": 2.0,
+      "P00698": 1.0,
+      "P00711": 4.0,
+      "P02769": 3.0,
+      "P61823": 5.0
+    },
+    "2": {
+      "C0HKC5_repository104": 2.0,
+      "P00698": 4.0,
+      "P00711": 3.0,
+      "P02769": 1.0,
+      "P61823": 5.0
+    }
+  }
+}

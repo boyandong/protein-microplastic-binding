@@ -1,0 +1,14 @@
+{
+  "all_pairs_within_split_and_unambiguous": true,
+  "encoder_sequences_replayed": 8,
+  "maximum_encoder_error": 0.0,
+  "maximum_prediction_error": 2.384185791015625e-07,
+  "metrics_recomputed": true,
+  "no_cross_split_Hamming_le_2": true,
+  "raw_source_hashes_verified": 4,
+  "task_checkpoints_replayed": 12,
+  "tool_sha256": "481eb6b331d75f6a5a4f4b3b948e0d10d17f26e7ba7672adbdfe484f2b3c6009",
+  "training_only_normalisation": true,
+  "training_repeated": false,
+  "verification": "PASS"
+}

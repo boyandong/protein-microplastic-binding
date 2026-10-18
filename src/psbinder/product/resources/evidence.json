@@ -1,0 +1,16 @@
+{
+  "version": "evidence-20261008",
+  "records": [
+    {
+      "id": "shikiya2013_lysozyme_baseline", "study_id": "shikiya2013", "source_id": "shikiya2013", "review_status": "reviewed",
+      "protein_name": "Hen egg white lysozyme", "accession": "P00698",
+      "sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "sequence_provenance": "reference_sequence_not_experimental_construct",
+      "endpoint": "direct_adsorption", "direction": "supports", "polymer": "PS", "form": "particle", "functional_group": "sulfate", "diameter_nm": 2000,
+      "conditions": {"ph": 7.0, "ionic_strength_m": null, "temperature_c": 25.0, "buffer": "10 mM sodium phosphate; no additive baseline", "incubation_time_h": 1.0},
+      "method": "Protein remaining in supernatant measured by A280 following centrifugation; baseline adsorption reported in Figure 1.",
+      "locator": "Results first paragraph; Figure 1", "numeric_outcome": null,
+      "limitations": ["Sulfate-terminated particles, not unmodified PS", "Reference sequence is not a published experimental construct", "Total ionic strength is not inferred from buffer molarity", "No graph-derived adsorption value imported"]
+    }
+  ]
+}

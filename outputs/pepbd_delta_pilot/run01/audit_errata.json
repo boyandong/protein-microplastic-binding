@@ -1,0 +1,7 @@
+{
+  "affects_training_or_pair_selection": false,
+  "clarification": "This statistic was computed over ALL unique sequences including single-row sequences, not only repeated sequences. Its value 0 is not evidence that repeated scores agree.",
+  "field": "audit.json/materials/*/score_span_of_repeated_sequences_median",
+  "pair_selection": "full observed min/max range, never this aggregate statistic",
+  "training_target": "median over every source score of the selected sequence"
+}

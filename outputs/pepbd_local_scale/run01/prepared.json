@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "test": 4000,
+    "train": 100000,
+    "val": 2000
+  },
+  "elapsed_seconds": 52.89099999999962,
+  "group_audit": {
+    "components": 128726,
+    "sequences": 161106,
+    "union_links": 32380
+  },
+  "inputs_sha256": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+  "pool_sha256": "73d0d690c0af284c26b3e2842f6a923b87b3c94d7653d5503e8a95e89f80fa76",
+  "runnable_rungs": [
+    1000,
+    10000,
+    100000
+  ],
+  "status": "FROZEN_BEFORE_ENCODING_AND_FITTING"
+}

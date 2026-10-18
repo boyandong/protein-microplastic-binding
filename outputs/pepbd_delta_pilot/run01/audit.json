@@ -1,0 +1,143 @@
+{
+  "failures": [],
+  "licence": "source_repository_Attribution_NonCommercial_4.0; no commercial authorisation inferred",
+  "materials": {
+    "PE": {
+      "anchors": 96,
+      "anchors_with_neighbours": 90,
+      "candidate_pairs": 176,
+      "multiple_score_sequences": 13200,
+      "raw_score_range": [
+        -61.87,
+        14.82
+      ],
+      "robust_pairs": 119,
+      "rows_rejected_after_loader": 0,
+      "score_span_of_repeated_sequences_median": 0.0,
+      "sequences_containing_C_or_P": 0,
+      "unique_sequences": 901063,
+      "valid_source_rows": 939184
+    },
+    "PET": {
+      "anchors": 96,
+      "anchors_with_neighbours": 93,
+      "candidate_pairs": 185,
+      "multiple_score_sequences": 32891,
+      "raw_score_range": [
+        -63.79,
+        11.16
+      ],
+      "robust_pairs": 122,
+      "rows_rejected_after_loader": 0,
+      "score_span_of_repeated_sequences_median": 0.0,
+      "sequences_containing_C_or_P": 0,
+      "unique_sequences": 381065,
+      "valid_source_rows": 441978
+    },
+    "PP": {
+      "anchors": 96,
+      "anchors_with_neighbours": 95,
+      "candidate_pairs": 177,
+      "multiple_score_sequences": 35979,
+      "raw_score_range": [
+        -52.33,
+        9.6
+      ],
+      "robust_pairs": 99,
+      "rows_rejected_after_loader": 0,
+      "score_span_of_repeated_sequences_median": 0.0,
+      "sequences_containing_C_or_P": 0,
+      "unique_sequences": 424200,
+      "valid_source_rows": 484255
+    },
+    "PS": {
+      "anchors": 96,
+      "anchors_with_neighbours": 95,
+      "candidate_pairs": 178,
+      "multiple_score_sequences": 31590,
+      "raw_score_range": [
+        -44.53,
+        11.52
+      ],
+      "robust_pairs": 107,
+      "rows_rejected_after_loader": 0,
+      "score_span_of_repeated_sequences_median": 0.0,
+      "sequences_containing_C_or_P": 0,
+      "unique_sequences": 405828,
+      "valid_source_rows": 457568
+    }
+  },
+  "one_hamming_edge_family_is_one_sampling_neighbourhood_not_independent_experiment": true,
+  "score_differences_are_causal_mutation_effects": false,
+  "source_format": "Sequence,Score; conformation and trajectory identifiers absent",
+  "split_counts": {
+    "PE": {
+      "test": {
+        "groups": 13,
+        "pairs": 16,
+        "records": 36
+      },
+      "train": {
+        "groups": 66,
+        "pairs": 85,
+        "records": 192
+      },
+      "val": {
+        "groups": 17,
+        "pairs": 18,
+        "records": 44
+      }
+    },
+    "PET": {
+      "test": {
+        "groups": 13,
+        "pairs": 20,
+        "records": 41
+      },
+      "train": {
+        "groups": 68,
+        "pairs": 86,
+        "records": 200
+      },
+      "val": {
+        "groups": 15,
+        "pairs": 16,
+        "records": 40
+      }
+    },
+    "PP": {
+      "test": {
+        "groups": 17,
+        "pairs": 17,
+        "records": 48
+      },
+      "train": {
+        "groups": 70,
+        "pairs": 73,
+        "records": 201
+      },
+      "val": {
+        "groups": 9,
+        "pairs": 9,
+        "records": 24
+      }
+    },
+    "PS": {
+      "test": {
+        "groups": 21,
+        "pairs": 27,
+        "records": 62
+      },
+      "train": {
+        "groups": 63,
+        "pairs": 69,
+        "records": 180
+      },
+      "val": {
+        "groups": 12,
+        "pairs": 11,
+        "records": 32
+      }
+    }
+  }
+}

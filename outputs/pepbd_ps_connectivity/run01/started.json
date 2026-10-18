@@ -1,0 +1,24 @@
+{
+  "config": {
+    "authorisation": "User authorised analysis-driven subsequent experiments without per-experiment confirmation",
+    "certificate": "exact-distance-checked union spanning forest plus independent scipy sparse connected-components replay",
+    "graph_nodes": "every valid unique full-source PS12mer, no targets or prediction scores",
+    "graphs": [
+      "Hamming<=1",
+      "Hamming<=2"
+    ],
+    "interpretation": "characterise sampled split versus full-source sequence-family connectivity; no automatic claim of direct duplication or target leakage",
+    "material": "PS",
+    "no_training_or_predictions": true,
+    "prior_runs_immutable": true,
+    "protocol": "PEPBD-PS-CONNECTIVITY-01",
+    "reason": "Full PS source produced zero eligible fresh pairs because all405828 sequences share one Hamming<=2 component; independently certify and assess prior split interpretation",
+    "stop_rule": "record both graph component distributions and split overlap; do not change old metrics or retrain"
+  },
+  "frozen_files": {
+    "config\\pepbd_connectivity_audit_v1.json": "3497b60b9a7697854ed4848d697dc6ad4ce221d95eeb436663d45730d8032d15",
+    "outputs\\pepbd_recorded_order\\run01\\inputs.json": "de7cb98ee72e62742bdc6e6dda843018ecb2c17cbf8d0a52b09f639218b05cfc",
+    "outputs\\pepbd_recorded_order\\run01\\source_pool.npz": "be3c16e1053adda52f187d8a16acdb0e9830202b6ecea7186dbb8fe552d1494f",
+    "tools\\pepbd_connectivity_audit.py": "0b0c1a1483dfb099e92c8ef42d85dc83e33b54063d583b0c5e294678404f9028"
+  }
+}

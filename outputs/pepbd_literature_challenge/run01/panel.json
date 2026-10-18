@@ -1,0 +1,1212 @@
+{
+  "all_candidates_published_known_positives": true,
+  "candidates": [
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "experimental_context": "EGFP fusion on PP fibers/PS particles; fusion binding on PP plates and PS SPR chips",
+      "id": "LCI_WT",
+      "materials": [
+        "PP",
+        "PS"
+      ],
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKYYDSSKGYWVGIYEVWDRK",
+      "source": [
+        "PMC10212970",
+        "PMC6415234",
+        "PMC12529122"
+      ]
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "experimental_context": "EGFP fusion PP binding after 1mM Triton X-100 selection",
+      "id": "LCI_Y29R",
+      "materials": [
+        "PP"
+      ],
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKRYDSSKGYWVGIYEVWDRK",
+      "source": [
+        "PMC6415234"
+      ]
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "experimental_context": "EGFP fusion PP binding after 1mM Triton X-100 selection",
+      "id": "LCI_G35R",
+      "materials": [
+        "PP"
+      ],
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKYYDSSKRYWVGIYEVWDRK",
+      "source": [
+        "PMC6415234"
+      ]
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "experimental_context": "EGFP fusion PP binding after 1mM Triton X-100 selection",
+      "id": "LCI_KR2",
+      "materials": [
+        "PP"
+      ],
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKRYDSSKRYWVGIYEVWDRK",
+      "source": [
+        "PMC6415234"
+      ]
+    },
+    {
+      "construct_match": "anchor_domain_only_fusion_not_reconstructed",
+      "experimental_context": "EGFP fusion PS plates and PS-coated SPR chips; improved retention/surface coverage",
+      "id": "LCI_L4H",
+      "materials": [
+        "PS"
+      ],
+      "sequence": "AIKHVQSPNGNFAASFVLDGTKWIFKSKYYDSSKGYWVGIYEVWDRK",
+      "source": [
+        "PMC12529122"
+      ]
+    },
+    {
+      "construct_match": "mature_anchor_only_fusion_and_conjugation_omitted",
+      "experimental_context": "EGFP fusion PS particles; AuNP-conjugated anchor assay",
+      "id": "TA2_mature",
+      "materials": [
+        "PS"
+      ],
+      "sequence": "YSRCQLQGFNCVVRSYGLPTIPCCRGLTCRSYFPGSTYGRCQRY",
+      "source": [
+        "PMC10212970"
+      ]
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "experimental_context": "FITC-Ahx-labelled peptide on ground PS and recovered PS particles",
+      "id": "PSBP_HWGMWSY",
+      "materials": [
+        "PS"
+      ],
+      "sequence": "HWGMWSY",
+      "source": [
+        "PMC8982333"
+      ]
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "experimental_context": "FITC-Ahx-labelled peptide on ground PP; DI water and 3.5% NaCl",
+      "id": "PPBP_MPAVMSSAQVPR",
+      "materials": [
+        "PP"
+      ],
+      "sequence": "MPAVMSSAQVPR",
+      "source": [
+        "PMC8982333"
+      ]
+    },
+    {
+      "construct_match": "peptide_core_only_FITC_Ahx_omitted",
+      "experimental_context": "Despite its name, measured PP binding; lower than PPBP in 3.5% NaCl, similar in DI water; no PE-positive claim",
+      "id": "PEBP_LPPWKHKTSGVA",
+      "materials": [
+        "PP"
+      ],
+      "sequence": "LPPWKHKTSGVA",
+      "source": [
+        "PMC8982333"
+      ]
+    },
+    {
+      "construct_match": "displayed_motif_only_phage_and_fusion_omitted",
+      "experimental_context": "phage display and fusion peptide on PS plates, pH-dependent",
+      "id": "PB_TUP",
+      "materials": [
+        "PS"
+      ],
+      "sequence": "VHWDFRQWWQPS",
+      "source": [
+        "PMC5453990"
+      ]
+    },
+    {
+      "construct_match": "core_only_CGG_DNA_omitted",
+      "experimental_context": "DNA-CGG-PS19 tether on 1.025um sulfate-bearing PS beads; not pristine PS",
+      "id": "PS19",
+      "materials": [
+        "PS"
+      ],
+      "sequence": "RAFIASRRIKRP",
+      "source": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4047793/"
+      ]
+    },
+    {
+      "construct_match": "core_motif_only_tandem_and_label_ambiguity_not_quantitative_KD_input",
+      "experimental_context": "5-FAM chemical peptide binding on plates; manuscript also describes three tandem copies for constructs; exact chemical construct unresolved",
+      "id": "PS19_6",
+      "materials": [
+        "PS",
+        "PP"
+      ],
+      "sequence": "RIIIRRIRR",
+      "source": [
+        "PMC12558382"
+      ]
+    },
+    {
+      "construct_match": "core_motif_only_tandem_and_label_ambiguity_not_quantitative_KD_input",
+      "experimental_context": "5-FAM chemical peptide binding on plates; manuscript also describes three tandem copies for constructs; exact chemical construct unresolved",
+      "id": "PS23",
+      "materials": [
+        "PS",
+        "PP"
+      ],
+      "sequence": "AGLRLKKAAIHR",
+      "source": [
+        "PMC12558382"
+      ]
+    }
+  ],
+  "checkpoint_sha256": {
+    "dim16_seed0.safetensors": "5b99b7f2c86230cd117eaa4020bbbbee1f622174f853838ae68e1e3b6e2c9206",
+    "dim16_seed1.safetensors": "adc7b69cbfc87b418c5638ab652fe6b2bde7d8c22b02067d79e875efc90ec373",
+    "dim16_seed2.safetensors": "be704c9d6e4e90e9558469c1379898486b0bf0b183a6eb89dfa45de8f932e98f"
+  },
+  "comparisons": [
+    {
+      "endpoint": "FITC-labelled PP binding efficiency at 3.5% NaCl; not DI water tie",
+      "id": "PP_saline_PPBP_over_PEBP",
+      "material": "PP",
+      "source": "PMC8982333",
+      "stronger": "PPBP_MPAVMSSAQVPR",
+      "weaker": "PEBP_LPPWKHKTSGVA"
+    },
+    {
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_Y29R_over_WT_PP",
+      "material": "PP",
+      "source": "PMC6415234",
+      "stronger": "LCI_Y29R",
+      "weaker": "LCI_WT"
+    },
+    {
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_G35R_over_WT_PP",
+      "material": "PP",
+      "source": "PMC6415234",
+      "stronger": "LCI_G35R",
+      "weaker": "LCI_WT"
+    },
+    {
+      "endpoint": "fusion retention under 1mM Triton X-100, not equilibrium_KD_order",
+      "id": "LCI_KR2_over_WT_PP",
+      "material": "PP",
+      "source": "PMC6415234",
+      "stronger": "LCI_KR2",
+      "weaker": "LCI_WT"
+    },
+    {
+      "endpoint": "fusion PS retention/surface coverage, not affinity_constant",
+      "id": "L4H_over_WT_PS",
+      "material": "PS",
+      "source": "PMC12529122",
+      "stronger": "LCI_L4H",
+      "weaker": "LCI_WT"
+    }
+  ],
+  "model_sha256": "fc76391b7a311857385951e1db9aa353c6ad3bd6f31e87544c17cd8984cf7c0f",
+  "no_retraining": true,
+  "normalisation_sha256": "9a3134d708bf7fd7d42f93c50891e7fa25894ea471b3b74fab6121260e9280c7",
+  "overlap": {
+    "LCI_G35R": {
+      "domain_flags": [
+        "length_47_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "LCI_KR2": {
+      "domain_flags": [
+        "length_47_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "LCI_L4H": {
+      "domain_flags": [
+        "length_47_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "LCI_WT": {
+      "domain_flags": [
+        "length_47_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "LCI_Y29R": {
+      "domain_flags": [
+        "length_47_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "PB_TUP": {
+      "domain_flags": [
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": 8,
+      "pretraining_novelty": "not_audited"
+    },
+    "PEBP_LPPWKHKTSGVA": {
+      "domain_flags": [
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": 9,
+      "pretraining_novelty": "not_audited"
+    },
+    "PPBP_MPAVMSSAQVPR": {
+      "domain_flags": [
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": 9,
+      "pretraining_novelty": "not_audited"
+    },
+    "PS19": {
+      "domain_flags": [
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": 7,
+      "pretraining_novelty": "not_audited"
+    },
+    "PS19_6": {
+      "domain_flags": [
+        "length_9_versus_training12"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "PS23": {
+      "domain_flags": [],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": 8,
+      "pretraining_novelty": "not_audited"
+    },
+    "PSBP_HWGMWSY": {
+      "domain_flags": [
+        "length_7_versus_training12"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    },
+    "TA2_mature": {
+      "domain_flags": [
+        "length_44_versus_training12",
+        "contains_C_or_P_absent_from_training"
+      ],
+      "exact_task_head_training_overlap": false,
+      "min_Hamming_to_any_pilot_record": null,
+      "pretraining_novelty": "not_audited"
+    }
+  },
+  "protocol_id": "PEPBD-LITERATURE-CHECK-01",
+  "protocol_sha256": "4bc6d01bb828c9b52efcd384a840caba175a6fd6285e240e1e71f2d8575a3deb",
+  "queries": [
+    {
+      "id": "LCI_WT",
+      "parent": "LCI_WT",
+      "role": "literature_core",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKYYDSSKGYWVGIYEVWDRK"
+    },
+    {
+      "id": "LCI_WT_shuffle0",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YSWYSIKSSVYWLKRVAINYDGEIKAFGNVFTDGVSKDKALQKPFWG"
+    },
+    {
+      "id": "LCI_WT_shuffle1",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "DKFADKFTWIKQKIAVYWLYEKSGGNVVNGVAYYGSISSKPSWFRLD"
+    },
+    {
+      "id": "LCI_WT_shuffle2",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FYGLIKSYVKYTNGVEAIFDFNDASVSSKVPIASWLYKGRWKKWDQG"
+    },
+    {
+      "id": "LCI_WT_shuffle3",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KYAVGVWNWDSYGFEWIKSKILGAKSRKSDNPITKQAYVDFYGVSLF"
+    },
+    {
+      "id": "LCI_WT_shuffle4",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FYLDQGKKYSWYSVFESIAKKAIKNDRPDVIWSKTYWFGLGSAVNGV"
+    },
+    {
+      "id": "LCI_WT_shuffle5",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KNFFPDYKIYVSKYKLNYSIKQDRVFWSGAGDASVVWLGATIEGKSW"
+    },
+    {
+      "id": "LCI_WT_shuffle6",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SEPSYNGWSIVFKKKIRGKKVNTDYYWDWLGAQGIFLAAVKDSVSFY"
+    },
+    {
+      "id": "LCI_WT_shuffle7",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "WNRFKGDVDKIAKKSGSYFLWGILIQPVGYYAEKNSFWSVSTYVDAK"
+    },
+    {
+      "id": "LCI_WT_shuffle8",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KWTSSYNIYKPRADGVEFDSKVGGWDSIGVNLQAKFVYLKAKSYFWI"
+    },
+    {
+      "id": "LCI_WT_shuffle9",
+      "parent": "LCI_WT",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SEAWLDSFDTKYNYAWIDLYVFAVGKSGGKVQINGYWKPSKFVIKSR"
+    },
+    {
+      "id": "LCI_Y29R",
+      "parent": "LCI_Y29R",
+      "role": "literature_core",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKRYDSSKGYWVGIYEVWDRK"
+    },
+    {
+      "id": "LCI_Y29R_shuffle0",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "DQAIEFDNNVPAKRIGGFVLDKWYKFVSWKYLSKSKWSTVIYSRGAG"
+    },
+    {
+      "id": "LCI_Y29R_shuffle1",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "ISTSAPSVANAFWYDDGIRGVKDRLNKKYWGVKFFVWKGSYKEQISL"
+    },
+    {
+      "id": "LCI_Y29R_shuffle2",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KLKRKVWVPSSGKIALVYYFISDNKTAREGINDVFYQWGSGFSWDAK"
+    },
+    {
+      "id": "LCI_Y29R_shuffle3",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GDIKPAKGSVYSVGWRGLIKFQYKASSWSTFDAWNKDKVVLNEFIRY"
+    },
+    {
+      "id": "LCI_Y29R_shuffle4",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RAEQKKVGRYKDKSFKSDLGNPSSGNIFVVYAWKWYLGAVDWITFIS"
+    },
+    {
+      "id": "LCI_Y29R_shuffle5",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SAYITGFKVNGLWVWDGKDWGKPKYLIKQVAKARSFVSYERNDIFSS"
+    },
+    {
+      "id": "LCI_Y29R_shuffle6",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "PKYKAVRGYNSGGVWFDTKDFNSRQKVVKIKWGSIWESLADAYFILS"
+    },
+    {
+      "id": "LCI_Y29R_shuffle7",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QYKKSSVDTFRAVWKVAKLGYWGAKNWSRSSYDIPFLIGGDKEFINV"
+    },
+    {
+      "id": "LCI_Y29R_shuffle8",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GRSLSVIYVWTFSREYKVWNIGSIAVKWANQKFLAKKDDFGSPDGKY"
+    },
+    {
+      "id": "LCI_Y29R_shuffle9",
+      "parent": "LCI_Y29R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "WDFKSGRIEDKWVNIFLDNAFYIQVYLKTSKKGPSSVGKARVYAGSW"
+    },
+    {
+      "id": "LCI_G35R",
+      "parent": "LCI_G35R",
+      "role": "literature_core",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKYYDSSKRYWVGIYEVWDRK"
+    },
+    {
+      "id": "LCI_G35R_shuffle0",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GASFYFNYIGYLFDKDVKKNVSTLRRGKAWIWVDYKESKAPSIWQSV"
+    },
+    {
+      "id": "LCI_G35R_shuffle1",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "DKWAWIIKSRAFLIDFKSYVVNGRQKSSTVVWGDKKYYGLENYSPFA"
+    },
+    {
+      "id": "LCI_G35R_shuffle2",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KWAYYVRPNEYVIKKDWAFDQFVSGNLKSITISWVLSSGRKGAKYDF"
+    },
+    {
+      "id": "LCI_G35R_shuffle3",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KYLSRNVDWWGDAKNFFTYILKIWKVVDARSGEYSAYGQFKSSKIPV"
+    },
+    {
+      "id": "LCI_G35R_shuffle4",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RLIWPDAYDWSIVFYKRNKSEVSVQYKSWKISGYAANVGLKTDFFKG"
+    },
+    {
+      "id": "LCI_G35R_shuffle5",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SPQTASERKINVSVNYISLDDKFLVKKKRSFFKGDAAYWYGIWGVWY"
+    },
+    {
+      "id": "LCI_G35R_shuffle6",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YYVLAASSRDIVEWQKYGFKGRFSASDIITVFNDVWNPKYKWSLKGK"
+    },
+    {
+      "id": "LCI_G35R_shuffle7",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YDDGVNGSVWRVKFKWTLKAVNYQSISPGKKKEYWRAFFISAISDYL"
+    },
+    {
+      "id": "LCI_G35R_shuffle8",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SGIISRNKGSVKLTFKDSQPFVDDSAYAYAGLNVWRWYIFKYWKVEK"
+    },
+    {
+      "id": "LCI_G35R_shuffle9",
+      "parent": "LCI_G35R",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "DSSYRLNNPKGIYVAVWFTQKKKDFVIVSIWYDSKWGKYGSAFLERA"
+    },
+    {
+      "id": "LCI_KR2",
+      "parent": "LCI_KR2",
+      "role": "literature_core",
+      "sequence": "AIKLVQSPNGNFAASFVLDGTKWIFKSKRYDSSKRYWVGIYEVWDRK"
+    },
+    {
+      "id": "LCI_KR2_shuffle0",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GFRVVYIIRSDGDSPTFVWYAGKKALINYKDWKWKFQSSNRELKASV"
+    },
+    {
+      "id": "LCI_KR2_shuffle1",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KYWNDEIKDSISVRVGWKDKGYLYTNVQFRAGWVFPRSSILSKAKAF"
+    },
+    {
+      "id": "LCI_KR2_shuffle2",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SGSRLVKVPKNVGIFWKKAFKVYNTIWGIARLEYDFKDSSRWDQSAY"
+    },
+    {
+      "id": "LCI_KR2_shuffle3",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FGWNWVQYANPSVIIKSLIGAKRKYFVWVDSDEGTASFRDKLYKSRK"
+    },
+    {
+      "id": "LCI_KR2_shuffle4",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RNQDDKFVKVDAYSVSVFGNIGYRETISWKGALWYKSRKFIKLASPW"
+    },
+    {
+      "id": "LCI_KR2_shuffle5",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SSVRKLGIFNNSSDREAYKFWTIDKKGGQAWLDFYYRKPSIVVAKVW"
+    },
+    {
+      "id": "LCI_KR2_shuffle6",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RVQNKLIGWVKKYIAKIYSFGSKDGTNSFWPRKEDLAFSVYRVADSW"
+    },
+    {
+      "id": "LCI_KR2_shuffle7",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KKIPFVSIYALYSRAIRVRWSNKGKNSYSLDKGVEFKWDVADGWTFQ"
+    },
+    {
+      "id": "LCI_KR2_shuffle8",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SYVKKAKGSSFLVPRQKANDYWTIIKIKGRDFYVFSRWNVEGSALDW"
+    },
+    {
+      "id": "LCI_KR2_shuffle9",
+      "parent": "LCI_KR2",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RFYKQGFVVRWFWIKSNPKSIGTANWGKASKVSSIDKYLYEVDLDRA"
+    },
+    {
+      "id": "LCI_L4H",
+      "parent": "LCI_L4H",
+      "role": "literature_core",
+      "sequence": "AIKHVQSPNGNFAASFVLDGTKWIFKSKYYDSSKGYWVGIYEVWDRK"
+    },
+    {
+      "id": "LCI_L4H_shuffle0",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QSYKPGKWVVNFGIEKNSAILGSTVFKAYIDRAYSWYSWKDHVKGDF"
+    },
+    {
+      "id": "LCI_L4H_shuffle1",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KVVNFEYGAAWKALSDIVSGIRQGKWSFSNDDWYHKYGKIFSPTYVK"
+    },
+    {
+      "id": "LCI_L4H_shuffle2",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YKKIWGAPDYSKSWTADASRLFNFFWGISGKIVQKSNYHKYVEVDVG"
+    },
+    {
+      "id": "LCI_L4H_shuffle3",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VKSEYVGNNGALDPSFFVQYYKKDKAKIKAVHIWISRDSYWWGFGST"
+    },
+    {
+      "id": "LCI_L4H_shuffle4",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QVFSKKWSWETKDSYRPKVHAIGFDNFAWIIDGSANKYKLVGYYVGS"
+    },
+    {
+      "id": "LCI_L4H_shuffle5",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KGYSSIKGHYYVKGKVSWFEDWIVPRFASDNDKGNVAKFWLSQAITY"
+    },
+    {
+      "id": "LCI_L4H_shuffle6",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GDNKLSSIWTGEARFYGKNWYHYQKKDVFSFPAAIKVVIWYVGSSDK"
+    },
+    {
+      "id": "LCI_L4H_shuffle7",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "DFITIWYKHYGSYKVWYFNPFGGDRAKAKLINWKKSVGSADSVQEVS"
+    },
+    {
+      "id": "LCI_L4H_shuffle8",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YVAQPGFWVTIRFYGDYSWKYAESHINKNAVSKGKDFSLSKKDIWVG"
+    },
+    {
+      "id": "LCI_L4H_shuffle9",
+      "parent": "LCI_L4H",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FHSKDYDKKNIFPAGVWGSYEIVIRDVNWGKSVSYAKSFGALKQWTY"
+    },
+    {
+      "id": "TA2_mature",
+      "parent": "TA2_mature",
+      "role": "literature_core",
+      "sequence": "YSRCQLQGFNCVVRSYGLPTIPCCRGLTCRSYFPGSTYGRCQRY"
+    },
+    {
+      "id": "TA2_mature_shuffle0",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "TSQGPITVFCPGCLCYFPYTNYVCGRRRCLRGYSSQSYGLCRQR"
+    },
+    {
+      "id": "TA2_mature_shuffle1",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RCSQFYYYIVTSGLQLYRLRPSGCPGVRPRSCCCCNTGGFRYTQ"
+    },
+    {
+      "id": "TA2_mature_shuffle2",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "NCRGYRYQCGGLFLQSFSVQYRRGTICTVPLSCGTCRCYPRYPS"
+    },
+    {
+      "id": "TA2_mature_shuffle3",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SRSCGGQYLTSGRYCVQPPLGTCYFQSYRPNYCVLRCRIGRCFT"
+    },
+    {
+      "id": "TA2_mature_shuffle4",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YYFSRVNYPLPRQTGIRRSSQCVGLRCCYGCCSYLFTRQTGPGC"
+    },
+    {
+      "id": "TA2_mature_shuffle5",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VSGPCCGGRYYTLQYRYQTFRRQGRGCICLVSNYLRTPCCSSPF"
+    },
+    {
+      "id": "TA2_mature_shuffle6",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "TRRCTSSRCSRRQVNYVYGPSRGFFLTGPYIPCCLCGGYLQCYQ"
+    },
+    {
+      "id": "TA2_mature_shuffle7",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "NIGQYYVCFSCRLFYSGYPYSQRCPRVLCSTRCRGGCLRPTGTQ"
+    },
+    {
+      "id": "TA2_mature_shuffle8",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VQCGRRYGSLFPCGRTLCISPFLCGPYTVRSYQRNRTYSCCQYG"
+    },
+    {
+      "id": "TA2_mature_shuffle9",
+      "parent": "TA2_mature",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SPSSLTQTCCFRCNYFRYVRQPGCRYGCSYQTVGGPRIGLRCYL"
+    },
+    {
+      "id": "PSBP_HWGMWSY",
+      "parent": "PSBP_HWGMWSY",
+      "role": "literature_core",
+      "sequence": "HWGMWSY"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle0",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "HWMGWYS"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle1",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "HWGYSMW"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle2",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YGWSWMH"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle3",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SYWWGMH"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle4",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "YSHWMWG"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle5",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "HGWWYSM"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle6",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SMWYHGW"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle7",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SWYWGHM"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle8",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "WHGSYMW"
+    },
+    {
+      "id": "PSBP_HWGMWSY_shuffle9",
+      "parent": "PSBP_HWGMWSY",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SWHWMYG"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "literature_core",
+      "sequence": "MPAVMSSAQVPR"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle0",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AQPRSVPMSVMA"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle1",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VPPARSMSAVQM"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle2",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QMSSAAMVRPVP"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle3",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "PPVVMSSAMRQA"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle4",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "MAQPRMSSAVPV"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle5",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VQMRSPASMAVP"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle6",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SPRQAVMMAVPS"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle7",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VPSSQRAMPMVA"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle8",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "ARQVPVPASMMS"
+    },
+    {
+      "id": "PPBP_MPAVMSSAQVPR_shuffle9",
+      "parent": "PPBP_MPAVMSSAQVPR",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "PSVMMVAASQRP"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "literature_core",
+      "sequence": "LPPWKHKTSGVA"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle0",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KHGLSVWAPTKP"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle1",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GKWATVLPKHSP"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle2",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AGLVTWSKPPKH"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle3",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "TGPKLPSHAWVK"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle4",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KAVPGKLHWPST"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle5",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "VLWSAKKTHPPG"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle6",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KKVLPGSPWTAH"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle7",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "ALKVGTPHWSPK"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle8",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "LTKPSAGKPWVH"
+    },
+    {
+      "id": "PEBP_LPPWKHKTSGVA_shuffle9",
+      "parent": "PEBP_LPPWKHKTSGVA",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SPKGHWPTKALV"
+    },
+    {
+      "id": "PB_TUP",
+      "parent": "PB_TUP",
+      "role": "literature_core",
+      "sequence": "VHWDFRQWWQPS"
+    },
+    {
+      "id": "PB_TUP_shuffle0",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FRWWDPHQVSWQ"
+    },
+    {
+      "id": "PB_TUP_shuffle1",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "WHQWVSFWDRPQ"
+    },
+    {
+      "id": "PB_TUP_shuffle2",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "WVWFQWHQSRDP"
+    },
+    {
+      "id": "PB_TUP_shuffle3",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SRWHVWQFQPWD"
+    },
+    {
+      "id": "PB_TUP_shuffle4",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QWHQRPWSWDVF"
+    },
+    {
+      "id": "PB_TUP_shuffle5",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QHSDVPQRFWWW"
+    },
+    {
+      "id": "PB_TUP_shuffle6",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QVHDWFWWQRPS"
+    },
+    {
+      "id": "PB_TUP_shuffle7",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "QVDFWRWPHWQS"
+    },
+    {
+      "id": "PB_TUP_shuffle8",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RWSQQDPWVHWF"
+    },
+    {
+      "id": "PB_TUP_shuffle9",
+      "parent": "PB_TUP",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "PQHQWWFWDSRV"
+    },
+    {
+      "id": "PS19",
+      "parent": "PS19",
+      "role": "literature_core",
+      "sequence": "RAFIASRRIKRP"
+    },
+    {
+      "id": "PS19_shuffle0",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SFIRAKPRARIR"
+    },
+    {
+      "id": "PS19_shuffle1",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RPFISKIRRARA"
+    },
+    {
+      "id": "PS19_shuffle2",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IFIARPARKRSR"
+    },
+    {
+      "id": "PS19_shuffle3",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "FARRSRPRAIKI"
+    },
+    {
+      "id": "PS19_shuffle4",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AISRRAKIPRFR"
+    },
+    {
+      "id": "PS19_shuffle5",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IKARPRIRAFSR"
+    },
+    {
+      "id": "PS19_shuffle6",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KRIRAPSARIRF"
+    },
+    {
+      "id": "PS19_shuffle7",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "ASIRARFRKRIP"
+    },
+    {
+      "id": "PS19_shuffle8",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "SARPFRAKIIRR"
+    },
+    {
+      "id": "PS19_shuffle9",
+      "parent": "PS19",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IARSPRKIRFAR"
+    },
+    {
+      "id": "PS19_6",
+      "parent": "PS19_6",
+      "role": "literature_core",
+      "sequence": "RIIIRRIRR"
+    },
+    {
+      "id": "PS19_6_shuffle0",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RIRIIRRIR"
+    },
+    {
+      "id": "PS19_6_shuffle1",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IIRRRRRII"
+    },
+    {
+      "id": "PS19_6_shuffle2",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RRRIRIIRI"
+    },
+    {
+      "id": "PS19_6_shuffle3",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IIIRRRRRI"
+    },
+    {
+      "id": "PS19_6_shuffle4",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RIIRRIIRR"
+    },
+    {
+      "id": "PS19_6_shuffle5",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RRRIIIRIR"
+    },
+    {
+      "id": "PS19_6_shuffle6",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RRIRIRRII"
+    },
+    {
+      "id": "PS19_6_shuffle7",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IRRIIRRRI"
+    },
+    {
+      "id": "PS19_6_shuffle8",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IRRIIIRRR"
+    },
+    {
+      "id": "PS19_6_shuffle9",
+      "parent": "PS19_6",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "RIIIIRRRR"
+    },
+    {
+      "id": "PS23",
+      "parent": "PS23",
+      "role": "literature_core",
+      "sequence": "AGLRLKKAAIHR"
+    },
+    {
+      "id": "PS23_shuffle0",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "IHALKRAGLRKA"
+    },
+    {
+      "id": "PS23_shuffle1",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KRILRALKGAHA"
+    },
+    {
+      "id": "PS23_shuffle2",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "KIKHRLARALAG"
+    },
+    {
+      "id": "PS23_shuffle3",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "LGHRAKRALKIA"
+    },
+    {
+      "id": "PS23_shuffle4",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GLAILAKRRHAK"
+    },
+    {
+      "id": "PS23_shuffle5",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AGARLILKKHRA"
+    },
+    {
+      "id": "PS23_shuffle6",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "GKHRAALLRIKA"
+    },
+    {
+      "id": "PS23_shuffle7",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AIGKHRLARALK"
+    },
+    {
+      "id": "PS23_shuffle8",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "AKRALLRHAGIK"
+    },
+    {
+      "id": "PS23_shuffle9",
+      "parent": "PS23",
+      "role": "unlabelled_composition_matched_control",
+      "sequence": "LAHKRAARIKLG"
+    }
+  ],
+  "real_sequence_negative_controls": 0,
+  "retrospective_not_blind": true,
+  "runner_sha256": "12d9e08c6273379029e51ca07be4cb9b70cc0a24c87679abddb11b852349c3d0",
+  "selected_dimension": 16,
+  "shuffle_seed": 20261016,
+  "source_sha256": {
+    "P82243.fasta": "8c7e4bd1fdcf1f7c2ab4ddf42822e427b0de19f6b0616b330f3ac9eed2c7f212",
+    "PMC10212970.xml": "583159d65623ffb5ab6170909ed623ba760d22eb8ca2a4010cb1e17a1b17d987",
+    "PMC12529122.xml": "7b1c83656836c9f9a1c5eeb244553be382b2caa50a679b8080ee19a441ae5522",
+    "PMC12558382.xml": "bc848a2b8ecd7b02e8d87315a5b2c5ba116ee0e252526c1137b613d4a3eb8c2a",
+    "PMC5453990.xml": "ce8b53c9b8410d8c98fcb40d8e145c9f7ca6ba336cb9da4986de0a7589959ba6",
+    "PMC6415234.xml": "4a62df7e162e67d4f3a6ae8c86a9f59970fd1f524d190c04abaeb4ad9447451e",
+    "PMC8982333.xml": "9ca05b602ef752d8bf79abe84afbafc706c0efb1c89308243b3f1a2f08e77f5f",
+    "Q9U8X3.fasta": "760bfd489fa90981c3d12ca8ea0776257256377700d3cc6de505aa020b8a077c"
+  },
+  "source_urls": {
+    "PMC10212970": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10212970/fullTextXML",
+    "PMC12529122": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12529122/fullTextXML",
+    "PMC12558382": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12558382/fullTextXML",
+    "PMC5453990": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5453990/fullTextXML",
+    "PMC6415234": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6415234/fullTextXML",
+    "PMC8982333": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8982333/fullTextXML"
+  },
+  "unavailable": "RSC supplementary PDF403/404 and EuropePMC supplementary archive timeout; TA2-M1/M2 and exact quantitative four-peptide ranking excluded"
+}
