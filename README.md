@@ -1,11 +1,24 @@
-# Protein–Microplastic Binding
+# PepBD and PeptiX
 
-See the [PepBD and PeptiX release index](docs/PEPTIX_RELEASE.md) for the frozen
-FiLM inference package, PV1/PV2 research code, and PeptiX website.
+This repository contains the PepBD peptide–microplastic ranking model, the PV1/PV2
+peptide representation experiments, and the PeptiX screening website.
 
-Exploratory sequence-based ranking of peptide–polymer interactions using a frozen
-ESM-2 protein language model and a learned material-conditioned prediction head.
-The project also contains a separate, evidence-tracing local recommendation prototype.
+| Component | What is included | Start here |
+|---|---|---|
+| **PepBD microplastic FiLM** | Frozen ESM-2 with a material-conditioned FiLM head, published head weights and scaler, model manifest, and a standalone PS ranking CLI. | [Inference package](deliverables/Moringa-PepBD-20261126/README.md) · [Frozen assets](outputs/esm_material_frozen/main_v1/) |
+| **PV1/PV2 research backend** | Peptide encoders, pretraining and evaluation code, QMAP antibacterial MIC and hemolysis experiments, and the PV1 antiparasitic F04 comparison. | [Research code](amp_mvp/README.md) · [F04 comparison](deliverables/peptide-platform-phase1/runs/f04_pv1_20261207/report.json) |
+| **PeptiX website** | React frontend and Python backend for batch screening, single-peptide evaluation, variant comparison, and spreadsheet export. The website uses its registered ESM-2 classifier heads and the PepBD PS route. | [Local setup](peptix/README.md) · [Backend source](peptix/backend/) |
+
+The ESM-2 encoder is obtained from upstream. The PV1/PV2 checkpoints and additional
+website classifier weights are local assets and are required for the respective
+inference or training workflows. See the [release index](docs/PEPTIX_RELEASE.md)
+for asset locations, model boundaries, and reproducibility details.
+
+## PepBD microplastic binding research
+
+PepBD ranks peptide–polymer interactions using a frozen ESM-2 protein language
+model and a learned material-conditioned prediction head. The project also
+contains a separate, evidence-tracing local recommendation prototype.
 
 **Current scope:** learn PepBD simulation-score rankings, examine information beyond
 amino-acid composition, and shortlist candidates for experimental testing. A score
