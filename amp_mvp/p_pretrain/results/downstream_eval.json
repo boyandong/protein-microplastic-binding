@@ -1,0 +1,1749 @@
+{
+  "checkpoint_epoch": 20,
+  "checkpoint_val_metrics": {
+    "val_loss": 2.4548462986946107,
+    "val_aa_acc": 0.2637078349684182,
+    "val_d_acc": 0.9896183308695068,
+    "val_phys2d_r2": 0.9883792904707102,
+    "val_phys3d_r2": 0.43915478388468426,
+    "val_perm_rho": 0.6934942834445147,
+    "val_dg_rho": 0.6983043951853077,
+    "val_trypsin_rho": 0.619373664291591,
+    "val_chymo_rho": 0.31171108467596936
+  },
+  "cycpept_official_test": {
+    "n_train": 6676,
+    "n_test": 833,
+    "P-World-ZeroShotHead": {
+      "n": 833,
+      "rmse": 0.9996981024742126,
+      "mae": 0.5661731362342834,
+      "r2": 0.14578584874665745,
+      "spearman": 0.5359078632402934,
+      "pearson": 0.5115301609039307
+    },
+    "FreePhys16-Ridge": {
+      "n": 833,
+      "rmse": 1.0375595092773438,
+      "mae": 0.7172899842262268,
+      "r2": 0.07985765051452764,
+      "spearman": 0.34929896692047463,
+      "pearson": 0.28402015566825867
+    },
+    "FreePhys16-XGB": {
+      "n": 833,
+      "rmse": 0.932409405708313,
+      "mae": 0.6173369288444519,
+      "r2": 0.2569084554577302,
+      "spearman": 0.5475284147067416,
+      "pearson": 0.5071266889572144
+    },
+    "P-World-Ridge": {
+      "n": 833,
+      "rmse": 0.9330713152885437,
+      "mae": 0.5787306427955627,
+      "r2": 0.2558530591774698,
+      "spearman": 0.5462655513080403,
+      "pearson": 0.5464209914207458
+    },
+    "P-World-XGB": {
+      "n": 833,
+      "rmse": 0.9252963662147522,
+      "mae": 0.5532898902893066,
+      "r2": 0.2682027989169474,
+      "spearman": 0.5490857620103957,
+      "pearson": 0.5435659289360046
+    },
+    "Hybrid-P-World-FreePhys16-XGB": {
+      "n": 833,
+      "rmse": 0.9247618913650513,
+      "mae": 0.5524377226829529,
+      "r2": 0.26904795514778745,
+      "spearman": 0.5509133099511795,
+      "pearson": 0.5449368357658386
+    }
+  },
+  "qmap_split0": {
+    "n_train": 13648,
+    "n_test": 3650,
+    "n_canon_test": 1302,
+    "full_pool": {
+      "ESM2-FiLM": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6474429627191836,
+          "mae": 0.519629955291748,
+          "r2": 0.2645863656634737,
+          "spearman": 0.5050164610389578,
+          "pearson": 0.5343351364135742,
+          "kendall": 0.3533104360103607
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6826413741076758,
+          "mae": 0.5330497026443481,
+          "r2": 0.13403171369291167,
+          "spearman": 0.39425517630455736,
+          "pearson": 0.4130561351776123,
+          "kendall": 0.273681640625
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.6208704901036668,
+          "mae": 0.4882531762123108,
+          "r2": 0.0892229594226771,
+          "spearman": 0.4081032593876107,
+          "pearson": 0.4166742265224457,
+          "kendall": 0.2799035906791687
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5639997199037546,
+          "mae": 0.4200550317764282,
+          "r2": 0.2410137060312012,
+          "spearman": 0.5066570942147518,
+          "pearson": 0.49987873435020447,
+          "kendall": 0.355498343706131
+        }
+      },
+      "CorePhys92-XGB": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6192695411260121,
+          "mae": 0.4967418909072876,
+          "r2": 0.3271967793231606,
+          "spearman": 0.5458339293318388,
+          "pearson": 0.5814102292060852,
+          "kendall": 0.38641297817230225
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6532846620694578,
+          "mae": 0.5119401812553406,
+          "r2": 0.2069114488247904,
+          "spearman": 0.44237055342145243,
+          "pearson": 0.4622479975223541,
+          "kendall": 0.30503007769584656
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.5959842456313134,
+          "mae": 0.4722241163253784,
+          "r2": 0.160772703103488,
+          "spearman": 0.43740554717189895,
+          "pearson": 0.43825405836105347,
+          "kendall": 0.298610657453537
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.558050117851746,
+          "mae": 0.42040547728538513,
+          "r2": 0.25694225243901003,
+          "spearman": 0.4961044131565849,
+          "pearson": 0.5239056348800659,
+          "kendall": 0.3490816354751587
+        }
+      },
+      "Hybrid-PhysChem-ESM-XGB": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6140682977300773,
+          "mae": 0.4916589856147766,
+          "r2": 0.33845103793656683,
+          "spearman": 0.5613123670410912,
+          "pearson": 0.5884267687797546,
+          "kendall": 0.39743301272392273
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6471046629774097,
+          "mae": 0.5051566958427429,
+          "r2": 0.2218455105846623,
+          "spearman": 0.4696781591301449,
+          "pearson": 0.474099338054657,
+          "kendall": 0.3244943916797638
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.5874829573898644,
+          "mae": 0.4672570824623108,
+          "r2": 0.18454389676608152,
+          "spearman": 0.4567852382574045,
+          "pearson": 0.4546234607696533,
+          "kendall": 0.3121385872364044
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5525799862541609,
+          "mae": 0.4182981848716736,
+          "r2": 0.271438050886768,
+          "spearman": 0.5153620170368098,
+          "pearson": 0.5386180877685547,
+          "kendall": 0.36204105615615845
+        }
+      },
+      "P-World-Ridge": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6435232198196874,
+          "mae": 0.5201759338378906,
+          "r2": 0.27346407513939175,
+          "spearman": 0.4977413508415417,
+          "pearson": 0.5378828048706055,
+          "kendall": 0.34833452105522156
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6694707435856365,
+          "mae": 0.5338279604911804,
+          "r2": 0.167124710265099,
+          "spearman": 0.3738246927954947,
+          "pearson": 0.42586401104927063,
+          "kendall": 0.25755059719085693
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.6291535169814639,
+          "mae": 0.5032575130462646,
+          "r2": 0.06475950493604521,
+          "spearman": 0.3463910563033203,
+          "pearson": 0.3700348138809204,
+          "kendall": 0.2363884449005127
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.6217119031798993,
+          "mae": 0.4747678339481354,
+          "r2": 0.07773756374702745,
+          "spearman": 0.3295514808597104,
+          "pearson": 0.3275301158428192,
+          "kendall": 0.2276187539100647
+        }
+      },
+      "P-World-FiLM": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6244751156719829,
+          "mae": 0.4982072114944458,
+          "r2": 0.31583807706886124,
+          "spearman": 0.5425312379345808,
+          "pearson": 0.572210967540741,
+          "kendall": 0.38172855973243713
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6552304340470085,
+          "mae": 0.5137693881988525,
+          "r2": 0.20218007407978544,
+          "spearman": 0.44508231957704336,
+          "pearson": 0.46902555227279663,
+          "kendall": 0.3085845708847046
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.5971461593874938,
+          "mae": 0.46780747175216675,
+          "r2": 0.15749724697984246,
+          "spearman": 0.44877642876319535,
+          "pearson": 0.4471629559993744,
+          "kendall": 0.30817747116088867
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5640460859959088,
+          "mae": 0.42695435881614685,
+          "r2": 0.24088892728931466,
+          "spearman": 0.4888948129048025,
+          "pearson": 0.5013846158981323,
+          "kendall": 0.3432658016681671
+        }
+      },
+      "P-World-XGB": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6122113511101503,
+          "mae": 0.4922741949558258,
+          "r2": 0.3424460579015265,
+          "spearman": 0.5513362974727284,
+          "pearson": 0.5948656797409058,
+          "kendall": 0.39040711522102356
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6548207932573583,
+          "mae": 0.5216854810714722,
+          "r2": 0.20317729358307712,
+          "spearman": 0.42497701218328027,
+          "pearson": 0.45913252234458923,
+          "kendall": 0.2933333218097687
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.5941534930057731,
+          "mae": 0.469550758600235,
+          "r2": 0.16592067219618034,
+          "spearman": 0.43075646538947265,
+          "pearson": 0.43048256635665894,
+          "kendall": 0.2947668731212616
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5779145089567352,
+          "mae": 0.4361894428730011,
+          "r2": 0.20310087060512394,
+          "spearman": 0.47819103201994356,
+          "pearson": 0.4622744023799896,
+          "kendall": 0.33692511916160583
+        }
+      },
+      "Hybrid-P-World-CorePhys92-FiLM": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6282195138756322,
+          "mae": 0.49710237979888916,
+          "r2": 0.30760888148161514,
+          "spearman": 0.5495777718052584,
+          "pearson": 0.5800386667251587,
+          "kendall": 0.3883213996887207
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.6608768345111272,
+          "mae": 0.5157337188720703,
+          "r2": 0.18837048430650716,
+          "spearman": 0.4342945003419514,
+          "pearson": 0.46792367100715637,
+          "kendall": 0.29956939816474915
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.6156579149228641,
+          "mae": 0.4819619357585907,
+          "r2": 0.10445177902765068,
+          "spearman": 0.42877351651890677,
+          "pearson": 0.42571356892585754,
+          "kendall": 0.29217663407325745
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5581181775879672,
+          "mae": 0.4234717786312103,
+          "r2": 0.25676095986301917,
+          "spearman": 0.47162891826201564,
+          "pearson": 0.5082507133483887,
+          "kendall": 0.3319989740848541
+        }
+      },
+      "Hybrid-P-World-CorePhys92-XGB": {
+        "Escherichia coli": {
+          "n": 2112,
+          "rmse": 0.6175939452951743,
+          "mae": 0.4944622218608856,
+          "r2": 0.33083273624695264,
+          "spearman": 0.5484840288629794,
+          "pearson": 0.5867758989334106,
+          "kendall": 0.38933950662612915
+        },
+        "Staphylococcus aureus": {
+          "n": 2083,
+          "rmse": 0.65269200514521,
+          "mae": 0.5158030986785889,
+          "r2": 0.20834977759946816,
+          "spearman": 0.43730023911972826,
+          "pearson": 0.4631146788597107,
+          "kendall": 0.3009568750858307
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 1413,
+          "rmse": 0.5947763456608297,
+          "mae": 0.4718472361564636,
+          "r2": 0.16417103730941907,
+          "spearman": 0.43943797615958646,
+          "pearson": 0.4417547881603241,
+          "kendall": 0.29941028356552124
+        },
+        "hc50": {
+          "n": 536,
+          "rmse": 0.5566290067832204,
+          "mae": 0.42421755194664,
+          "r2": 0.26072188679586195,
+          "spearman": 0.49561626833780265,
+          "pearson": 0.542811393737793,
+          "kendall": 0.3511495590209961
+        }
+      }
+    },
+    "canonical_unmodified_linear": {
+      "ESM2-FiLM": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6635139443571508,
+          "mae": 0.5288166999816895,
+          "r2": 0.3802757342261014,
+          "spearman": 0.5872902225681188,
+          "pearson": 0.6214761734008789,
+          "kendall": 0.41826632618904114
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7953678913725036,
+          "mae": 0.6001051664352417,
+          "r2": 0.16265199209096348,
+          "spearman": 0.40504963701480184,
+          "pearson": 0.43112385272979736,
+          "kendall": 0.2827288508415222
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6587341159013024,
+          "mae": 0.5134229063987732,
+          "r2": 0.1009787661473055,
+          "spearman": 0.4141286015531877,
+          "pearson": 0.4361431896686554,
+          "kendall": 0.28411439061164856
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.7341736862534056,
+          "mae": 0.5981141924858093,
+          "r2": -0.024018992458545663,
+          "spearman": 0.2728825612869721,
+          "pearson": 0.3247050642967224,
+          "kendall": 0.1854834258556366
+        }
+      },
+      "CorePhys92-XGB": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6471747546964847,
+          "mae": 0.5259160399436951,
+          "r2": 0.4104216613554421,
+          "spearman": 0.5848563561651198,
+          "pearson": 0.6407685279846191,
+          "kendall": 0.41876646876335144
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7724126711497973,
+          "mae": 0.5792439579963684,
+          "r2": 0.21028812255461715,
+          "spearman": 0.44219362076933466,
+          "pearson": 0.4612511098384857,
+          "kendall": 0.3078925609588623
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6409427506089023,
+          "mae": 0.5047340393066406,
+          "r2": 0.14888528113247212,
+          "spearman": 0.40394504667788117,
+          "pearson": 0.41859641671180725,
+          "kendall": 0.27162906527519226
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.6888975114586124,
+          "mae": 0.5534303784370422,
+          "r2": 0.09838810929458819,
+          "spearman": 0.3449917945841433,
+          "pearson": 0.43472421169281006,
+          "kendall": 0.23820580542087555
+        }
+      },
+      "Hybrid-PhysChem-ESM-XGB": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.638770279609068,
+          "mae": 0.5173864364624023,
+          "r2": 0.4256352504168407,
+          "spearman": 0.6089335350433271,
+          "pearson": 0.6526878476142883,
+          "kendall": 0.4365882873535156
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7622749449869866,
+          "mae": 0.5681909918785095,
+          "r2": 0.2308816520219058,
+          "spearman": 0.4721686792125697,
+          "pearson": 0.48094213008880615,
+          "kendall": 0.3291545808315277
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6327340112683463,
+          "mae": 0.4991336166858673,
+          "r2": 0.17054661402976012,
+          "spearman": 0.43149011056308256,
+          "pearson": 0.4412820041179657,
+          "kendall": 0.29223474860191345
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.6750192039018531,
+          "mae": 0.5539093613624573,
+          "r2": 0.13434936785385243,
+          "spearman": 0.37186592654568335,
+          "pearson": 0.465564489364624,
+          "kendall": 0.2649490237236023
+        }
+      },
+      "P-World-Ridge": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6546553810999206,
+          "mae": 0.5311372876167297,
+          "r2": 0.39671312480884524,
+          "spearman": 0.5696863956181959,
+          "pearson": 0.633748471736908,
+          "kendall": 0.41028428077697754
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7504459882942232,
+          "mae": 0.5800506472587585,
+          "r2": 0.25456671837776546,
+          "spearman": 0.43431315395043996,
+          "pearson": 0.509339451789856,
+          "kendall": 0.3040953576564789
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6477984071073649,
+          "mae": 0.5036638975143433,
+          "r2": 0.1305804854119461,
+          "spearman": 0.4006346897496533,
+          "pearson": 0.4248946011066437,
+          "kendall": 0.2741163671016693
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.7709962870215282,
+          "mae": 0.6152161955833435,
+          "r2": -0.12931467204151192,
+          "spearman": 0.14017059509308458,
+          "pearson": 0.18010887503623962,
+          "kendall": 0.09914098680019379
+        }
+      },
+      "P-World-FiLM": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6487950407868187,
+          "mae": 0.5210086703300476,
+          "r2": 0.40746581961129946,
+          "spearman": 0.5801162257763295,
+          "pearson": 0.6399134993553162,
+          "kendall": 0.41561245918273926
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7529195544875861,
+          "mae": 0.5632920265197754,
+          "r2": 0.24964459210495038,
+          "spearman": 0.4507711078405693,
+          "pearson": 0.5008477568626404,
+          "kendall": 0.3177049160003662
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6263505172771207,
+          "mae": 0.4858422577381134,
+          "r2": 0.1871984862996099,
+          "spearman": 0.4348020813810943,
+          "pearson": 0.46138617396354675,
+          "kendall": 0.2993065118789673
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.6978070590554073,
+          "mae": 0.57772296667099,
+          "r2": 0.07491610482074151,
+          "spearman": 0.28137375442258233,
+          "pearson": 0.4014970660209656,
+          "kendall": 0.19579868018627167
+        }
+      },
+      "P-World-XGB": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6354582543651847,
+          "mae": 0.5151739120483398,
+          "r2": 0.4315759496897127,
+          "spearman": 0.5960662114772034,
+          "pearson": 0.6612919569015503,
+          "kendall": 0.4314846694469452
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7519327136155245,
+          "mae": 0.5687068104743958,
+          "r2": 0.251610241298157,
+          "spearman": 0.44633014200009746,
+          "pearson": 0.5029329657554626,
+          "kendall": 0.31386125087738037
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6293626160146697,
+          "mae": 0.4856472313404083,
+          "r2": 0.17936220576670014,
+          "spearman": 0.41593579946888226,
+          "pearson": 0.43157440423965454,
+          "kendall": 0.28665047883987427
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.7230173806677472,
+          "mae": 0.58305823802948,
+          "r2": 0.006865916456767485,
+          "spearman": 0.33616007494503514,
+          "pearson": 0.4033793807029724,
+          "kendall": 0.23858784139156342
+        }
+      },
+      "Hybrid-P-World-CorePhys92-FiLM": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.655571314138279,
+          "mae": 0.5219835042953491,
+          "r2": 0.39502383747762326,
+          "spearman": 0.5929347673424372,
+          "pearson": 0.6401917338371277,
+          "kendall": 0.42631980776786804
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7473708003478498,
+          "mae": 0.5568445920944214,
+          "r2": 0.26066350776016844,
+          "spearman": 0.4648442770765219,
+          "pearson": 0.5171406269073486,
+          "kendall": 0.3282671868801117
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6570059872373321,
+          "mae": 0.5067145228385925,
+          "r2": 0.10568961355478212,
+          "spearman": 0.4251410681535685,
+          "pearson": 0.4182293117046356,
+          "kendall": 0.29023513197898865
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.6669320656082521,
+          "mae": 0.539212703704834,
+          "r2": 0.15496717016673778,
+          "spearman": 0.40369966225978227,
+          "pearson": 0.4888671338558197,
+          "kendall": 0.2809949815273285
+        }
+      },
+      "Hybrid-P-World-CorePhys92-XGB": {
+        "Escherichia coli": {
+          "n": 627,
+          "rmse": 0.6292960102399761,
+          "mae": 0.5098466277122498,
+          "r2": 0.4425468966333742,
+          "spearman": 0.6093110356701984,
+          "pearson": 0.6668586730957031,
+          "kendall": 0.4394667148590088
+        },
+        "Staphylococcus aureus": {
+          "n": 588,
+          "rmse": 0.7617967614549465,
+          "mae": 0.576686680316925,
+          "r2": 0.2318463060592667,
+          "spearman": 0.4523929726731546,
+          "pearson": 0.48291921615600586,
+          "kendall": 0.3149644136428833
+        },
+        "Pseudomonas aeruginosa": {
+          "n": 406,
+          "rmse": 0.6403427432631625,
+          "mae": 0.5044629573822021,
+          "r2": 0.15047801474767764,
+          "spearman": 0.409935626234302,
+          "pearson": 0.41681069135665894,
+          "kendall": 0.2762622833251953
+        },
+        "hc50": {
+          "n": 103,
+          "rmse": 0.6557663997616575,
+          "mae": 0.5408260226249695,
+          "r2": 0.18302510670628092,
+          "spearman": 0.4225878984779993,
+          "pearson": 0.5463896989822388,
+          "kendall": 0.29742297530174255
+        }
+      }
+    },
+    "mod_pairs": {
+      "Escherichia coli": {
+        "n_pairs": 185,
+        "arms": {
+          "ESM2-FiLM": {
+            "correct": 0,
+            "ties": 185,
+            "wrong": 0,
+            "directional_acc_excl_ties": 0.0,
+            "directional_acc_ties_half": 0.5
+          },
+          "CorePhys92-XGB": {
+            "correct": 105,
+            "ties": 20,
+            "wrong": 60,
+            "directional_acc_excl_ties": 0.6363636363636364,
+            "directional_acc_ties_half": 0.6216216216216216
+          },
+          "Hybrid-PhysChem-ESM-XGB": {
+            "correct": 125,
+            "ties": 18,
+            "wrong": 42,
+            "directional_acc_excl_ties": 0.7485029940119761,
+            "directional_acc_ties_half": 0.7243243243243244
+          },
+          "P-World-Ridge": {
+            "correct": 92,
+            "ties": 4,
+            "wrong": 89,
+            "directional_acc_excl_ties": 0.5082872928176796,
+            "directional_acc_ties_half": 0.5081081081081081
+          },
+          "P-World-FiLM": {
+            "correct": 115,
+            "ties": 4,
+            "wrong": 66,
+            "directional_acc_excl_ties": 0.6353591160220995,
+            "directional_acc_ties_half": 0.6324324324324324
+          },
+          "P-World-XGB": {
+            "correct": 86,
+            "ties": 4,
+            "wrong": 95,
+            "directional_acc_excl_ties": 0.47513812154696133,
+            "directional_acc_ties_half": 0.4756756756756757
+          },
+          "Hybrid-P-World-CorePhys92-FiLM": {
+            "correct": 131,
+            "ties": 0,
+            "wrong": 54,
+            "directional_acc_excl_ties": 0.7081081081081081,
+            "directional_acc_ties_half": 0.7081081081081081
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "correct": 113,
+            "ties": 1,
+            "wrong": 71,
+            "directional_acc_excl_ties": 0.6141304347826086,
+            "directional_acc_ties_half": 0.6135135135135135
+          }
+        }
+      },
+      "hc50": {
+        "n_pairs": 32,
+        "arms": {
+          "ESM2-FiLM": {
+            "correct": 0,
+            "ties": 32,
+            "wrong": 0,
+            "directional_acc_excl_ties": 0.0,
+            "directional_acc_ties_half": 0.5
+          },
+          "CorePhys92-XGB": {
+            "correct": 22,
+            "ties": 2,
+            "wrong": 8,
+            "directional_acc_excl_ties": 0.7333333333333333,
+            "directional_acc_ties_half": 0.71875
+          },
+          "Hybrid-PhysChem-ESM-XGB": {
+            "correct": 25,
+            "ties": 1,
+            "wrong": 6,
+            "directional_acc_excl_ties": 0.8064516129032258,
+            "directional_acc_ties_half": 0.796875
+          },
+          "P-World-Ridge": {
+            "correct": 26,
+            "ties": 1,
+            "wrong": 5,
+            "directional_acc_excl_ties": 0.8387096774193549,
+            "directional_acc_ties_half": 0.828125
+          },
+          "P-World-FiLM": {
+            "correct": 23,
+            "ties": 1,
+            "wrong": 8,
+            "directional_acc_excl_ties": 0.7419354838709677,
+            "directional_acc_ties_half": 0.734375
+          },
+          "P-World-XGB": {
+            "correct": 24,
+            "ties": 1,
+            "wrong": 7,
+            "directional_acc_excl_ties": 0.7741935483870968,
+            "directional_acc_ties_half": 0.765625
+          },
+          "Hybrid-P-World-CorePhys92-FiLM": {
+            "correct": 21,
+            "ties": 0,
+            "wrong": 11,
+            "directional_acc_excl_ties": 0.65625,
+            "directional_acc_ties_half": 0.65625
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "correct": 23,
+            "ties": 1,
+            "wrong": 8,
+            "directional_acc_excl_ties": 0.7419354838709677,
+            "directional_acc_ties_half": 0.734375
+          }
+        }
+      }
+    },
+    "paired_top20": {
+      "n_paired": 460,
+      "pool_base_rate_10_100": 0.22608695652173913,
+      "pool_base_rate_8_128": 0.1108695652173913,
+      "pool_toxic_rate_lt50": 0.33695652173913043,
+      "strategies": {
+        "ESM2-FiLM__potency_only": {
+          "k": 20,
+          "hits_10_100": 5,
+          "hit_rate_10_100": 0.25,
+          "hits_8_128": 2,
+          "hit_rate_8_128": 0.1,
+          "toxic_fails_lt50": 7,
+          "toxic_rate_lt50": 0.35,
+          "median_true_SI": 11.57025146484375,
+          "median_true_EC_uM": 6.32455587387085,
+          "median_true_HC50_uM": 95.07891082763672
+        },
+        "ESM2-FiLM__naive_SI": {
+          "k": 20,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.45,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 2,
+          "toxic_rate_lt50": 0.1,
+          "median_true_SI": 42.05553436279297,
+          "median_true_EC_uM": 3.1545207500457764,
+          "median_true_HC50_uM": 141.39871215820312
+        },
+        "ESM2-FiLM__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 8,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.25,
+          "toxic_fails_lt50": 2,
+          "toxic_rate_lt50": 0.1,
+          "median_true_SI": 34.19942092895508,
+          "median_true_EC_uM": 4.119019031524658,
+          "median_true_HC50_uM": 206.4945068359375
+        },
+        "CorePhys92-XGB__potency_only": {
+          "k": 20,
+          "hits_10_100": 7,
+          "hit_rate_10_100": 0.35,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 10,
+          "toxic_rate_lt50": 0.5,
+          "median_true_SI": 32.074684143066406,
+          "median_true_EC_uM": 2.2775299549102783,
+          "median_true_HC50_uM": 61.03277587890625
+        },
+        "CorePhys92-XGB__naive_SI": {
+          "k": 20,
+          "hits_10_100": 8,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 2,
+          "hit_rate_8_128": 0.1,
+          "toxic_fails_lt50": 6,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 38.72983169555664,
+          "median_true_EC_uM": 2.4117865562438965,
+          "median_true_HC50_uM": 86.74388122558594
+        },
+        "CorePhys92-XGB__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 8,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 3,
+          "toxic_rate_lt50": 0.15,
+          "median_true_SI": 39.089637756347656,
+          "median_true_EC_uM": 5.0,
+          "median_true_HC50_uM": 116.98290252685547
+        },
+        "Hybrid-PhysChem-ESM-XGB__potency_only": {
+          "k": 20,
+          "hits_10_100": 7,
+          "hit_rate_10_100": 0.35,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 10,
+          "toxic_rate_lt50": 0.5,
+          "median_true_SI": 31.704492568969727,
+          "median_true_EC_uM": 1.7029386758804321,
+          "median_true_HC50_uM": 47.39620590209961
+        },
+        "Hybrid-PhysChem-ESM-XGB__naive_SI": {
+          "k": 20,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.45,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.2,
+          "median_true_SI": 40.00000762939453,
+          "median_true_EC_uM": 4.037325859069824,
+          "median_true_HC50_uM": 199.31874084472656
+        },
+        "Hybrid-PhysChem-ESM-XGB__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 11,
+          "hit_rate_10_100": 0.55,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.25,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.2,
+          "median_true_SI": 39.089637756347656,
+          "median_true_EC_uM": 3.1272993087768555,
+          "median_true_HC50_uM": 177.52459716796875
+        },
+        "P-World-Ridge__potency_only": {
+          "k": 20,
+          "hits_10_100": 4,
+          "hit_rate_10_100": 0.2,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 8,
+          "toxic_rate_lt50": 0.4,
+          "median_true_SI": 9.412646293640137,
+          "median_true_EC_uM": 6.97169303894043,
+          "median_true_HC50_uM": 64.99230194091797
+        },
+        "P-World-Ridge__naive_SI": {
+          "k": 20,
+          "hits_10_100": 5,
+          "hit_rate_10_100": 0.25,
+          "hits_8_128": 3,
+          "hit_rate_8_128": 0.15,
+          "toxic_fails_lt50": 8,
+          "toxic_rate_lt50": 0.4,
+          "median_true_SI": 8.007933616638184,
+          "median_true_EC_uM": 5.939696311950684,
+          "median_true_HC50_uM": 91.75239562988281
+        },
+        "P-World-Ridge__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 5,
+          "hit_rate_10_100": 0.25,
+          "hits_8_128": 2,
+          "hit_rate_8_128": 0.1,
+          "toxic_fails_lt50": 6,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 19.614534378051758,
+          "median_true_EC_uM": 9.165151596069336,
+          "median_true_HC50_uM": 116.98290252685547
+        },
+        "P-World-FiLM__potency_only": {
+          "k": 20,
+          "hits_10_100": 6,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 3,
+          "hit_rate_8_128": 0.15,
+          "toxic_fails_lt50": 7,
+          "toxic_rate_lt50": 0.35,
+          "median_true_SI": 21.997068405151367,
+          "median_true_EC_uM": 2.5,
+          "median_true_HC50_uM": 70.67530822753906
+        },
+        "P-World-FiLM__naive_SI": {
+          "k": 20,
+          "hits_10_100": 11,
+          "hit_rate_10_100": 0.55,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.3,
+          "toxic_fails_lt50": 3,
+          "toxic_rate_lt50": 0.15,
+          "median_true_SI": 39.089637756347656,
+          "median_true_EC_uM": 6.0317912101745605,
+          "median_true_HC50_uM": 195.4481658935547
+        },
+        "P-World-FiLM__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 8,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.25,
+          "toxic_fails_lt50": 1,
+          "toxic_rate_lt50": 0.05,
+          "median_true_SI": 20.000001907348633,
+          "median_true_EC_uM": 17.888545989990234,
+          "median_true_HC50_uM": 381.5756530761719
+        },
+        "P-World-XGB__potency_only": {
+          "k": 20,
+          "hits_10_100": 5,
+          "hit_rate_10_100": 0.25,
+          "hits_8_128": 3,
+          "hit_rate_8_128": 0.15,
+          "toxic_fails_lt50": 11,
+          "toxic_rate_lt50": 0.55,
+          "median_true_SI": 22.495756149291992,
+          "median_true_EC_uM": 2.0370848178863525,
+          "median_true_HC50_uM": 49.999996185302734
+        },
+        "P-World-XGB__naive_SI": {
+          "k": 20,
+          "hits_10_100": 3,
+          "hit_rate_10_100": 0.15,
+          "hits_8_128": 1,
+          "hit_rate_8_128": 0.05,
+          "toxic_fails_lt50": 14,
+          "toxic_rate_lt50": 0.7,
+          "median_true_SI": 30.141332626342773,
+          "median_true_EC_uM": 2.946183919906616,
+          "median_true_HC50_uM": 49.999996185302734
+        },
+        "P-World-XGB__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 6,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.2,
+          "median_true_SI": 35.209999084472656,
+          "median_true_EC_uM": 6.123724937438965,
+          "median_true_HC50_uM": 199.99996948242188
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__potency_only": {
+          "k": 20,
+          "hits_10_100": 8,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 6,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 35.68378448486328,
+          "median_true_EC_uM": 2.0370848178863525,
+          "median_true_HC50_uM": 82.2496337890625
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__naive_SI": {
+          "k": 20,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.5,
+          "hits_8_128": 7,
+          "hit_rate_8_128": 0.35,
+          "toxic_fails_lt50": 6,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 63.83327865600586,
+          "median_true_EC_uM": 2.9000492095947266,
+          "median_true_HC50_uM": 106.30148315429688
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.5,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.3,
+          "toxic_fails_lt50": 1,
+          "toxic_rate_lt50": 0.05,
+          "median_true_SI": 36.51484680175781,
+          "median_true_EC_uM": 3.5832948684692383,
+          "median_true_HC50_uM": 202.48446655273438
+        },
+        "Hybrid-P-World-CorePhys92-XGB__potency_only": {
+          "k": 20,
+          "hits_10_100": 6,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 10,
+          "toxic_rate_lt50": 0.5,
+          "median_true_SI": 31.24999237060547,
+          "median_true_EC_uM": 2.0,
+          "median_true_HC50_uM": 57.44562530517578
+        },
+        "Hybrid-P-World-CorePhys92-XGB__naive_SI": {
+          "k": 20,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.5,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.25,
+          "toxic_fails_lt50": 5,
+          "toxic_rate_lt50": 0.25,
+          "median_true_SI": 46.70064163208008,
+          "median_true_EC_uM": 1.822023868560791,
+          "median_true_HC50_uM": 112.99999237060547
+        },
+        "Hybrid-P-World-CorePhys92-XGB__pareto_ood_safe": {
+          "k": 20,
+          "hits_10_100": 6,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 3,
+          "toxic_rate_lt50": 0.15,
+          "median_true_SI": 29.479644775390625,
+          "median_true_EC_uM": 10.039921760559082,
+          "median_true_HC50_uM": 161.52581787109375
+        }
+      }
+    },
+    "paired_top30": {
+      "n_paired": 460,
+      "pool_base_rate_10_100": 0.22608695652173913,
+      "pool_base_rate_8_128": 0.1108695652173913,
+      "pool_toxic_rate_lt50": 0.33695652173913043,
+      "strategies": {
+        "ESM2-FiLM__potency_only": {
+          "k": 30,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.16666666666666666,
+          "toxic_fails_lt50": 11,
+          "toxic_rate_lt50": 0.36666666666666664,
+          "median_true_SI": 15.171165466308594,
+          "median_true_EC_uM": 4.037325859069824,
+          "median_true_HC50_uM": 97.57048797607422
+        },
+        "ESM2-FiLM__naive_SI": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 5,
+          "toxic_rate_lt50": 0.16666666666666666,
+          "median_true_SI": 42.05553436279297,
+          "median_true_EC_uM": 3.234903573989868,
+          "median_true_HC50_uM": 141.39871215820312
+        },
+        "ESM2-FiLM__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 14,
+          "hit_rate_10_100": 0.4666666666666667,
+          "hits_8_128": 10,
+          "hit_rate_8_128": 0.3333333333333333,
+          "toxic_fails_lt50": 3,
+          "toxic_rate_lt50": 0.1,
+          "median_true_SI": 40.8248405456543,
+          "median_true_EC_uM": 3.7601327896118164,
+          "median_true_HC50_uM": 204.49929809570312
+        },
+        "CorePhys92-XGB__potency_only": {
+          "k": 30,
+          "hits_10_100": 11,
+          "hit_rate_10_100": 0.36666666666666664,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 14,
+          "toxic_rate_lt50": 0.4666666666666667,
+          "median_true_SI": 34.73052978515625,
+          "median_true_EC_uM": 2.0,
+          "median_true_HC50_uM": 70.12132263183594
+        },
+        "CorePhys92-XGB__naive_SI": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.13333333333333333,
+          "toxic_fails_lt50": 8,
+          "toxic_rate_lt50": 0.26666666666666666,
+          "median_true_SI": 37.8483772277832,
+          "median_true_EC_uM": 4.123106002807617,
+          "median_true_HC50_uM": 107.35924530029297
+        },
+        "CorePhys92-XGB__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 12,
+          "hit_rate_10_100": 0.4,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.13333333333333333,
+          "toxic_fails_lt50": 5,
+          "toxic_rate_lt50": 0.16666666666666666,
+          "median_true_SI": 29.51202964782715,
+          "median_true_EC_uM": 7.937253475189209,
+          "median_true_HC50_uM": 123.41798400878906
+        },
+        "Hybrid-PhysChem-ESM-XGB__potency_only": {
+          "k": 30,
+          "hits_10_100": 11,
+          "hit_rate_10_100": 0.36666666666666664,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.16666666666666666,
+          "toxic_fails_lt50": 12,
+          "toxic_rate_lt50": 0.4,
+          "median_true_SI": 32.074684143066406,
+          "median_true_EC_uM": 2.4443812370300293,
+          "median_true_HC50_uM": 70.43933868408203
+        },
+        "Hybrid-PhysChem-ESM-XGB__naive_SI": {
+          "k": 30,
+          "hits_10_100": 16,
+          "hit_rate_10_100": 0.5333333333333333,
+          "hits_8_128": 7,
+          "hit_rate_8_128": 0.23333333333333334,
+          "toxic_fails_lt50": 5,
+          "toxic_rate_lt50": 0.16666666666666666,
+          "median_true_SI": 40.00000762939453,
+          "median_true_EC_uM": 3.3292644023895264,
+          "median_true_HC50_uM": 130.67135620117188
+        },
+        "Hybrid-PhysChem-ESM-XGB__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 16,
+          "hit_rate_10_100": 0.5333333333333333,
+          "hits_8_128": 7,
+          "hit_rate_8_128": 0.23333333333333334,
+          "toxic_fails_lt50": 6,
+          "toxic_rate_lt50": 0.2,
+          "median_true_SI": 40.00000762939453,
+          "median_true_EC_uM": 4.025195598602295,
+          "median_true_HC50_uM": 177.52459716796875
+        },
+        "P-World-Ridge__potency_only": {
+          "k": 30,
+          "hits_10_100": 4,
+          "hit_rate_10_100": 0.13333333333333333,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.13333333333333333,
+          "toxic_fails_lt50": 14,
+          "toxic_rate_lt50": 0.4666666666666667,
+          "median_true_SI": 9.412646293640137,
+          "median_true_EC_uM": 5.1845927238464355,
+          "median_true_HC50_uM": 59.54755783081055
+        },
+        "P-World-Ridge__naive_SI": {
+          "k": 30,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.3333333333333333,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 11,
+          "toxic_rate_lt50": 0.36666666666666664,
+          "median_true_SI": 10.720549583435059,
+          "median_true_EC_uM": 5.291502952575684,
+          "median_true_HC50_uM": 112.99999237060547
+        },
+        "P-World-Ridge__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 7,
+          "toxic_rate_lt50": 0.23333333333333334,
+          "median_true_SI": 20.5718994140625,
+          "median_true_EC_uM": 5.90423583984375,
+          "median_true_HC50_uM": 123.41798400878906
+        },
+        "P-World-FiLM__potency_only": {
+          "k": 30,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.3333333333333333,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 9,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 31.614887237548828,
+          "median_true_EC_uM": 2.0370848178863525,
+          "median_true_HC50_uM": 90.2999496459961
+        },
+        "P-World-FiLM__naive_SI": {
+          "k": 30,
+          "hits_10_100": 17,
+          "hit_rate_10_100": 0.5666666666666667,
+          "hits_8_128": 10,
+          "hit_rate_8_128": 0.3333333333333333,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.13333333333333333,
+          "median_true_SI": 43.43476867675781,
+          "median_true_EC_uM": 4.7434163093566895,
+          "median_true_HC50_uM": 193.97679138183594
+        },
+        "P-World-FiLM__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 1,
+          "toxic_rate_lt50": 0.03333333333333333,
+          "median_true_SI": 28.867515563964844,
+          "median_true_EC_uM": 12.247447967529297,
+          "median_true_HC50_uM": 381.5756530761719
+        },
+        "P-World-XGB__potency_only": {
+          "k": 30,
+          "hits_10_100": 7,
+          "hit_rate_10_100": 0.23333333333333334,
+          "hits_8_128": 4,
+          "hit_rate_8_128": 0.13333333333333333,
+          "toxic_fails_lt50": 17,
+          "toxic_rate_lt50": 0.5666666666666667,
+          "median_true_SI": 17.868940353393555,
+          "median_true_EC_uM": 2.0370848178863525,
+          "median_true_HC50_uM": 49.999996185302734
+        },
+        "P-World-XGB__naive_SI": {
+          "k": 30,
+          "hits_10_100": 5,
+          "hit_rate_10_100": 0.16666666666666666,
+          "hits_8_128": 1,
+          "hit_rate_8_128": 0.03333333333333333,
+          "toxic_fails_lt50": 20,
+          "toxic_rate_lt50": 0.6666666666666666,
+          "median_true_SI": 20.168962478637695,
+          "median_true_EC_uM": 3.1496031284332275,
+          "median_true_HC50_uM": 49.999996185302734
+        },
+        "P-World-XGB__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 10,
+          "hit_rate_10_100": 0.3333333333333333,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.13333333333333333,
+          "median_true_SI": 34.112117767333984,
+          "median_true_EC_uM": 6.123724937438965,
+          "median_true_HC50_uM": 205.91265869140625
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__potency_only": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 7,
+          "hit_rate_8_128": 0.23333333333333334,
+          "toxic_fails_lt50": 8,
+          "toxic_rate_lt50": 0.26666666666666666,
+          "median_true_SI": 34.42652130126953,
+          "median_true_EC_uM": 3.0,
+          "median_true_HC50_uM": 82.2496337890625
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__naive_SI": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 9,
+          "toxic_rate_lt50": 0.3,
+          "median_true_SI": 50.5368766784668,
+          "median_true_EC_uM": 3.114964008331299,
+          "median_true_HC50_uM": 95.07891082763672
+        },
+        "Hybrid-P-World-CorePhys92-FiLM__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 11,
+          "hit_rate_10_100": 0.36666666666666664,
+          "hits_8_128": 7,
+          "hit_rate_8_128": 0.23333333333333334,
+          "toxic_fails_lt50": 4,
+          "toxic_rate_lt50": 0.13333333333333333,
+          "median_true_SI": 20.000001907348633,
+          "median_true_EC_uM": 5.612486362457275,
+          "median_true_HC50_uM": 159.99998474121094
+        },
+        "Hybrid-P-World-CorePhys92-XGB__potency_only": {
+          "k": 30,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 6,
+          "hit_rate_8_128": 0.2,
+          "toxic_fails_lt50": 15,
+          "toxic_rate_lt50": 0.5,
+          "median_true_SI": 29.739429473876953,
+          "median_true_EC_uM": 2.0,
+          "median_true_HC50_uM": 50.99018859863281
+        },
+        "Hybrid-P-World-CorePhys92-XGB__naive_SI": {
+          "k": 30,
+          "hits_10_100": 13,
+          "hit_rate_10_100": 0.43333333333333335,
+          "hits_8_128": 8,
+          "hit_rate_8_128": 0.26666666666666666,
+          "toxic_fails_lt50": 7,
+          "toxic_rate_lt50": 0.23333333333333334,
+          "median_true_SI": 39.089637756347656,
+          "median_true_EC_uM": 3.3292644023895264,
+          "median_true_HC50_uM": 115.96119689941406
+        },
+        "Hybrid-P-World-CorePhys92-XGB__pareto_ood_safe": {
+          "k": 30,
+          "hits_10_100": 9,
+          "hit_rate_10_100": 0.3,
+          "hits_8_128": 5,
+          "hit_rate_8_128": 0.16666666666666666,
+          "toxic_fails_lt50": 3,
+          "toxic_rate_lt50": 0.1,
+          "median_true_SI": 24.630605697631836,
+          "median_true_EC_uM": 15.491935729980469,
+          "median_true_HC50_uM": 291.6340637207031
+        }
+      }
+    },
+    "few_shot": {
+      "200": {
+        "Escherichia coli": {
+          "ESM2-FiLM": {
+            "n": 2112,
+            "rmse": 0.7257949712829792,
+            "mae": 0.5734943151473999,
+            "r2": 0.07581999919284332,
+            "spearman": 0.38441931763651277,
+            "pearson": 0.39228224754333496,
+            "kendall": 0.2633107602596283
+          },
+          "CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.6949816999153021,
+            "mae": 0.5574312210083008,
+            "r2": 0.152625520469027,
+            "spearman": 0.3807564462867429,
+            "pearson": 0.3970514237880707,
+            "kendall": 0.2605186104774475
+          },
+          "P-World-Ridge": {
+            "n": 2112,
+            "rmse": 0.6599219544100067,
+            "mae": 0.534382700920105,
+            "r2": 0.2359640421838739,
+            "spearman": 0.4781244990132094,
+            "pearson": 0.5141445994377136,
+            "kendall": 0.33117926120758057
+          },
+          "P-World-FiLM": {
+            "n": 2112,
+            "rmse": 0.6605547317407595,
+            "mae": 0.5300827026367188,
+            "r2": 0.23449813005322162,
+            "spearman": 0.4880684143209761,
+            "pearson": 0.508365273475647,
+            "kendall": 0.3403806984424591
+          },
+          "P-World-XGB": {
+            "n": 2112,
+            "rmse": 0.6761205846593316,
+            "mae": 0.5438942909240723,
+            "r2": 0.19799522966345418,
+            "spearman": 0.44848270926793404,
+            "pearson": 0.45511680841445923,
+            "kendall": 0.3096993863582611
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.6966420224688995,
+            "mae": 0.5624448657035828,
+            "r2": 0.14857189038325547,
+            "spearman": 0.4097390853637674,
+            "pearson": 0.41839084029197693,
+            "kendall": 0.2790274918079376
+          }
+        },
+        "hc50": {
+          "ESM2-FiLM": {
+            "n": 536,
+            "rmse": 0.6248662328622063,
+            "mae": 0.46400609612464905,
+            "r2": 0.06835538425705268,
+            "spearman": 0.34246546256221083,
+            "pearson": 0.340154767036438,
+            "kendall": 0.23688431084156036
+          },
+          "CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.613853333547784,
+            "mae": 0.4721592664718628,
+            "r2": 0.10090538286798068,
+            "spearman": 0.29337999951417626,
+            "pearson": 0.3257949948310852,
+            "kendall": 0.19916832447052002
+          },
+          "P-World-Ridge": {
+            "n": 536,
+            "rmse": 0.6285782189552024,
+            "mae": 0.4722035527229309,
+            "r2": 0.05725374419434126,
+            "spearman": 0.35209163310481983,
+            "pearson": 0.32157763838768005,
+            "kendall": 0.24100148677825928
+          },
+          "P-World-FiLM": {
+            "n": 536,
+            "rmse": 0.6122373212293608,
+            "mae": 0.45987045764923096,
+            "r2": 0.10563298245170738,
+            "spearman": 0.37253777322912157,
+            "pearson": 0.35509157180786133,
+            "kendall": 0.2575545608997345
+          },
+          "P-World-XGB": {
+            "n": 536,
+            "rmse": 0.6062090623935853,
+            "mae": 0.4611959457397461,
+            "r2": 0.12315865600049558,
+            "spearman": 0.3342525828897202,
+            "pearson": 0.35242652893066406,
+            "kendall": 0.23150451481342316
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.6003838672145937,
+            "mae": 0.4575710594654083,
+            "r2": 0.13992920419623367,
+            "spearman": 0.3336303810749297,
+            "pearson": 0.376261830329895,
+            "kendall": 0.2289794683456421
+          }
+        }
+      },
+      "500": {
+        "Escherichia coli": {
+          "ESM2-FiLM": {
+            "n": 2112,
+            "rmse": 0.670493257599625,
+            "mae": 0.5389404296875,
+            "r2": 0.21128978973162849,
+            "spearman": 0.4784920621459083,
+            "pearson": 0.4911966323852539,
+            "kendall": 0.331088662147522
+          },
+          "CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.687718638420226,
+            "mae": 0.5494625568389893,
+            "r2": 0.1702443514749572,
+            "spearman": 0.4527664748623104,
+            "pearson": 0.48981374502182007,
+            "kendall": 0.314817875623703
+          },
+          "P-World-Ridge": {
+            "n": 2112,
+            "rmse": 0.6818472431592882,
+            "mae": 0.5539343953132629,
+            "r2": 0.1843519495166085,
+            "spearman": 0.44575224549970016,
+            "pearson": 0.4892405569553375,
+            "kendall": 0.30937790870666504
+          },
+          "P-World-FiLM": {
+            "n": 2112,
+            "rmse": 0.6603028399893268,
+            "mae": 0.5288217067718506,
+            "r2": 0.23508184832390266,
+            "spearman": 0.4988710792122258,
+            "pearson": 0.5310057401657104,
+            "kendall": 0.35042980313301086
+          },
+          "P-World-XGB": {
+            "n": 2112,
+            "rmse": 0.665557121791741,
+            "mae": 0.5361543297767639,
+            "r2": 0.2228599143075417,
+            "spearman": 0.4779266547492783,
+            "pearson": 0.5148946046829224,
+            "kendall": 0.33255377411842346
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.677127995607462,
+            "mae": 0.5409928560256958,
+            "r2": 0.19560347028700098,
+            "spearman": 0.4702293100619765,
+            "pearson": 0.4972228705883026,
+            "kendall": 0.32867172360420227
+          }
+        },
+        "hc50": {
+          "ESM2-FiLM": {
+            "n": 536,
+            "rmse": 0.5857416970205463,
+            "mae": 0.4459696412086487,
+            "r2": 0.1813685164554768,
+            "spearman": 0.43821683263930994,
+            "pearson": 0.4600563049316406,
+            "kendall": 0.3056257963180542
+          },
+          "CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.5911876702873516,
+            "mae": 0.45086634159088135,
+            "r2": 0.16607520727909053,
+            "spearman": 0.37938457279209425,
+            "pearson": 0.40917426347732544,
+            "kendall": 0.2597789168357849
+          },
+          "P-World-Ridge": {
+            "n": 536,
+            "rmse": 0.5953630320811598,
+            "mae": 0.4571811258792877,
+            "r2": 0.1542541026360511,
+            "spearman": 0.3850662637267892,
+            "pearson": 0.40964439511299133,
+            "kendall": 0.26433008909225464
+          },
+          "P-World-FiLM": {
+            "n": 536,
+            "rmse": 0.5834319905458696,
+            "mae": 0.44585591554641724,
+            "r2": 0.18781184072146428,
+            "spearman": 0.44460300745102843,
+            "pearson": 0.4465722441673279,
+            "kendall": 0.30750834941864014
+          },
+          "P-World-XGB": {
+            "n": 536,
+            "rmse": 0.5931638534892206,
+            "mae": 0.44806045293807983,
+            "r2": 0.160490662345532,
+            "spearman": 0.4079753331268505,
+            "pearson": 0.4022098481655121,
+            "kendall": 0.2820194363594055
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.5926128339566684,
+            "mae": 0.45986783504486084,
+            "r2": 0.16204968340365977,
+            "spearman": 0.37394005594117785,
+            "pearson": 0.40665414929389954,
+            "kendall": 0.2576948404312134
+          }
+        }
+      },
+      "1000": {
+        "Escherichia coli": {
+          "ESM2-FiLM": {
+            "n": 2112,
+            "rmse": 0.6761960426917121,
+            "mae": 0.5411515831947327,
+            "r2": 0.19781620515083587,
+            "spearman": 0.44511218047230144,
+            "pearson": 0.4803740978240967,
+            "kendall": 0.3090057969093323
+          },
+          "CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.6665795587215894,
+            "mae": 0.5315395593643188,
+            "r2": 0.22047038576613665,
+            "spearman": 0.4568393755567488,
+            "pearson": 0.4908328056335449,
+            "kendall": 0.31985270977020264
+          },
+          "P-World-Ridge": {
+            "n": 2112,
+            "rmse": 0.651415615769345,
+            "mae": 0.5231318473815918,
+            "r2": 0.25553383984105094,
+            "spearman": 0.48407998149882137,
+            "pearson": 0.5161534547805786,
+            "kendall": 0.33788779377937317
+          },
+          "P-World-FiLM": {
+            "n": 2112,
+            "rmse": 0.655252675212186,
+            "mae": 0.5221819877624512,
+            "r2": 0.24673770794678196,
+            "spearman": 0.49144871024171066,
+            "pearson": 0.5177074670791626,
+            "kendall": 0.34082746505737305
+          },
+          "P-World-XGB": {
+            "n": 2112,
+            "rmse": 0.6405004287185246,
+            "mae": 0.5153970122337341,
+            "r2": 0.28027349632084597,
+            "spearman": 0.5045080023060524,
+            "pearson": 0.5332623720169067,
+            "kendall": 0.3525238037109375
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 2112,
+            "rmse": 0.661521020056489,
+            "mae": 0.5290609002113342,
+            "r2": 0.2322569013417256,
+            "spearman": 0.4650382102297034,
+            "pearson": 0.49199074506759644,
+            "kendall": 0.3248974084854126
+          }
+        },
+        "hc50": {
+          "ESM2-FiLM": {
+            "n": 536,
+            "rmse": 0.5691742184790987,
+            "mae": 0.4224300980567932,
+            "r2": 0.2270229320504693,
+            "spearman": 0.489863227734708,
+            "pearson": 0.48173078894615173,
+            "kendall": 0.34815457463264465
+          },
+          "CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.5885802118513062,
+            "mae": 0.44439172744750977,
+            "r2": 0.17341507733395167,
+            "spearman": 0.4157791948971281,
+            "pearson": 0.4360160231590271,
+            "kendall": 0.28610557317733765
+          },
+          "P-World-Ridge": {
+            "n": 536,
+            "rmse": 0.6271544754084567,
+            "mae": 0.47878071665763855,
+            "r2": 0.0615195877152781,
+            "spearman": 0.30960189402837746,
+            "pearson": 0.3068932592868805,
+            "kendall": 0.21475505828857422
+          },
+          "P-World-FiLM": {
+            "n": 536,
+            "rmse": 0.5911306023561127,
+            "mae": 0.44026967883110046,
+            "r2": 0.16623619019595015,
+            "spearman": 0.4349925323920587,
+            "pearson": 0.4260347783565521,
+            "kendall": 0.30945825576782227
+          },
+          "P-World-XGB": {
+            "n": 536,
+            "rmse": 0.5874959184626574,
+            "mae": 0.43778207898139954,
+            "r2": 0.176457790313162,
+            "spearman": 0.4433835464560523,
+            "pearson": 0.43482911586761475,
+            "kendall": 0.3079291880130768
+          },
+          "Hybrid-P-World-CorePhys92-XGB": {
+            "n": 536,
+            "rmse": 0.5837387538047148,
+            "mae": 0.4410398006439209,
+            "r2": 0.18695754445760615,
+            "spearman": 0.4117113110891202,
+            "pearson": 0.44570598006248474,
+            "kendall": 0.28446030616760254
+          }
+        }
+      }
+    },
+    "mod_pair_embedding_sensitivity": {
+      "n_distinct_mod_pairs": 628,
+      "z_p_mean_cosine_distance": 0.05135924193509825,
+      "z_p_nonzero_diff_frac": 0.8742038216560509,
+      "esm2_mean_cosine_distance": 4.081209753728976e-09
+    }
+  }
+}

@@ -1,0 +1,185 @@
+version: 1
+models:
+- model_id: ESM-MATERIAL-MAIN-100K-V1
+  module_id: F24
+  endpoint: adsorption_simulation_score
+  status: experimental_frozen
+  inference_entry: psbinder-rank
+  supported_delivery_target: PS
+- model_id: f24-simulation-head-comparison-10k-v1
+  module_id: F24
+  endpoint: adsorption_simulation_score
+  status: research_trained
+  report: runs/f24_10k_cpu/report.json
+  candidates:
+  - mlp
+  - condition_embedding
+  - film
+  dataset_id: pepbd/local_scale_archive
+  deployment_enabled: false
+- model_id: f19-anoxpepred-p70-v1
+  module_id: F19
+  endpoints:
+  - free_radical_scavenging_class
+  - metal_chelation_class
+  status: research_trained
+  report: runs/f19_anoxpepred_p70_cpu/report.json
+  dataset_id: anoxpepred/p70
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f09-plm4ace-v1
+  module_id: F09
+  endpoints:
+  - ace_inhibitory_activity
+  status: research_trained
+  report: runs/f09_plm4ace_cpu/report.json
+  dataset_id: plm4ace/cleaned
+  target: ACE
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f10-unidl4biopep-v1
+  module_id: F10
+  endpoints:
+  - dppiv_inhibitory_activity
+  status: research_trained
+  report: runs/f10_unidl4biopep_cpu/report.json
+  dataset_id: unidl4biopep/dppiv
+  target: DPP-IV
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f15-aipmdl-v1
+  module_id: F15
+  endpoints:
+  - antiinflammatory_activity
+  status: research_trained
+  report: runs/f15_aipmdl_cpu/report.json
+  dataset_id: aip-mdl/original
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f02-unidl-cpu-v1
+  module_id: F02
+  endpoints:
+  - antifungal_activity
+  status: research_trained
+  report: runs/f02_unidl_cpu/report.json
+  dataset_id: unidl4biopep/antifungal
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f03-unidl-cpu-v1
+  module_id: F03
+  endpoints:
+  - antiviral_activity
+  status: research_trained
+  report: runs/f03_unidl_cpu/report.json
+  dataset_id: unidl4biopep/antiviral
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f04-unidl-cpu-v1
+  module_id: F04
+  endpoints:
+  - antiparasitic_activity
+  status: research_trained
+  report: runs/f04_unidl_cpu/report.json
+  dataset_id: unidl4biopep/antiparasitic
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f12-unidl-cpu-v1
+  module_id: F12
+  endpoints:
+  - anticancer_activity
+  status: research_trained
+  report: runs/f12_unidl_cpu/report.json
+  dataset_id: unidl4biopep/anticancer
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f21-unidl-cpu-v1
+  module_id: F21
+  endpoints:
+  - neuropeptide_class
+  status: research_trained
+  report: runs/f21_unidl_cpu/report.json
+  dataset_id: unidl4biopep/neuropeptide
+  local_research_route: true
+  deployment_enabled: false
+- model_id: s01-tabular-cpu-v1
+  module_id: S01
+  endpoints:
+  - hemolytic_activity
+  status: research_trained
+  report: runs/s01_tabular_cpu/report.json
+  dataset_id: hemopi2/hemolysis_screening
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f01-unidl-cpu-v1
+  module_id: F01
+  endpoints:
+  - antibacterial_activity
+  status: research_trained
+  report: runs/f01_unidl_cpu/report.json
+  dataset_id: unidl4biopep/antibacterial
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f23-tabular-cpu-v1
+  module_id: F23
+  endpoints:
+  - nonfouling_activity
+  status: research_trained
+  report: runs/f23_tabular_cpu/report.json
+  dataset_id: pepadmet/nonfouling
+  local_research_route: true
+  deployment_enabled: false
+- model_id: f20-tabular-cpu-v1
+  module_id: F20
+  endpoints:
+  - antiaging_activity
+  status: research_trained
+  report: runs/f20_tabular_cpu/report.json
+  dataset_id: pepbenchmark/antiaging-local-split
+  deployment_enabled: false
+- model_id: f09-plm4ace-ic50-v1
+  module_id: F09
+  endpoints:
+  - IC50
+  task_type: regression
+  status: research_trained
+  report: runs/f09_ic50_cpu/report.json
+  dataset_id: plm4ace/ic50
+  target: ACE
+  local_research_route: false
+  deployment_enabled: false
+- model_id: f05-bose-mbic-cv-v1
+  module_id: F05
+  endpoints:
+  - MBIC
+  task_type: regression
+  status: research_trained
+  report: runs/f05_mbic_cpu/report.json
+  dataset_id: bose2022/mbic-common-biofilm-assays
+  deployment_enabled: false
+- model_id: f05-baamps-formation-cv-v1
+  module_id: F05
+  endpoints:
+  - biofilm_formation_inhibition
+  task_type: binary_classification
+  status: research_trained
+  report: runs/f05_baamps_cpu/report.json
+  dataset_id: baamps/formation-crystal-violet
+  deployment_enabled: false
+- model_id: f08-ppikb-fixed-target-ic50-v1
+  module_id: F08
+  endpoints:
+  - IC50
+  task_type: regression
+  status: research_trained
+  report: runs/f08_ppikb_ic50_cpu/report.json
+  dataset_id: ppikb/ace-dppiv-ic50
+  deployment_enabled: false
+- model_id: f08-mouse-pdz-fp-cv-v1
+  module_id: F08
+  endpoints:
+  - binding_activity
+  task_type: binary_classification
+  status: research_trained
+  report: runs/f08_mouse_pdz_cpu/report.json
+  dataset_id: kalyoncu2010/mouse-pdz-fp
+  deployment_enabled: false

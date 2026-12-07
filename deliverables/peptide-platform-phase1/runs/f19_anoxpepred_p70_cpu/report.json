@@ -1,0 +1,140 @@
+{
+  "module": "F19",
+  "dataset_id": "anoxpepred/p70",
+  "source": "https://github.com/TobiasHeOl/AnOxPePred/blob/master/Data/03_p70_AO_db.csv",
+  "git_blob_sha1": "5c8902044531fcd27f2ced7837f93d57110c56fd",
+  "dataset_sha256": "da9ce9b861d08e2aae349267c80f1802f0671ec1e8fa0fcafbc6d580f61aaeaf",
+  "scope": "research benchmark baseline; does not reproduce the PepBenchmark release",
+  "negative_provenance": "500 generated random negative rows; other labels are source annotations",
+  "split_sizes": {
+    "train": 843,
+    "val": 281,
+    "test": 280
+  },
+  "partition": {
+    "train": [
+      0,
+      1,
+      2
+    ],
+    "val": [
+      3
+    ],
+    "test": [
+      4
+    ]
+  },
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "endpoints": {
+    "free_radical_scavenging_class": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 7,
+          "val_bce": 0.5253075361251831,
+          "file": "FRS_seed0.safetensors",
+          "sha256": "3fbf442bcddcbaaedf0cc8e0230fb1d7c0f1822d7a19c5904b0f8273abe89555"
+        },
+        {
+          "seed": 1,
+          "epoch": 8,
+          "val_bce": 0.524050235748291,
+          "file": "FRS_seed1.safetensors",
+          "sha256": "ca5bcca38749504d4dcf336cefddb1db0fed9cd6d25536e7d564c2291f6adc09"
+        },
+        {
+          "seed": 2,
+          "epoch": 5,
+          "val_bce": 0.5212516784667969,
+          "file": "FRS_seed2.safetensors",
+          "sha256": "902130cf34c4ee60cdfe87ec6a52bd5c08a49fc8cd11d1a71e4aa6011e816a91"
+        }
+      ],
+      "all_test": {
+        "n": 280,
+        "positives": 131,
+        "auroc": 0.8303191761873047,
+        "average_precision": 0.8175467868634974,
+        "balanced_accuracy_at_0_5": 0.7571853066243148
+      },
+      "source_annotated_test": {
+        "n": 175,
+        "positives": 131,
+        "auroc": 0.8037820957668286,
+        "average_precision": 0.9075750381425265,
+        "balanced_accuracy_at_0_5": 0.7261450381679388
+      }
+    },
+    "metal_chelation_class": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 19,
+          "val_bce": 0.23748314380645752,
+          "file": "Chelator_seed0.safetensors",
+          "sha256": "595d2f21161bfc1662c04211b2a05e8e3142def4d1a4ae2e455861bbcb8b4fc5"
+        },
+        {
+          "seed": 1,
+          "epoch": 26,
+          "val_bce": 0.23117521405220032,
+          "file": "Chelator_seed1.safetensors",
+          "sha256": "f55d991dfdf633291298d6d1f1b58b55e3dfee766220f7c0b3cf1255b0b5066b"
+        },
+        {
+          "seed": 2,
+          "epoch": 27,
+          "val_bce": 0.23713116347789764,
+          "file": "Chelator_seed2.safetensors",
+          "sha256": "08418e3ef95d64fe6a3ae2c080dff3f51b861659fd623937fa8bcc0bb09d3686"
+        }
+      ],
+      "all_test": {
+        "n": 280,
+        "positives": 11,
+        "auroc": 0.6988847583643122,
+        "average_precision": 0.2909870937892996,
+        "balanced_accuracy_at_0_5": 0.5435958093950659
+      },
+      "source_annotated_test": {
+        "n": 175,
+        "positives": 11,
+        "auroc": 0.6773835920177383,
+        "average_precision": 0.3079564002843446,
+        "balanced_accuracy_at_0_5": 0.5424057649667405
+      }
+    }
+  },
+  "shared_source_references_with_test": 57,
+  "scaler_sha256": "b23b90e51e9f9689d7bb4b691eeac388fd1cae444ef44540db1b00c8eea865b7",
+  "predictions_sha256": "1fcc6b295885de7425e7746297d175c01fdf01975166734769c096e4eb9d8282",
+  "trainer_sha256": "3bbe54a13126d93eef1544aa29f0085d76375f4dc172ea9c27fadd17d1fbf49d"
+}

@@ -1,0 +1,257 @@
+{
+  "module": "F05",
+  "endpoint": "biofilm_formation_inhibition",
+  "dataset_id": "baamps/formation-crystal-violet",
+  "dataset_sha256": "e7944bd8d824edd58cbb93f3b8d77067185646d8ad705095836952bb1004a3a9",
+  "source": "https://baamps.it/search/download",
+  "source_rows": 1016,
+  "eligible_rows": 105,
+  "label_counts": {
+    "Not Active": 24,
+    "51 - 90%": 50,
+    "> 90%": 31
+  },
+  "peptides": 55,
+  "references": 27,
+  "conflicting_measurement_groups_excluded": 3,
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "species_order": [
+    "Pseudomonas aeruginosa",
+    "Staphylococcus aureus",
+    "Staphylococcus epidermidis",
+    "Streptococcus mutans",
+    "Escherichia coli"
+  ],
+  "trainer_sha256": "86884819d098b8be5a3bd819ec3a356a98f914afb699ea4d7e032c5790ccb346",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "split_rule": "Grouped by reference, exact peptide and equal-length Hamming-one peptide (length >=5)",
+  "folds": [
+    {
+      "fold": 1,
+      "test_rows": [
+        112,
+        115,
+        312,
+        314,
+        390,
+        391,
+        397,
+        398,
+        406,
+        694,
+        696,
+        700,
+        704,
+        714,
+        717,
+        732,
+        733,
+        734,
+        735
+      ],
+      "models": {
+        "condition_only": {
+          "file": "condition_only_fold1.npz",
+          "sha256": "eff4b1ec59f1e3270f678e5a9b56f9355bd32332ddd4d57e6f33bb4746b1915b"
+        },
+        "esm_and_condition": {
+          "file": "esm_and_condition_fold1.npz",
+          "sha256": "234199b8b2f8011e8b3ff51bc583e0c96427c03af4b748fb49779dbefeb46f61"
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "test_rows": [
+        43,
+        44,
+        45,
+        47,
+        49,
+        66,
+        71,
+        76,
+        77,
+        265,
+        267,
+        268,
+        481,
+        485,
+        486,
+        487,
+        490,
+        493
+      ],
+      "models": {
+        "condition_only": {
+          "file": "condition_only_fold2.npz",
+          "sha256": "5e625397c684da5ed8d0454aa4e5d3db2eb44dba8768f020776b1fff68804ecf"
+        },
+        "esm_and_condition": {
+          "file": "esm_and_condition_fold2.npz",
+          "sha256": "865e32533d182b0cb664409ad3f847030b59fefbbd81c63a27997fb8b6ed2f3b"
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "test_rows": [
+        2,
+        4,
+        11,
+        13,
+        15,
+        116,
+        118,
+        152,
+        153,
+        182,
+        183,
+        184,
+        187,
+        188,
+        192,
+        228,
+        587,
+        1000
+      ],
+      "models": {
+        "condition_only": {
+          "file": "condition_only_fold3.npz",
+          "sha256": "f4073b88d8042a2b450381fb13c94a879a9a43616a9fa2f3330e78d82437b584"
+        },
+        "esm_and_condition": {
+          "file": "esm_and_condition_fold3.npz",
+          "sha256": "4bffa87b08387755bcb21be46a31dd0835bb6f7c9ee07d35a260f408a471fe8a"
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "test_rows": [
+        58,
+        65,
+        133,
+        135,
+        137,
+        145,
+        149,
+        196,
+        197,
+        198,
+        201,
+        202,
+        203,
+        206,
+        207,
+        208,
+        210,
+        213,
+        223,
+        224,
+        225,
+        383,
+        384,
+        505,
+        513,
+        516,
+        638,
+        643,
+        648,
+        948,
+        953,
+        957,
+        963,
+        966
+      ],
+      "models": {
+        "condition_only": {
+          "file": "condition_only_fold4.npz",
+          "sha256": "7607fb13a403b52d9a1df60a2f18086bf8a45cdc644ea4cb0754f6498e65d353"
+        },
+        "esm_and_condition": {
+          "file": "esm_and_condition_fold4.npz",
+          "sha256": "dbfeb8a3da53f0d23a25c49990d081b092a6768fc36af4b60ae9bc28c9ce3230"
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "test_rows": [
+        411,
+        412,
+        414,
+        418,
+        423,
+        424,
+        425,
+        536,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998
+      ],
+      "models": {
+        "condition_only": {
+          "file": "condition_only_fold5.npz",
+          "sha256": "8f9d4ee14dadda29a6fbab093d7cbdc33e3787f663bfcbf91d8123353c98b673"
+        },
+        "esm_and_condition": {
+          "file": "esm_and_condition_fold5.npz",
+          "sha256": "cda3eb14560fa2c7b3aab094acbe925764abc14fc6a7051a30f87a46aadb1ccb"
+        }
+      }
+    }
+  ],
+  "out_of_fold": {
+    "condition_only": {
+      "n": 105,
+      "positives": 81,
+      "auroc": 0.6599794238683128,
+      "average_precision": 0.8365036957360823,
+      "balanced_accuracy_at_0_5": 0.6666666666666666
+    },
+    "esm_and_condition": {
+      "n": 105,
+      "positives": 81,
+      "auroc": 0.3917181069958848,
+      "average_precision": 0.7768849184139832,
+      "balanced_accuracy_at_0_5": 0.4390432098765432
+    }
+  },
+  "files": {
+    "observations.csv": "3bb48622ca3116c33812704eea32d8e2d715309d73fb54a85d6165ddd7cf69d4",
+    "predictions.csv": "010c39e34bac2e7762fcdfa3a9ccfdfd54dcb350d5d8127de4c49fc57546818e"
+  }
+}

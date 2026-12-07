@@ -1,0 +1,13 @@
+{
+  "protocol": {
+    "endpoint": "direct_adsorption", "readout": "填写实际检测方法、单位、背景校正和重复设计",
+    "positive_definition": "在看到结果之前填写并冻结阳性判断标准",
+    "frozen_before_outcomes": false,
+    "material_only_order": ["PS", "PE", "PP", "PET", "PMMA", "PLA", "PVC"]
+  },
+  "cases": [{
+    "id": "replace_with_actual_case", "study_id": "replace_with_independent_experiment_batch",
+    "request": {"sequence": "REPLACE_WITH_ACTUAL_SEQUENCE", "materials": ["PS", "PE", "PET", "PMMA"], "diameter_um": 1, "ph": 7, "ionic_strength_m": 0.01, "max_tests": 2},
+    "observed": {"PS": null, "PE": null, "PET": null, "PMMA": null}
+  }]
+}

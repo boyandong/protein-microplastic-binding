@@ -1,0 +1,116 @@
+{
+  "module": "F01",
+  "dataset_id": "unidl4biopep/antibacterial",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/14.%20antibacterial%20AB/AB_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antibacterial train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/14.%20antibacterial%20AB/AB_train.xlsx",
+      "version": "3445955d09d03ad46b86d36fa417eb13ce64691d",
+      "artifact_sha256": "4c2f41e95c3eb0a423c0d6632988f1e6075bc6d4c27b8c448c0f37675a67fd01"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antibacterial test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/14.%20antibacterial%20AB/AB_test.xlsx",
+      "version": "897779f2a1c6881d4402487012cbc6bf2342e9a3",
+      "artifact_sha256": "49281e97df62610e11d4b6022e11ba3115783aaaa963c59d7b5ca04b3ccee774"
+    }
+  ],
+  "training_length": [
+    5,
+    100
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 13166,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 3390,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 1004
+  },
+  "split_sizes": {
+    "train": 9729,
+    "val": 2433,
+    "test": 3390
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "97a036962cead4956715f628c44fc0436d751601ce90c85c52f0943c373680fb",
+    "splits.json": "b1d7dcc817ba1d6642b2ab6e6f4c832cca53bed1ccc08ec3886d0c9658ffac84",
+    "scaler.npz": "0cdbda4406a717f0a7104e01796c71496970e0e4dcfe08baea727b9b1b2c1671",
+    "predictions.csv": "ac720e0cbf99cd3e1cd86ef339777607c5538c5ab1836f19f2456acfa250c88b"
+  },
+  "scaler_sha256": "0cdbda4406a717f0a7104e01796c71496970e0e4dcfe08baea727b9b1b2c1671",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "antibacterial_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 14,
+          "val_bce": 0.16569800674915314,
+          "file": "seed0.safetensors",
+          "sha256": "304fc04510cf11fd4ab43c67710437813b751dc2c9432208d70c394ec630486d"
+        },
+        {
+          "seed": 1,
+          "epoch": 9,
+          "val_bce": 0.17038288712501526,
+          "file": "seed1.safetensors",
+          "sha256": "1b6bf8c7e8e69c2b5a5f7b674783f63d4875116b1ee8ff2706017b1f7201a35e"
+        },
+        {
+          "seed": 2,
+          "epoch": 15,
+          "val_bce": 0.16889934241771698,
+          "file": "seed2.safetensors",
+          "sha256": "c6dc3bbda49840f42963d2afa05463061d9d04dbdd215a322b675612fa53117a"
+        }
+      ],
+      "all_test": {
+        "n": 3390,
+        "positives": 1695,
+        "auroc": 0.9782347873756755,
+        "average_precision": 0.9828215881189216,
+        "balanced_accuracy_at_0_5": 0.9348082595870206
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Peptix · 多肽能力排序",
+  "short_name": "Peptix",
+  "description": "导入肽段 Excel，选择 13 项功能与安全方向并获取能力排序。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

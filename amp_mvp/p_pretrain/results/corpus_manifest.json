@@ -1,0 +1,18 @@
+{
+  "total_records": 74273,
+  "counts_by_source": {
+    "cycpept": 8466,
+    "uniprot": 18360,
+    "megascale": 29435,
+    "dbaasp": 18012
+  },
+  "pretrain_train": 62521,
+  "pretrain_val": 5109,
+  "cyc_official_test": 833,
+  "valid_free_2d_mollogp": 73913,
+  "valid_free_3d_asphericity": 9076,
+  "valid_perm": 8466,
+  "valid_dg": 29435,
+  "valid_trypsin": 27449,
+  "elapsed_s": 353.7
+}

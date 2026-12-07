@@ -1,0 +1,116 @@
+{
+  "module": "F12",
+  "dataset_id": "unidl4biopep/anticancer",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/8.%20ACP%20Anticancer%20activity-main/main_ACP_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep anticancer train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/8.%20ACP%20Anticancer%20activity-main/main_ACP_train.xlsx",
+      "version": "4ccc8926365494e5e83b6701c3bc70f0df375ed7",
+      "artifact_sha256": "17e4f171b6a04d25cfb92763975fcec8e16c2d9c40503af282484404e3eb7143"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep anticancer test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/8.%20ACP%20Anticancer%20activity-main/main_ACP_test.xlsx",
+      "version": "b10516901bcccd6b2a6c94b91e0027123f042073",
+      "artifact_sha256": "b90aa27b76aaffd098bc2e036572e2effcdb30b1a02a7644e9e4c85c7d196676"
+    }
+  ],
+  "training_length": [
+    3,
+    50
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 1378,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 344,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 146
+  },
+  "split_sizes": {
+    "train": 984,
+    "val": 248,
+    "test": 344
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "788703f93ea6e077bba89d4039bea481508e2b0a0017ae55879729e4e0590c34",
+    "splits.json": "394a25449808222ac5447aea11180c978c4f8cf281e3f5c0375d1a71f3892442",
+    "scaler.npz": "08da56dd6afcbb235325e364ed6e16b84b787d834a8e84aaa9503aaeac2f2a54",
+    "predictions.csv": "60dfac2052f073a85546fe0eeafcab706c1cd2a3a5dc79ebe8606a4aa005d5bb"
+  },
+  "scaler_sha256": "08da56dd6afcbb235325e364ed6e16b84b787d834a8e84aaa9503aaeac2f2a54",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "anticancer_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 12,
+          "val_bce": 0.6026937365531921,
+          "file": "seed0.safetensors",
+          "sha256": "40887c1fbf869229e2403cd6079d0aac2291cc6c87d72a50a5a21915d57ecd49"
+        },
+        {
+          "seed": 1,
+          "epoch": 19,
+          "val_bce": 0.6005363464355469,
+          "file": "seed1.safetensors",
+          "sha256": "e16174cf932b80a88fcaa446e103529a8a41cf0ee50c9ad865a735e0d629057d"
+        },
+        {
+          "seed": 2,
+          "epoch": 16,
+          "val_bce": 0.6021489500999451,
+          "file": "seed2.safetensors",
+          "sha256": "9cfcc623fc1c5738c4727ffcf06327f8d645d317d2e865b353f266894c0d3127"
+        }
+      ],
+      "all_test": {
+        "n": 344,
+        "positives": 172,
+        "auroc": 0.7695037858301785,
+        "average_precision": 0.7969365370022348,
+        "balanced_accuracy_at_0_5": 0.6773255813953489
+      }
+    }
+  }
+}

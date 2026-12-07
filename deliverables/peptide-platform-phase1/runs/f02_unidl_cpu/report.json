@@ -1,0 +1,116 @@
+{
+  "module": "F02",
+  "dataset_id": "unidl4biopep/antifungal",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/15.%20Antifungal%20AF/AF_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antifungal train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/15.%20Antifungal%20AF/AF_train.xlsx",
+      "version": "1932f8fb2ecfa078fd13dbcff1a62b3e98b800ba",
+      "artifact_sha256": "7497ef819f693809fa25d998a5e051c42d588cba15e75a70be4bd6deee94fdcd"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antifungal test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/15.%20Antifungal%20AF/AF_test.xlsx",
+      "version": "e443ce0bb5cd1585512a3ea6b79c9f9af807d9f2",
+      "artifact_sha256": "fedf550d4b99a89569d5afc25b55c10b5b2115805610e00545b328ed5cc4635d"
+    }
+  ],
+  "training_length": [
+    5,
+    100
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 1556,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 430,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 34
+  },
+  "split_sizes": {
+    "train": 1217,
+    "val": 305,
+    "test": 430
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "4b8c8c68c3e4b4fefec4296aefadffef503e87134f38bfcca21141984a679bcb",
+    "splits.json": "49b59aa767db21b202ed07f2048217c10216d8a15660e3a3267885db5814683a",
+    "scaler.npz": "d485e75634808f3cbab1e638f4310938a5aa6d70f5579efa9f413cff92c8667a",
+    "predictions.csv": "31398cb7b2e42a4ae35f903b540c3b9c8c416fcb72e700bc70de223c9901c0e3"
+  },
+  "scaler_sha256": "d485e75634808f3cbab1e638f4310938a5aa6d70f5579efa9f413cff92c8667a",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "antifungal_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 25,
+          "val_bce": 0.12284943461418152,
+          "file": "seed0.safetensors",
+          "sha256": "3685d086f08cb8a4a1869709050826738f6968b15053d68e38bf13352b0fa440"
+        },
+        {
+          "seed": 1,
+          "epoch": 23,
+          "val_bce": 0.11891336739063263,
+          "file": "seed1.safetensors",
+          "sha256": "694d32ea894cba1f4032679f822d9f497f6eae82e42c99b9ca1afa5086559b7a"
+        },
+        {
+          "seed": 2,
+          "epoch": 32,
+          "val_bce": 0.1172938123345375,
+          "file": "seed2.safetensors",
+          "sha256": "a1bc121bbcd774103636f7f67e0cde4faabf0ebc1c1e65aa00fdc755725d417e"
+        }
+      ],
+      "all_test": {
+        "n": 430,
+        "positives": 215,
+        "auroc": 0.9870632774472688,
+        "average_precision": 0.9877357145284207,
+        "balanced_accuracy_at_0_5": 0.9302325581395349
+      }
+    }
+  }
+}

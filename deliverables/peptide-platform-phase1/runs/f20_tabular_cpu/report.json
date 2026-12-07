@@ -1,0 +1,113 @@
+{
+  "module": "F20",
+  "dataset_id": "pepbenchmark/antiaging-local-split",
+  "source": "https://huggingface.co/datasets/jiahuizhang/PepBenchData/blob/main/PepBenchData-50/antiaging/all.csv",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "F20_pepbenchmark.csv",
+      "url": "https://huggingface.co/datasets/jiahuizhang/PepBenchData/blob/main/PepBenchData-50/antiaging/all.csv",
+      "version": "93e721b3b03d0416e3844002f28c28fa1f68950c",
+      "artifact_sha256": "32129931b0cbcc7edbd8728cb99d59dc17cf417543a128991a2762d7dedcbabc"
+    }
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 548,
+      "unsupported_sequences": 0,
+      "repeated_rows": 0,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 0
+  },
+  "split_rule": "Official test when provided; otherwise seeded group split; equal length Hamming-one components",
+  "split_sizes": {
+    "train": 329,
+    "val": 109,
+    "test": 110
+  },
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    2,
+    47
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "length_only_test": {
+    "n": 110,
+    "positives": 56,
+    "auroc": 0.5479497354497355,
+    "average_precision": 0.5530400351759999,
+    "balanced_accuracy_at_0_5": 0.5426587301587301
+  },
+  "endpoints": {
+    "antiaging_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 1,
+          "val_bce": 0.7446361184120178,
+          "file": "seed0.safetensors",
+          "sha256": "3e3e4e3a285dcf8525dccb368a29a6955dc0734915ae9042dbc3b085e24b21ab"
+        },
+        {
+          "seed": 1,
+          "epoch": 1,
+          "val_bce": 0.7387606501579285,
+          "file": "seed1.safetensors",
+          "sha256": "33edaff3662b6507b0673288d4074ec369fa7c514cee21fda65b765c5bbb2c61"
+        },
+        {
+          "seed": 2,
+          "epoch": 1,
+          "val_bce": 0.7278721928596497,
+          "file": "seed2.safetensors",
+          "sha256": "a2e26ba37ee2ca20ee94ace9d2c4716ba4c01c5079908d2119a593a4672b9299"
+        }
+      ],
+      "all_test": {
+        "n": 110,
+        "positives": 56,
+        "auroc": 0.5462962962962963,
+        "average_precision": 0.5065414796037087,
+        "balanced_accuracy_at_0_5": 0.5628306878306878
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "b55b741ef3778cfd7837ddc2d6a5175ebaa5b3c1009ff4c761c4d255f1e1d30d",
+    "splits.json": "f6aa601c56daac97438b44be837b0f29c63fdb7972d2148714d04ace9b8ad96a",
+    "scaler.npz": "32a23d430586b2576b02a1af8d2ef8bebe940a389abffdb51957285f5adfdb40",
+    "predictions.csv": "9db53938ab9ef6ec61dfadbc6e8b38054ec298814e9e3aa99e51211a2a4336b4"
+  },
+  "scaler_sha256": "32a23d430586b2576b02a1af8d2ef8bebe940a389abffdb51957285f5adfdb40",
+  "trainer_sha256": "5d5587cde06894629fa09b1aacc59a5642620ca62c2ac65374c6a63e675457a2"
+}

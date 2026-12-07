@@ -1,0 +1,113 @@
+{
+  "module": "F23",
+  "dataset_id": "pepadmet/nonfouling",
+  "source": "https://github.com/Chemit797/PepADMET-Dataset/blob/main/peptide-dashboard/Non-fouling.csv",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "F23_source.csv",
+      "url": "https://github.com/Chemit797/PepADMET-Dataset/blob/main/peptide-dashboard/Non-fouling.csv",
+      "version": "7644b286bffd8b56b0e4ee7114eec53594620176",
+      "artifact_sha256": "76bc7777f0c05e3352937bef6ec75493eeee3bb859ac0afed0896b656668d930"
+    }
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 17185,
+      "unsupported_sequences": 4284,
+      "repeated_rows": 5,
+      "conflicting_identities": 2
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 0
+  },
+  "split_rule": "Official test when provided; otherwise seeded group split; equal length Hamming-one components",
+  "split_sizes": {
+    "train": 7735,
+    "val": 2580,
+    "test": 2579
+  },
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    5,
+    150
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "length_only_test": {
+    "n": 2579,
+    "positives": 720,
+    "auroc": 0.8062619538581077,
+    "average_precision": 0.500525254422746,
+    "balanced_accuracy_at_0_5": 0.6512712180981411
+  },
+  "endpoints": {
+    "nonfouling_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 7,
+          "val_bce": 0.3344505727291107,
+          "file": "seed0.safetensors",
+          "sha256": "717e931c5b98019657ef365341ddd5d713ff49aa53550b32669be7f7151f2669"
+        },
+        {
+          "seed": 1,
+          "epoch": 10,
+          "val_bce": 0.3405308425426483,
+          "file": "seed1.safetensors",
+          "sha256": "95c106c314b0987689f4030e518b48f2e003c1033e6e0adffac680b89337dda7"
+        },
+        {
+          "seed": 2,
+          "epoch": 9,
+          "val_bce": 0.34034809470176697,
+          "file": "seed2.safetensors",
+          "sha256": "f0653c3403461b2ac5f9e1a5f9975b8962952a5821551e8ef807411a4ce413bf"
+        }
+      ],
+      "all_test": {
+        "n": 2579,
+        "positives": 720,
+        "auroc": 0.8920618911003526,
+        "average_precision": 0.7078574655267135,
+        "balanced_accuracy_at_0_5": 0.7663618432849202
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "434e07a1fb94038c87cf1a28b9a63a947d7cb1fa335589722f16781757ac7c50",
+    "splits.json": "2c4ad0bd45b2cd3634588e954ed35b2e13c62034d6cc51fadbc262ac3ac21b01",
+    "scaler.npz": "8746c91a46ff60d9f768a8436c826397d4d18b8a022b2dee89cac718a9c54031",
+    "predictions.csv": "4101c52cb7fab0ce08535f57a9874db7561b2bd456430ca0f156507c25796282"
+  },
+  "scaler_sha256": "8746c91a46ff60d9f768a8436c826397d4d18b8a022b2dee89cac718a9c54031",
+  "trainer_sha256": "2b79bee5131bf5e444439e9c9c03fc5cd2db741d8fdbc0201f20dc07fdf39de0"
+}

@@ -1,5 +1,8 @@
 # Protein–Microplastic Binding
 
+See the [PepBD and PeptiX release index](docs/PEPTIX_RELEASE.md) for the frozen
+FiLM inference package, PV1/PV2 research code, and PeptiX website.
+
 Exploratory sequence-based ranking of peptide–polymer interactions using a frozen
 ESM-2 protein language model and a learned material-conditioned prediction head.
 The project also contains a separate, evidence-tracing local recommendation prototype.

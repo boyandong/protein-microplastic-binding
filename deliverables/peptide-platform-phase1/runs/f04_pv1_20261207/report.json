@@ -1,0 +1,104 @@
+{
+  "endpoint": "antiparasitic_activity",
+  "encoder": "Frozen PV1 PeptideWorldEncoder",
+  "encoder_checkpoint": "p_encoder_best.pt",
+  "encoder_sha256": "6e7546013b4876c8968af3155ff3665c9ae927038fabf56f94720751161d0cfa",
+  "encoder_epoch": 20,
+  "readout": "256 -> 32 tanh -> 1 logit",
+  "reference": "f04_unidl_cpu",
+  "reference_files": {
+    "bundle.json": "6293b7a600720b8e3991e35b4d7e7f4ab8b8a857c0a784800b2974d05ac4f9d6",
+    "splits.json": "4a479a062ea35dbb62b16be975055800a07d32b4b159a46bc5e64e47b2ebced8",
+    "scaler.npz": "d5762e3772a619b27c0e8211b1d8bfe07ba7510a6efc61e5332145cd2837f88c",
+    "predictions.csv": "8ea304cfe9a76960bc262971131dbd0d0aa0ebb897c710e38338e84aed962712"
+  },
+  "splits": {
+    "train": {
+      "n": 1137,
+      "positives": 203,
+      "longer_than_99": 246
+    },
+    "val": {
+      "n": 285,
+      "positives": 51,
+      "longer_than_99": 59
+    },
+    "test": {
+      "n": 78,
+      "positives": 46,
+      "longer_than_99": 9
+    }
+  },
+  "sequence_handling": "Canonical linear sequence; contiguous windows of up to 99 aa, pooled by residue count.",
+  "pretraining_overlap_with_f04_test": "Unverified. PV1 pretraining was split-guarded for QMAP, not F04.",
+  "calibrated": false,
+  "models": [
+    {
+      "seed": 0,
+      "epoch": 37,
+      "val_bce": 0.3188532292842865,
+      "file": "seed0.safetensors",
+      "sha256": "bd8af7320c6b0423d0f56db218d8b9b6a2c5e5a3c69b5e0d094acf671edde517"
+    },
+    {
+      "seed": 1,
+      "epoch": 37,
+      "val_bce": 0.311420202255249,
+      "file": "seed1.safetensors",
+      "sha256": "aca2db790053a8104d237025622f880a7390753a697276006ec6183ef30878ec"
+    },
+    {
+      "seed": 2,
+      "epoch": 40,
+      "val_bce": 0.2872019112110138,
+      "file": "seed2.safetensors",
+      "sha256": "71873abad06093310aae3549e77782dbcfae79e734e11304fc988e087fa1efef"
+    }
+  ],
+  "comparison": {
+    "all_test": {
+      "pv1": {
+        "n": 78,
+        "positives": 46,
+        "auroc": 0.8403532608695652,
+        "average_precision": 0.8900082100689373,
+        "balanced_accuracy_at_0_5": 0.6630434782608696
+      },
+      "esm2": {
+        "n": 78,
+        "positives": 46,
+        "auroc": 0.8797554347826086,
+        "average_precision": 0.8985982467077516,
+        "balanced_accuracy_at_0_5": 0.71875
+      }
+    },
+    "at_most_99_residues": {
+      "pv1": {
+        "n": 69,
+        "positives": 46,
+        "auroc": 0.7920604914933838,
+        "average_precision": 0.8937194467574271,
+        "balanced_accuracy_at_0_5": 0.6630434782608696
+      },
+      "esm2": {
+        "n": 69,
+        "positives": 46,
+        "auroc": 0.8393194706994329,
+        "average_precision": 0.90064163269094,
+        "balanced_accuracy_at_0_5": 0.7065217391304348
+      }
+    }
+  },
+  "paired_bootstrap_ci95_pv1_minus_esm2": {
+    "auroc": [
+      -0.11752717391304357,
+      0.03670176630434776
+    ],
+    "average_precision": [
+      -0.07895875039369371,
+      0.0634429980588264
+    ]
+  },
+  "scaler_sha256": "73c5ba0a3f43bb0d3e83333dc4581e008badfc6827e2704ecc5c39df654f42d3",
+  "predictions_sha256": "84b13ea4dcff394fdcced81b85a2debfc1faa47fc62f885ca7c7bddcb12a6825"
+}

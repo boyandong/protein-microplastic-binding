@@ -1,0 +1,127 @@
+{
+  "module": "S01",
+  "dataset_id": "hemopi2/hemolysis_screening",
+  "source": "https://github.com/raghavagps/hemopi2/blob/main/Dataset/cross_val_dataset.csv",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "S01_cross_val_dataset.csv",
+      "url": "https://github.com/raghavagps/hemopi2/blob/main/Dataset/cross_val_dataset.csv",
+      "version": "f836c0eb1d91bd79826fcc420db79e490e043983",
+      "artifact_sha256": "7bdaf3ede499d1eda2712585d2e52d7700f3f138776d1a0a46e2ca88e8152da0"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "S01_independent_dataset.csv",
+      "url": "https://github.com/raghavagps/hemopi2/blob/main/Dataset/independent_dataset.csv",
+      "version": "9a05793a1bdb59290098b4dca9040514369ee3c9",
+      "artifact_sha256": "500013c2244219762ff3ff4a03401c7419790c83d0ef0c3aeebfdbea426b3eb5"
+    }
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 1540,
+      "unsupported_sequences": 2,
+      "repeated_rows": 0,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 386,
+      "unsupported_sequences": 2,
+      "repeated_rows": 0,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 451
+  },
+  "split_rule": "Official test when provided; otherwise seeded group split; equal length Hamming-one components",
+  "split_sizes": {
+    "train": 870,
+    "val": 217,
+    "test": 384
+  },
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    6,
+    39
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "length_only_test": {
+    "n": 384,
+    "positives": 178,
+    "auroc": 0.6379677102650814,
+    "average_precision": 0.5790116022689215,
+    "balanced_accuracy_at_0_5": 0.6140776699029127
+  },
+  "endpoints": {
+    "hemolytic_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 8,
+          "val_bce": 0.5589209794998169,
+          "file": "seed0.safetensors",
+          "sha256": "8e648c8ce88df3df09163e068440e3081fded34dbbc4f482421eec9b18fc7b7a"
+        },
+        {
+          "seed": 1,
+          "epoch": 8,
+          "val_bce": 0.5477837920188904,
+          "file": "seed1.safetensors",
+          "sha256": "ac7330a4c9ea6d466392ea587fbcbb16b9568b0f33baf7ae4bf472d999fa0797"
+        },
+        {
+          "seed": 2,
+          "epoch": 6,
+          "val_bce": 0.5600672960281372,
+          "file": "seed2.safetensors",
+          "sha256": "38f15fecc7cef58c65a2085bf46d7975104009ea6d9eec06d882001a64447bd1"
+        }
+      ],
+      "all_test": {
+        "n": 384,
+        "positives": 178,
+        "auroc": 0.7868441147594634,
+        "average_precision": 0.7815285131260675,
+        "balanced_accuracy_at_0_5": 0.7233827860805062
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "f9783eaa89d53dc28d4ed5e21c1e5de242457cba6d76640042717839c22dbbac",
+    "splits.json": "3c6d4f928a39a49a256061480acdd300e5d7609ed2a050ebd9f9a1553a4b5938",
+    "scaler.npz": "ce951c2bf8039b22716e186866d79aaab6b4e45e3b0b10f86c0a24aed47cfea1",
+    "predictions.csv": "7ac000f56248678c05194b5e40f9be9ad3dcf9690644efe963125210951ac6e1"
+  },
+  "scaler_sha256": "ce951c2bf8039b22716e186866d79aaab6b4e45e3b0b10f86c0a24aed47cfea1",
+  "trainer_sha256": "2b79bee5131bf5e444439e9c9c03fc5cd2db741d8fdbc0201f20dc07fdf39de0"
+}

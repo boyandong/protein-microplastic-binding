@@ -1,0 +1,90 @@
+{
+  "module": "F09",
+  "dataset_id": "plm4ace/cleaned",
+  "source": "https://github.com/dzjxzyd/pLM4ACE/blob/main/Orignal%20dataset%20and%20Cleaned%20dataset.xlsx",
+  "source_blob_sha1": "638a910f96044777d90e1a81c69aa6388d2daf40",
+  "dataset_sha256": "0cdd2d3488f96b63ac84b89b3568f11fe84e31172385826ec25b1b2e73bfbd56",
+  "raw_ic50_records": 1385,
+  "split_sizes": {
+    "train": 612,
+    "val": 204,
+    "test": 204
+  },
+  "split_rule": "StratifiedGroupKFold seeded 19; connected Hamming-one groups for equal lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    2,
+    28
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "endpoints": {
+    "ace_inhibitory_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 29,
+          "val_bce": 0.3204785883426666,
+          "file": "ace_seed0.safetensors",
+          "sha256": "8ef6112b182d2988b94a6e12efc023cb5bee4046c1b9f6489b7eed2a57360810"
+        },
+        {
+          "seed": 1,
+          "epoch": 35,
+          "val_bce": 0.3230203688144684,
+          "file": "ace_seed1.safetensors",
+          "sha256": "a061e8b6fd7097f191e149b1450df7b89f9ffd399ba413eb47a11068648ec7e2"
+        },
+        {
+          "seed": 2,
+          "epoch": 28,
+          "val_bce": 0.3264259397983551,
+          "file": "ace_seed2.safetensors",
+          "sha256": "f14f740e0bc32dd53d3a79c2b11755a82fa01f0430647565f61b8ff99ee14d15"
+        }
+      ],
+      "all_test": {
+        "n": 204,
+        "positives": 79,
+        "auroc": 0.9023797468354431,
+        "average_precision": 0.8243902858534493,
+        "balanced_accuracy_at_0_5": 0.7801012658227848
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "476c6bc60b79864e4ca758d76a586e0bbd68408c361622d51f57b376448286a7",
+    "splits.json": "b98403a665a52bcd46bd1a093c1c41da0d8e673c25e59f82e0c64488d99dfca4",
+    "source_ic50.csv": "2123019c0c80d506b3c1f18b69b00c5b9410f486985e20d423551d5a2c243b07",
+    "scaler.npz": "8903654598fcea89e184f22fbc4eef01d0edca71f85ca24e40d829cd7b73c433",
+    "predictions.csv": "9bd049437059921d6a91483a68768ecfcd664d61adb687ee7ffc8c79d137662a"
+  },
+  "scaler_sha256": "8903654598fcea89e184f22fbc4eef01d0edca71f85ca24e40d829cd7b73c433",
+  "trainer_sha256": "0111c001bedfa389c78bb2080d963c233d55145fe9bc90789be1b91175d9e70b"
+}

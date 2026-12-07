@@ -1,0 +1,1146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Universal Peptide Function Prediction Platform data exchange v1",
+  "description": "Normalized record bundle. Raw and benchmark observations retain distinct provenance. Cross-record referential integrity, unit conversions, interval bound ordering and source deduplication are ingestion checks beyond JSON Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "peptides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/peptide"
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/target"
+      },
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "uniqueItems": true
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataset"
+      },
+      "uniqueItems": true
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experiment"
+      },
+      "uniqueItems": true
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "peptides",
+    "targets",
+    "sources",
+    "datasets",
+    "experiments",
+    "observations"
+  ],
+  "$defs": {
+    "peptide": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "peptide_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "representation": {
+          "enum": [
+            "canonical_linear",
+            "chemically_modified",
+            "noncanonical",
+            "unknown"
+          ]
+        },
+        "sequence": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$"
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chemical_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "format": {
+              "enum": [
+                "SMILES",
+                "HELM",
+                "InChI",
+                "BILN",
+                "MAP",
+                "other"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "format",
+            "value"
+          ]
+        },
+        "modifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "location": {
+                "enum": [
+                  "residue",
+                  "n_terminus",
+                  "c_terminus",
+                  "crosslink",
+                  "unspecified"
+                ]
+              },
+              "notation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name",
+              "location"
+            ]
+          }
+        },
+        "topology": {
+          "enum": [
+            "linear",
+            "cyclic",
+            "branched",
+            "crosslinked",
+            "unknown"
+          ]
+        },
+        "identity_resolution": {
+          "enum": [
+            "resolved",
+            "partial",
+            "unknown"
+          ]
+        },
+        "source_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "peptide_id",
+        "representation",
+        "topology",
+        "identity_resolution"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "canonical_linear"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sequence",
+              "length"
+            ],
+            "properties": {
+              "topology": {
+                "const": "linear"
+              },
+              "modifications": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "enum": [
+                  "chemically_modified",
+                  "noncanonical"
+                ]
+              },
+              "identity_resolution": {
+                "const": "resolved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "chemical_identity"
+            ]
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "type": {
+          "enum": [
+            "organism",
+            "virus",
+            "protein",
+            "enzyme",
+            "mhc",
+            "cell_line",
+            "polymer",
+            "small_molecule",
+            "endotoxin",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accession": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "namespace",
+              "accession"
+            ]
+          },
+          "minItems": 1
+        },
+        "strain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allele": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "construct": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "target_id",
+        "type",
+        "name"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "source_type": {
+          "enum": [
+            "primary_study",
+            "database_release",
+            "benchmark_release",
+            "simulation_artifact"
+          ]
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "doi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "citation"
+      ]
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "data_kind": {
+          "enum": [
+            "processed_benchmark",
+            "primary_assay_records",
+            "simulation_records"
+          ]
+        },
+        "label_definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+              },
+              "task_type": {
+                "enum": [
+                  "binary_classification",
+                  "multiclass_classification",
+                  "multilabel_classification",
+                  "regression",
+                  "ranking",
+                  "unspecified"
+                ]
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "endpoint",
+              "task_type",
+              "definition"
+            ]
+          },
+          "minItems": 1
+        },
+        "splits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "split_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "split_id",
+              "method",
+              "artifact_path"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "dataset_id",
+        "version",
+        "source_id",
+        "data_kind",
+        "label_definitions"
+      ]
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "origin": {
+          "enum": [
+            "laboratory",
+            "simulation",
+            "benchmark_assay_unspecified"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "source_record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_missing_reason": {
+          "enum": [
+            "not_reported",
+            "not_measured",
+            "not_applicable",
+            "unknown",
+            "unresolved"
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "index_peptide",
+                      "co_peptide",
+                      "cargo",
+                      "control"
+                    ]
+                  },
+                  "peptide_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+                  }
+                },
+                "required": [
+                  "role",
+                  "peptide_id"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "target",
+                      "combination_partner",
+                      "cargo",
+                      "matrix",
+                      "control"
+                    ]
+                  },
+                  "target_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+                  }
+                },
+                "required": [
+                  "role",
+                  "target_id"
+                ]
+              }
+            ]
+          },
+          "minItems": 1,
+          "contains": {
+            "properties": {
+              "role": {
+                "const": "index_peptide"
+              }
+            },
+            "required": [
+              "role",
+              "peptide_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "missing_reason": {
+                "enum": [
+                  "not_reported",
+                  "not_measured",
+                  "not_applicable",
+                  "unknown",
+                  "unresolved"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "required": [
+                    "missing_reason"
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "missing_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "value"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "unit"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "batch_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "replicate_group_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "origin",
+        "source_id",
+        "source_record_id",
+        "participants",
+        "conditions"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "method"
+          ],
+          "not": {
+            "required": [
+              "method_missing_reason"
+            ]
+          }
+        },
+        {
+          "required": [
+            "method_missing_reason"
+          ],
+          "not": {
+            "required": [
+              "method"
+            ]
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "experiment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^(F(0[1-9]|1[0-9]|2[0-4])|S0[1-5])$"
+        },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        },
+        "measurement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "raw": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "relation": {
+                  "enum": [
+                    "=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">=",
+                    "≤",
+                    "≥",
+                    "interval"
+                  ]
+                },
+                "missing_reason": {
+                  "enum": [
+                    "not_reported",
+                    "not_measured",
+                    "not_applicable",
+                    "unknown",
+                    "unresolved"
+                  ]
+                }
+              },
+              "required": [],
+              "oneOf": [
+                {
+                  "required": [
+                    "text"
+                  ],
+                  "not": {
+                    "required": [
+                      "missing_reason"
+                    ]
+                  }
+                },
+                {
+                  "required": [
+                    "missing_reason"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "text"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "unit"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "relation"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "normalized": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/numeric"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "categorical"
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "value"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "multilabel"
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true,
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "values"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "missing"
+                    },
+                    "reason": {
+                      "enum": [
+                        "not_reported",
+                        "not_measured",
+                        "not_applicable",
+                        "unknown",
+                        "unresolved"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "reason"
+                  ]
+                }
+              ]
+            },
+            "specificity": {
+              "enum": [
+                "assay_specific",
+                "benchmark_aggregated",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "raw",
+            "normalized",
+            "specificity"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "experimental",
+                "simulation",
+                "benchmark_curated",
+                "sampled_negative",
+                "synthetic_negative",
+                "unknown"
+              ]
+            },
+            "source_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+            },
+            "source_record_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label_status": {
+              "enum": [
+                "positive",
+                "negative",
+                "unknown",
+                "not_applicable"
+              ]
+            },
+            "assay_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "source_id",
+            "source_record_id",
+            "label_status"
+          ],
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "sampled_negative",
+                  "synthetic_negative"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "label_status": {
+                "const": "negative"
+              }
+            }
+          }
+        },
+        "replicate_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$"
+        }
+      },
+      "required": [
+        "observation_id",
+        "experiment_id",
+        "dataset_id",
+        "dataset_version",
+        "endpoint",
+        "measurement",
+        "evidence"
+      ]
+    },
+    "numeric": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "numeric"
+        },
+        "relation": {
+          "enum": [
+            "=",
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "interval"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "lower_bound": {
+          "$ref": "#/$defs/bound"
+        },
+        "upper_bound": {
+          "$ref": "#/$defs/bound"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "enum": [
+            "linear",
+            "log10",
+            "negative_log10",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "relation",
+        "unit",
+        "scale"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "relation": {
+              "const": "="
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "lower_bound"
+                ]
+              },
+              {
+                "required": [
+                  "upper_bound"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "relation": {
+              "const": "<"
+            },
+            "upper_bound": {
+              "properties": {
+                "inclusive": {
+                  "const": false
+                }
+              }
+            }
+          },
+          "required": [
+            "upper_bound"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "lower_bound"
+                ]
+              },
+              {
+                "required": [
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "relation": {
+              "const": "<="
+            },
+            "upper_bound": {
+              "properties": {
+                "inclusive": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "upper_bound"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "lower_bound"
+                ]
+              },
+              {
+                "required": [
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "relation": {
+              "const": ">"
+            },
+            "lower_bound": {
+              "properties": {
+                "inclusive": {
+                  "const": false
+                }
+              }
+            }
+          },
+          "required": [
+            "lower_bound"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "upper_bound"
+                ]
+              },
+              {
+                "required": [
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "relation": {
+              "const": ">="
+            },
+            "lower_bound": {
+              "properties": {
+                "inclusive": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "lower_bound"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "upper_bound"
+                ]
+              },
+              {
+                "required": [
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "relation": {
+              "const": "interval"
+            }
+          },
+          "required": [
+            "lower_bound",
+            "upper_bound"
+          ],
+          "not": {
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    "bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "inclusive": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "inclusive"
+      ]
+    }
+  }
+}

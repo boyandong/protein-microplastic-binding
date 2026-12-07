@@ -1,0 +1,549 @@
+spec_version: 1.0.0
+expected_module_count: 29
+expected_benchmark_count: 35
+benchmark_revision: e861e5f0ec5c53c8ed80f7304e778aaa879cf9b3
+dataset_mapping: dataset_mapping.csv
+observation_schema: unified_schema.json
+model_registry: model_registry.yaml
+contracts:
+  module: Product capability and eligible endpoints.
+  dataset: Versioned evidence and documented label task. A mapping does not imply
+    training readiness.
+  task: Defined by endpoint, label representation, inputs and evaluation protocol.
+    No task inferred from a module name.
+  model: Deployment registration is independent of dataset inventory. Legacy F24 state
+    is descriptive.
+  missing_data: Return status for unavailable or inapplicable tasks without numeric
+    predictions.
+  mapping: direct = endpoint match; related = supporting evidence only; unmapped =
+    no equivalent module.
+  file_status: listed_at_release means directory listing, not payload-level validation
+    or an ingestion result.
+modules:
+  F01:
+    name: Antibacterial
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antibacterial_activity
+    - MIC
+    benchmark_datasets:
+    - pepbenchmark/antibacterial
+    - pepbenchmark/nc-antibacterial
+    - pepbenchmark/E.coli_mic
+    - pepbenchmark/S.aureus_mic
+    - pepbenchmark/P.aeruginosa_mic
+    candidate_primary_sources:
+    - DBAASP v4
+    - QMAP
+    - DRAMP
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/antibacterial
+  F02:
+    name: Antifungal
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antifungal_activity
+    benchmark_datasets:
+    - pepbenchmark/antifungal
+    - pepbenchmark/nc-antifungal
+    candidate_primary_sources:
+    - DRAMP
+    - APD
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/antifungal
+  F03:
+    name: Antiviral
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antiviral_activity
+    benchmark_datasets:
+    - pepbenchmark/antiviral
+    candidate_primary_sources:
+    - DRAVP
+    - ESCAPE
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/antiviral
+  F04:
+    name: Antiparasitic
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antiparasitic_activity
+    benchmark_datasets:
+    - pepbenchmark/antiparasitic
+    candidate_primary_sources:
+    - ESCAPE
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/antiparasitic
+  F05:
+    name: Antibiofilm
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      - biofilm_assay_context
+      task_specific: true
+    supported_endpoints:
+    - biofilm_formation_inhibition
+    - MBIC
+    - MBEC
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - DBAASP v4
+    - BaAMPs
+    - Bose et al. 2022
+    training_datasets:
+    - bose2022/mbic-common-biofilm-assays
+    - baamps/formation-crystal-violet
+    data_status: scoped_mbic_and_biofilm_assays_ingested
+    model_status: research_trained
+  F06:
+    name: Antimicrobial synergy
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      - combination_partner
+      - assay_context
+      task_specific: true
+    supported_endpoints:
+    - FICI
+    - synergy_activity
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - DBAASP v4
+    data_status: direct_dataset_unverified
+    model_status: untrained
+  F07:
+    name: Endotoxin neutralization
+    category: anti_infective
+    input_requirements:
+      required:
+      - peptide
+      - endotoxin_assay_context
+      task_specific: true
+    supported_endpoints:
+    - endotoxin_neutralization
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - DBAASP v4
+    - Primary literature
+    data_status: direct_dataset_unverified
+    model_status: untrained
+  F08:
+    name: Peptide-protein binding
+    category: binding_enzyme
+    input_requirements:
+      required:
+      - peptide
+      - protein_target
+      task_specific: true
+    supported_endpoints:
+    - binding_activity
+    - binding_affinity
+    - Kd
+    - Ki
+    - IC50
+    benchmark_datasets:
+    - pepbenchmark/PpI
+    - pepbenchmark/PpI_ba
+    - pepbenchmark/nc-PpI_ba
+    candidate_primary_sources:
+    - PPIKB
+    training_datasets:
+    - ppikb/ace-dppiv-ic50
+    - kalyoncu2010/mouse-pdz-fp
+    data_status: scoped_ppikb_ic50_and_mouse_pdz_classification_ingested
+    model_status: research_trained
+  F09:
+    name: ACE inhibition
+    category: binding_enzyme
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - ace_inhibitory_activity
+    - IC50
+    benchmark_datasets:
+    - pepbenchmark/ace_inhibitory
+    - pepbenchmark/ace_inhibitory_ic50
+    candidate_primary_sources:
+    - AHTPDB
+    - pLM4ACE
+    training_datasets:
+    - plm4ace/cleaned
+    - plm4ace/ic50
+    data_status: plm4ace_classification_and_ic50_ingested
+    model_status: research_trained
+  F10:
+    name: DPP-IV inhibition
+    category: binding_enzyme
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - dppiv_inhibitory_activity
+    - IC50
+    benchmark_datasets:
+    - pepbenchmark/dppiv_inhibitors
+    candidate_primary_sources:
+    - BIOPEP-UWM
+    - UniDL4BioPep
+    training_datasets:
+    - unidl4biopep/dppiv
+    data_status: unidl4biopep_classification_ingested_ic50_pending
+    model_status: research_trained
+  F11:
+    name: Other enzyme inhibition
+    category: binding_enzyme
+    input_requirements:
+      required:
+      - peptide
+      - enzyme_target
+      task_specific: true
+    supported_endpoints:
+    - enzyme_inhibitory_activity
+    - IC50
+    - Ki
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - BIOPEP-UWM
+    - Primary literature
+    data_status: direct_dataset_unverified
+    model_status: untrained
+  F12:
+    name: Anticancer
+    category: oncology_immunity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - anticancer_activity
+    - IC50
+    benchmark_datasets:
+    - pepbenchmark/anticancer
+    candidate_primary_sources:
+    - CancerPPD 2.0
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/anticancer
+  F13:
+    name: MHC class I binding
+    category: oncology_immunity
+    input_requirements:
+      required:
+      - peptide
+      - mhc_allele
+      task_specific: true
+    supported_endpoints:
+    - mhc_binding_activity
+    - mhc_binding_affinity
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - IEDB
+    data_status: historical_iedb_archive_inspected_origin_unresolved
+    model_status: untrained
+  F14:
+    name: MHC class II binding
+    category: oncology_immunity
+    input_requirements:
+      required:
+      - peptide
+      - mhc_allele
+      task_specific: true
+    supported_endpoints:
+    - mhc_binding_activity
+    - mhc_binding_affinity
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - IEDB
+    data_status: historical_iedb_archive_inspected_origin_unresolved
+    model_status: untrained
+  F15:
+    name: Anti-inflammatory
+    category: oncology_immunity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antiinflammatory_activity
+    benchmark_datasets:
+    - pepbenchmark/antiinflamatory
+    candidate_primary_sources:
+    - AIP-MDL
+    training_datasets:
+    - aip-mdl/original
+    data_status: aipmdl_classification_ingested_pepbenchmark_pending
+    model_status: research_trained
+  F16:
+    name: Antiallergic
+    category: oncology_immunity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antiallergic_activity
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - Primary literature
+    data_status: direct_dataset_unverified
+    model_status: untrained
+  F17:
+    name: Cell penetration
+    category: delivery
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - cell_penetration_activity
+    benchmark_datasets:
+    - pepbenchmark/cpp
+    - pepbenchmark/nc-cpp_pampa
+    candidate_primary_sources:
+    - CPPsite
+    data_status: benchmark_cataloged_pending_ingestion
+    model_status: untrained
+  F18:
+    name: Blood-brain barrier penetration
+    category: delivery
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - bbb_penetration_activity
+    benchmark_datasets:
+    - pepbenchmark/bbp
+    candidate_primary_sources: []
+    data_status: benchmark_cataloged_pending_ingestion
+    model_status: untrained
+  F19:
+    name: Antioxidant
+    category: other_activity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antioxidant_activity
+    - free_radical_scavenging_class
+    - metal_chelation_class
+    benchmark_datasets:
+    - pepbenchmark/antioxidant
+    candidate_primary_sources:
+    - BIOPEP-UWM
+    - AnOxPePred
+    training_datasets:
+    - anoxpepred/p70
+    data_status: anoxpepred_ingested_pepbenchmark_pending
+    model_status: research_trained
+  F20:
+    name: Anti-aging
+    category: other_activity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - antiaging_activity
+    benchmark_datasets:
+    - pepbenchmark/antiaging
+    candidate_primary_sources:
+    - Peptipedia
+    data_status: pepbenchmark_release_rows_reconstructed_and_ingested
+    model_status: research_trained
+    training_datasets:
+    - pepbenchmark/antiaging-local-split
+  F21:
+    name: Neuropeptide
+    category: other_activity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - neuropeptide_class
+    benchmark_datasets:
+    - pepbenchmark/neuropeptide
+    candidate_primary_sources:
+    - NeuroPedia
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - unidl4biopep/neuropeptide
+  F22:
+    name: Quorum sensing modulation
+    category: other_activity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - quorum_sensing_peptide_class
+    - quorum_sensing_modulation
+    benchmark_datasets:
+    - pepbenchmark/quorum_sensing
+    candidate_primary_sources:
+    - Primary literature
+    data_status: benchmark_cataloged_pending_ingestion
+    model_status: untrained
+  F23:
+    name: Non-fouling
+    category: other_activity
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - nonfouling_activity
+    benchmark_datasets:
+    - pepbenchmark/nonfouling
+    candidate_primary_sources:
+    - PepADMET
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - pepadmet/nonfouling
+  F24:
+    name: Microplastic adsorption
+    category: material_interaction
+    input_requirements:
+      required:
+      - peptide
+      - polymer_target
+      task_specific: true
+    supported_endpoints:
+    - adsorption_simulation_score
+    - experimental_adsorption
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - PepBD
+    - Primary literature
+    data_status: legacy_simulation_assets_verified
+    model_status: experimental_frozen
+    existing_model:
+      model_id: ESM-MATERIAL-MAIN-100K-V1
+      endpoint: adsorption_simulation_score
+      delivery_target: PS
+      encoder: facebook/esm2_t12_35M_UR50D
+      encoder_revision: 6fbf070e65b0b7291e7bbcd451118c216cff79d8
+      pooling: whole_sequence_residue_mean
+      embedding_dimension: 480
+      seeds:
+      - 0
+      - 1
+      - 2
+      training_domain: 12 canonical residues excluding C and P
+      score_direction: lower within material
+      validated_for_experimental_adsorption: false
+      manifest_integrity: five_frozen_artifacts_matched_sha256_in_prior_audit
+      esm_forward_replayed_in_audit: false
+      runtime_limitation: PyTorch unavailable in audit environment
+  S01:
+    name: Hemolysis
+    category: safety
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - hemolytic_activity
+    - HC50
+    benchmark_datasets:
+    - pepbenchmark/hemolytic
+    - pepbenchmark/nc-hemolytic
+    - pepbenchmark/hemolytic_hc50
+    candidate_primary_sources:
+    - DBAASP v4
+    - QMAP
+    data_status: alternate_benchmark_ingested_pepbenchmark_pending
+    model_status: research_trained
+    training_datasets:
+    - hemopi2/hemolysis_screening
+  S02:
+    name: Mammalian cytotoxicity
+    category: safety
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - mammalian_cytotoxicity
+    - IC50
+    benchmark_datasets: []
+    candidate_primary_sources:
+    - DBAASP v4
+    data_status: direct_dataset_unverified
+    model_status: untrained
+  S03:
+    name: Neurotoxicity risk
+    category: safety
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - neurotoxicity_risk
+    benchmark_datasets:
+    - pepbenchmark/neurotoxin
+    candidate_primary_sources: []
+    data_status: restricted_inventory
+    model_status: untrained
+  S04:
+    name: Allergenicity
+    category: safety
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - allergen_class
+    benchmark_datasets:
+    - pepbenchmark/allergen
+    candidate_primary_sources: []
+    data_status: benchmark_cataloged_pending_ingestion
+    model_status: untrained
+  S05:
+    name: General toxicity
+    category: safety
+    input_requirements:
+      required:
+      - peptide
+      task_specific: true
+    supported_endpoints:
+    - toxicity_class
+    benchmark_datasets:
+    - pepbenchmark/toxicity
+    candidate_primary_sources: []
+    data_status: benchmark_cataloged_pending_ingestion
+    model_status: untrained

@@ -1,0 +1,100 @@
+{
+  "module": "F10",
+  "dataset_id": "unidl4biopep/dppiv",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/tree/main/2.%20DPPIV%20inhibitory%20activity",
+  "source_blob_sha1": {
+    "train": "21a06768c6db4a355b2202be886c96144fb9a72f",
+    "test": "a6f5dab679a6dacfa85bf1f177ccd05ca345beb5"
+  },
+  "dataset_sha256": {
+    "train": "56935eeac30a7db447e76808a74cb5a11a04f8f5ceb6e1f3a05c551f7b4d66a8",
+    "test": "6523af3927a902a313eccfcfc7303ccd757c723206c00e1a42b4abe0bf5eef20"
+  },
+  "split_sizes": {
+    "train": 826,
+    "val": 207,
+    "test": 266
+  },
+  "split_audit": {
+    "exact_test_overlap_removed": 3,
+    "near_test_component_rows_removed": 20,
+    "training_sequences_with_conflicting_labels_removed": 4,
+    "official_test_rows_retained": 266
+  },
+  "split_rule": "Original test; exact and equal-length Hamming-one component isolation for length >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    2,
+    90
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "endpoints": {
+    "dppiv_inhibitory_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 17,
+          "val_bce": 0.26811105012893677,
+          "file": "dppiv_seed0.safetensors",
+          "sha256": "2313d077326cffa2edcf4aeeb4eab9666cf6d45e4880afa2958528c694e5ca29"
+        },
+        {
+          "seed": 1,
+          "epoch": 26,
+          "val_bce": 0.2702222168445587,
+          "file": "dppiv_seed1.safetensors",
+          "sha256": "fec7dd71a2907265b46fa72c363d38298ab19cad319d5c5fcafec2287f33a99c"
+        },
+        {
+          "seed": 2,
+          "epoch": 33,
+          "val_bce": 0.25541800260543823,
+          "file": "dppiv_seed2.safetensors",
+          "sha256": "6f1e74eae1d1ae0342f1e51baf6f3e01a8b71a1a50a946f736ddd70583cab273"
+        }
+      ],
+      "all_test": {
+        "n": 266,
+        "positives": 133,
+        "auroc": 0.9530781841822602,
+        "average_precision": 0.9547549310384369,
+        "balanced_accuracy_at_0_5": 0.8721804511278195
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "439ad9bffd8892fbdbc310edee3d3e88399641c8d56dcf528b89180aaf30113c",
+    "splits.json": "b73d90f7af32243cf968430a40b496a92aa46da39e2aa8eadedd3ac08f482eee",
+    "scaler.npz": "c9c957bda2f517d1d5cd0db401da2489f811e3621b6fdc4b9b3438642baa0eed",
+    "predictions.csv": "024236c309581703cea94f6d5964c0482dd8c3344d0994accddc0b7eb72d1bf8"
+  },
+  "scaler_sha256": "c9c957bda2f517d1d5cd0db401da2489f811e3621b6fdc4b9b3438642baa0eed",
+  "trainer_sha256": "fc5f0716d75df833a269a672a2774cbefd40818cf5c5ec5f7bd731ea71ae8665"
+}

@@ -1,0 +1,467 @@
+{
+  "module": "F24",
+  "endpoint": "adsorption_simulation_score",
+  "scope": "engineering benchmark on previously evaluated simulation partitions",
+  "independent_scientific_validation": false,
+  "experimental_adsorption_validated": false,
+  "archive_files_sha256": {
+    "inputs.json": "23d082f5d316ede9421d1ab82ae4a538151d3154c921c689e83acf0bbc22e985",
+    "prepared.json": "18e594ac362c9cb83ace4323a54e8bfc94e09bd9fc2e9d9cbca86db03cbb7f6d",
+    "encoding_manifest.json": "7a766c16356431810a77105b7440cf30c3f16d8c7568ceb0eb7bbee70577c2c9",
+    "mean_ESM.npy": "aadb6f2ba20aee3391f90eb86d7e68007cf66fd895d0e8f61f175ea70de9ca6c"
+  },
+  "encoder": "ESM-2 35M",
+  "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+  "features": "cached raw residue mean; 480 dimensions",
+  "split_sizes": {
+    "train": 10000,
+    "val": 2000,
+    "test": 4000
+  },
+  "training": {
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "selection": "minimum validation MSE",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.4.6",
+    "device": "cpu"
+  },
+  "models": [
+    {
+      "head": "mlp",
+      "seed": 0,
+      "epoch": 5,
+      "val_mse_scaled": 0.4729728400707245,
+      "file": "mlp_seed0.safetensors",
+      "sha256": "ad100f23e1b40589479e896873d64b19391dbecc8cbe45580ba17994a3f8a02e",
+      "parameters": 16481,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 6.265109062194824,
+            "rmse": 7.878346920013428,
+            "spearman": 0.7280250514523222
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.591649532318115,
+            "rmse": 7.096044063568115,
+            "spearman": 0.7760711120517617
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 6.329710483551025,
+            "rmse": 8.024227142333984,
+            "spearman": 0.6537153000038108
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.664676666259766,
+            "rmse": 9.503520965576172,
+            "spearman": 0.7759556723489544
+          }
+        },
+        "macro_spearman": 0.7334417839642123
+      }
+    },
+    {
+      "head": "mlp",
+      "seed": 1,
+      "epoch": 9,
+      "val_mse_scaled": 0.46922263503074646,
+      "file": "mlp_seed1.safetensors",
+      "sha256": "2f02c089d9a9993bab3ca013216c894acff93170943c9cd352227dfdbeb2823c",
+      "parameters": 16481,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 6.376379013061523,
+            "rmse": 7.969921112060547,
+            "spearman": 0.7223071893454959
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.58041524887085,
+            "rmse": 7.1434736251831055,
+            "spearman": 0.7748527923436773
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 6.280158042907715,
+            "rmse": 8.019758224487305,
+            "spearman": 0.6340809497107102
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.685804843902588,
+            "rmse": 9.518142700195312,
+            "spearman": 0.772086351191149
+          }
+        },
+        "macro_spearman": 0.7258318206477581
+      }
+    },
+    {
+      "head": "mlp",
+      "seed": 2,
+      "epoch": 7,
+      "val_mse_scaled": 0.46631115674972534,
+      "file": "mlp_seed2.safetensors",
+      "sha256": "d7a1977177dbc1a30574103ddb91611f9aaf80d34751d9703edd8e1b2d03702a",
+      "parameters": 16481,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 6.273491382598877,
+            "rmse": 7.893029689788818,
+            "spearman": 0.7318266029531676
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.568512916564941,
+            "rmse": 7.056975364685059,
+            "spearman": 0.7754490911796885
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 6.288379669189453,
+            "rmse": 8.025237083435059,
+            "spearman": 0.6364957431904279
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.6730780601501465,
+            "rmse": 9.520560264587402,
+            "spearman": 0.7757420960642573
+          }
+        },
+        "macro_spearman": 0.7298783833468853
+      }
+    },
+    {
+      "head": "condition_embedding",
+      "seed": 0,
+      "epoch": 7,
+      "val_mse_scaled": 0.3639373779296875,
+      "file": "condition_embedding_seed0.safetensors",
+      "sha256": "d3dd57c394622656e08968317e2f16fb6bf767ddccb7f76485b80a58e9d4ae53",
+      "parameters": 17057,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.792827606201172,
+            "rmse": 7.235350608825684,
+            "spearman": 0.7384868885906016
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.09842586517334,
+            "rmse": 6.431507110595703,
+            "spearman": 0.79102874902237
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.089672565460205,
+            "rmse": 6.554140567779541,
+            "spearman": 0.6748752244952642
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.101353168487549,
+            "rmse": 8.891058921813965,
+            "spearman": 0.7704460690046527
+          }
+        },
+        "macro_spearman": 0.7437092327782222
+      }
+    },
+    {
+      "head": "condition_embedding",
+      "seed": 1,
+      "epoch": 5,
+      "val_mse_scaled": 0.3704577386379242,
+      "file": "condition_embedding_seed1.safetensors",
+      "sha256": "712e62ac856aae324f3a5623d19d99d23cb1c27ad571eeea423469314a0b66b1",
+      "parameters": 17057,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.713789463043213,
+            "rmse": 7.210071086883545,
+            "spearman": 0.7389311412334353
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.095635890960693,
+            "rmse": 6.413164138793945,
+            "spearman": 0.7922349847135125
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.089566230773926,
+            "rmse": 6.524275302886963,
+            "spearman": 0.6768356193201933
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.205121040344238,
+            "rmse": 8.906266212463379,
+            "spearman": 0.7724927617328943
+          }
+        },
+        "macro_spearman": 0.7451236267500089
+      }
+    },
+    {
+      "head": "condition_embedding",
+      "seed": 2,
+      "epoch": 7,
+      "val_mse_scaled": 0.36527618765830994,
+      "file": "condition_embedding_seed2.safetensors",
+      "sha256": "1b78420ebb73f68f3aad28586783a9f4b729d6df280167162dfb821d06d42221",
+      "parameters": 17057,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.6724700927734375,
+            "rmse": 7.160727500915527,
+            "spearman": 0.7435066458541909
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.114289283752441,
+            "rmse": 6.4892144203186035,
+            "spearman": 0.7953192710376822
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.036127090454102,
+            "rmse": 6.464138507843018,
+            "spearman": 0.6865327852938102
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.170029640197754,
+            "rmse": 8.936842918395996,
+            "spearman": 0.7743162901636579
+          }
+        },
+        "macro_spearman": 0.7499187480873353
+      }
+    },
+    {
+      "head": "film",
+      "seed": 0,
+      "epoch": 12,
+      "val_mse_scaled": 0.3636285066604614,
+      "file": "film_seed0.safetensors",
+      "sha256": "adcc0aca6079a6295b8a510f400767bd36fa785e258be95202b6b492826e81a3",
+      "parameters": 17633,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.841187953948975,
+            "rmse": 7.310991287231445,
+            "spearman": 0.7340582101823034
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.034548282623291,
+            "rmse": 6.3716654777526855,
+            "spearman": 0.7970914155222288
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.0802998542785645,
+            "rmse": 6.550621032714844,
+            "spearman": 0.6737552388813648
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.063811302185059,
+            "rmse": 8.906004905700684,
+            "spearman": 0.776010896422568
+          }
+        },
+        "macro_spearman": 0.7452289402521163
+      }
+    },
+    {
+      "head": "film",
+      "seed": 1,
+      "epoch": 6,
+      "val_mse_scaled": 0.3642479479312897,
+      "file": "film_seed1.safetensors",
+      "sha256": "65b0445a8180a2ff08c18d391ed2fa2524321d71271346e40b57e6218f7bab25",
+      "parameters": 17633,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.685423851013184,
+            "rmse": 7.154177665710449,
+            "spearman": 0.7406405677069755
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.081801414489746,
+            "rmse": 6.418460369110107,
+            "spearman": 0.7926292872663246
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.087738513946533,
+            "rmse": 6.549068450927734,
+            "spearman": 0.679209612741118
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 6.980045795440674,
+            "rmse": 8.75522232055664,
+            "spearman": 0.7795545131462094
+          }
+        },
+        "macro_spearman": 0.7480084952151569
+      }
+    },
+    {
+      "head": "film",
+      "seed": 2,
+      "epoch": 6,
+      "val_mse_scaled": 0.36183595657348633,
+      "file": "film_seed2.safetensors",
+      "sha256": "c00585a94a76dcce29e14f69cf3e961e8b14dc7cc88dd26388d9d7e6783097fc",
+      "parameters": 17633,
+      "test_metrics": {
+        "per_material": {
+          "PE": {
+            "n": 1000,
+            "mae": 5.683419227600098,
+            "rmse": 7.138876438140869,
+            "spearman": 0.7417493453113768
+          },
+          "PP": {
+            "n": 1000,
+            "mae": 5.121603965759277,
+            "rmse": 6.455787181854248,
+            "spearman": 0.791411513559006
+          },
+          "PS": {
+            "n": 1000,
+            "mae": 5.045452117919922,
+            "rmse": 6.524084091186523,
+            "spearman": 0.6782691113858554
+          },
+          "PET": {
+            "n": 1000,
+            "mae": 7.12992000579834,
+            "rmse": 8.87115478515625,
+            "spearman": 0.7787256000412681
+          }
+        },
+        "macro_spearman": 0.7475388925743767
+      }
+    }
+  ],
+  "ensemble": {
+    "mlp": {
+      "per_material": {
+        "PE": {
+          "n": 1000,
+          "mae": 6.257607460021973,
+          "rmse": 7.848385334014893,
+          "spearman": 0.7313447062558631
+        },
+        "PP": {
+          "n": 1000,
+          "mae": 5.526310443878174,
+          "rmse": 7.027806282043457,
+          "spearman": 0.7804096101343363
+        },
+        "PS": {
+          "n": 1000,
+          "mae": 6.240348815917969,
+          "rmse": 7.958755970001221,
+          "spearman": 0.6489301011083388
+        },
+        "PET": {
+          "n": 1000,
+          "mae": 7.63228178024292,
+          "rmse": 9.462287902832031,
+          "spearman": 0.778415417627795
+        }
+      },
+      "macro_spearman": 0.7347749587815833
+    },
+    "condition_embedding": {
+      "per_material": {
+        "PE": {
+          "n": 1000,
+          "mae": 5.668814659118652,
+          "rmse": 7.121852874755859,
+          "spearman": 0.7456860890078454
+        },
+        "PP": {
+          "n": 1000,
+          "mae": 5.028238773345947,
+          "rmse": 6.353503227233887,
+          "spearman": 0.7977970165114815
+        },
+        "PS": {
+          "n": 1000,
+          "mae": 5.01942253112793,
+          "rmse": 6.444372177124023,
+          "spearman": 0.6888706226626342
+        },
+        "PET": {
+          "n": 1000,
+          "mae": 7.112626075744629,
+          "rmse": 8.82720947265625,
+          "spearman": 0.7765183530990079
+        }
+      },
+      "macro_spearman": 0.7522180203202422
+    },
+    "film": {
+      "per_material": {
+        "PE": {
+          "n": 1000,
+          "mae": 5.630112648010254,
+          "rmse": 7.060522079467773,
+          "spearman": 0.7482755007547244
+        },
+        "PP": {
+          "n": 1000,
+          "mae": 4.955114364624023,
+          "rmse": 6.276365756988525,
+          "spearman": 0.8028671796198505
+        },
+        "PS": {
+          "n": 1000,
+          "mae": 4.967729091644287,
+          "rmse": 6.404402732849121,
+          "spearman": 0.6889870588304188
+        },
+        "PET": {
+          "n": 1000,
+          "mae": 6.953847885131836,
+          "rmse": 8.707982063293457,
+          "spearman": 0.7851261985732663
+        }
+      },
+      "macro_spearman": 0.756313984444565
+    }
+  },
+  "scaler_sha256": "6f8abb2b4d4ec3dd7f6dd9a127fce06520c31cc898fe004458176cf6cf4f69a5",
+  "predictions_sha256": "bd0595e82c7e99184f525d380fee30f46ba74f5021ac408dc478cb1aa1ed229e",
+  "trainer_sha256": "1f00553608e8ea34d74b9f3ac79322875f8c06136de3f0f0de3ba31f33c89678"
+}

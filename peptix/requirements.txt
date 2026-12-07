@@ -1,0 +1,7 @@
+httpx
+numpy
+openpyxl
+PyYAML
+safetensors
+torch
+transformers

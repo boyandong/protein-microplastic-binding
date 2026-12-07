@@ -1,0 +1,118 @@
+{
+  "module": "F04",
+  "dataset_id": "unidl4biopep/antiparasitic",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/12.%20APP%20%20Anti-parasitic/APP_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antiparasitic train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/12.%20APP%20%20Anti-parasitic/APP_train.xlsx",
+      "version": "49715451165be8a03c55d57b514e03817f4375b5",
+      "artifact_sha256": "61bfbea0ac388807814e67a2a7f7d9b0f85cd0e7e667d2efd2d4598b68646c7a"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antiparasitic test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/12.%20APP%20%20Anti-parasitic/APP_test.xlsx",
+      "version": "fe2899814b88d963ef9b97cf75df88b5a42b0f44",
+      "artifact_sha256": "5f37180d55a5b6b7caa84c121f43d58a4f07ca43e41bad38eca2aa69c6f1b2a2"
+    }
+  ],
+  "training_length": [
+    6,
+    150
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 2118,
+      "unsupported_sequences": 681,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 92,
+      "unsupported_sequences": 14,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 15,
+    "near_test_component_rows_removed": 0
+  },
+  "split_sizes": {
+    "train": 1137,
+    "val": 285,
+    "test": 78
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "6293b7a600720b8e3991e35b4d7e7f4ab8b8a857c0a784800b2974d05ac4f9d6",
+    "splits.json": "4a479a062ea35dbb62b16be975055800a07d32b4b159a46bc5e64e47b2ebced8",
+    "scaler.npz": "d5762e3772a619b27c0e8211b1d8bfe07ba7510a6efc61e5332145cd2837f88c",
+    "predictions.csv": "8ea304cfe9a76960bc262971131dbd0d0aa0ebb897c710e38338e84aed962712"
+  },
+  "scaler_sha256": "d5762e3772a619b27c0e8211b1d8bfe07ba7510a6efc61e5332145cd2837f88c",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "antiparasitic_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 18,
+          "val_bce": 0.2761499285697937,
+          "file": "seed0.safetensors",
+          "sha256": "04237caa8cace26625a4229eaeae3aae6be2f8df95adff5b7915c2e246f12809"
+        },
+        {
+          "seed": 1,
+          "epoch": 24,
+          "val_bce": 0.2896939516067505,
+          "file": "seed1.safetensors",
+          "sha256": "595eb47fcb9984d9a005d395e286753be67f0b148250bbd0cdbe15b357d80f1a"
+        },
+        {
+          "seed": 2,
+          "epoch": 25,
+          "val_bce": 0.2666279375553131,
+          "file": "seed2.safetensors",
+          "sha256": "2740b1cd1a312c9def21d318ac298dc472a3b0e68b4c5b59440680c6259846cb"
+        }
+      ],
+      "all_test": {
+        "n": 78,
+        "positives": 46,
+        "auroc": 0.8797554347826086,
+        "average_precision": 0.8985982467077516,
+        "balanced_accuracy_at_0_5": 0.71875
+      }
+    }
+  }
+}

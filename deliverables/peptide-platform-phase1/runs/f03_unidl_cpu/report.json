@@ -1,0 +1,116 @@
+{
+  "module": "F03",
+  "dataset_id": "unidl4biopep/antiviral",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/16.%20AV%20Antiviral/AV_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antiviral train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/16.%20AV%20Antiviral/AV_train.xlsx",
+      "version": "159e7de1e9b81eee289960bbe26fa89dfda9b3fb",
+      "artifact_sha256": "75f9555d31ab293ffa5c221ebaa741c38fc721bb3e94c72af4f79354a56a3e5e"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep antiviral test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/16.%20AV%20Antiviral/AV_test.xlsx",
+      "version": "db9e8da8a79249d51ae3d91a4dcfb29116ad3eb6",
+      "artifact_sha256": "0d01415d37a856700bb32a376b427a366051cfcdbd50867bff34dbed3514b254"
+    }
+  ],
+  "training_length": [
+    5,
+    100
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 4642,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 1246,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 414
+  },
+  "split_sizes": {
+    "train": 3382,
+    "val": 846,
+    "test": 1246
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "7aa691bb218c8d1850d0e11938af80e71d26d0fecf33f784ebf9a181e4a0516d",
+    "splits.json": "f75e7299c6257b8a93b840216293100fe127c0e8f8e0188929dde2a8cb41a857",
+    "scaler.npz": "08657630c4f0c08fc132d9235661eb71beabb747c5d74c420d460dc84d85ae95",
+    "predictions.csv": "17b6babee5012a14f201bd2f93a1b1c7e1face701e4d7dabe842b39947b1e37c"
+  },
+  "scaler_sha256": "08657630c4f0c08fc132d9235661eb71beabb747c5d74c420d460dc84d85ae95",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "antiviral_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 17,
+          "val_bce": 0.41278934478759766,
+          "file": "seed0.safetensors",
+          "sha256": "12bfbc0d8b4647584cd8adc3267d5ccd7c577f1c0d5b01811f8d4a69508bb7d8"
+        },
+        {
+          "seed": 1,
+          "epoch": 18,
+          "val_bce": 0.4185025691986084,
+          "file": "seed1.safetensors",
+          "sha256": "bca82a64678225dcfc4dd99f81c1e55fe0bb67dd75fd9fa10b37e469c07c59ed"
+        },
+        {
+          "seed": 2,
+          "epoch": 15,
+          "val_bce": 0.40850672125816345,
+          "file": "seed2.safetensors",
+          "sha256": "e636624763ba8c27a845321e7e191fdc672a8c2a5e553ea3ba29863d37b2bf97"
+        }
+      ],
+      "all_test": {
+        "n": 1246,
+        "positives": 623,
+        "auroc": 0.8982606298421401,
+        "average_precision": 0.9150767299257692,
+        "balanced_accuracy_at_0_5": 0.8258426966292135
+      }
+    }
+  }
+}

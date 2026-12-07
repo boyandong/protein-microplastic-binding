@@ -1,0 +1,21 @@
+{
+  "dataset_id": "anoxpepred/p70",
+  "version": "5c8902044531fcd27f2ced7837f93d57110c56fd",
+  "peptide_count": 1404,
+  "observations": 2808,
+  "split_sizes": {
+    "train": 843,
+    "validation": 281,
+    "test": 280
+  },
+  "evidence_counts": {
+    "benchmark_curated": 1808,
+    "synthetic_negative": 1000
+  },
+  "training_length": [
+    2,
+    30
+  ],
+  "bundle_sha256": "a07aba8168d415e2858b36eda7290988caba00ad4614fcbf9b4b9de081eb4c0a",
+  "splits_sha256": "2fca6abf7448ebb015d20ed38d30c581b55396f756d1dc22dbff8f66eb6c5598"
+}

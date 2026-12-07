@@ -1,0 +1,92 @@
+{
+  "module": "F09",
+  "dataset_id": "plm4ace/ic50",
+  "endpoint": "IC50",
+  "dataset_sha256": "0cdd2d3488f96b63ac84b89b3568f11fe84e31172385826ec25b1b2e73bfbd56",
+  "source_blob_sha1": "638a910f96044777d90e1a81c69aa6388d2daf40",
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "trainer_sha256": "0825d13b0bc34b30ce5d5f74d764be20875bdfad843ea5668b6e7b65cc8e74e8",
+  "source_rows": 1385,
+  "source_no_activity_rows": 137,
+  "normalized_rows": 1383,
+  "eligible_rows": 1247,
+  "target_scale": "log10(IC50 in micromolar)",
+  "split_sizes": {
+    "train": 735,
+    "val": 244,
+    "test": 268
+  },
+  "eligible_sequence_count": 1246,
+  "group_count": 238,
+  "largest_group": 259,
+  "split_rule": "Connected same reference text, exact sequence or Hamming-one peptide (equal length >=5)",
+  "independent_source_holdout": false,
+  "models": [
+    {
+      "seed": 0,
+      "epoch": 12,
+      "val_mse": 1.0182387828826904,
+      "file": "ic50_seed0.safetensors",
+      "sha256": "0711a909fac66dae731608e24233183ade90856662ece8f0419054b6373c7b8d"
+    },
+    {
+      "seed": 1,
+      "epoch": 14,
+      "val_mse": 1.060001254081726,
+      "file": "ic50_seed1.safetensors",
+      "sha256": "90a63024bcf7b5b3ca5c6855a5ad260de6d34bb4528e45c2fb229305ebe60d50"
+    },
+    {
+      "seed": 2,
+      "epoch": 15,
+      "val_mse": 1.104182243347168,
+      "file": "ic50_seed2.safetensors",
+      "sha256": "6d5a5ef04d7db7e76194613cdb0101272a48f43204af6b0708636b97b19c5948"
+    }
+  ],
+  "test": {
+    "n": 268,
+    "mae_log10_um": 0.7351058949304405,
+    "rmse_log10_um": 0.9089837126070991,
+    "spearman": 0.3531300231489654
+  },
+  "test_train_median_baseline": {
+    "n": 268,
+    "mae_log10_um": 0.8033084525452315,
+    "rmse_log10_um": 0.9589482232382537,
+    "spearman": null
+  },
+  "files": {
+    "bundle.json": "9e337b4f364bdd2be7f8991e004592600de00af19dcfcbc1f901e6b22e4b6592",
+    "splits.json": "1ee486b2ee49f14af5684b623fe7529d2a23c18718ef18c775408885b0b0b405",
+    "predictions.csv": "451a39c0256e0a1692a18c41203ed2e218440e6b6cab6d6287212bdb6b02b0d6",
+    "scaler.npz": "74a1771817a784ec1bf1829f54fd47cee9b30a2597dad45239fb9def3aee5d32",
+    "source_observations.csv": "578916d577e62ec22630e2f4112ef48a0ef41fd2d765ca260dfb13b40dbdd39e"
+  }
+}

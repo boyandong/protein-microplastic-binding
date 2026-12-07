@@ -1,0 +1,11 @@
+{
+  "protein_name": "Synthetic example",
+  "sequence": "ACDEFGHIKLMNPQRSTVWYACDEFGHIKL",
+  "materials": ["PS", "PE", "PET", "PMMA"],
+  "diameter_um": 1,
+  "functional_group": "none",
+  "ph": 7,
+  "ionic_strength_m": 0.01,
+  "max_tests": 2,
+  "preference": "evidence_first"
+}

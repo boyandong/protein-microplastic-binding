@@ -1,0 +1,102 @@
+{
+  "module": "F15",
+  "dataset_id": "aip-mdl/original",
+  "source": "https://github.com/GGCL7/AIP_MDL/tree/main/Dataset",
+  "split_audit": {
+    "train": {
+      "source_rows": 3145,
+      "noncanonical_or_unsupported_rows": 0,
+      "repeated_rows": 0,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 1049,
+      "noncanonical_or_unsupported_rows": 0,
+      "repeated_rows": 0,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 0
+  },
+  "split_sizes": {
+    "train": 2516,
+    "val": 629,
+    "test": 1049
+  },
+  "split_rule": "Original test where canonical and unique; remove nearby training components",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "training_length": [
+    11,
+    25
+  ],
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "endpoints": {
+    "antiinflammatory_activity": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 5,
+          "val_bce": 0.637200117111206,
+          "file": "aip_seed0.safetensors",
+          "sha256": "eb3a4ea33b33d315cc2a318367611597d3fb2cf65d8767a488ea016e553cabac"
+        },
+        {
+          "seed": 1,
+          "epoch": 8,
+          "val_bce": 0.641425609588623,
+          "file": "aip_seed1.safetensors",
+          "sha256": "40af36be8cd02ca3727655d7b5ee2f3499a82cca94969a0fe709ff5e3d50f43d"
+        },
+        {
+          "seed": 2,
+          "epoch": 5,
+          "val_bce": 0.6405745148658752,
+          "file": "aip_seed2.safetensors",
+          "sha256": "a796fdb666a14ab97d2e368b275625b754a9020563223fa5711babd91bbee113"
+        }
+      ],
+      "all_test": {
+        "n": 1049,
+        "positives": 420,
+        "auroc": 0.6747709894768719,
+        "average_precision": 0.5946472013708004,
+        "balanced_accuracy_at_0_5": 0.6081970626088273
+      }
+    }
+  },
+  "files": {
+    "bundle.json": "9f278bf173225045b8be5b6a88eff03249393ef4bc84e506df5d6ab6568510f6",
+    "splits.json": "63070ef5c706a178c500367c983f8b1a76b5c1f1a9e84ccf092748b801dfd393",
+    "scaler.npz": "cd77b2054309b46a056617aa1d18700b6026b8fc42a820b654f488821d5550a3",
+    "predictions.csv": "91c5b517ba8b0172bf8d6cef98652e0b46e7e249e05be20cc242ea1f188fcc94"
+  },
+  "scaler_sha256": "cd77b2054309b46a056617aa1d18700b6026b8fc42a820b654f488821d5550a3",
+  "trainer_sha256": "5b373d28dfe0b1b475bc4aa334db475338489c013555e14c2e9b9cb8e55371cf"
+}

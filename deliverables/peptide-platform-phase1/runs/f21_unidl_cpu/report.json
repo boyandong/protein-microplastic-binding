@@ -1,0 +1,116 @@
+{
+  "module": "F21",
+  "dataset_id": "unidl4biopep/neuropeptide",
+  "source": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/13.NeuroPred/neuro_train.xlsx",
+  "source_artifacts": [
+    {
+      "source_id": "train",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep neuropeptide train workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/13.NeuroPred/neuro_train.xlsx",
+      "version": "835f127fb6369193b062bd9a7d1823463724977c",
+      "artifact_sha256": "772e86f9880167cc9fff903b9cb646eaec43c881440c25fd42db84ab7a51f90b"
+    },
+    {
+      "source_id": "test",
+      "source_type": "benchmark_release",
+      "citation": "UniDL4BioPep neuropeptide test workbook",
+      "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/13.NeuroPred/neuro_test.xlsx",
+      "version": "0e09730903ea1a692f19562119c4333be718ec92",
+      "artifact_sha256": "04ca35af8333413acfc95b79d96844d7753501a61b12ac535030b34e51c38ed1"
+    }
+  ],
+  "training_length": [
+    5,
+    100
+  ],
+  "split_audit": {
+    "train": {
+      "source_rows": 3880,
+      "conflicting_identities": 0
+    },
+    "test": {
+      "source_rows": 970,
+      "conflicting_identities": 0
+    },
+    "exact_test_overlap_removed": 0,
+    "near_test_component_rows_removed": 231
+  },
+  "split_sizes": {
+    "train": 2918,
+    "val": 731,
+    "test": 970
+  },
+  "encoder": {
+    "model_id": "ESM-MATERIAL-MAIN-100K-V1",
+    "model_manifest_sha256": "a966454c29f34569813f39668ff531a5a12ce27ba82ac575dd1b34d9f590efc6",
+    "encoder_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+    "material": "PS",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "device": "cpu",
+    "runtime": {
+      "python": "3.11.13",
+      "os": "Windows",
+      "machine": "AMD64",
+      "cuda_build": null,
+      "cuda_device": null
+    },
+    "matmul_precision": "highest",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "torch": "2.14.0+cpu",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "split_rule": "Keep unique canonical source test rows; isolate equal-length Hamming-one components at lengths >= 5",
+  "independent_source_holdout": false,
+  "calibrated": false,
+  "files": {
+    "bundle.json": "2e5fa339d95b83ff17f75b02bbf69450839bfb77de88e6a9655015834b1f053a",
+    "splits.json": "9342b7564052aa75a249c100832c5822d19889956c61f92b8b3fc8cbf9fc5cc7",
+    "scaler.npz": "69fa4eac05b013de4f6ca495f1278b2770f41bf5d242b42a3678deff461fc0e5",
+    "predictions.csv": "133ffb03d06cfacf77c4685df97cb00a48fc4561e714c5683af3dbb47958f492"
+  },
+  "scaler_sha256": "69fa4eac05b013de4f6ca495f1278b2770f41bf5d242b42a3678deff461fc0e5",
+  "trainer_sha256": "57fd1e74f64afdfe11ae94d07c97648a536de62d8b7ec15ec9f4fbdd3387a1b3",
+  "endpoints": {
+    "neuropeptide_class": {
+      "models": [
+        {
+          "seed": 0,
+          "epoch": 22,
+          "val_bce": 0.34485673904418945,
+          "file": "seed0.safetensors",
+          "sha256": "3a32f5ac26190c46d2de9220e1bc340a484909d22dfd7c1318e9bd74f84d6eef"
+        },
+        {
+          "seed": 1,
+          "epoch": 14,
+          "val_bce": 0.3478250801563263,
+          "file": "seed1.safetensors",
+          "sha256": "aa7321e67d6d08ac3b99279ee9949bd20cc5309cef48db3f05ef86fef7e0be72"
+        },
+        {
+          "seed": 2,
+          "epoch": 17,
+          "val_bce": 0.3361643850803375,
+          "file": "seed2.safetensors",
+          "sha256": "85bc903c852158ebfe55f0fb5e0a795a0ac6fbe14fda8dc445ffe420f7cad6d7"
+        }
+      ],
+      "all_test": {
+        "n": 970,
+        "positives": 485,
+        "auroc": 0.9353427569348496,
+        "average_precision": 0.9336394031264779,
+        "balanced_accuracy_at_0_5": 0.8587628865979382
+      }
+    }
+  }
+}

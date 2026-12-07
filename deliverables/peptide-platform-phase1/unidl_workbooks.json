@@ -1,0 +1,100 @@
+{
+  "F01": {
+    "endpoint": "antibacterial_activity",
+    "slug": "antibacterial",
+    "files": {
+      "train": {
+        "sha": "3445955d09d03ad46b86d36fa417eb13ce64691d",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/14.%20antibacterial%20AB/AB_train.xlsx",
+        "size": 427554
+      },
+      "test": {
+        "sha": "897779f2a1c6881d4402487012cbc6bf2342e9a3",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/14.%20antibacterial%20AB/AB_test.xlsx",
+        "size": 119248
+      }
+    }
+  },
+  "F02": {
+    "endpoint": "antifungal_activity",
+    "slug": "antifungal",
+    "files": {
+      "train": {
+        "sha": "1932f8fb2ecfa078fd13dbcff1a62b3e98b800ba",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/15.%20Antifungal%20AF/AF_train.xlsx",
+        "size": 76376
+      },
+      "test": {
+        "sha": "e443ce0bb5cd1585512a3ea6b79c9f9af807d9f2",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/15.%20Antifungal%20AF/AF_test.xlsx",
+        "size": 28859
+      }
+    }
+  },
+  "F04": {
+    "endpoint": "antiparasitic_activity",
+    "slug": "antiparasitic",
+    "files": {
+      "train": {
+        "sha": "49715451165be8a03c55d57b514e03817f4375b5",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/12.%20APP%20%20Anti-parasitic/APP_train.xlsx",
+        "size": 177035
+      },
+      "test": {
+        "sha": "fe2899814b88d963ef9b97cf75df88b5a42b0f44",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/12.%20APP%20%20Anti-parasitic/APP_test.xlsx",
+        "size": 13385
+      }
+    }
+  },
+  "F12": {
+    "endpoint": "anticancer_activity",
+    "slug": "anticancer",
+    "files": {
+      "train": {
+        "sha": "4ccc8926365494e5e83b6701c3bc70f0df375ed7",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/8.%20ACP%20Anticancer%20activity-main/main_ACP_train.xlsx",
+        "size": 46434
+      },
+      "test": {
+        "sha": "b10516901bcccd6b2a6c94b91e0027123f042073",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/8.%20ACP%20Anticancer%20activity-main/main_ACP_test.xlsx",
+        "size": 18159
+      }
+    }
+  },
+  "F21": {
+    "endpoint": "neuropeptide_class",
+    "slug": "neuropeptide",
+    "files": {
+      "train": {
+        "sha": "835f127fb6369193b062bd9a7d1823463724977c",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/13.NeuroPred/neuro_train.xlsx",
+        "size": 112825
+      },
+      "test": {
+        "sha": "0e09730903ea1a692f19562119c4333be718ec92",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/13.NeuroPred/neuro_test.xlsx",
+        "size": 35017
+      }
+    }
+  },
+  "F03": {
+    "endpoint": "antiviral_activity",
+    "slug": "antiviral",
+    "files": {
+      "train": {
+        "sha": "159e7de1e9b81eee289960bbe26fa89dfda9b3fb",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/16.%20AV%20Antiviral/AV_train.xlsx",
+        "size": 219009,
+        "type": "xlsx"
+      },
+      "test": {
+        "sha": "db9e8da8a79249d51ae3d91a4dcfb29116ad3eb6",
+        "url": "https://github.com/dzjxzyd/UniDL4BioPep/blob/main/16.%20AV%20Antiviral/AV_test.xlsx",
+        "size": 41490,
+        "type": "xlsx"
+      }
+    }
+  }
+}
